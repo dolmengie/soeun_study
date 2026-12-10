@@ -158,6 +158,40 @@ body>#result[data-mood="happy"]:after{content:"🎉  💖  ✨  💗  🎊  💕
 @keyframes sparkPop{0%{opacity:0;transform:scale(.2) rotate(-40deg)}60%{opacity:1;transform:scale(1.4) rotate(15deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 .win-content h2{font-size:clamp(23px,5vh,38px);color:#ff6590;margin:8px 0}.win-content p{font-size:clamp(15px,3vh,21px);font-weight:800}.win-content .next{max-width:280px}
 @keyframes rainbowSpin{to{transform:rotate(360deg)}}@keyframes winPop{0%{transform:scale(.1);opacity:0}75%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}@keyframes artBounce{to{transform:translateY(-16px) rotate(5deg)}}
+
+.paper-status{display:flex;align-items:center;gap:12px}
+#liveScore{font-size:clamp(15px,2.5vh,21px);font-weight:900;color:#ff7892;white-space:nowrap}
+.draw-fail{display:none;position:fixed;inset:0;z-index:10002;align-items:center;justify-content:center;background:rgba(55,42,38,.5);backdrop-filter:blur(5px)}
+.draw-fail.show{display:flex}
+.fail-card{width:min(84vw,380px);padding:24px 18px;border-radius:26px;background:#fff;text-align:center;box-shadow:0 14px 40px #30201f44;animation:failPop .4s cubic-bezier(.2,1.4,.4,1)}
+.fail-face{font-size:clamp(58px,13vh,90px);animation:cryBob .65s ease-in-out infinite alternate}
+.fail-card h2{font-size:clamp(22px,4vh,30px);color:#718bb8;margin:8px 0}
+.fail-card p{font-weight:800;color:#76675f}
+.fail-card .next{width:min(70vw,260px)}
+@keyframes failPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@keyframes cryBob{to{transform:translateY(8px) rotate(5deg)}}
+.draw-win{background:rgba(255,255,255,.98)}
+.draw-win .rainbow{inset:-30%;opacity:0;transform:scale(.15);background:conic-gradient(from 0deg,rgba(255,70,110,.28),rgba(255,190,60,.28),rgba(100,220,140,.28),rgba(80,170,255,.28),rgba(180,100,255,.28),rgba(255,70,110,.28));filter:blur(3px);animation:none}
+.draw-win.show .rainbow{animation:rainbowReveal 1.25s 2.25s cubic-bezier(.15,.8,.2,1) forwards}
+.alive-svg{animation:standThenFall 2.25s cubic-bezier(.25,.7,.25,1) both!important}
+.alive-svg path,.alive-svg circle,.alive-svg ellipse,.alive-svg line,.alive-svg polyline,.alive-svg polygon{
+  stroke:#ff8a45!important;stroke-width:7!important;stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important;
+}
+.alive-svg path:nth-child(2n),.alive-svg circle:nth-child(2n){stroke:#45b9a0!important}
+.alive-svg path:nth-child(3n){stroke:#e88bb3!important}
+.draw-win .alive-shadow{animation:shadowDrop 2.25s ease-in both!important}
+.draw-win .alive-spark{opacity:0!important;animation:none!important}
+.win-content h2,.win-content p,.win-content .next{opacity:0;animation:afterRainbow .5s 2.65s ease-out forwards}
+@keyframes standThenFall{
+  0%{opacity:.65;transform:rotateX(88deg) translateY(35px) scale(.72);filter:grayscale(1) drop-shadow(0 0 0 #0000)}
+  48%{opacity:1;transform:rotateX(0deg) translateY(-12px) scale(1);filter:saturate(1.05) drop-shadow(0 12px 8px #0002)}
+  66%{transform:rotateX(0deg) translateY(-12px) scale(1.02)}
+  100%{opacity:.15;transform:rotateX(-78deg) translateY(115vh) scale(.82);filter:saturate(1.5) drop-shadow(0 24px 12px #0002)}
+}
+@keyframes shadowDrop{0%,45%{opacity:.1;transform:scale(.45)}65%{opacity:.65;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes rainbowReveal{0%{opacity:0;transform:scale(.12) rotate(-35deg)}45%{opacity:1;transform:scale(1.15) rotate(8deg)}100%{opacity:.9;transform:scale(1) rotate(0)}}
+@keyframes afterRainbow{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.alive-svg,.draw-win .rainbow,.win-content h2,.win-content p,.win-content .next{animation:none!important;opacity:1!important;transform:none!important}}
 @media (orientation:portrait){body>.draw-win{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}}
 
 /* Fill the left prompt column and maximize the tracing sketch */
@@ -254,11 +288,12 @@ body>main .prompt .word{
 <h1>따라 쓰기 놀이!</h1>
 <div class="tabs"><button id="ko" class="active">가나다 한글</button><button id="en">ABC 영어</button></div>
 <section class="prompt"><small id="promptLabel">그림을 보고 아래 글자를 따라 써 봐요</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
-<section class="paper"><div class="paperhead"><b id="paperTitle">✏️ 여기에 써 보세요</b><span id="paperHint">손가락으로 쓸 수 있어요</span></div><div class="canvas-wrap"><div class="guide" id="guide"></div><canvas id="pad"></canvas></div><div class="actions"><button class="action clear" id="clear">지우기</button><button class="action done" id="done">다 썼어요! ✨</button></div></section>
+<section class="paper"><div class="paperhead"><b id="paperTitle">✏️ 여기에 써 보세요</b><span class="paper-status"><span id="paperHint">손가락으로 쓸 수 있어요</span><strong id="liveScore">🎯 0점</strong></span></div><div class="canvas-wrap"><div class="guide" id="guide"></div><canvas id="pad"></canvas></div><div class="actions"><button class="action clear" id="clear">지우기</button><button class="action done" id="done">다 썼어요! ✨</button></div></section>
 
 <p class="foot">글씨 인식은 기기와 글씨 모양에 따라 달라질 수 있어요. 점수는 재미로 확인해요!</p>
 </main>
 <section class="result" id="result" data-mood="okay"><div class="stars" id="stars">⭐️⭐️⭐️</div><div><strong id="points">100점!</strong></div><div class="recognized" id="recognized"></div><button class="action next" id="next">다음 문제 ➜</button></section>
+<section id="drawFail" class="draw-fail"><div class="fail-card"><div class="fail-face">😭</div><h2>다시 그려주세요!</h2><p id="failScore">점선에 맞춰 천천히 그려 봐요.</p><button id="drawRetry" class="action next">다시 그리기</button></div></section>
 <section id="drawWin" class="draw-win"><div class="rainbow"></div><div class="win-content"><div class="alive-stage"><div class="alive-shadow"></div><div class="alive-scene" id="winArt"></div><div class="alive-spark">✨</div></div><h2>우와! 정말 잘 그렸어! 🎉</h2><p>멋진 그림이 살아났어요!</p><button id="drawNext" class="action next">다음 그림 ➜</button></div></section>
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
 <script>
@@ -271,23 +306,69 @@ const drawSets=[
  {word:'물고기',emoji:'🐟',svg:'<svg viewBox="0 0 300 220"><path d="M45 110 C90 35 205 35 245 110 C205 185 90 185 45 110 Z M45 110 L12 65 V155 Z M205 75 L235 35 L225 90 M205 145 L235 185 L225 130"/></svg>'},
  {word:'해',emoji:'☀️',svg:'<svg viewBox="0 0 300 220"><circle cx="150" cy="110" r="58"/><path d="M150 15 V35 M150 185 V205 M55 110 H30 M270 110 H245 M83 43 L68 28 M217 177 L232 192 M217 43 L232 28 M83 177 L68 192"/></svg>'}
 ];
-let drawIndex=0,gameMode='writing';
+let drawIndex=0,gameMode='writing',drawReference=null,lastScoreAt=0,currentDrawScore=0;
 function randomIndex(){const bag=bags[lang];if(!bag.length){bag.push(...sets[lang].map((_,i)=>i));for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}if(bag.length>1&&bag[bag.length-1]===idx) [bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[bag[0]]];}return bag.pop();}
 const MODEL_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/rec_korean_hw.onnx';
 const DICT_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/ppocrv5_korean_dict.txt';
 let lang='ko',idx=0,total=0,session=null,characters=null,busy=false,drawn=false;
 const $=id=>document.getElementById(id),canvas=$('pad'),ctx=canvas.getContext('2d');
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.max(1,window.devicePixelRatio||1);const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(old.width&&old.height)old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#493b35';if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,w,h);fitGuide()}
-function clear(){ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;$('result').classList.remove('show')}
-function fitGuide(){const el=$('guide'),wrap=el.parentElement;if(gameMode==='drawing'){el.innerHTML=drawSets[drawIndex].svg;const svg=el.querySelector('svg');if(svg)svg.setAttribute('preserveAspectRatio','none');return}if(!el.textContent)return;const w=wrap.clientWidth-28,h=wrap.clientHeight-24,n=Array.from(el.textContent).length,factor=lang==='ko'?1:.66;const size=Math.max(32,Math.floor(Math.min(h*.84,w*.92/(n*factor))));el.style.fontSize=size+'px'}
+function clear(){ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;currentDrawScore=0;$('liveScore').textContent='🎯 0점';$('result').classList.remove('show');$('drawFail').classList.remove('show');}
+function fitGuide(){const el=$('guide'),wrap=el.parentElement;if(gameMode==='drawing'){el.innerHTML=drawSets[drawIndex].svg;const svg=el.querySelector('svg');if(svg)svg.setAttribute('preserveAspectRatio','none');prepareDrawingReference();return}if(!el.textContent)return;const w=wrap.clientWidth-28,h=wrap.clientHeight-24,n=Array.from(el.textContent).length,factor=lang==='ko'?1:.66;const size=Math.max(32,Math.floor(Math.min(h*.84,w*.92/(n*factor))));el.style.fontSize=size+'px'}
 function setMode(mode){gameMode=mode;const drawing=mode==='drawing';$('writingMode').classList.toggle('active',!drawing);$('drawingMode').classList.toggle('active',drawing);$('ko').style.display=drawing?'none':'';$('en').style.display=drawing?'none':'';$('done').textContent=drawing?'그림 완성! ✨':'다 썼어요! ✨';$('paperTitle').textContent=drawing?'🎨 점선을 따라 그림을 그려 봐요':'✏️ 여기에 써 보세요';$('paperHint').textContent=drawing?'스케치를 따라 손가락으로 그려요':'손가락으로 쓸 수 있어요';$('promptLabel').textContent=drawing?'이 그림을 완성해 봐요!':'그림을 보고 아래 글자를 따라 써 봐요';if(drawing){const d=drawSets[drawIndex];$('word').textContent=d.word;$('picture').textContent=d.emoji;$('guide').innerHTML=d.svg}else show();clear();fitGuide()}
-function nextDrawing(){drawIndex=(drawIndex+1)%drawSets.length;const d=drawSets[drawIndex];$('word').textContent=d.word;$('picture').textContent=d.emoji;$('winArt').textContent=d.emoji;$('guide').innerHTML=d.svg;clear();fitGuide()}
+function nextDrawing(){drawIndex=(drawIndex+1)%drawSets.length;const d=drawSets[drawIndex];$('word').textContent=d.word;$('picture').textContent=d.emoji;$('guide').innerHTML=d.svg;clear();fitGuide()}
 function show(){const [w,p]=sets[lang][idx];$('word').textContent=w;$('picture').textContent=p;$('guide').textContent=w;$('hint').textContent=lang==='ko'?'그림 이름을 보고 써 봐요!':'그림의 영어 이름을 써 봐요!';fitGuide();clear()}
+
+async function prepareDrawingReference(){
+  drawReference=null;
+  if(gameMode!=='drawing')return;
+  const w=canvas.width,h=canvas.height;if(!w||!h)return;
+  const svg=drawSets[drawIndex].svg.replace('<svg ','<svg preserveAspectRatio="none" style="fill:none;stroke:#555;stroke-width:7;stroke-linecap:round;stroke-linejoin:round" ');
+  const img=new Image();
+  img.onload=()=>{
+    if(gameMode!=='drawing')return;
+    const ref=document.createElement('canvas');ref.width=w;ref.height=h;
+    const rctx=ref.getContext('2d');rctx.clearRect(0,0,w,h);rctx.drawImage(img,0,0,w,h);
+    drawReference={canvas:ref,width:w,height:h};
+    updateLiveDrawingScore(true);
+  };
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+function updateLiveDrawingScore(force=false){
+  if(gameMode!=='drawing'||!drawReference||!drawn)return currentDrawScore;
+  const now=Date.now();if(!force&&now-lastScoreAt<260)return currentDrawScore;lastScoreAt=now;
+  const w=Math.min(canvas.width,drawReference.width),h=Math.min(canvas.height,drawReference.height);
+  const user=ctx.getImageData(0,0,w,h).data,ref=drawReference.canvas.getContext('2d').getImageData(0,0,w,h).data;
+  const step=Math.max(3,Math.round((window.devicePixelRatio||1)*2)),radius=Math.max(5,Math.round((window.devicePixelRatio||1)*7));
+  let drawnCount=0,matchedDrawn=0,targetCount=0,matchedTarget=0;
+  for(let y=0;y<h;y+=step)for(let x=0;x<w;x+=step){
+    const p=(y*w+x)*4;
+    const isUser=user[p+3]>35&&user[p]<235;
+    const isTarget=ref[p+3]>20&&ref[p]<235;
+    if(isUser){
+      drawnCount++;let hit=false;
+      for(let yy=Math.max(0,y-radius);yy<=Math.min(h-1,y+radius)&&!hit;yy+=step)
+        for(let xx=Math.max(0,x-radius);xx<=Math.min(w-1,x+radius);xx+=step){const q=(yy*w+xx)*4;if(ref[q+3]>20&&ref[q]<235){hit=true;break}}
+      if(hit)matchedDrawn++;
+    }
+    if(isTarget){
+      targetCount++;let hit=false;
+      for(let yy=Math.max(0,y-radius);yy<=Math.min(h-1,y+radius)&&!hit;yy+=step)
+        for(let xx=Math.max(0,x-radius);xx<=Math.min(w-1,x+radius);xx+=step){const q=(yy*w+xx)*4;if(user[q+3]>35&&user[q]<235){hit=true;break}}
+      if(hit)matchedTarget++;
+    }
+  }
+  const precision=drawnCount?matchedDrawn/drawnCount:0,recall=targetCount?matchedTarget/targetCount:0;
+  currentDrawScore=precision+recall?Math.round(200*precision*recall/(precision+recall)):0;
+  $('liveScore').textContent='🎯 '+currentDrawScore+'점';
+  $('liveScore').style.color=currentDrawScore>=80?'#25a56a':currentDrawScore>=50?'#e39b32':'#ff7892';
+  return currentDrawScore;
+}
 function point(e){const r=canvas.getBoundingClientRect();if(matchMedia('(orientation:portrait)').matches){return{x:e.clientY-r.top,y:r.width-(e.clientX-r.left)}}return{x:e.clientX-r.left,y:e.clientY-r.top}}
 let drawing=false;
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;drawn=true;const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
-canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
-['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,()=>drawing=false));
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();updateLiveDrawingScore()});
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,()=>{drawing=false;updateLiveDrawingScore(true)}));
 $('clear').onclick=clear;
 $('ko').onclick=()=>{lang='ko';idx=randomIndex();$('ko').classList.add('active');$('en').classList.remove('active');show()};
 $('en').onclick=()=>{lang='en';idx=randomIndex();$('en').classList.add('active');$('ko').classList.remove('active');show()};
@@ -333,7 +414,7 @@ async function readHandwriting(){
 }
 $('done').onclick=async()=>{
  if(busy)return;
- if(gameMode==='drawing'){if(!drawn){$('paperHint').textContent='먼저 점선을 따라 그림을 그려 주세요 😊';return;}const alive=$('winArt');alive.innerHTML=drawSets[drawIndex].svg;const aliveSvg=alive.querySelector('svg');if(aliveSvg){aliveSvg.classList.add('alive-svg');aliveSvg.setAttribute('preserveAspectRatio','xMidYMid meet');} $('drawWin').classList.remove('show');void $('drawWin').offsetWidth;$('drawWin').classList.add('show');return;}
+ if(gameMode==='drawing'){if(!drawn){$('paperHint').textContent='먼저 점선을 따라 그림을 그려 주세요 😊';return;}const score=updateLiveDrawingScore(true);if(score<80){$('failScore').textContent='따라 그리기 점수 '+score+'점 · 점선을 따라 다시 그려 봐요!';$('drawFail').classList.add('show');return;}const alive=$('winArt');alive.innerHTML=drawSets[drawIndex].svg;const aliveSvg=alive.querySelector('svg');if(aliveSvg){aliveSvg.classList.add('alive-svg');aliveSvg.setAttribute('preserveAspectRatio','xMidYMid meet');} $('drawWin').classList.remove('show');void $('drawWin').offsetWidth;$('drawWin').classList.add('show');return;}
  if(!drawn){$('recognized').textContent='먼저 손가락으로 글씨를 써 주세요 😊';$('points').textContent='';$('stars').textContent='✏️';return}
  busy=true;$('done').textContent='손글씨를 읽고 있어요…';
  try{
@@ -355,7 +436,7 @@ $('done').onclick=async()=>{
  }finally{busy=false;$('done').textContent='다 썼어요! ✨'}
 };
 $('next').onclick=()=>{idx=randomIndex();show()};
-$('writingMode').onclick=()=>setMode('writing');$('drawingMode').onclick=()=>setMode('drawing');$('drawNext').onclick=()=>{$('drawWin').classList.remove('show');nextDrawing()};
+$('writingMode').onclick=()=>setMode('writing');$('drawingMode').onclick=()=>setMode('drawing');$('drawNext').onclick=()=>{$('drawWin').classList.remove('show');nextDrawing()};$('drawRetry').onclick=()=>{$('drawFail').classList.remove('show');clear()};
 idx=randomIndex();
 window.addEventListener('resize',resize);resize();show();
 </script></body>
