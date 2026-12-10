@@ -329,11 +329,14 @@ async function prepareDrawingReference(){
   const w=canvas.width,h=canvas.height;
   if(!w||!h)return;
   let svg=drawSets[requestedIndex].svg;
-  svg=svg.replace(/<(path|circle|ellipse|line|polyline|polygon)\b([^>]*?)\/?>/g,
+  svg=svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="300" height="220" preserveAspectRatio="none" ');
+  svg=svg.replace(/<(path|circle|ellipse|line|polyline|polygon)\b([^>]*?)\/?\s*>/g,
     (_,tag,attrs)=>'<'+tag+attrs.replace(/\/\s*$/,'')+' fill="none" stroke="#555" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />');
-  svg=svg.replace('<svg ','<svg preserveAspectRatio="none" ');
+  const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+  const objectUrl=URL.createObjectURL(blob);
   const img=new Image();
   img.onload=()=>{
+    URL.revokeObjectURL(objectUrl);
     if(token!==referenceToken||gameMode!=='drawing'||requestedIndex!==drawIndex)return;
     if(canvas.width!==w||canvas.height!==h)return;
     const ref=document.createElement('canvas');ref.width=w;ref.height=h;
@@ -344,9 +347,10 @@ async function prepareDrawingReference(){
     updateLiveDrawingScore(true);
   };
   img.onerror=()=>{
-    if(token===referenceToken)$('paperHint').textContent='점선 준비 오류 · 새로고침해 주세요.';
+    URL.revokeObjectURL(objectUrl);
+    if(token===referenceToken)$('paperHint').textContent='점선 이미지 생성 실패 · 다시 시도해 주세요.';
   };
-  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  img.src=objectUrl;
 }
 function updateLiveDrawingScore(force=false){
   if(gameMode!=='drawing'||!drawReference||!drawn)return currentDrawScore;
