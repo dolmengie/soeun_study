@@ -97,15 +97,16 @@ function clear(){ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;$('re
 function show(){const [w,p]=sets[lang][idx%sets[lang].length];$('word').textContent=w;$('picture').textContent=p;$('hint').textContent=lang==='ko'?'그림 이름을 보고 써 봐요!':'그림의 영어 이름을 써 봐요!';clear()}
 function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 let drawing=false;
-function startDraw(e){e.preventDefault();drawing=true;drawn=true;const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)}
-function moveDraw(e){if(!drawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke()}
+function eventPoint(e){return point(e.changedTouches?e.changedTouches[0]:e)}
+function startDraw(e){e.preventDefault();drawing=true;drawn=true;const p=eventPoint(e);ctx.beginPath();ctx.moveTo(p.x,p.y)}
+function moveDraw(e){if(!drawing)return;e.preventDefault();const p=eventPoint(e);ctx.lineTo(p.x,p.y);ctx.stroke()}
 function stopDraw(){drawing=false}
 // Pointer events for stylus/mouse, plus explicit touch events for mobile browsers.
 canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;try{canvas.setPointerCapture(e.pointerId)}catch(_){}startDraw(e)});
 canvas.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;moveDraw(e)});
 ['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,stopDraw));
-canvas.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault();const t=e.changedTouches[0];startDraw(t)},{passive:false});
-canvas.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault();const t=e.changedTouches[0];moveDraw(t)},{passive:false});
+canvas.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault();startDraw(e)},{passive:false});
+canvas.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault();moveDraw(e)},{passive:false});
 ['touchend','touchcancel'].forEach(n=>canvas.addEventListener(n,stopDraw));
 $('clear').onclick=clear;
 function chooseLanguage(next){lang=next;idx=0;$('ko').classList.toggle('active',lang==='ko');$('en').classList.toggle('active',lang==='en');document.body.classList.add('playing');show()}
