@@ -1137,14 +1137,25 @@ function brushPointerDown(e){
  brushMove(e);
 }
 function brushMove(e){
- if(!brushDragging)return;
+ if(!brushDragging||!brushLoaded||brushCompleted)return;
  const t=$('brushTool');t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';
- const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.brush-tooth');
- if(hit&&hit.classList.contains('rotten')&&Number(hit.dataset.tooth)!==brushLastTooth){brushLastTooth=Number(hit.dataset.tooth);brushCleanTooth(hit)}
+ // 모바일 브라우저마다 elementFromPoint가 드래그 중 다른 요소를 반환하므로
+ // 실제 이빨의 화면 좌표와 칫솔 포인터 거리를 함께 검사한다.
+ let hit=document.elementsFromPoint(e.clientX,e.clientY).map(node=>node.closest?.('.brush-tooth')).find(el=>el&&el.classList.contains('rotten'));
+ if(!hit){
+  const teeth=$('brushTeeth').querySelectorAll('.brush-tooth.rotten');
+  for(const tooth of teeth){
+   const r=tooth.getBoundingClientRect();
+   const cx=Math.max(r.left,Math.min(e.clientX,r.right));
+   const cy=Math.max(r.top,Math.min(e.clientY,r.bottom));
+   if(Math.hypot(e.clientX-cx,e.clientY-cy)<=34){hit=tooth;break}
+  }
+ }
+ if(hit){brushLastTooth=Number(hit.dataset.tooth);brushCleanTooth(hit)}
 }
 function brushPointerUp(){
  if(!brushDragging)return;brushDragging=false;$('brushTool').classList.remove('dragging');
- if(brushCleaned.size<brushRottenCount())$('brushMessage').textContent='좋아! 다른 갈색 이빨도 문질러 줘!';
+ if(!brushCompleted&&$('brushTeeth').querySelector('.brush-tooth.rotten'))$('brushMessage').textContent='좋아! 다른 갈색 이빨도 문질러 줘!';
 }
 $('brushPaste').onclick=brushLoadPaste;
 $('brushTool').addEventListener('pointerdown',brushPointerDown);
