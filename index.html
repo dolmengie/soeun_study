@@ -16,6 +16,19 @@ canvas{display:block;width:100%;height:220px;border:2px dashed #eadbc9;border-ra
 .result{display:none;margin-top:14px;background:var(--mint);border-radius:20px;padding:16px;text-align:center}.result.show{display:block}.stars{font-size:28px}.result strong{font-size:25px}.recognized{font-size:14px;color:#52675b;margin:7px 0 12px;min-height:20px}
 .next{width:100%;background:#ffcf68!important;margin-top:8px}.foot{text-align:center;font-size:11px;color:#a99b8e;margin:15px 4px}
 button{cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.6}
+@media (orientation:landscape) and (max-height:700px){
+ body{min-height:100dvh;overflow-x:hidden}
+ main{max-width:1100px;width:100%;min-height:100dvh;margin:0 auto;padding:8px 14px;display:grid;grid-template-columns:minmax(230px,.78fr) minmax(0,1.55fr);grid-template-areas:"top top" "heading paper" "sub paper" "tabs paper" "prompt paper" "result paper" "foot foot";grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:16px;row-gap:5px;align-content:start}
+ .top{grid-area:top}.top .brand{font-size:16px}h1{grid-area:heading;text-align:left;font-size:21px;margin:3px 0 0}.sub{grid-area:sub;text-align:left;margin:0 0 3px;font-size:12px}
+ .tabs{grid-area:tabs;margin:0}.tabs button{padding:8px 10px;font-size:14px}
+ .prompt{grid-area:prompt;padding:8px 10px;border-radius:17px}.prompt small{font-size:11px}.picture{font-size:clamp(35px,8vh,58px);line-height:1.1;margin:0}.word{font-size:clamp(23px,5vh,32px)}.hint{font-size:11px;margin-top:2px}
+ .paper{grid-area:paper;margin:0;padding:9px;border-radius:17px;display:flex;flex-direction:column;min-height:0}
+ .paperhead{font-size:14px;margin:0 3px 6px}.paperhead span{font-size:10px}
+ canvas{height:calc(100dvh - 145px);min-height:210px;max-height:520px;flex:1}
+ .actions{margin-top:7px}.actions button{padding:9px 12px;font-size:14px}
+ .result{grid-area:result;margin:0;padding:8px}.stars{font-size:20px}.result strong{font-size:20px}.recognized{font-size:11px;margin:3px 0;min-height:0}.next{margin-top:3px;padding:7px}
+ .foot{grid-area:foot;margin:0;font-size:9px}
+}
 </style>
 </head>
 <body><main>
@@ -34,7 +47,7 @@ const MODEL_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/re
 const DICT_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/ppocrv5_korean_dict.txt';
 let lang='ko',idx=0,total=0,session=null,characters=null,busy=false,drawn=false;
 const $=id=>document.getElementById(id),canvas=$('pad'),ctx=canvas.getContext('2d');
-function resize(){const r=canvas.getBoundingClientRect(),d=Math.max(1,window.devicePixelRatio||1);const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.round(r.width*d);canvas.height=Math.round(220*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#493b35';if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,220)}
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.max(1,window.devicePixelRatio||1);const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#493b35';if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,r.height)}
 function clear(){ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;$('result').classList.remove('show')}
 function show(){const [w,p]=sets[lang][idx%sets[lang].length];$('word').textContent=w;$('picture').textContent=p;$('hint').textContent=lang==='ko'?'그림 이름을 보고 써 봐요!':'그림의 영어 이름을 써 봐요!';clear()}
 function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
