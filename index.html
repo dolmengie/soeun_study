@@ -590,10 +590,10 @@ $('next').onclick=()=>{rabbitTone(784,.1,'triangle',.025);idx=randomIndex();show
 $('writingMode').onclick=()=>setMode('writing');$('drawingMode').onclick=()=>setMode('drawing');$('drawNext').onclick=()=>{rabbitTone(784,.1,'triangle',.025);$('drawWin').classList.remove('show','message-visible');nextDrawing()};$('drawRetry').onclick=()=>{rabbitTone(587,.1,'triangle',.02);$('drawFail').classList.remove('show');clear()};
 
 /* 토끼 게임 효과음과 배경음악: 외부 파일 없이 Web Audio로 생성 */
-let rabbitAudioCtx=null,rabbitMusicTimer=null,rabbitMusicStep=0,rabbitSoundOn=true;
+let rabbitAudioCtx=null,rabbitMusicTimer=null,rabbitMusicStep=0,rabbitSoundOn=true,rabbitMasterGain=null,rabbitCompressor=null;
 const rabbitMelody=[659.25,783.99,880,783.99,659.25,523.25,587.33,659.25,783.99,880,1046.5,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,659.25,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99];
 function rabbitAudio(){
- if(!rabbitAudioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;rabbitAudioCtx=new AC()}
+ if(!rabbitAudioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;rabbitAudioCtx=new AC();rabbitCompressor=rabbitAudioCtx.createDynamicsCompressor();rabbitCompressor.threshold.value=-20;rabbitCompressor.knee.value=12;rabbitCompressor.ratio.value=8;rabbitCompressor.attack.value=.003;rabbitCompressor.release.value=.18;rabbitMasterGain=rabbitAudioCtx.createGain();rabbitMasterGain.gain.value=2.2;rabbitMasterGain.connect(rabbitCompressor);rabbitCompressor.connect(rabbitAudioCtx.destination)}
  if(rabbitAudioCtx.state==='suspended')rabbitAudioCtx.resume();
  return rabbitAudioCtx;
 }
@@ -603,7 +603,7 @@ function rabbitTone(freq,duration=.12,type='sine',volume=.09,delay=0){
  const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+delay;
  o.type=type;o.frequency.setValueAtTime(freq,t);
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
- o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+duration+.03);
+ o.connect(g);g.connect(rabbitMasterGain||a.destination);o.start(t);o.stop(t+duration+.03);
 }
 function rabbitSfx(kind){
  if(!rabbitSoundOn)return;
