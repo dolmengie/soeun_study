@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#fff7e8"><title>소은이 글씨 놀이터</title>
+<style>
+:root{--ink:#40352f;--pink:#ff8da1;--cream:#fff7e8;--mint:#dff5e9;--yellow:#ffe9a8}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+main{max-width:620px;margin:auto;padding:18px 16px 30px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;font-size:19px}.score{background:white;border-radius:20px;padding:9px 14px;font-weight:800}
+h1{text-align:center;font-size:27px;margin:18px 0 4px}.sub{text-align:center;color:#88796d;font-size:14px;margin:0 0 18px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button,.action{border:0;border-radius:16px;padding:12px 16px;font-weight:800;font-size:16px;background:white;color:var(--ink)}.tabs button{flex:1}.tabs button.active{background:var(--pink);color:white}
+.prompt{background:white;border-radius:24px;padding:15px;text-align:center;box-shadow:0 5px 0 #f0e2ce}.prompt small{color:#9a8b7e;font-weight:700}.picture{font-size:78px;line-height:1.3;margin:3px}.word{font-size:34px;font-weight:900;letter-spacing:2px}.hint{font-size:13px;color:#9a8b7e;margin-top:5px}
+.paper{margin-top:16px;background:white;border-radius:22px;padding:12px;box-shadow:0 5px 0 #f0e2ce}.paperhead{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin:0 4px 8px}.paperhead span{font-size:12px;color:#9a8b7e;font-weight:500}
+canvas{display:block;width:100%;height:220px;border:2px dashed #eadbc9;border-radius:15px;background:repeating-linear-gradient(to bottom,#fff 0px,#fff 47px,#f4e9dc 48px,#fff 49px);touch-action:none}
+.actions{display:flex;gap:8px;margin-top:10px}.actions button{flex:1}.clear{background:#f3eee8!important}.done{background:var(--pink)!important;color:white!important}
+.result{display:none;margin-top:14px;background:var(--mint);border-radius:20px;padding:16px;text-align:center}.result.show{display:block}.stars{font-size:28px}.result strong{font-size:25px}.recognized{font-size:14px;color:#52675b;margin:7px 0 12px;min-height:20px}
+.next{width:100%;background:#ffcf68!important;margin-top:8px}.foot{text-align:center;font-size:11px;color:#a99b8e;margin:15px 4px}
+button{cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.6}
+</style>
+</head>
+<body><main>
+<div class="top"><div class="brand">🌼 소은이 글씨 놀이터</div><div class="score">⭐ <b id="total">0</b>점</div></div>
+<h1>따라 쓰기 놀이!</h1><p class="sub">그림을 보고 글씨를 써 보세요 💛</p>
+<div class="tabs"><button id="ko" class="active">가나다 한글</button><button id="en">ABC 영어</button></div>
+<section class="prompt"><small>그림을 보고 아래 글자를 따라 써 봐요</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
+<section class="paper"><div class="paperhead">✏️ 여기에 써 보세요 <span>손가락으로 쓸 수 있어요</span></div><canvas id="pad"></canvas><div class="actions"><button class="action clear" id="clear">지우기</button><button class="action done" id="done">다 썼어요! ✨</button></div></section>
+<section class="result" id="result"><div class="stars" id="stars">⭐️⭐️⭐️</div><div><strong id="points">100점!</strong></div><div class="recognized" id="recognized"></div><button class="action next" id="next">다음 문제 ➜</button></section>
+<p class="foot">글씨 인식은 기기와 글씨 모양에 따라 달라질 수 있어요. 점수는 재미로 확인해요!</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+const sets={ko:[['고양이','🐱'],['강아지','🐶'],['사과','🍎'],['바나나','🍌'],['나비','🦋'],['토끼','🐰'],['자동차','🚗'],['꽃','🌷'],['하트','❤️'],['해','☀️']],en:[['CAT','🐱'],['DOG','🐶'],['APPLE','🍎'],['BANANA','🍌'],['SUN','☀️'],['STAR','⭐'],['FISH','🐟'],['BOOK','📚'],['BIRD','🐦'],['MILK','🥛']]};
+let lang='ko',idx=0,total=0,worker=null,busy=false,drawn=false;
+const $=id=>document.getElementById(id),canvas=$('pad'),ctx=canvas.getContext('2d');
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.max(1,window.devicePixelRatio||1);const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.round(r.width*d);canvas.height=Math.round(220*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#493b35';if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,220)}
+function clear(){ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;$('result').classList.remove('show')}
+function show(){const [w,p]=sets[lang][idx%sets[lang].length];$('word').textContent=w;$('picture').textContent=p;$('hint').textContent=lang==='ko'?'그림 이름을 보고 써 봐요!':'그림의 영어 이름을 써 봐요!';clear()}
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+let drawing=false;
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;drawn=true;const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,()=>drawing=false));
+$('clear').onclick=clear;
+$('ko').onclick=()=>{lang='ko';idx=0;$('ko').classList.add('active');$('en').classList.remove('active');show()};
+$('en').onclick=()=>{lang='en';idx=0;$('en').classList.add('active');$('ko').classList.remove('active');show()};
+function normalize(s){return(s||'').toUpperCase().replace(/[^가-힣A-Z]/g,'')}
+function similarity(a,b){if(!a||!b)return 0;const d=Array(b.length+1).fill(0).map((_,i)=>i);for(let i=1;i<=a.length;i++){let prev=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return 1-d[b.length]/Math.max(a.length,b.length)}
+$('done').onclick=async()=>{if(busy)return;if(!drawn){$('recognized').textContent='먼저 손가락으로 글씨를 써 주세요 😊';$('result').classList.add('show');$('points').textContent='';$('stars').textContent='✏️';return}busy=true;$('done').textContent='글씨를 읽고 있어요…';try{if(!worker){worker=await Tesseract.createWorker(lang==='ko'?'kor+eng':'eng')}else{await worker.reinitialize(lang==='ko'?'kor+eng':'eng')}const {data}=await worker.recognize(canvas);const target=normalize(sets[lang][idx%sets[lang].length][0]),got=normalize(data.text);let sim=similarity(got,target);if(got.includes(target))sim=1;const pts=Math.round(sim*100);total+=pts;$('total').textContent=total;$('points').textContent=pts+'점!';$('stars').textContent=pts>=75?'🌟🌟🌟':pts>=40?'🌟🌟':'🌟';$('recognized').textContent=got?'읽은 글씨: '+data.text.trim():'글씨를 잘 읽지 못했어요. 다시 써 볼까요?';$('result').classList.add('show')}catch(e){$('recognized').textContent='글씨 인식에 실패했어요. 인터넷 연결을 확인하고 다시 해 주세요.';$('result').classList.add('show')}finally{busy=false;$('done').textContent='다 썼어요! ✨'}};
+$('next').onclick=()=>{idx++;show()};
+window.addEventListener('resize',resize);resize();show();
+</script></body></html>
