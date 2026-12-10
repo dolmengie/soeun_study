@@ -947,7 +947,7 @@ function rabbitSfx(kind){
  if(kind==='win'){[523.25,659.25,783.99,1046.5].forEach((n,i)=>rabbitTone(n,.34,'triangle',.09,i*.12))}
  if(kind==='lose'){rabbitTone(440,.22,'sine',.085);rabbitTone(349.23,.32,'sine',.075,.18)}
 }
-const rabbitBgm=new Audio('https://wsos.app/media/music/music-box-moonbeams.m4a');
+const rabbitBgm=new Audio('audio/duru-zoneout-02-nosebubble-polka.mp3');
 rabbitBgm.loop=true;rabbitBgm.preload='auto';rabbitBgm.volume=0.32;
 function rabbitMusicStart(){if(!rabbitSoundOn)return;rabbitBgm.play().catch(()=>{});}
 function rabbitMusicStop(){rabbitBgm.pause()}
@@ -955,7 +955,7 @@ function rabbitSoundToggle(){
  rabbitSoundOn=!rabbitSoundOn;
  const b=document.getElementById('rabbitSoundToggle');
  if(b){b.textContent=rabbitSoundOn?'🔊 소리 켜짐':'🔇 소리 꺼짐';b.setAttribute('aria-pressed',String(rabbitSoundOn))}const p=document.getElementById('practiceSoundToggle');if(p){p.textContent=rabbitSoundOn?'🔊':'🔇';p.title=rabbitSoundOn?'소리 끄기':'소리 켜기'}
- if(rabbitSoundOn){rabbitAudio();if(document.getElementById('rabbitGame').classList.contains('show')&&rabbitRunning)rabbitMusicStart()}
+ if(rabbitSoundOn){rabbitAudio();rabbitMusicStart()}
  else rabbitMusicStop();
 }
 rabbitMusicStart();
