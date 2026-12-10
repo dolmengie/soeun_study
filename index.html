@@ -1034,8 +1034,19 @@ function rabbitEnableMusic(){
 }
 function rabbitMusicStop(){
  rabbitBgm.pause();
+ rabbitBgm.currentTime=0;
  if(rabbitMusicTimer){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null}
 }
+function rabbitSuspendForBackground(){
+ // 앱을 벗어나면 배경음악과 효과음 오디오 컨텍스트를 모두 정지한다.
+ rabbitMusicStop();
+ if(rabbitAudioCtx&&rabbitAudioCtx.state==='running')rabbitAudioCtx.suspend().catch(()=>{});
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)rabbitSuspendForBackground();
+});
+window.addEventListener('pagehide',rabbitSuspendForBackground);
+window.addEventListener('blur',rabbitSuspendForBackground);
 function rabbitSoundToggle(){
  rabbitSoundOn=!rabbitSoundOn;
  const b=document.getElementById('rabbitSoundToggle');
@@ -1117,6 +1128,7 @@ function numberShapeGuess(source){
  const sourceMask=normalizeTo(sc,ctx=>{ctx.drawImage(source,minX,minY,cropW,cropH,(side-dw)/2,(side-dh)/2,dw,dh)});
  const fonts=['Arial','sans-serif','serif','monospace','cursive'];
  let best={digit:'',score:0};
+ const digitBest={};
  for(let digit=1;digit<=9;digit++)for(const font of fonts){
   const mask=normalizeTo(sc,ctx=>{
    ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -1131,8 +1143,26 @@ function numberShapeGuess(source){
    if(mask[i]){b++;let hit=false;for(let yy=Math.max(0,y-2);yy<=Math.min(side-1,y+2)&&!hit;yy++)for(let xx=Math.max(0,x-2);xx<=Math.min(side-1,x+2);xx++)if(sourceMask[yy*side+xx]){hit=true;break}if(hit)hitB++}
   }
   const score=(hitA/Math.max(1,a)+hitB/Math.max(1,b))/2;
+  if(score>(digitBest[digit]||0))digitBest[digit]=score;
   if(score>best.score)best={digit:String(digit),score};
  }
+ // 3과 4가 헷갈릴 때는 왼쪽 세로획과 가로 가로획을 추가로 확인한다.
+ // 4는 왼쪽 세로획이 길게 이어지는 경우가 많고, 3은 왼쪽이 열려 있는 곡선이다.
+ let leftRun=0,longestLeftRun=0,crossbar=false;
+ for(let y=8;y<44;y++){
+  let ink=0;
+  for(let x=9;x<=22;x++)if(sourceMask[y*side+x])ink++;
+  if(ink>=1){leftRun++;longestLeftRun=Math.max(longestLeftRun,leftRun)}else leftRun=0;
+ }
+ for(let y=17;y<=29;y++){
+  let count=0;for(let x=10;x<=38;x++)if(sourceMask[y*side+x])count++;
+  if(count>=12){crossbar=true;break}
+ }
+ let score3=digitBest[3]||0,score4=digitBest[4]||0;
+ if(longestLeftRun>=10&&crossbar){score4+=.09;score3-=.08}
+ else if(longestLeftRun<=6){score3+=.07;score4-=.035}
+ if(score3>score4&&score3>=.30)best={digit:'3',score:score3};
+ else if(score4>score3&&score4>=.30)best={digit:'4',score:score4};
  return best;
 }
 $('numberCheck').onclick=async()=>{
@@ -1142,9 +1172,9 @@ $('numberCheck').onclick=async()=>{
  try{
   const result=await readHandwriting(numberCanvas,numberCtx),digits=(result.text||'').replace(/[^0-9]/g,'');
   const shape=numberShapeGuess(numberCanvas);
-  // 두 판독 중 정답과 일치하는 결과가 있으면 통과. 모양 비교 점수가 낮으면 OCR 결과를 우선한다.
-  const shapeAccepted=shape.score>=.43&&shape.digit===String(numberAnswer);
-  const ocrAccepted=digits===String(numberAnswer);
+  // 손글씨 OCR은 3을 4로 혼동할 수 있어, 모양 비교가 충분히 확실하면 OCR보다 모양 판독을 우선한다.
+  const shapeAccepted=shape.score>=.40&&shape.digit===String(numberAnswer);
+  const ocrAccepted=digits===String(numberAnswer)&&!(shape.score>=.40&&shape.digit&&shape.digit!==digits&&shape.score>=.47);
   if(ocrAccepted||shapeAccepted){
    $('numberWinText').textContent='그림 '+numberAnswer+'개를 정확히 세었어! 정말 멋져!';
    $('numberWin').classList.add('show');rabbitSfx('win');
