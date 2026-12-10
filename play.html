@@ -1746,6 +1746,27 @@ body[data-game="writing"]>main canvas,body[data-game="drawing"]>main canvas{widt
  requestAnimationFrame(()=>{launch[selected]();if(selected==='writing'||selected==='drawing'){const h=document.querySelector('main h1');if(h)h.textContent=selected==='writing'?'따라 쓰기 놀이!':'그림 그리기 놀이!'}});
 })();
 </script>
+<style id="soeun-qa-fixes">
+/* 응아치우기: 꼬마가 실제로 멈춘 변기를 짧게 강조하되, 떠난 뒤에는 흔적을 남기지 않는다. */
+.poop-toilet.visited{border-color:#ffbd62!important;background:linear-gradient(145deg,#fff5d7,#ffe5a8)!important;box-shadow:0 0 0 4px #ffc75a55,0 5px 0 #dfaa4b!important;animation:poopVisited .42s ease-in-out infinite alternate}
+@keyframes poopVisited{from{transform:scale(1)}to{transform:scale(1.035)}}
+/* 작은 가로 화면에서 하단 안내와 버튼이 잘리지 않도록 세로 공간을 재배분한다. */
+@media(max-height:500px) and (orientation:landscape){
+ .poop-panel{padding:4px 9px!important;gap:3px!important}
+ .poop-head h2{font-size:18px!important}
+ .poop-stats{padding:4px 8px!important;font-size:11px!important}
+ .poop-message{font-size:11px!important;line-height:1.1!important}
+ .poop-bottom{font-size:10px!important;line-height:1.1!important;gap:5px!important}
+ .poop-start{padding:6px 12px!important;font-size:12px!important;box-shadow:0 2px 0 #34876b!important}
+ .poop-board{gap:4px!important;padding:1px!important}
+ .poop-toilet .toilet-icon{font-size:clamp(30px,7vh,54px)!important}
+}
+</style>
+
+<style id="brush-completion-visibility-fix">
+#brushGame .brush-panel #brushResult.show{display:flex!important;visibility:visible!important;opacity:1!important;z-index:100!important;pointer-events:auto!important}
+#brushGame .brush-panel #brushResult.show .brush-action{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:101}
+</style>
 </body></html>
 <style id="soeun-qa-fixes">
 /* 응아치우기: 꼬마가 실제로 멈춘 변기를 짧게 강조하되, 떠난 뒤에는 흔적을 남기지 않는다. */
