@@ -784,42 +784,29 @@ function finishDrawing(){
  drawing=false;activePointerId=null;activeTouchId=null;lastDrawPoint=null;
  updateLiveDrawingScore(true);
 }
-// 모바일은 한 손가락의 TouchEvent 식별자를 고정해 좌표와 입력 종료를 안정적으로 추적한다.
-let activeTouchId=null;
-canvas.addEventListener('touchstart',e=>{
- e.preventDefault();
- if(drawing||!e.changedTouches.length)return;
- const touch=e.changedTouches[0];activeTouchId=touch.identifier;startDrawing(touch);
-},{passive:false});
-canvas.addEventListener('touchmove',e=>{
- if(!drawing||activeTouchId===null)return;
- e.preventDefault();
- const touch=Array.from(e.changedTouches).find(t=>t.identifier===activeTouchId)||Array.from(e.touches).find(t=>t.identifier===activeTouchId);
- if(touch)moveDrawing(touch);
-},{passive:false});
-canvas.addEventListener('touchend',e=>{
- e.preventDefault();
- if(activeTouchId!==null&&Array.from(e.changedTouches).some(t=>t.identifier===activeTouchId)){activeTouchId=null;finishDrawing()}
-},{passive:false});
-canvas.addEventListener('touchcancel',()=>{activeTouchId=null;finishDrawing()},{passive:false});
-// 마우스/펜 입력은 기존 PointerEvent 경로를 유지한다. 터치 포인터는 중복 처리하지 않는다.
+// 터치/마우스/펜을 Pointer Events 하나로 처리하고 캔버스가 포인터를 캡처한다.
+// 손가락이 화면 아래쪽으로 이동하거나 다른 요소 경계를 지나도 선 입력이 끊기지 않게 한다.
 canvas.addEventListener('pointerdown',e=>{
- if(e.pointerType==='touch')return;
- e.preventDefault();
  if(e.pointerType==='mouse'&&e.button!==0)return;
- activePointerId=e.pointerId;startDrawing(e);
+ if(drawing)return;
+ e.preventDefault();
+ activePointerId=e.pointerId;
  try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+ startDrawing(e);
 },{passive:false});
-window.addEventListener('pointermove',e=>{
- if(e.pointerType==='touch'||!drawing||e.pointerId!==activePointerId)return;
- e.preventDefault();moveDrawing(e);
+canvas.addEventListener('pointermove',e=>{
+ if(!drawing||e.pointerId!==activePointerId)return;
+ e.preventDefault();
+ moveDrawing(e);
 },{passive:false});
 function finishPointer(e){
- if(e.pointerType==='touch'||!drawing||e.pointerId!==activePointerId)return;
+ if(!drawing||e.pointerId!==activePointerId)return;
+ try{if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId)}catch(_){}
  finishDrawing();
 }
-window.addEventListener('pointerup',finishPointer);
-window.addEventListener('pointercancel',finishPointer);
+canvas.addEventListener('pointerup',finishPointer);
+canvas.addEventListener('pointercancel',finishPointer);
+canvas.addEventListener('lostpointercapture',finishPointer);
 $('clear').onclick=clear;
 $('drawPalette').addEventListener('click',e=>{const b=e.target.closest('button[data-color]');if(!b)return;selectedDrawColor=b.dataset.color;ctx.strokeStyle=selectedDrawColor;$('drawPalette').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});
 $('ko').onclick=()=>{lang='ko';idx=randomIndex();$('ko').classList.add('active');$('en').classList.remove('active');show()};
