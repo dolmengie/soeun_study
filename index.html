@@ -389,26 +389,22 @@ function updateLiveDrawingScore(force=false){
   const w=Math.min(canvas.width,drawReference.width),h=Math.min(canvas.height,drawReference.height);
   const user=ctx.getImageData(0,0,w,h).data,ref=drawReference.canvas.getContext('2d').getImageData(0,0,w,h).data;
   const step=Math.max(3,Math.round((window.devicePixelRatio||1)*2)),radius=Math.max(5,Math.round((window.devicePixelRatio||1)*7));
-  let drawnCount=0,matchedDrawn=0,targetCount=0,matchedTarget=0;
+  let targetCount=0,matchedTarget=0;
+  // 색칠로 점선 바깥에 칠한 픽셀은 감점하지 않고, 점선이 얼마나 덮였는지만 평가
   for(let y=0;y<h;y+=step)for(let x=0;x<w;x+=step){
     const p=(y*w+x)*4;
-    const isUser=user[p+3]>35;
-    const isTarget=ref[p+3]>20&&ref[p]<235;
-    if(isUser){
-      drawnCount++;let hit=false;
-      for(let yy=Math.max(0,y-radius);yy<=Math.min(h-1,y+radius)&&!hit;yy+=step)
-        for(let xx=Math.max(0,x-radius);xx<=Math.min(w-1,x+radius);xx+=step){const q=(yy*w+xx)*4;if(ref[q+3]>20&&ref[q]<235){hit=true;break}}
-      if(hit)matchedDrawn++;
-    }
-    if(isTarget){
+    if(ref[p+3]>20&&ref[p]<235){
       targetCount++;let hit=false;
       for(let yy=Math.max(0,y-radius);yy<=Math.min(h-1,y+radius)&&!hit;yy+=step)
-        for(let xx=Math.max(0,x-radius);xx<=Math.min(w-1,x+radius);xx+=step){const q=(yy*w+xx)*4;if(user[q+3]>35&&user[q]<235){hit=true;break}}
+        for(let xx=Math.max(0,x-radius);xx<=Math.min(w-1,x+radius);xx+=step){
+          const q=(yy*w+xx)*4;
+          if(user[q+3]>35){hit=true;break}
+        }
       if(hit)matchedTarget++;
     }
   }
-  const precision=drawnCount?matchedDrawn/drawnCount:0,recall=targetCount?matchedTarget/targetCount:0;
-  currentDrawScore=precision+recall?Math.round(200*precision*recall/(precision+recall)):0;
+  // 팔레트의 모든 색상을 동일하게 인정하고, 점선 바깥 색칠은 점수에 영향 없음
+  currentDrawScore=targetCount?Math.round(100*matchedTarget/targetCount):0;
   $('liveScore').textContent='🎯 '+currentDrawScore+'점';
   $('liveScore').style.color=currentDrawScore>=50?'#25a56a':currentDrawScore>=50?'#e39b32':'#ff7892';
   return currentDrawScore;
