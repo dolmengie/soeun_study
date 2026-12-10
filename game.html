@@ -557,7 +557,7 @@ body>main .prompt .word{
 </head>
 <body>
 <main>
-<div class="top"><a class="brand home-brand" href="../index.html" aria-label="메인페이지로">🏡 소은이 놀이터</a><div class="mode-switch" hidden><button id="writingMode" type="button">글씨</button><button id="drawingMode" type="button">그림</button></div><div class="score">⭐ <b id="total">0</b>점</div></div>
+<div class="top"><a class="brand home-brand" href="./index.html" aria-label="메인페이지로">🏡 소은이 놀이터</a><div class="mode-switch" hidden><button id="writingMode" type="button">글씨</button><button id="drawingMode" type="button">그림</button></div><div class="score">⭐ <b id="total">0</b>점</div></div>
  <h1>따라 쓰기 놀이!</h1>
 <div class="tabs"><button id="ko" class="active">가나다 한글</button><button id="en">ABC 영어</button></div>
 <section class="prompt"><small id="promptLabel">그림을 보고 아래 글자를 따라 써 봐요</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
@@ -1624,3 +1624,73 @@ window.addEventListener('resize',resize);if('ResizeObserver' in window){const ca
 .draw-win .win-content{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 .draw-win.message-visible .win-content{opacity:1!important;visibility:visible!important;pointer-events:auto!important;animation:winToast .4s ease-out both!important}
 </style>
+<style id="soeun-responsive-overrides">
+:root{--shadow:0 14px 34px rgba(94,68,47,.13)}
+html,body{width:100%;min-height:100%;margin:0}
+body{background:radial-gradient(circle at 15% 10%,#fff 0,transparent 35%),linear-gradient(135deg,#fff8ed,#f6f1ff 55%,#eaf9f2);overflow:auto!important}
+.home-brand{display:inline-flex;align-items:center;text-decoration:none;color:#654a43;background:#fff;padding:10px 15px;border-radius:18px;box-shadow:0 5px 0 #eadccf;font-weight:1000}
+body[data-game]:not([data-game="writing"]):not([data-game="drawing"]) main{display:none!important}
+body[data-game="writing"] .mode-switch,body[data-game="drawing"] .mode-switch{display:none!important}
+body[data-game="writing"] .rabbit-game,body[data-game="writing"] .spot-game,body[data-game="writing"] .number-game,body[data-game="writing"] .number-win,body[data-game="writing"] .cooking-game,body[data-game="writing"] .cooking-result,body[data-game="writing"] .memory-game,body[data-game="writing"] .poop-game,body[data-game="writing"] .brush-game,
+body[data-game="drawing"] .rabbit-game,body[data-game="drawing"] .spot-game,body[data-game="drawing"] .number-game,body[data-game="drawing"] .number-win,body[data-game="drawing"] .cooking-game,body[data-game="drawing"] .cooking-result,body[data-game="drawing"] .memory-game,body[data-game="drawing"] .poop-game,body[data-game="drawing"] .brush-game{display:none!important}
+body[data-game="rabbit"] #rabbitGame,body[data-game="spot"] #spotGame,body[data-game="number"] #numberGame,body[data-game="cooking"] #cookingGame,body[data-game="memory"] #memoryGame,body[data-game="poop"] #poopGame,body[data-game="brush"] #brushGame{display:flex!important}
+body[data-game="rabbit"] #spotGame,body[data-game="rabbit"] #numberGame,body[data-game="rabbit"] #numberWin,body[data-game="rabbit"] #cookingGame,body[data-game="rabbit"] #cookingResult,body[data-game="rabbit"] #memoryGame,body[data-game="rabbit"] #poopGame,body[data-game="rabbit"] #brushGame,
+body[data-game="spot"] #rabbitGame,body[data-game="spot"] #numberGame,body[data-game="spot"] #numberWin,body[data-game="spot"] #cookingGame,body[data-game="spot"] #cookingResult,body[data-game="spot"] #memoryGame,body[data-game="spot"] #poopGame,body[data-game="spot"] #brushGame,
+body[data-game="number"] #rabbitGame,body[data-game="number"] #spotGame,body[data-game="number"] #cookingGame,body[data-game="number"] #cookingResult,body[data-game="number"] #memoryGame,body[data-game="number"] #poopGame,body[data-game="number"] #brushGame,
+body[data-game="cooking"] #rabbitGame,body[data-game="cooking"] #spotGame,body[data-game="cooking"] #numberGame,body[data-game="cooking"] #numberWin,body[data-game="cooking"] #memoryGame,body[data-game="cooking"] #poopGame,body[data-game="cooking"] #brushGame,
+body[data-game="memory"] #rabbitGame,body[data-game="memory"] #spotGame,body[data-game="memory"] #numberGame,body[data-game="memory"] #numberWin,body[data-game="memory"] #cookingGame,body[data-game="memory"] #cookingResult,body[data-game="memory"] #poopGame,body[data-game="memory"] #brushGame,
+body[data-game="poop"] #rabbitGame,body[data-game="poop"] #spotGame,body[data-game="poop"] #numberGame,body[data-game="poop"] #numberWin,body[data-game="poop"] #cookingGame,body[data-game="poop"] #cookingResult,body[data-game="poop"] #memoryGame,body[data-game="poop"] #brushGame,
+body[data-game="brush"] #rabbitGame,body[data-game="brush"] #spotGame,body[data-game="brush"] #numberGame,body[data-game="brush"] #numberWin,body[data-game="brush"] #cookingGame,body[data-game="brush"] #cookingResult,body[data-game="brush"] #memoryGame,body[data-game="brush"] #poopGame{display:none!important}
+body[data-game="writing"],body[data-game="drawing"]{overflow:auto!important}
+body[data-game="writing"]>main,body[data-game="drawing"]>main{position:relative!important;inset:auto!important;transform:none!important;width:min(100%,1100px)!important;height:auto!important;min-height:100dvh!important;max-width:1100px!important;margin:0 auto!important;padding:12px clamp(12px,3vw,28px) 24px!important;display:flex!important;flex-direction:column!important;gap:12px!important;overflow:visible!important}
+body[data-game="writing"]>main .top,body[data-game="drawing"]>main .top{width:100%;display:flex;justify-content:space-between}
+body[data-game="writing"]>main h1,body[data-game="drawing"]>main h1{text-align:center;font-size:clamp(24px,4vw,38px);margin:8px 0 0}
+body[data-game="writing"]>main .tabs{width:min(100%,520px);margin:0 auto;display:flex}
+body[data-game="writing"]>main .prompt,body[data-game="drawing"]>main .prompt{width:100%;min-height:130px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+body[data-game="writing"]>main .picture,body[data-game="drawing"]>main .picture{font-size:clamp(48px,10vw,90px)}
+body[data-game="writing"]>main .word,body[data-game="drawing"]>main .word{font-size:clamp(32px,7vw,58px)}
+body[data-game="writing"]>main .paper,body[data-game="drawing"]>main .paper{width:100%;margin:0;min-height:40dvh;display:flex;flex-direction:column;flex:1}
+body[data-game="writing"]>main .canvas-wrap,body[data-game="drawing"]>main .canvas-wrap{height:clamp(220px,45dvh,520px);flex:1}
+body[data-game="writing"]>main canvas,body[data-game="drawing"]>main canvas{width:100%;height:100%;touch-action:none}
+.rabbit-game,.spot-game,.number-game,.number-win,.cooking-game,.cooking-result,.memory-game,.poop-game,.brush-game,#result,#drawFail,#drawWin,.draw-win,.draw-fail{transform:none!important}
+.rabbit-game,.spot-game,.number-game,.number-win,.cooking-game,.cooking-result,.memory-game,.poop-game,.brush-game{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;min-height:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;padding:10px!important;overflow:auto!important}
+.rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{width:min(100%,1100px)!important;max-width:1100px!important;max-height:calc(100dvh - 20px)!important;height:auto!important;min-height:min(500px,calc(100dvh - 20px));margin:auto!important;overflow:auto!important;border-radius:26px!important;box-shadow:var(--shadow)!important}
+#soeunHomeButton{position:fixed;z-index:50000;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));border:0;border-radius:999px;padding:10px 15px;background:#fff;color:#65463b;font-weight:1000;box-shadow:0 5px 16px #533b3026;text-decoration:none}
+#numberWin,#cookingResult,#result,#drawFail,#drawWin{z-index:35000!important}
+.spot-art svg{width:100%;height:auto;display:block}
+@media(orientation:portrait){
+ .rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{min-height:0!important;max-height:none!important;height:calc(100dvh - 20px)!important;padding:clamp(10px,3vw,18px)!important;gap:8px!important}
+ .spot-pair{grid-template-columns:1fr!important;overflow:auto!important}.spot-card{min-height:0}.spot-art{height:auto;aspect-ratio:5/3}
+ .number-work{grid-template-columns:1fr!important;overflow:auto!important}#numberCanvas{height:170px!important}
+ .memory-grid{grid-template-columns:repeat(var(--memory-cols,3),minmax(0,1fr));grid-auto-rows:minmax(65px,1fr)}
+ .poop-board{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(75px,1fr)!important}
+ .brush-scene{min-height:150px!important}
+}
+@media(orientation:landscape){
+ .rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{height:calc(100dvh - 20px)!important;min-height:0!important;display:flex;flex-direction:column}
+ .spot-pair,.number-work,.cooking-main{flex:1;min-height:0}.spot-card,.number-picture-card,.number-write-card{min-height:0}
+ .spot-art{height:100%;min-height:160px}.brush-scene{flex:1;min-height:130px!important}.brush-animal{max-height:100%!important}.poop-board{flex:1;min-height:0}
+}
+@media(max-height:500px) and (orientation:landscape){.rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{padding:7px 12px!important;gap:4px!important}.brush-tools{min-height:42px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<script>
+(()=>{
+ const requested=new URLSearchParams(location.search).get('game')||'writing';
+ const allowed=['writing','drawing','rabbit','spot','number','cooking','memory','poop','brush'];
+ const selected=allowed.includes(requested)?requested:'writing';
+ document.body.dataset.game=selected;
+ const home=document.createElement('a');home.id='soeunHomeButton';home.href='./index.html';home.textContent='🏡 메인으로';home.setAttribute('aria-label','메인페이지로 돌아가기');document.body.appendChild(home);
+ const goHome=()=>{location.href='./index.html'};
+ ['rabbitClose','spotClose','numberClose','cookingClose','memoryClose','poopClose','brushClose'].forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=goHome});
+ const launch={
+  writing:()=>setMode('writing'),drawing:()=>setMode('drawing'),
+  rabbit:()=>document.getElementById('rabbitMode').click(),spot:()=>document.getElementById('spotMode').click(),
+  number:()=>document.getElementById('numberMode').click(),cooking:()=>document.getElementById('cookingMode').click(),
+  memory:()=>document.getElementById('memoryMode').click(),poop:()=>document.getElementById('poopMode').click(),
+  brush:()=>document.getElementById('brushMode').click()
+ };
+ requestAnimationFrame(()=>{launch[selected]();if(selected==='writing'||selected==='drawing'){const h=document.querySelector('main h1');if(h)h.textContent=selected==='writing'?'따라 쓰기 놀이!':'그림 그리기 놀이!'}});
+})();
+</script>
+</body></html>
