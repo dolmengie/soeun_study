@@ -770,32 +770,29 @@ function rabbitSfx(kind){
 function rabbitMusicStart(){
  if(!rabbitSoundOn||rabbitMusicTimer)return;
  rabbitAudio();rabbitMusicStep=0;
- // 서로 다른 분위기의 오리지널 동요풍 멜로디 4곡을 차례로 연주
+ // 음색만 바꾸는 것이 아니라 선율과 리듬이 확연히 다른 오리지널 동요풍 4곡
  const songs=[
-  {notes:[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,659.25,783.99,1046.5,783.99,698.46,659.25,587.33,523.25],bass:[130.81,174.61,196,130.81],chords:[[523.25,659.25,783.99],[523.25,698.46,880],[587.33,698.46,880],[523.25,659.25,783.99]]},
-  {notes:[392,523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,659.25,783.99,880,783.99,659.25,587.33],bass:[196,146.83,174.61,196],chords:[[392,493.88,587.33],[440,554.37,659.25],[523.25,659.25,783.99],[392,493.88,587.33]]},
-  {notes:[659.25,783.99,880,1046.5,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99,659.25,587.33,523.25,523.25],bass:[164.81,130.81,146.83,130.81],chords:[[659.25,783.99,987.77],[523.25,659.25,783.99],[587.33,698.46,880],[523.25,659.25,783.99]]},
-  {notes:[523.25,587.33,659.25,783.99,698.46,659.25,587.33,523.25,783.99,880,783.99,659.25,587.33,659.25,523.25,523.25],bass:[130.81,146.83,196,130.81],chords:[[523.25,659.25,783.99],[587.33,698.46,880],[392,493.88,587.33],[523.25,659.25,783.99]]}
+  {notes:[523,659,784,0,784,880,784,659,587,698,880,0,880,784,659,523,659,784,880,1047,880,784,659,523],bass:[131,165,196,165,147,131]},
+  {notes:[392,523,659,523,440,587,698,587,494,659,784,659,587,698,880,784,698,587,523,440,392,523,392,0],bass:[196,220,247,196,174,196]},
+  {notes:[784,698,659,587,523,0,587,659,698,0,659,587,523,440,392,0,440,523,587,523,440,392,349,392],bass:[196,174,165,147,131,147]},
+  {notes:[523,523,784,659,523,659,784,0,698,698,880,784,698,784,880,0,784,880,1047,880,784,659,523,0],bass:[131,131,175,175,196,131]}
  ];
  const play=()=>{
   if(!rabbitSoundOn)return;
-  const songIndex=Math.floor(rabbitMusicStep/16)%songs.length;
-  const step=rabbitMusicStep%16;
+  const songIndex=Math.floor(rabbitMusicStep/24)%songs.length;
+  const step=rabbitMusicStep%24;
   const song=songs[songIndex],n=song.notes[step];
-  const timbre=['triangle','sine','triangle','sine'][songIndex];
-  // 멜로디를 조금 부드럽게, 고음 장식은 드물게 넣어 귀가 덜 피곤하도록
-  rabbitTone(n,.25,timbre,.060);
-  if(step%4===3)rabbitTone(n*2,.09,'sine',.009,.04);
+  if(n)rabbitTone(n,.27,songIndex===2?'sine':'triangle',songIndex===2?.047:.058);
   const bar=Math.floor(step/4);
   if(step%4===0){
-   rabbitTone(song.bass[bar],.42,'sine',.026);
-   song.chords[bar].forEach((f,j)=>rabbitTone(f,.24,'sine',.010,j*.022));
+   rabbitTone(song.bass[bar],.48,'sine',.023);
+   rabbitTone(song.bass[bar]*1.5,.32,'sine',.009,.035);
   }else if(step%4===2){
-   rabbitTone(song.bass[bar]*2,.14,'sine',.012);
+   rabbitTone(song.bass[bar]*2,.16,'sine',.011);
   }
   rabbitMusicStep++;
  };
- play();rabbitMusicTimer=setInterval(play,340);
+ play();rabbitMusicTimer=setInterval(play,330);
 }
 function rabbitMusicStop(){if(rabbitMusicTimer){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null}}
 function rabbitSoundToggle(){
@@ -837,6 +834,15 @@ $('rabbitContinue').onclick=()=>{
 };
 
 idx=randomIndex();
+// 페이지 진입 시 자동재생을 시도한다. 모바일 브라우저가 차단하면 첫 터치에서 재생한다.
+window.addEventListener('load',()=>{
+ if(rabbitSoundOn){rabbitAudio();rabbitMusicStart()}
+},{once:true});
+document.addEventListener('pointerdown',()=>{
+ if(!rabbitSoundOn)return;
+ rabbitAudio();
+ if(!rabbitMusicTimer)rabbitMusicStart();
+},{once:true,capture:true});
 window.addEventListener('resize',resize);if('ResizeObserver' in window){const canvasResizeObserver=new ResizeObserver(resize);canvasResizeObserver.observe(canvas)}resize();show();
 </script></body>
 <style>
