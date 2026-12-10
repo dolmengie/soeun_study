@@ -766,7 +766,7 @@ function updateLiveDrawingScore(force=false){
   $('liveScore').style.color=currentDrawScore>=50?'#25a56a':currentDrawScore>=50?'#e39b32':'#ff7892';
   return currentDrawScore;
 }
-function point(e){const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;let x,y;if(matchMedia('(orientation:portrait)').matches){x=(e.clientY-r.top)/r.height*w;y=(r.right-e.clientX)/r.width*h}else{x=(e.clientX-r.left)/r.width*w;y=(e.clientY-r.top)/r.height*h}return{x:Math.max(0,Math.min(w,x)),y:Math.max(0,Math.min(h,y))}}
+function point(e){const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;const x=(e.clientX-r.left)/r.width*w,y=(e.clientY-r.top)/r.height*h;return{x:Math.max(0,Math.min(w,x)),y:Math.max(0,Math.min(h,y))}}
 let drawing=false,activePointerId=null,lastDrawPoint=null;
 let lastStrokeSoundAt=0;
 function startDrawing(e){
