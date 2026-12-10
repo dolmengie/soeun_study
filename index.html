@@ -1079,8 +1079,11 @@ const brushAnimals=[
 function brushCount(){return Math.min(20,6+(brushStage-1)*2)}
 function brushRottenCount(){return Math.min(brushCount()-1,2+Math.floor((brushStage-1)*1.35))}
 function brushUpdate(){
+ // 화면에 실제로 clean 처리된 이빨도 집계해 상태(Set)와 화면 표시가 어긋나지 않게 한다.
+ const visualCleaned=$('brushTeeth')?.querySelectorAll('.brush-tooth.clean').length||0;
+ const cleaned=Math.min(brushTargetCount,Math.max(brushCleaned.size,visualCleaned));
  $('brushStage').textContent='스테이지 '+brushStage;
- $('brushProgress').textContent='깨끗한 이빨 '+brushCleaned.size+' / '+brushTargetCount;
+ $('brushProgress').textContent='깨끗한 이빨 '+cleaned+' / '+brushTargetCount;
  $('brushAnimalName').textContent=brushAnimal.name;
  $('brushToolHint').textContent=brushLoaded?'치약 듬뿍! 충치를 슥슥 닦아 줘':'먼저 치약을 묻혀 줘';
 }
@@ -1121,12 +1124,17 @@ function brushCleanTooth(el){
 }
 function brushComplete(){
  if(brushCompleted)return;brushCompleted=true;
+ // 완료 순간에도 진행도를 최종값으로 고정해 팝업과 숫자가 항상 함께 갱신되게 한다.
+ brushCleaned=new Set(Array.from($('brushTeeth').querySelectorAll('.brush-tooth.clean')).map(el=>Number(el.dataset.tooth)));
+ brushUpdate();
  brushLoaded=false;brushDragging=false;$('brushTool').classList.remove('dragging','foamy');
  $('brushPaste').disabled=true;$('brushNext').hidden=true;$('brushRetry').hidden=true;
  $('brushMessage').textContent='우와! 모든 충치를 깨끗하게 닦았어! 😁';
- $('brushResultFace').textContent='😁🫧✨';$('brushResultTitle').textContent='이가 반짝반짝!';
- $('brushResultText').textContent=brushAnimal.name+'의 충치를 모두 닦아 줬어! 다음 동물은 더 크고 이빨도 많아!';
- $('brushContinue').textContent='다음 스테이지로 ➜';
+ $('brushResultFace').textContent='😁🫧✨';
+ const finalStage=brushStage>=brushAnimals.length;
+ $('brushResultTitle').textContent=finalStage?'모든 동물을 도와줬어!':'이가 반짝반짝!';
+ $('brushResultText').textContent=finalStage?'토끼부터 동물 지킴이까지 모두의 이를 깨끗하게 닦아 줬어! 정말 최고야!':brushAnimal.name+'의 충치를 모두 닦아 줬어! 다음 동물을 만나러 가자!';
+ $('brushContinue').textContent=finalStage?'처음부터 다시 ➜':'다음 스테이지로 ➜';
  $('brushResult').classList.add('show');
  if(typeof rabbitSfx==='function')rabbitSfx('win');
 }
@@ -1160,6 +1168,11 @@ function brushPointerUp(){
 $('brushPaste').onclick=brushLoadPaste;
 // 터치 기기에서 드래그 좌표가 이빨에 정확히 겹치지 않아도 완료할 수 있도록
 // 충치 이빨 자체를 탭해 닦는 입력도 지원한다.
+$('brushTeeth').addEventListener('pointerup',e=>{
+ // 터치/펜 입력은 click 생성 여부와 관계없이 pointerup에서도 충치 제거를 판정한다.
+ const tooth=e.target.closest?.('.brush-tooth.rotten');
+ if(tooth)brushCleanTooth(tooth);
+});
 $('brushTeeth').addEventListener('click',e=>{
  const tooth=e.target.closest?.('.brush-tooth.rotten');
  if(tooth)brushCleanTooth(tooth);
@@ -1172,7 +1185,10 @@ $('brushMode').onclick=()=>{$('brushGame').classList.add('show');brushStage=1;br
 $('brushClose').onclick=()=>{$('brushGame').classList.remove('show');brushPointerUp()};
 $('brushRetry').onclick=brushStart;
 $('brushNext').onclick=()=>{brushStage++;brushStart()};
-$('brushContinue').onclick=()=>{brushStage++;brushStart()};
+$('brushContinue').onclick=()=>{
+ brushStage=brushStage>=brushAnimals.length?1:brushStage+1;
+ brushStart();
+};
 /* 스테이지마다 테마가 바뀌는 모던 벡터 틀린 그림 찾기 */
 const spotScenes=[
  {name:'꽃이 피는 정원',bg:'<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#c9eafa"/><stop offset="1" stop-color="#f5f0df"/></linearGradient></defs><rect width="600" height="360" fill="url(#bg)"/><circle cx="500" cy="68" r="34" fill="#ffc96b"/><path d="M0 230 Q150 165 300 230 T600 215V360H0Z" fill="#9bc9a4"/><path d="M0 275 Q170 220 340 275 T600 255V360H0Z" fill="#6fae91"/><rect x="90" y="170" width="150" height="130" rx="12" fill="#f5d6b2"/><path d="M72 180L165 105 258 180Z" fill="#d77f70"/><rect x="145" y="230" width="42" height="70" rx="7" fill="#8b6b62"/><rect x="108" y="198" width="34" height="34" rx="5" fill="#a7d8e8"/><rect x="390" y="190" width="22" height="110" rx="8" fill="#886d56"/><circle cx="400" cy="160" r="62" fill="#78ad82"/><circle cx="365" cy="177" r="37" fill="#8fc49a"/><circle cx="435" cy="178" r="36" fill="#8fc49a"/>'},
