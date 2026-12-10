@@ -1158,6 +1158,12 @@ function brushPointerUp(){
  if(!brushCompleted&&$('brushTeeth').querySelector('.brush-tooth.rotten'))$('brushMessage').textContent='좋아! 다른 갈색 이빨도 문질러 줘!';
 }
 $('brushPaste').onclick=brushLoadPaste;
+// 터치 기기에서 드래그 좌표가 이빨에 정확히 겹치지 않아도 완료할 수 있도록
+// 충치 이빨 자체를 탭해 닦는 입력도 지원한다.
+$('brushTeeth').addEventListener('click',e=>{
+ const tooth=e.target.closest?.('.brush-tooth.rotten');
+ if(tooth)brushCleanTooth(tooth);
+});
 $('brushTool').addEventListener('pointerdown',brushPointerDown);
 document.addEventListener('pointermove',brushMove,{passive:false});
 document.addEventListener('pointerup',brushPointerUp);
