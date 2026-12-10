@@ -741,6 +741,33 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
  .brush-tools{min-height:0!important}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important}}
+
+/* 가로형 글씨쓰기·그림그리기는 좌우 2영역으로 배치해 짧은 높이를 보완 */
+@media(orientation:landscape){
+ body[data-game="writing"]>main,body[data-game="drawing"]>main{
+  display:grid!important;
+  grid-template-columns:minmax(180px,.72fr) minmax(0,1.28fr)!important;
+  grid-template-rows:auto auto auto auto minmax(0,1fr) auto!important;
+  grid-template-areas:"top top" "heading paper" "sub paper" "tabs paper" "prompt paper" "foot foot"!important;
+  align-content:stretch!important;align-items:stretch!important;
+  column-gap:clamp(8px,2vmin,20px)!important;row-gap:clamp(3px,.8vmin,8px)!important;
+  padding:clamp(5px,1.2vmin,12px) clamp(8px,2vw,22px) max(5px,env(safe-area-inset-bottom))!important;
+  overflow:hidden!important;
+ }
+ body[data-game="writing"]>main .top,body[data-game="drawing"]>main .top{grid-area:top}
+ body[data-game="writing"]>main h1,body[data-game="drawing"]>main h1{grid-area:heading;text-align:left;margin:0;font-size:clamp(17px,3.5vmin,27px)}
+ body[data-game="writing"]>main .sub,body[data-game="drawing"]>main .sub{grid-area:sub;text-align:left;margin:0;font-size:clamp(10px,1.5vmin,13px)}
+ body[data-game="writing"]>main .tabs,body[data-game="drawing"]>main .tabs{grid-area:tabs;width:100%;margin:0}
+ body[data-game="writing"]>main .prompt,body[data-game="drawing"]>main .prompt{grid-area:prompt;min-height:0;padding:clamp(6px,1.3vmin,12px)}
+ body[data-game="writing"]>main .paper,body[data-game="drawing"]>main .paper{
+  grid-area:paper;min-height:0!important;height:auto!important;max-height:none!important;
+  padding:clamp(6px,1.3vmin,12px);overflow:hidden
+ }
+ body[data-game="writing"]>main .canvas-wrap,body[data-game="drawing"]>main .canvas-wrap{
+  height:auto!important;min-height:0!important;max-height:none!important;flex:1 1 0
+ }
+ body[data-game="writing"]>main .foot,body[data-game="drawing"]>main .foot{grid-area:foot;margin:0;font-size:clamp(8px,1.2vmin,10px)}
+}
 </style>
 </head>
 <body>
