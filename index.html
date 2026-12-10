@@ -408,7 +408,7 @@ function updateLiveDrawingScore(force=false){
   const precision=drawnCount?matchedDrawn/drawnCount:0,recall=targetCount?matchedTarget/targetCount:0;
   currentDrawScore=precision+recall?Math.round(200*precision*recall/(precision+recall)):0;
   $('liveScore').textContent='🎯 '+currentDrawScore+'점';
-  $('liveScore').style.color=currentDrawScore>=80?'#25a56a':currentDrawScore>=50?'#e39b32':'#ff7892';
+  $('liveScore').style.color=currentDrawScore>=50?'#25a56a':currentDrawScore>=50?'#e39b32':'#ff7892';
   return currentDrawScore;
 }
 function point(e){const r=canvas.getBoundingClientRect();if(matchMedia('(orientation:portrait)').matches){return{x:e.clientY-r.top,y:r.width-(e.clientX-r.left)}}return{x:e.clientX-r.left,y:e.clientY-r.top}}
@@ -516,7 +516,7 @@ async function animateDrawingToCenter(sourceSvg){
 }
 $('done').onclick=async()=>{
  if(busy)return;
- if(gameMode==='drawing'){if(!drawn){$('paperHint').textContent='먼저 점선을 따라 그림을 그려 주세요 😊';return;}const score=updateLiveDrawingScore(true);if(score<80){$('failScore').textContent='따라 그리기 점수 '+score+'점 · 점선을 따라 다시 그려 봐요!';$('drawFail').classList.add('show');return;}const guideSvg=$('guide').querySelector('svg');if(!guideSvg)return;$('drawWin').classList.remove('show');void $('drawWin').offsetWidth;$('drawWin').classList.add('show');animateDrawingToCenter(guideSvg);return;}
+ if(gameMode==='drawing'){if(!drawn){$('paperHint').textContent='먼저 점선을 따라 그림을 그려 주세요 😊';return;}const score=updateLiveDrawingScore(true);if(score<50){$('failScore').textContent='따라 그리기 점수 '+score+'점 · 점선을 따라 다시 그려 봐요!';$('drawFail').classList.add('show');return;}const guideSvg=$('guide').querySelector('svg');if(!guideSvg)return;$('drawWin').classList.remove('show');void $('drawWin').offsetWidth;$('drawWin').classList.add('show');animateDrawingToCenter(guideSvg);return;}
  if(!drawn){$('recognized').textContent='먼저 손가락으로 글씨를 써 주세요 😊';$('points').textContent='';$('stars').textContent='✏️';return}
  busy=true;$('done').textContent='손글씨를 읽고 있어요…';
  try{
