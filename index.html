@@ -342,11 +342,42 @@ body>main .prompt .word{
 .rabbit-result h3{margin:0}
 .rabbit-result p{margin:2px 0 4px}
 .rabbit-result .rabbit-primary{padding:7px 10px}
-}</style>
+}
+/* 틀린 그림 찾기: 좌우 분할, 가로 화면 우선 */
+.spot-game{display:none;position:fixed;inset:0;z-index:21000;background:linear-gradient(140deg,#fff3d5,#dff5e9);padding:8px;overflow:hidden}
+.spot-game.show{display:flex}
+.spot-panel{width:100%;height:100%;max-width:1400px;margin:auto;background:#fff;border-radius:22px;padding:10px 14px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:7px;box-shadow:0 10px 30px #57452b25}
+.spot-header{display:flex;align-items:center;justify-content:space-between}
+.spot-kicker{font-size:11px;color:#e58a69;font-weight:900}
+.spot-header h2{font-size:clamp(18px,3.5vh,27px);margin:0;color:#4b3d35}
+.spot-info{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff5df;border-radius:12px;padding:7px 12px;font-size:clamp(11px,1.8vh,14px);font-weight:800}
+.spot-info span:last-child{color:#88796d}
+.spot-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0}
+.spot-card{min-width:0;min-height:0;display:flex;flex-direction:column;background:#f7fbf7;border:2px solid #e4efdf;border-radius:15px;padding:5px;overflow:hidden}
+.spot-card>b{text-align:center;font-size:12px;color:#76665b;padding:1px 0 4px}
+.spot-art{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.spot-art svg{width:100%;height:100%;display:block;touch-action:manipulation}
+.spot-hotspot{fill:transparent;stroke:transparent;stroke-width:2;cursor:pointer}
+.spot-found{fill:none;stroke:#ff5478;stroke-width:7;pointer-events:none;filter:drop-shadow(0 1px 1px white)}
+.spot-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px}
+.spot-footer span{font-size:clamp(11px,2vh,14px);font-weight:800;color:#6d5b50}
+.spot-footer button{min-width:155px}
+@media(orientation:portrait){
+ .spot-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}
+ .spot-panel{border-radius:16px;padding:7px 10px;gap:4px}
+ .spot-card{padding:3px}.spot-card>b{font-size:10px}
+}
+@media(max-height:420px) and (orientation:landscape){
+ .spot-panel{padding:5px 10px;gap:4px}
+ .spot-info{padding:4px 9px}
+ .spot-footer{min-height:30px}
+ .spot-footer button{padding:7px 12px}
+}
+</style>
 </head>
 <body>
 <main>
-<div class="top"><div class="brand">🌼 소은이 놀이 놀이터</div><div class="mode-switch"><button id="writingMode" class="active">✏️ 글씨</button><button id="drawingMode">🎨 그림</button><button id="rabbitMode">🐰 토끼</button></div><div class="score">⭐ <b id="total">0</b>점</div></div>
+<div class="top"><div class="brand">🌼 소은이 놀이 놀이터</div><div class="mode-switch"><button id="writingMode" class="active">✏️ 글씨</button><button id="drawingMode">🎨 그림</button><button id="rabbitMode">🐰 토끼</button><button id="spotMode">🔎 틀린그림</button></div><div class="score">⭐ <b id="total">0</b>점</div></div>
 <h1>따라 쓰기 놀이!</h1>
 <div class="tabs"><button id="ko" class="active">가나다 한글</button><button id="en">ABC 영어</button></div>
 <section class="prompt"><small id="promptLabel">그림을 보고 아래 글자를 따라 써 봐요</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
@@ -355,6 +386,17 @@ body>main .prompt .word{
 <p class="foot">글씨 인식은 기기와 글씨 모양에 따라 달라질 수 있어요. 점수는 재미로 확인해요!</p>
 </main>
 <section id="rabbitGame" class="rabbit-game"><div class="rabbit-panel"><div class="rabbit-head"><div><div class="rabbit-kicker">🐰 소은이 미니게임</div><h2>토끼 잡기!</h2></div><button id="rabbitClose" class="rabbit-close">✕</button></div><div class="rabbit-stats"><span id="rabbitStage">스테이지 1</span><span id="rabbitHits">잡은 토끼 0 / 5</span><span id="rabbitTime">20초</span></div><p id="rabbitMessage" class="rabbit-message">구멍에서 나온 토끼를 톡톡 눌러 잡아봐!</p><div id="rabbitBoard" class="rabbit-board" style="--rabbit-rows:3"></div><div id="rabbitResult" class="rabbit-result"><div id="rabbitResultFace">🎉</div><h3 id="rabbitResultTitle">잘했어!</h3><p id="rabbitResultText"></p><button id="rabbitContinue" class="rabbit-primary">다음 스테이지 ➜</button></div><div class="rabbit-bottom"><span>🐰 토끼가 나오면 눌러줘!</span><button id="rabbitStart" class="rabbit-primary">게임 시작!</button></div></div></section>
+<section id="spotGame" class="spot-game">
+ <div class="spot-panel">
+  <header class="spot-header"><div><div class="spot-kicker">🔎 소은이 관찰력 놀이</div><h2>틀린 그림 찾기!</h2></div><button id="spotClose" class="rabbit-close">✕</button></header>
+  <div class="spot-info"><b id="spotStage">스테이지 1</b><span id="spotCount">찾은 그림 0 / 3</span><span id="spotHint">서로 다른 곳을 찾아 눌러봐!</span></div>
+  <div class="spot-pair">
+   <div class="spot-card"><b>왼쪽 그림</b><div id="spotLeft" class="spot-art"></div></div>
+   <div class="spot-card"><b>오른쪽 그림</b><div id="spotRight" class="spot-art"></div></div>
+  </div>
+  <div class="spot-footer"><span id="spotMessage">두 그림을 자세히 비교해 봐!</span><button id="spotNext" class="rabbit-primary" disabled>다음 스테이지 ➜</button></div>
+ </div>
+</section>
 <section class="result" id="result" data-mood="okay"><div class="stars" id="stars">⭐️⭐️⭐️</div><div><strong id="points">100점!</strong></div><div class="recognized" id="recognized"></div><button class="action next" id="next">다음 문제 ➜</button></section>
 <section id="drawFail" class="draw-fail"><div class="fail-card"><div class="fail-face">😭</div><h2>다시 그려주세요!</h2><p id="failScore">점선에 맞춰 천천히 그려 봐요.</p><button id="drawRetry" class="action next">다시 그리기</button></div></section>
 <section id="drawWin" class="draw-win"><div class="rainbow"></div><div class="win-content"><div class="alive-stage"><div class="alive-shadow"></div><div class="alive-scene" id="winArt"></div><div class="alive-spark">✨</div></div><h2>우와! 정말 잘 그렸어! 🎉</h2><p>멋진 그림이 살아났어요!</p><button id="drawNext" class="action next">다음 그림 ➜</button></div></section>
@@ -532,7 +574,81 @@ window.addEventListener('pointerup',finishPointer);
 window.addEventListener('pointercancel',finishPointer);
 $('clear').onclick=clear;
 $('drawPalette').addEventListener('click',e=>{const b=e.target.closest('button[data-color]');if(!b)return;selectedDrawColor=b.dataset.color;ctx.strokeStyle=selectedDrawColor;$('drawPalette').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});
-$('ko').onclick=()=>{lang='ko';idx=randomIndex();$('ko').classList.add('active');$('en').classList.remove('active');show()};
+$('ko').onclick=()=>{lang='ko';
+/* 틀린 그림 찾기 게임: 좌우 SVG 그림의 차이를 찾아 터치 */
+const spotDiffs=[
+ {id:'sun',x:510,y:68,r:34},
+ {id:'door',x:155,y:255,r:31},
+ {id:'flower',x:315,y:310,r:30},
+ {id:'apple',x:425,y:177,r:28},
+ {id:'cloud',x:278,y:105,r:25},
+ {id:'butterfly',x:520,y:245,r:27},
+ {id:'window',x:98,y:205,r:24},
+ {id:'petal',x:215,y:310,r:23},
+ {id:'fish',x:465,y:315,r:24},
+ {id:'kite',x:490,y:150,r:22},
+ {id:'chimney',x:205,y:145,r:20}
+];
+let spotStage=1,spotFound=new Set();
+function spotFlower(x,y,color='#f8a6b8',missing=false){
+ if(missing)return '';
+ return '<g><path d="M'+x+' '+(y+5)+' v20" stroke="#438e59" stroke-width="5" stroke-linecap="round"/><circle cx="'+x+'" cy="'+y+'" r="8" fill="'+color+'"/><circle cx="'+(x-9)+'" cy="'+(y-5)+'" r="7" fill="'+color+'"/><circle cx="'+(x+9)+'" cy="'+(y-5)+'" r="7" fill="'+color+'"/><circle cx="'+x+'" cy="'+(y-10)+'" r="7" fill="'+color+'"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#ffd45c"/></g>';
+}
+function spotSceneSvg(side){
+ const right=side==='right',active=spotDiffs.slice(0,Math.min(11,spotStage+2));
+ const has=id=>active.some(d=>d.id===id);
+ const diff=(id)=>right&&has(id);
+ const flowers=[spotFlower(215,310,diff('petal')?'#f7d56b':'#f8a6b8'),spotFlower(315,310,'#f7d56b',diff('flower')),spotFlower(415,310,'#b4a0e8')].join('');
+ const markers=active.filter(d=>spotFound.has(d.id)).map(d=>'<circle class="spot-found" cx="'+d.x+'" cy="'+d.y+'" r="'+(d.r*.72)+'"/>').join('');
+ return '<svg viewBox="0 0 600 360" role="img" aria-label="'+(right?'오른쪽':'왼쪽')+' 그림" xmlns="http://www.w3.org/2000/svg">'+
+ '<defs><linearGradient id="sky'+side+'" x2="0" y2="1"><stop stop-color="#9bdcf5"/><stop offset="1" stop-color="#e8f8ff"/></linearGradient></defs>'+
+ '<rect width="600" height="360" rx="12" fill="url(#sky'+side+')"/>'+
+ '<circle cx="510" cy="68" r="'+(diff('sun')?25:34)+'" fill="#ffd75e"/>'+
+ (diff('sun')?'':'<g stroke="#ffd75e" stroke-width="6" stroke-linecap="round"><path d="M510 20v-12 M510 116v12 M462 68h-12 M558 68h12 M476 34l-9 -9 M544 102l9 9 M544 34l9 -9 M476 102l-9 9"/></g>')+
+ '<g fill="#fff"><ellipse cx="105" cy="70" rx="35" ry="17"/><ellipse cx="132" cy="61" rx="25" ry="21"/><ellipse cx="155" cy="72" rx="32" ry="15"/><ellipse cx="265" cy="105" rx="27" ry="13"/><ellipse cx="288" cy="97" rx="23" ry="18"/><ellipse cx="310" cy="106" rx="29" ry="13"/></g>'+
+ (diff('cloud')?'<circle cx="278" cy="105" r="5" fill="#9bdcf5"/>':'<path d="M278 105 l4 -7 4 7 -4 6z" fill="#ffe17a"/>')+
+ '<path d="M0 235 Q120 160 260 235 T600 215 V360 H0Z" fill="#8bd18b"/><path d="M0 270 Q160 210 320 270 T600 250 V360 H0Z" fill="#65bd78"/>'+
+ '<rect x="78" y="185" width="160" height="120" rx="7" fill="#ffcf91"/><path d="M60 190 L158 120 L256 190Z" fill="#e97865"/>'+
+ '<rect x="133" y="235" width="44" height="70" rx="5" fill="'+(diff('door')?'#8f79c9':'#9b684e')+'"/><circle cx="168" cy="270" r="3" fill="#ffe38b"/>'+
+ '<rect x="92" y="205" width="42" height="38" rx="4" fill="'+(diff('window')?'#f7c65e':'#9de4f2')+'" stroke="#fff" stroke-width="5"/><path d="M113 206v37 M93 224h40" stroke="#fff" stroke-width="3"/>'+
+ (diff('chimney')?'':'<path d="M198 144v-30h22v44" fill="#c96e5b"/>')+
+ '<rect x="385" y="195" width="24" height="115" rx="8" fill="#9b684e"/><circle cx="397" cy="175" r="63" fill="#4fae68"/><circle cx="360" cy="185" r="36" fill="#63bd75"/><circle cx="432" cy="184" r="38" fill="#63bd75"/>'+
+ (diff('apple')?'':'<circle cx="425" cy="177" r="10" fill="#ef5c57"/><path d="M425 166q4 -8 9 -6" stroke="#79543b" stroke-width="3" fill="none"/>')+
+ '<path d="M0 330 Q150 300 290 335 T600 320 V360 H0Z" fill="#79c8e9"/>'+
+ (diff('fish')?'':'<g transform="translate(465 315)"><ellipse rx="16" ry="9" fill="#ff9e55"/><path d="M-15 0l-12 -9v18z" fill="#ff9e55"/><circle cx="8" cy="-2" r="2" fill="#40352f"/></g>')+
+ flowers+
+ (diff('butterfly')?'':'<g transform="translate(520 245)"><ellipse cx="-8" cy="-5" rx="9" ry="13" fill="#e68bd4"/><ellipse cx="8" cy="-5" rx="9" ry="13" fill="#e68bd4"/><ellipse cx="-7" cy="8" rx="7" ry="8" fill="#8e9df0"/><ellipse cx="7" cy="8" rx="7" ry="8" fill="#8e9df0"/><path d="M0 -10v25" stroke="#5b4c58" stroke-width="3"/></g>')+
+ (diff('kite')?'':'<path d="M490 132l18 18 -18 18 -18 -18z" fill="#f28d9f" stroke="#fff" stroke-width="3"/><path d="M490 168q-20 10 -5 22t-8 16" fill="none" stroke="#9874c8" stroke-width="3"/>')+
+ '<g>'+active.map(d=>'<circle class="spot-hotspot" data-spot="'+d.id+'" cx="'+d.x+'" cy="'+d.y+'" r="'+Math.max(24,d.r)+'"/>').join('')+markers+'</g></svg>';
+}
+function spotRender(){
+ const count=Math.min(11,spotStage+2);
+ $('spotStage').textContent='스테이지 '+spotStage;
+ $('spotCount').textContent='찾은 그림 '+spotFound.size+' / '+count;
+ $('spotLeft').innerHTML=spotSceneSvg('left');
+ $('spotRight').innerHTML=spotSceneSvg('right');
+ $('spotNext').disabled=spotFound.size<count;
+ $('spotMessage').textContent=spotFound.size===count?'🎉 모두 찾았어! 다음 스테이지로 가자!':'서로 다른 곳을 찾아 눌러봐!';
+}
+function spotStart(){spotFound=new Set();$('spotNext').disabled=true;spotRender()}
+function spotTap(e){
+ const target=e.target.closest('[data-spot]');
+ if(!target)return;
+ const id=target.getAttribute('data-spot');
+ if(spotFound.has(id))return;
+ const count=Math.min(11,spotStage+2);
+ spotFound.add(id);
+ if(typeof rabbitTone==='function')rabbitTone(spotDiffs.find(d=>d.id===id)?880:880,.12,'triangle',.06);
+ spotRender();
+ if(spotFound.size===count&&typeof rabbitSfx==='function')rabbitSfx('win');
+}
+$('spotLeft').addEventListener('click',spotTap);
+$('spotRight').addEventListener('click',spotTap);
+$('spotMode').onclick=()=>{$('spotGame').classList.add('show');spotStage=1;spotStart()};
+$('spotClose').onclick=()=>{$('spotGame').classList.remove('show')};
+$('spotNext').onclick=()=>{if(spotFound.size<Math.min(11,spotStage+2))return;spotStage++;spotStart()};
+
+idx=randomIndex();$('ko').classList.add('active');$('en').classList.remove('active');show()};
 $('en').onclick=()=>{lang='en';idx=randomIndex();$('en').classList.add('active');$('ko').classList.remove('active');show()};
 function normalize(s){return(s||'').toUpperCase().replace(/[^가-힣A-Z]/g,'')}
 function similarity(a,b){if(!a||!b)return 0;const d=Array(b.length+1).fill(0).map((_,i)=>i);for(let i=1;i<=a.length;i++){let prev=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return Math.max(0,1-d[b.length]/Math.max(a.length,b.length))}
