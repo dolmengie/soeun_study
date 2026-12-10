@@ -139,6 +139,22 @@ body>#result[data-mood="happy"]:after{content:"🎉  💖  ✨  💗  🎊  💕
 .win-content{position:relative;text-align:center;padding:20px;animation:winPop .65s cubic-bezier(.2,1.6,.4,1);max-width:90vw}.win-art{font-size:clamp(90px,24vh,180px);filter:drop-shadow(0 10px 5px #0002);animation:artBounce .8s ease-in-out infinite alternate}.win-content h2{font-size:clamp(23px,5vh,38px);color:#ff6590;margin:8px 0}.win-content p{font-size:clamp(15px,3vh,21px);font-weight:800}.win-content .next{max-width:280px}
 @keyframes rainbowSpin{to{transform:rotate(360deg)}}@keyframes winPop{0%{transform:scale(.1);opacity:0}75%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}@keyframes artBounce{to{transform:translateY(-16px) rotate(5deg)}}
 @media (orientation:portrait){body>.draw-win{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}}
+
+/* Fill the left prompt column and maximize the tracing sketch */
+@media (orientation:landscape){
+ body>main .prompt{height:100%;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-evenly;align-items:stretch;padding:10px 12px}
+ body>main .prompt small{font-size:clamp(12px,2.2vh,17px)}
+ body>main .prompt .picture{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;font-size:clamp(76px,18vh,150px);line-height:1;margin:0}
+ body>main .prompt .word{font-size:clamp(48px,11vh,86px);line-height:1.15;letter-spacing:1px;margin:4px 0 10px}
+}
+.canvas-wrap .guide svg{width:100%;height:100%;padding:0;overflow:visible}
+.canvas-wrap .guide svg *{stroke-width:4;stroke-dasharray:4 7}
+@media (orientation:portrait){
+ body>main .prompt{height:100%;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;align-items:stretch;padding:10px 12px}
+ body>main .prompt .picture{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;font-size:clamp(76px,18vh,150px);line-height:1;margin:0}
+ body>main .prompt .word{font-size:clamp(48px,11vh,86px);line-height:1.15;margin:4px 0 10px}
+}
+
 </style>
 </head>
 <body>
