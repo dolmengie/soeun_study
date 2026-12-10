@@ -505,8 +505,8 @@ async function animateDrawingToCenter(sourceSvg){
   {left:target.left+'px',top:target.top+'px',width:target.width+'px',height:target.height+'px'}
  ],{duration:850,easing:'cubic-bezier(.18,.8,.22,1)',fill:'forwards'});
  const straighten=orient.animate([
-  {transform:'translate(-50%,-50%) rotate('+(portrait?'90deg':'0deg')+')'},
-  {transform:'translate(-50%,-50%) rotate(0deg)'}
+  {width:localW+'px',height:localH+'px',transform:'translate(-50%,-50%) rotate('+(portrait?'90deg':'0deg')+')'},
+  {width:targetW+'px',height:targetH+'px',transform:'translate(-50%,-50%) rotate(0deg)'}
  ],{duration:850,easing:'cubic-bezier(.18,.8,.22,1)',fill:'forwards'});
  await Promise.all([move.finished.catch(()=>{}),straighten.finished.catch(()=>{})]);
  wrap.remove();
