@@ -469,6 +469,50 @@ body>main .prompt .word{
 @media(orientation:portrait){.memory-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}.memory-panel{border-radius:16px;padding:7px 10px;gap:5px}.memory-stats{padding:5px 9px}.memory-grid{gap:6px}.memory-card-face{font-size:clamp(24px,5vw,48px)}}
 @media(max-height:420px) and (orientation:landscape){.memory-panel{padding:6px 10px;gap:4px}.memory-stats{padding:5px 9px}.memory-card-face{font-size:clamp(25px,7vh,48px)}}
 
+
+/* 동물 양치하기 */
+.brush-game{display:none;position:fixed;inset:0;z-index:27000;background:radial-gradient(ellipse at 50% 10%,#fff8d8,#dff7ee 70%);padding:10px;align-items:center;justify-content:center;overflow:auto}
+.brush-game.show{display:flex}.brush-panel{position:relative;width:min(100%,1100px);height:min(100%,780px);min-height:0;background:#fffefa;border:3px solid #fff;border-radius:26px;padding:12px 16px;box-shadow:0 12px 35px #57452b25;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto;gap:7px;overflow:hidden}
+.brush-head{display:flex;align-items:center;justify-content:space-between}.brush-head h2{margin:0;color:#438c79;font-size:clamp(20px,3vh,28px)}
+.brush-stats{display:flex;justify-content:space-between;gap:7px;background:#e9f8f0;border-radius:13px;padding:8px 12px;font-weight:900;color:#397c64;font-size:13px}
+.brush-message{text-align:center;font-size:clamp(13px,2.2vh,18px);font-weight:900;color:#776b5e;margin:0}
+.brush-scene{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at 50% 70%,#fff 0 28%,#f4fbff 70%);border:2px solid #e5f4ec}
+.brush-animal{position:relative;width:min(70vw,570px);height:100%;max-height:410px;display:flex;align-items:center;justify-content:center;transition:transform .5s ease;transform:scale(var(--animal-scale,1))}
+.brush-animal-emoji{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:clamp(130px,29vh,250px);line-height:1.05;filter:drop-shadow(0 9px 5px #493b3525);animation:animalBreathe 2.6s ease-in-out infinite;z-index:1}
+.brush-cheek{position:absolute;z-index:2;top:34%;width:16%;height:17%;border-radius:50%;background:#ff9c9c;opacity:.45;filter:blur(5px)}
+.brush-cheek.left{left:13%}.brush-cheek.right{right:13%}
+.brush-mouth{position:absolute;z-index:3;top:42%;left:50%;transform:translateX(-50%);width:min(66%,430px);height:48%;min-height:100px;border:9px solid #77404b;border-radius:48% 48% 44% 44%;background:radial-gradient(ellipse at 50% 55%,#8b203e,#4c142b 72%);box-shadow:inset 0 8px 0 #e98b9b,0 7px 0 #b96b68;overflow:hidden;animation:mouthOpen .75s cubic-bezier(.2,1.5,.4,1) both}
+.brush-gum{position:absolute;top:0;left:0;right:0;height:18%;background:linear-gradient(#ffb0b4,#e77c8e);border-radius:50% 50% 20% 20%}
+.brush-teeth{position:absolute;inset:12% 4% 13%;display:grid;grid-template-columns:repeat(var(--tooth-cols,6),minmax(0,1fr));grid-template-rows:1fr 1fr;gap:5px 3px;align-items:center;z-index:2}
+.brush-tooth{position:relative;min-width:0;min-height:0;border:0;border-radius:7px 7px 11px 11px;background:linear-gradient(110deg,#fff,#e9f4f1);box-shadow:inset -3px -4px 0 #d6e8e3,0 2px 2px #2e0e1b55;padding:0;touch-action:none;transition:background .2s,filter .2s,transform .2s}
+.brush-tooth:nth-child(n+7){transform:rotate(180deg)}
+.brush-tooth.rotten{background:linear-gradient(135deg,#d6a65d,#8f603c 65%,#65442f);box-shadow:inset -3px -4px 0 #70482f,0 2px 2px #2e0e1b55}
+.brush-tooth.rotten:after{content:"";position:absolute;right:12%;top:12%;width:35%;height:35%;border-radius:50%;background:#493021;box-shadow:-9px 8px 0 -2px #76502f}
+.brush-tooth.clean{background:linear-gradient(120deg,#fff,#dffff5);box-shadow:inset -3px -4px 0 #b9e8db,0 0 9px #fff;animation:toothShine .45s ease}
+.brush-tooth.clean:after{content:"✦";position:absolute;top:-15%;right:-12%;font-size:clamp(10px,2vh,18px);color:#ffe16b}
+.brush-tongue{position:absolute;bottom:-12%;left:26%;width:48%;height:34%;border-radius:50% 50% 0 0;background:linear-gradient(#ed7897,#c94e78);z-index:1;animation:tongueWiggle 1.8s ease-in-out infinite alternate}
+.brush-sparkles{position:absolute;top:8%;right:8%;font-size:clamp(22px,5vh,38px);opacity:0;pointer-events:none}
+.brush-scene.sparkle .brush-sparkles{animation:sparklePop .8s ease-out}
+.brush-tools{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,20px);min-height:62px;background:#fff8e8;border-radius:16px;padding:6px 10px}
+.brush-paste,.brush-action{border:0;border-radius:14px;padding:10px 15px;background:#78c9ad;color:#174b39;font-size:clamp(13px,2vh,16px);font-weight:1000;box-shadow:0 4px 0 #4b9d80}
+.brush-paste.loaded{background:#c7f2ff;box-shadow:0 4px 0 #83c5d8}
+.brush-tool{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:58px;border-radius:14px;background:#fff;border:2px solid #f0d5a7;font-size:34px;line-height:1;touch-action:none;user-select:none;cursor:grab;box-shadow:0 3px 0 #e7d5b8}
+.brush-tool small{font-size:9px;font-weight:900;color:#7b6a58}
+.brush-tool.dragging{position:fixed;z-index:40001;pointer-events:none;transform:translate(-50%,-50%) rotate(-35deg) scale(1.15);width:78px;height:58px;box-shadow:0 8px 18px #0004}
+.brush-tool.foamy:after{content:"🫧";position:absolute;top:-14px;right:-8px;font-size:20px}
+#brushToolHint{font-size:clamp(10px,1.8vh,13px);font-weight:800;color:#8a7868}
+.brush-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(10px,1.8vh,14px);font-weight:800;color:#8b7c70}
+.brush-result{display:none;position:absolute;inset:0;z-index:8;background:#fffffff2;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;border-radius:22px}
+.brush-result.show{display:flex;animation:fadeIn .25s ease}.brush-result>div{font-size:clamp(52px,12vh,90px);animation:pop .5s cubic-bezier(.2,1.5,.4,1)}.brush-result h3{font-size:clamp(22px,4vh,34px);color:#329879;margin:8px}.brush-result p{font-weight:800;color:#776b5e}
+.brush-action{background:#ffbd62;color:#69451e;box-shadow:0 4px 0 #dc9841}.brush-action[hidden]{display:none}
+@keyframes animalBreathe{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes mouthOpen{from{transform:translateX(-50%) scaleY(.18);opacity:.3}to{transform:translateX(-50%) scaleY(1);opacity:1}}
+@keyframes toothShine{0%{transform:scale(.7)}70%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes tongueWiggle{to{transform:rotate(4deg) scaleX(1.05)}}
+@keyframes sparklePop{0%{opacity:0;transform:scale(.3) rotate(-25deg)}55%{opacity:1;transform:scale(1.25) rotate(12deg)}100%{opacity:0;transform:scale(1)}}
+@media(orientation:portrait){.brush-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}.brush-panel{border-radius:16px;padding:7px 10px;gap:5px}.brush-stats{padding:5px 8px;font-size:11px}.brush-scene{border-radius:14px}.brush-mouth{width:min(68%,390px);border-width:7px}.brush-tools{min-height:52px;padding:4px}.brush-tool{height:48px;width:72px}.brush-bottom{font-size:10px}}
+@media(max-height:430px) and (orientation:landscape){.brush-panel{padding:6px 12px;gap:4px}.brush-animal-emoji{font-size:clamp(100px,26vh,170px)}.brush-mouth{height:48%;min-height:86px}.brush-tools{min-height:50px}.brush-tool{height:46px}}
+@media(prefers-reduced-motion:reduce){.brush-animal-emoji,.brush-mouth,.brush-tongue,.brush-tooth.clean{animation:none!important}}
 /* 응아 치우기 */
 .poop-game{display:none;position:fixed;inset:0;z-index:26000;background:linear-gradient(145deg,#dff7ed,#fff0d8);padding:10px;align-items:center;justify-content:center;overflow:auto}
 .poop-game.show{display:flex}.poop-panel{position:relative;width:min(100%,1050px);height:min(100%,760px);background:#fffdf9;border:3px solid white;border-radius:24px;padding:12px 16px;box-shadow:0 12px 35px #57452b25;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:8px}
@@ -512,7 +556,7 @@ body>main .prompt .word{
 </head>
 <body>
 <main>
-<div class="top"><div class="brand">🌼 소은이 놀이터</div><div class="mode-switch"><button id="writingMode" class="active">✏️ 글씨</button><button id="drawingMode">🎨 그림</button><button id="rabbitMode">🐰 토끼</button><button id="spotMode">🔎 틀린그림</button><button id="numberMode">🔢 숫자</button><button id="cookingMode">👩‍🍳 요리</button><button id="memoryMode">🃏 짝맞추기</button><button id="poopMode">🚽 응아 치우기</button></div><div class="score">⭐ <b id="total">0</b>점</div></div>
+<div class="top"><div class="brand">🌼 소은이 놀이터</div><div class="mode-switch"><button id="writingMode" class="active">✏️ 글씨</button><button id="drawingMode">🎨 그림</button><button id="rabbitMode">🐰 토끼</button><button id="spotMode">🔎 틀린그림</button><button id="numberMode">🔢 숫자</button><button id="cookingMode">👩‍🍳 요리</button><button id="memoryMode">🃏 짝맞추기</button><button id="poopMode">🚽 응아 치우기</button><button id="brushMode">🪥 양치하기</button></div><div class="score">⭐ <b id="total">0</b>점</div></div>
 <h1>따라 쓰기 놀이!</h1>
 <div class="tabs"><button id="ko" class="active">가나다 한글</button><button id="en">ABC 영어</button></div>
 <section class="prompt"><small id="promptLabel">그림을 보고 아래 글자를 따라 써 봐요</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
@@ -582,6 +626,20 @@ body>main .prompt .word{
   <div id="poopBoard" class="poop-board"></div>
   <div class="poop-bottom"><span>💩 있는 변기만 눌러야 해!</span><button id="poopStart" class="poop-start">게임 시작!</button><button id="poopNext" class="poop-start" hidden>다음 스테이지 ➜</button></div>
   <div id="poopResult" class="poop-result"><div id="poopResultFace">🎉</div><h3 id="poopResultTitle">잘했어!</h3><p id="poopResultText"></p><button id="poopRetry" class="poop-start">다시 도전하기</button></div>
+ </div>
+</section>
+<section id="brushGame" class="brush-game">
+ <div class="brush-panel">
+  <header class="brush-head"><div><div class="spot-kicker">🪥 소은이 동물 치과 놀이</div><h2>반짝반짝 양치하기!</h2></div><button id="brushClose" class="rabbit-close">✕</button></header>
+  <div class="brush-stats"><b id="brushStage">스테이지 1</b><span id="brushProgress">깨끗한 이빨 0 / 6</span><span id="brushAnimalName">아기 사자</span></div>
+  <p id="brushMessage" class="brush-message">치약을 칫솔에 묻히고 썩은 이를 문질러 줘!</p>
+  <div class="brush-scene">
+   <div class="brush-animal" id="brushAnimal"><div class="brush-animal-emoji" id="brushAnimalEmoji">🦁</div><div class="brush-cheek left"></div><div class="brush-cheek right"></div><div class="brush-mouth"><div class="brush-gum"></div><div class="brush-teeth" id="brushTeeth"></div><div class="brush-tongue"></div></div></div>
+   <div class="brush-sparkles" id="brushSparkles">✨ ✨ ✨</div>
+  </div>
+  <div class="brush-tools"><button id="brushPaste" class="brush-paste">🫧 치약 묻히기</button><div id="brushTool" class="brush-tool" role="button" aria-label="칫솔을 잡고 드래그">🪥<small>잡고 문질러!</small></div><span id="brushToolHint">먼저 치약을 묻혀 줘</span></div>
+  <div class="brush-bottom"><span>썩은 이빨을 칫솔로 슥슥 문질러 봐!</span><button id="brushRetry" class="brush-action">다시 하기</button><button id="brushNext" class="brush-action" hidden>다음 동물 ➜</button></div>
+  <div id="brushResult" class="brush-result"><div id="brushResultFace">😁✨</div><h3 id="brushResultTitle">이가 반짝반짝!</h3><p id="brushResultText">정말 깨끗하게 닦았어!</p><button id="brushContinue" class="brush-action">다음 동물 만나기 ➜</button></div>
  </div>
 </section>
 <section class="result" id="result" data-mood="okay"><div class="stars" id="stars">⭐️⭐️⭐️</div><div><strong id="points">100점!</strong></div><div class="recognized" id="recognized"></div><button class="action next" id="next">다음 문제 ➜</button></section>
@@ -1007,6 +1065,97 @@ $('poopStart').onclick=poopBegin;
 $('poopNext').onclick=()=>{poopStage++;poopBegin()};
 $('poopRetry').onclick=()=>{poopResultReset();poopBegin()};
 function poopResultReset(){$('poopResult').classList.remove('show')}
+
+// 동물 양치 게임: 치약을 묻힌 칫솔을 직접 드래그해 충치 이빨을 닦는다.
+let brushStage=1,brushLoaded=false,brushCleaned=new Set(),brushDragging=false,brushLastTooth=-1,brushAnimal=null;
+const brushAnimals=[
+ {name:'아기 사자',emoji:'🦁',scale:1},
+ {name:'아기 하마',emoji:'🦛',scale:1.08},
+ {name:'아기 코끼리',emoji:'🐘',scale:1.16},
+ {name:'호랑이',emoji:'🐯',scale:1.25},
+ {name:'곰',emoji:'🐻',scale:1.34},
+ {name:'악어',emoji:'🐊',scale:1.42},
+ {name:'판다',emoji:'🐼',scale:1.5},
+ {name:'공룡',emoji:'🦖',scale:1.58}
+];
+function brushCount(){return Math.min(20,6+(brushStage-1)*2)}
+function brushRottenCount(){return Math.min(brushCount()-1,2+Math.floor((brushStage-1)*1.35))}
+function brushUpdate(){
+ $('brushStage').textContent='스테이지 '+brushStage;
+ $('brushProgress').textContent='깨끗한 이빨 '+brushCleaned.size+' / '+brushRottenCount();
+ $('brushAnimalName').textContent=brushAnimal.name;
+ $('brushToolHint').textContent=brushLoaded?'치약 듬뿍! 충치를 슥슥 닦아 줘':'먼저 치약을 묻혀 줘';
+}
+function brushStart(){
+ brushLoaded=false;brushCleaned=new Set();brushDragging=false;brushLastTooth=-1;
+ const count=brushCount(),rotten=brushRottenCount();
+ brushAnimal=brushAnimals[Math.min(brushAnimals.length-1,Math.floor((brushStage-1)/1))];
+ $('brushAnimalEmoji').textContent=brushAnimal.emoji;
+ $('brushAnimalName').textContent=brushAnimal.name;
+ $('brushAnimal').style.setProperty('--animal-scale',String(brushAnimal.scale));
+ $('brushTeeth').style.setProperty('--tooth-cols',String(Math.ceil(count/2)));
+ const rottenSet=new Set();
+ while(rottenSet.size<rotten)rottenSet.add(Math.floor(Math.random()*count));
+ $('brushTeeth').innerHTML=Array.from({length:count},(_,i)=>'<button type="button" class="brush-tooth '+(rottenSet.has(i)?'rotten':'')+'" data-tooth="'+i+'" aria-label="이빨 '+(i+1)+'"></button>').join('');
+ $('brushResult').classList.remove('show');$('brushNext').hidden=true;$('brushRetry').hidden=false;
+ $('brushPaste').disabled=false;$('brushPaste').classList.remove('loaded');
+ $('brushTool').classList.remove('foamy','dragging');
+ $('brushTool').style.left='';$('brushTool').style.top='';
+ $('brushMessage').textContent='치약을 칫솔에 묻힌 뒤 갈색 충치를 문질러 줘!';
+ $('brushScene')?.classList.remove('sparkle');
+ brushUpdate();
+}
+function brushLoadPaste(){
+ if(brushCleaned.size>=brushRottenCount())return;
+ brushLoaded=true;$('brushPaste').classList.add('loaded');$('brushPaste').textContent='🫧 치약 묻었어!';
+ $('brushTool').classList.add('foamy');$('brushMessage').textContent='좋아! 이제 칫솔을 잡고 썩은 이를 슥슥 닦아 줘!';
+ brushUpdate();if(typeof rabbitTone==='function')rabbitTone(740,.12,'sine',.06);
+}
+function brushCleanTooth(el){
+ if(!brushLoaded||!el||!el.classList.contains('rotten')||el.classList.contains('clean'))return;
+ const id=Number(el.dataset.tooth);if(brushCleaned.has(id))return;
+ brushCleaned.add(id);el.classList.remove('rotten');el.classList.add('clean');
+ if(typeof rabbitTone==='function'){rabbitTone(880,.09,'triangle',.07);rabbitTone(1175,.12,'sine',.05,.06)}
+ $('brushMessage').textContent='반짝! 충치가 사라졌어! 계속 닦아 보자 ✨';
+ $('brushScene')?.classList.remove('sparkle');void $('brushScene').offsetWidth;$('brushScene').classList.add('sparkle');
+ brushUpdate();
+ if(brushCleaned.size>=brushRottenCount())brushComplete();
+}
+function brushComplete(){
+ brushLoaded=false;brushDragging=false;$('brushTool').classList.remove('dragging','foamy');
+ $('brushPaste').disabled=true;$('brushNext').hidden=false;$('brushRetry').hidden=true;
+ $('brushMessage').textContent='우와! 모든 충치를 깨끗하게 닦았어! 😁';
+ $('brushResultFace').textContent='😁🫧✨';$('brushResultTitle').textContent='이가 반짝반짝!';
+ $('brushResultText').textContent=brushAnimal.name+'의 충치를 모두 닦아 줬어! 다음 동물은 더 크고 이빨도 많아!';
+ $('brushResult').classList.add('show');
+ if(typeof rabbitSfx==='function')rabbitSfx('win');
+}
+function brushPointerDown(e){
+ if(!brushLoaded||brushCleaned.size>=brushRottenCount())return;
+ e.preventDefault();brushDragging=true;brushLastTooth=-1;
+ const t=$('brushTool');t.classList.add('dragging');
+ brushMove(e);
+}
+function brushMove(e){
+ if(!brushDragging)return;
+ const t=$('brushTool');t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';
+ const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.brush-tooth');
+ if(hit&&hit.classList.contains('rotten')&&Number(hit.dataset.tooth)!==brushLastTooth){brushLastTooth=Number(hit.dataset.tooth);brushCleanTooth(hit)}
+}
+function brushPointerUp(){
+ if(!brushDragging)return;brushDragging=false;$('brushTool').classList.remove('dragging');
+ if(brushCleaned.size<brushRottenCount())$('brushMessage').textContent='좋아! 다른 갈색 이빨도 문질러 줘!';
+}
+$('brushPaste').onclick=brushLoadPaste;
+$('brushTool').addEventListener('pointerdown',brushPointerDown);
+document.addEventListener('pointermove',brushMove,{passive:false});
+document.addEventListener('pointerup',brushPointerUp);
+document.addEventListener('pointercancel',brushPointerUp);
+$('brushMode').onclick=()=>{$('brushGame').classList.add('show');brushStage=1;brushStart()};
+$('brushClose').onclick=()=>{$('brushGame').classList.remove('show');brushPointerUp()};
+$('brushRetry').onclick=brushStart;
+$('brushNext').onclick=()=>{brushStage++;brushStart()};
+$('brushContinue').onclick=()=>{brushStage++;brushStart()};
 /* 스테이지마다 테마가 바뀌는 모던 벡터 틀린 그림 찾기 */
 const spotScenes=[
  {name:'꽃이 피는 정원',bg:'<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#c9eafa"/><stop offset="1" stop-color="#f5f0df"/></linearGradient></defs><rect width="600" height="360" fill="url(#bg)"/><circle cx="500" cy="68" r="34" fill="#ffc96b"/><path d="M0 230 Q150 165 300 230 T600 215V360H0Z" fill="#9bc9a4"/><path d="M0 275 Q170 220 340 275 T600 255V360H0Z" fill="#6fae91"/><rect x="90" y="170" width="150" height="130" rx="12" fill="#f5d6b2"/><path d="M72 180L165 105 258 180Z" fill="#d77f70"/><rect x="145" y="230" width="42" height="70" rx="7" fill="#8b6b62"/><rect x="108" y="198" width="34" height="34" rx="5" fill="#a7d8e8"/><rect x="390" y="190" width="22" height="110" rx="8" fill="#886d56"/><circle cx="400" cy="160" r="62" fill="#78ad82"/><circle cx="365" cy="177" r="37" fill="#8fc49a"/><circle cx="435" cy="178" r="36" fill="#8fc49a"/>'},
