@@ -29,16 +29,21 @@ body:not(.playing) main> :not(#home){display:none!important}
 .homeBack{border:0;border-radius:12px;padding:6px 10px;background:#fff;font-weight:700;color:var(--ink);font-size:12px}
 body.playing #home{display:none!important}
 
-#rotateNotice{display:none}
 @media (orientation:portrait){
  body{overflow:hidden}
- body>main{display:none!important}
- #rotateNotice{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;background:var(--cream);z-index:9999}
- #rotateNotice .rotateIcon{font-size:76px;line-height:1;animation:turnPhone 1.8s ease-in-out infinite}
- #rotateNotice strong{font-size:25px}
- #rotateNotice span{font-size:16px;color:#88796d}
+ body>main{position:fixed;top:0;left:0;width:100dvh;height:100dvw;min-height:0;margin:0;padding:12px 18px 16px;overflow:hidden;transform-origin:top left;transform:translateX(100vw) rotate(90deg);display:grid;grid-template-columns:minmax(220px,.68fr) minmax(0,1.85fr);grid-template-areas:"top top" "heading paper" "sub paper" "tabs paper" "prompt paper" "result paper" "foot foot";grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto;column-gap:20px;row-gap:8px;align-content:stretch}
+ body>main .top{grid-area:top}.top .brand{font-size:16px}
+ body>main h1{grid-area:heading;text-align:left;font-size:21px;margin:3px 0 0}
+ body>main .sub{grid-area:sub;text-align:left;margin:0 0 3px;font-size:12px}
+ body>main .tabs{grid-area:tabs;margin:0}.tabs button{padding:8px 10px;font-size:14px}
+ body>main .prompt{grid-area:prompt;padding:8px 10px;border-radius:17px}.prompt small{font-size:11px}.picture{font-size:clamp(35px,8vh,58px);line-height:1.1;margin:0}.word{font-size:clamp(23px,5vh,32px)}.hint{font-size:11px;margin-top:2px}
+ body>main .paper{grid-area:paper;margin:0;padding:12px;border-radius:18px;display:flex;flex-direction:column;min-height:0;height:100%}
+ .paperhead{font-size:14px;margin:0 3px 6px}.paperhead span{font-size:10px}
+ body>main canvas{height:auto;min-height:0;max-height:none;flex:1}
+ .actions{margin-top:10px;gap:12px}.actions button{padding:11px 12px;font-size:15px}
+ body>main .result{grid-area:result;margin:0;padding:8px}.stars{font-size:20px}.result strong{font-size:20px}.recognized{font-size:11px;margin:3px 0;min-height:0}.next{margin-top:3px;padding:7px}
+ body>main .foot{grid-area:foot;margin:0;font-size:9px}
 }
-@keyframes turnPhone{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
 
 @media (orientation:landscape) and (max-height:700px){
  body{min-height:100dvh;overflow-x:hidden}
@@ -56,7 +61,6 @@ body.playing #home{display:none!important}
 </style>
 </head>
 <body>
-<div id="rotateNotice"><div class="rotateIcon">📱</div><strong>휴대폰을 가로로 돌려 주세요!</strong><span>소은이 글씨 놀이터는 가로 화면에서 사용할 수 있어요 💛</span></div>
 <main>
 <section id="home">
  <div class="homeMark">🌼</div>
@@ -95,19 +99,11 @@ const $=id=>document.getElementById(id),canvas=$('pad'),ctx=canvas.getContext('2
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.max(1,window.devicePixelRatio||1);const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(old.width&&old.height)old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#493b35';if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,w,h)}
 function clear(){ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;$('result').classList.remove('show')}
 function show(){const [w,p]=sets[lang][idx%sets[lang].length];$('word').textContent=w;$('picture').textContent=p;$('hint').textContent=lang==='ko'?'그림 이름을 보고 써 봐요!':'그림의 영어 이름을 써 봐요!';clear()}
-function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function point(e){const r=canvas.getBoundingClientRect();if(matchMedia('(orientation:portrait)').matches){return{x:e.clientY-r.top,y:r.width-(e.clientX-r.left)}}return{x:e.clientX-r.left,y:e.clientY-r.top}}
 let drawing=false;
-function eventPoint(e){return point(e.changedTouches?e.changedTouches[0]:e)}
-function startDraw(e){e.preventDefault();drawing=true;drawn=true;const p=eventPoint(e);ctx.beginPath();ctx.moveTo(p.x,p.y)}
-function moveDraw(e){if(!drawing)return;e.preventDefault();const p=eventPoint(e);ctx.lineTo(p.x,p.y);ctx.stroke()}
-function stopDraw(){drawing=false}
-// Pointer events for stylus/mouse, plus explicit touch events for mobile browsers.
-canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;try{canvas.setPointerCapture(e.pointerId)}catch(_){}startDraw(e)});
-canvas.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;moveDraw(e)});
-['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,stopDraw));
-canvas.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault();startDraw(e)},{passive:false});
-canvas.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault();moveDraw(e)},{passive:false});
-['touchend','touchcancel'].forEach(n=>canvas.addEventListener(n,stopDraw));
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;drawn=true;const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,()=>drawing=false));
 $('clear').onclick=clear;
 function chooseLanguage(next){lang=next;idx=0;$('ko').classList.toggle('active',lang==='ko');$('en').classList.toggle('active',lang==='en');document.body.classList.add('playing');show()}
 $('startKo').onclick=()=>chooseLanguage('ko');
@@ -177,5 +173,5 @@ $('done').onclick=async()=>{
  }finally{busy=false;$('done').textContent='다 썼어요! ✨'}
 };
 $('next').onclick=()=>{idx++;show()};
-window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,150));resize();show();
+window.addEventListener('resize',resize);resize();show();
 </script></body>
