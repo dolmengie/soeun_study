@@ -964,7 +964,7 @@ function rabbitAudio(){
  return rabbitAudioCtx;
 }
 function rabbitTone(freq,duration=.12,type='sine',volume=.09,delay=0){
- if(!rabbitSoundOn)return;
+ if(!rabbitSoundOn||document.hidden)return;
  const a=rabbitAudio();if(!a)return;
  const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+delay;
  o.type=type;o.frequency.setValueAtTime(freq,t);
@@ -994,9 +994,10 @@ function rabbitShowMusicPrompt(){
 }
 function rabbitHideMusicPrompt(){document.getElementById('musicStartPrompt')?.remove()}
 function rabbitGeneratedBgmStart(){
+ if(document.hidden)return;
  const ac=rabbitAudio();if(!ac)return;
  const start=()=>{
-  if(!rabbitSoundOn||rabbitMusicTimer)return;
+  if(!rabbitSoundOn||document.hidden||rabbitMusicTimer)return;
   rabbitBgm.pause();rabbitMusicStep=0;
   rabbitMusicTimer=setInterval(()=>{
    if(!rabbitSoundOn){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null;return}
@@ -1015,7 +1016,7 @@ rabbitBgm.addEventListener('ended',()=>{
 });
 rabbitBgm.addEventListener('error',()=>{if(rabbitSoundOn)rabbitGeneratedBgmStart()});
 function rabbitMusicStart(){
- if(!rabbitSoundOn)return;
+ if(!rabbitSoundOn||document.hidden)return;
  if(!rabbitBgm.src){rabbitBgmIndex=0;rabbitBgm.src=rabbitBgmTracks[rabbitBgmIndex];}
  rabbitBgm.play().then(()=>{
   if(rabbitMusicTimer){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null}
@@ -1174,7 +1175,8 @@ $('numberCheck').onclick=async()=>{
   const shape=numberShapeGuess(numberCanvas);
   // 손글씨 OCR은 3을 4로 혼동할 수 있어, 모양 비교가 충분히 확실하면 OCR보다 모양 판독을 우선한다.
   const shapeAccepted=shape.score>=.40&&shape.digit===String(numberAnswer);
-  const ocrAccepted=digits===String(numberAnswer)&&!(shape.score>=.40&&shape.digit&&shape.digit!==digits&&shape.score>=.47);
+  const threeFourConflict=['3','4'].includes(shape.digit)&&['3','4'].includes(digits)&&shape.digit!==digits&&shape.score>=.40;
+  const ocrAccepted=digits===String(numberAnswer)&&!threeFourConflict;
   if(ocrAccepted||shapeAccepted){
    $('numberWinText').textContent='그림 '+numberAnswer+'개를 정확히 세었어! 정말 멋져!';
    $('numberWin').classList.add('show');rabbitSfx('win');
