@@ -574,7 +574,7 @@ window.addEventListener('pointerup',finishPointer);
 window.addEventListener('pointercancel',finishPointer);
 $('clear').onclick=clear;
 $('drawPalette').addEventListener('click',e=>{const b=e.target.closest('button[data-color]');if(!b)return;selectedDrawColor=b.dataset.color;ctx.strokeStyle=selectedDrawColor;$('drawPalette').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});
-$('ko').onclick=()=>{lang='ko';
+$('ko').onclick=()=>{lang='ko';idx=randomIndex();$('ko').classList.add('active');$('en').classList.remove('active');show()};
 /* 틀린 그림 찾기 게임: 좌우 SVG 그림의 차이를 찾아 터치 */
 const spotDiffs=[
  {id:'sun',x:510,y:68,r:34},
@@ -647,8 +647,6 @@ $('spotRight').addEventListener('click',spotTap);
 $('spotMode').onclick=()=>{$('spotGame').classList.add('show');spotStage=1;spotStart()};
 $('spotClose').onclick=()=>{$('spotGame').classList.remove('show')};
 $('spotNext').onclick=()=>{if(spotFound.size<Math.min(11,spotStage+2))return;spotStage++;spotStart()};
-
-idx=randomIndex();$('ko').classList.add('active');$('en').classList.remove('active');show()};
 $('en').onclick=()=>{lang='en';idx=randomIndex();$('en').classList.add('active');$('ko').classList.remove('active');show()};
 function normalize(s){return(s||'').toUpperCase().replace(/[^가-힣A-Z]/g,'')}
 function similarity(a,b){if(!a||!b)return 0;const d=Array(b.length+1).fill(0).map((_,i)=>i);for(let i=1;i<=a.length;i++){let prev=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return Math.max(0,1-d[b.length]/Math.max(a.length,b.length))}
