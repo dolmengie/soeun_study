@@ -592,7 +592,18 @@ function rabbitBegin(){rabbitStop();rabbitHits=0;rabbitTarget=5+Math.min(12,(rab
 function rabbitFinish(won){rabbitStop();$('rabbitGame').classList.add('finished');$('rabbitResult').classList.add('show');if(won){$('rabbitResultFace').textContent='🏆🐰';$('rabbitResultTitle').textContent='스테이지 성공!';$('rabbitResultText').textContent='토끼 '+rabbitHits+'마리를 잡았어! 다음 단계는 더 빨라져!';$('rabbitContinue').textContent='다음 스테이지 ➜'}else{$('rabbitResultFace').textContent='🐰💨';$('rabbitResultTitle').textContent='아깝다! 다시 도전!';$('rabbitResultText').textContent='토끼 '+rabbitHits+'마리를 잡았어. 조금만 더 해보자!';$('rabbitContinue').textContent='다시 도전하기'}}
 document.querySelectorAll('.rabbit-hole').forEach(h=>h.addEventListener('click',()=>{if(!rabbitRunning||!h.classList.contains('up'))return;h.classList.remove('up');h.classList.add('hit');rabbitHits++;rabbitActive=-1;rabbitPopToken++;rabbitPaint();if(rabbitHits>=rabbitTarget)rabbitFinish(true)}));
 $('rabbitMode').onclick=()=>{$('rabbitGame').classList.add('show');rabbitStage=1;$('rabbitResult').classList.remove('show');$('rabbitGame').classList.remove('finished');$('rabbitMessage').textContent='토끼를 잡을 준비가 됐니?'};
-$('rabbitClose').onclick=()=>{rabbitStop();$('rabbitGame').classList.remove('show')};$('rabbitStart').onclick=rabbitBegin;$('rabbitContinue').onclick=()=>{if(rabbitHits>=rabbitTarget)rabbitStage++;rabbitBegin()};
+let rabbitWon=false;
+const originalRabbitFinish=rabbitFinish;
+rabbitFinish=function(won){rabbitWon=won;originalRabbitFinish(won)};
+$('rabbitClose').onclick=()=>{rabbitStop();$('rabbitGame').classList.remove('show')};
+$('rabbitStart').onclick=()=>{rabbitWon=false;rabbitBegin()};
+$('rabbitContinue').onclick=()=>{
+ if(rabbitWon){rabbitStage++;$('rabbitMessage').textContent='좋아! 스테이지 '+rabbitStage+' 시작!';}
+ rabbitWon=false;
+ $('rabbitResult').classList.remove('show');
+ $('rabbitGame').classList.remove('finished');
+ rabbitBegin();
+};
 
 idx=randomIndex();
 window.addEventListener('resize',resize);if('ResizeObserver' in window){const canvasResizeObserver=new ResizeObserver(resize);canvasResizeObserver.observe(canvas)}resize();show();
