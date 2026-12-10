@@ -343,36 +343,27 @@ body>main .prompt .word{
 .rabbit-result p{margin:2px 0 4px}
 .rabbit-result .rabbit-primary{padding:7px 10px}
 }
-/* 틀린 그림 찾기: 좌우 분할, 가로 화면 우선 */
-.spot-game{display:none;position:fixed;inset:0;z-index:21000;background:linear-gradient(140deg,#fff3d5,#dff5e9);padding:8px;overflow:hidden}
+/* 틀린 그림 찾기: 정돈된 카드와 선명한 벡터 아트 */
+.spot-game{display:none;position:fixed;inset:0;z-index:21000;background:linear-gradient(135deg,#e8f1f3,#f7eee3);padding:8px;overflow:hidden}
 .spot-game.show{display:flex}
-.spot-panel{width:100%;height:100%;max-width:1400px;margin:auto;background:#fff;border-radius:22px;padding:10px 14px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:7px;box-shadow:0 10px 30px #57452b25}
+.spot-panel{width:100%;height:100%;max-width:1400px;margin:auto;background:#fff;border:1px solid #e5e8e7;border-radius:20px;padding:10px 14px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:7px;box-shadow:0 12px 36px #263b3d18}
 .spot-header{display:flex;align-items:center;justify-content:space-between}
-.spot-kicker{font-size:11px;color:#e58a69;font-weight:900}
-.spot-header h2{font-size:clamp(18px,3.5vh,27px);margin:0;color:#4b3d35}
-.spot-info{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff5df;border-radius:12px;padding:7px 12px;font-size:clamp(11px,1.8vh,14px);font-weight:800}
-.spot-info span:last-child{color:#88796d}
-.spot-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0}
-.spot-card{min-width:0;min-height:0;display:flex;flex-direction:column;background:#f7fbf7;border:2px solid #e4efdf;border-radius:15px;padding:5px;overflow:hidden}
-.spot-card>b{text-align:center;font-size:12px;color:#76665b;padding:1px 0 4px}
-.spot-art{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.spot-kicker{font-size:11px;color:#6f9891;font-weight:900;letter-spacing:.04em}
+.spot-header h2{font-size:clamp(18px,3.5vh,27px);margin:0;color:#293d40}
+.spot-info{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f2f6f4;border:1px solid #e5eeea;border-radius:12px;padding:7px 12px;font-size:clamp(11px,1.8vh,14px);font-weight:800;color:#425b58}
+.spot-info span:last-child{color:#71817c}
+.spot-pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;min-height:0}
+.spot-card{min-width:0;min-height:0;display:flex;flex-direction:column;background:#fbfcfa;border:1px solid #e2e9e5;border-radius:14px;padding:5px;overflow:hidden}
+.spot-card>b{text-align:center;font-size:12px;color:#647873;padding:1px 0 4px;letter-spacing:.02em}
+.spot-art{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:10px}
 .spot-art svg{width:100%;height:100%;display:block;touch-action:manipulation}
-.spot-hotspot{fill:transparent;stroke:transparent;stroke-width:2;cursor:pointer;pointer-events:all}
-.spot-found{fill:none;stroke:#ff5478;stroke-width:7;pointer-events:none;filter:drop-shadow(0 1px 1px white)}
+.spot-hotspot{fill:transparent;stroke:transparent;cursor:pointer;pointer-events:all}
+.spot-found{fill:none;stroke:#ed5872;stroke-width:6;pointer-events:none;filter:drop-shadow(0 1px 2px #fff)}
 .spot-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px}
-.spot-footer span{font-size:clamp(11px,2vh,14px);font-weight:800;color:#6d5b50}
+.spot-footer span{font-size:clamp(11px,2vh,14px);font-weight:800;color:#536965}
 .spot-footer button{min-width:155px}
-@media(orientation:portrait){
- .spot-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}
- .spot-panel{border-radius:16px;padding:7px 10px;gap:4px}
- .spot-card{padding:3px}.spot-card>b{font-size:10px}
-}
-@media(max-height:420px) and (orientation:landscape){
- .spot-panel{padding:5px 10px;gap:4px}
- .spot-info{padding:4px 9px}
- .spot-footer{min-height:30px}
- .spot-footer button{padding:7px 12px}
-}
+@media(orientation:portrait){.spot-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}.spot-panel{border-radius:16px;padding:7px 10px;gap:4px}.spot-card{padding:3px}.spot-card>b{font-size:10px}}
+@media(max-height:420px) and (orientation:landscape){.spot-panel{padding:5px 10px;gap:4px}.spot-info{padding:4px 9px}.spot-footer{min-height:30px}.spot-footer button{padding:7px 12px}}
 </style>
 </head>
 <body>
@@ -575,55 +566,33 @@ window.addEventListener('pointercancel',finishPointer);
 $('clear').onclick=clear;
 $('drawPalette').addEventListener('click',e=>{const b=e.target.closest('button[data-color]');if(!b)return;selectedDrawColor=b.dataset.color;ctx.strokeStyle=selectedDrawColor;$('drawPalette').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});
 $('ko').onclick=()=>{lang='ko';idx=randomIndex();$('ko').classList.add('active');$('en').classList.remove('active');show()};
-/* 틀린 그림 찾기 게임: 좌우 SVG 그림의 차이를 찾아 터치 */
+/* 스테이지마다 테마가 바뀌는 모던 벡터 틀린 그림 찾기 */
+const spotScenes=[
+ {name:'꽃이 피는 정원',bg:'<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#c9eafa"/><stop offset="1" stop-color="#f5f0df"/></linearGradient></defs><rect width="600" height="360" fill="url(#bg)"/><circle cx="500" cy="68" r="34" fill="#ffc96b"/><path d="M0 230 Q150 165 300 230 T600 215V360H0Z" fill="#9bc9a4"/><path d="M0 275 Q170 220 340 275 T600 255V360H0Z" fill="#6fae91"/><rect x="90" y="170" width="150" height="130" rx="12" fill="#f5d6b2"/><path d="M72 180L165 105 258 180Z" fill="#d77f70"/><rect x="145" y="230" width="42" height="70" rx="7" fill="#8b6b62"/><rect x="108" y="198" width="34" height="34" rx="5" fill="#a7d8e8"/><rect x="390" y="190" width="22" height="110" rx="8" fill="#886d56"/><circle cx="400" cy="160" r="62" fill="#78ad82"/><circle cx="365" cy="177" r="37" fill="#8fc49a"/><circle cx="435" cy="178" r="36" fill="#8fc49a"/>'},
+ {name:'신비한 우주',bg:'<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#18264c"/><stop offset="1" stop-color="#594c83"/></linearGradient></defs><rect width="600" height="360" fill="url(#bg)"/><circle cx="475" cy="90" r="52" fill="#f3b6a4"/><ellipse cx="475" cy="90" rx="78" ry="20" fill="none" stroke="#f6d5a5" stroke-width="9" transform="rotate(-18 475 90)"/><circle cx="115" cy="90" r="29" fill="#9bc8e8"/><path d="M0 285Q150 240 300 285T600 270V360H0Z" fill="#343e70"/><path d="M250 280L300 130 350 280Z" fill="#8f9bc8"/><path d="M280 220L300 130 320 220Z" fill="#e9edf9"/>'},
+ {name:'반짝이는 바닷속',bg:'<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#8dd9e5"/><stop offset="1" stop-color="#176f91"/></linearGradient></defs><rect width="600" height="360" fill="url(#bg)"/><path d="M0 75Q150 45 300 75T600 65" fill="none" stroke="#d8fbf4" stroke-width="5" opacity=".6"/><path d="M0 260Q130 230 260 260T600 250V360H0Z" fill="#e5c99c"/><path d="M70 310q-20 -65 5 -90m-5 35q-30 -20 -28 -45m28 30q30 -25 32 -48" fill="none" stroke="#ee947f" stroke-width="12" stroke-linecap="round"/><path d="M500 320q-18 -55 3 -90m-3 38q-28 -20 -27 -40m27 28q28 -24 30 -44" fill="none" stroke="#e5a6c2" stroke-width="12" stroke-linecap="round"/><path d="M210 220q-45 -38 -90 0t-90 0" fill="none" stroke="#b4e9dc" stroke-width="4"/>'},
+ {name:'알록달록 거리',bg:'<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f8d9c7"/><stop offset="1" stop-color="#f8eddb"/></linearGradient></defs><rect width="600" height="360" fill="url(#bg)"/><rect y="265" width="600" height="95" fill="#b7b7b2"/><path d="M0 300H600" stroke="#f8f0d9" stroke-width="5" stroke-dasharray="28 22"/><rect x="65" y="105" width="145" height="165" rx="9" fill="#e6a58f"/><rect x="83" y="132" width="110" height="75" rx="5" fill="#f8e3c8"/><rect x="245" y="145" width="120" height="125" rx="8" fill="#8faeb0"/><rect x="265" y="170" width="80" height="48" rx="5" fill="#d8edf0"/><rect x="420" y="90" width="110" height="180" rx="8" fill="#d6b7d6"/><path d="M420 90L475 48 530 90Z" fill="#9d7ca5"/>'},
+ {name:'사파리 모험',bg:'<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#bde3dc"/><stop offset="1" stop-color="#f3d7a3"/></linearGradient></defs><rect width="600" height="360" fill="url(#bg)"/><circle cx="500" cy="75" r="38" fill="#f5bd68"/><path d="M0 235L130 120 260 235 390 130 600 235V360H0Z" fill="#c9b27e"/><path d="M0 270Q150 230 300 275T600 260V360H0Z" fill="#b3a66f"/><path d="M95 280V170m0 45q-60 -30 -48 -80 45 0 48 55 10 -65 65 -70 10 50 -65 95" fill="#718e69"/><path d="M420 300V190m0 45q-55 -30 -44 -75 42 0 44 52 10 -60 60 -65 10 45 -60 88" fill="#718e69"/><path d="M260 300V170q0 -35 30 -35t30 35v130" fill="#e8b66c"/><path d="M260 205h60m-60 35h60m-60 35h60" stroke="#9d754c" stroke-width="12"/>'}
+];
 const spotDiffs=[
- {id:'sun',x:510,y:68,r:34},
- {id:'door',x:155,y:255,r:31},
- {id:'flower',x:315,y:310,r:30},
- {id:'apple',x:425,y:177,r:28},
- {id:'cloud',x:278,y:105,r:25},
- {id:'butterfly',x:520,y:245,r:27},
- {id:'window',x:98,y:205,r:24},
- {id:'petal',x:215,y:310,r:23},
- {id:'fish',x:465,y:315,r:24},
- {id:'kite',x:490,y:150,r:22},
- {id:'chimney',x:205,y:145,r:20}
+ [{id:'sun',x:500,y:68,r:32,l:'<circle r="13" fill="#fff0bd"/>',rgt:'<circle r="13" fill="#f28f82"/>'},{id:'door',x:166,y:263,r:28,l:'<circle r="3" fill="#f5d98b"/>',rgt:'<circle r="3" fill="#6b91bd"/>'},{id:'window',x:125,y:215,r:24,l:'<path d="M0 -14V14M-14 0H14" stroke="#fff" stroke-width="3"/>',rgt:'<path d="M0 -14V14" stroke="#fff" stroke-width="3"/>'},{id:'treefruit',x:420,y:153,r:23,l:'<circle r="10" fill="#e87970"/>',rgt:'<circle r="10" fill="#f2c36b"/>'},{id:'cloud',x:290,y:80,r:22,l:'<circle r="10" fill="#fff" opacity=".9"/>',rgt:'<circle r="5" fill="#fff" opacity=".9"/>'},{id:'flower',x:320,y:310,r:24,l:'<circle r="10" fill="#ed9fba"/>',rgt:'<circle r="10" fill="#f4d16d"/>'},{id:'bird',x:350,y:120,r:22,l:'<path d="M-12 0q12 -16 24 0" fill="none" stroke="#526e78" stroke-width="5"/>',rgt:'<circle r="7" fill="#526e78"/>'},{id:'kite',x:280,y:155,r:22,l:'<path d="M0 -13L12 0 0 13 -12 0Z" fill="#e58a9c"/>',rgt:'<path d="M0 -13L12 0 0 13 -12 0Z" fill="#7d9fd1"/>'},{id:'pot',x:470,y:300,r:22,l:'<rect x="-10" y="-9" width="20" height="18" rx="3" fill="#c78369"/>',rgt:'<rect x="-10" y="-9" width="20" height="18" rx="3" fill="#789b9a"/>'},{id:'cloudstar',x:70,y:100,r:20,l:'<path d="M0 -10L3 -3 10 0 3 3 0 10 -3 3 -10 0 -3 -3Z" fill="#fff"/>',rgt:'<circle r="6" fill="#fff"/>'},{id:'pathstone',x:270,y:330,r:22,l:'<ellipse rx="13" ry="7" fill="#e6dfd0"/>',rgt:'<ellipse rx="7" ry="12" fill="#e6dfd0"/>'}],
+ [{id:'planet',x:475,y:90,r:34,l:'<circle r="12" fill="#e8a0a1"/>',rgt:'<circle r="12" fill="#7bc6d0"/>'},{id:'moon',x:115,y:90,r:25,l:'<circle r="8" fill="#e4f1fa"/>',rgt:'<circle r="4" fill="#e4f1fa"/>'},{id:'star1',x:190,y:70,r:19,l:'<path d="M0 -10L3 -3 10 0 3 3 0 10 -3 3 -10 0 -3 -3Z" fill="#ffe49b"/>',rgt:'<circle r="5" fill="#ffe49b"/>'},{id:'rocket',x:300,y:190,r:28,l:'<path d="M0 -18L10 8H-10Z" fill="#f28b79"/>',rgt:'<path d="M0 -18L10 8H-10Z" fill="#77c6bb"/>'},{id:'satellite',x:390,y:135,r:23,l:'<rect x="-9" y="-7" width="18" height="14" rx="3" fill="#e6d49b"/>',rgt:'<rect x="-9" y="-7" width="18" height="14" rx="3" fill="#9cb9e7"/>'},{id:'star2',x:70,y:210,r:19,l:'<circle r="7" fill="#fff"/>',rgt:'<path d="M0 -10L3 -3 10 0 3 3 0 10 -3 3 -10 0 -3 -3Z" fill="#fff"/>'},{id:'comet',x:520,y:220,r:22,l:'<path d="M-13 7L8 -8" stroke="#f9d38c" stroke-width="5" stroke-linecap="round"/>',rgt:'<path d="M-13 7L8 -8" stroke="#91d4dc" stroke-width="5" stroke-linecap="round"/>'},{id:'crater',x:160,y:290,r:20,l:'<circle r="9" fill="#7887b0"/>',rgt:'<circle r="5" fill="#7887b0"/>'},{id:'alien',x:420,y:280,r:23,l:'<circle r="10" fill="#8bc6a5"/>',rgt:'<circle r="10" fill="#d6a6d0"/>'},{id:'ring',x:500,y:90,r:20,l:'<ellipse rx="27" ry="7" fill="none" stroke="#f6d5a5" stroke-width="4"/>',rgt:'<ellipse rx="18" ry="7" fill="none" stroke="#f6d5a5" stroke-width="4"/>'},{id:'flag',x:300,y:320,r:20,l:'<path d="M0 -12V12M0 -12H14L9 -5H0" stroke="#fff" stroke-width="3" fill="#e98c8c"/>',rgt:'<path d="M0 -12V12M0 -12H14L9 -5H0" stroke="#fff" stroke-width="3" fill="#8eb5d0"/>'}],
+ [{id:'fish',x:180,y:160,r:26,l:'<path d="M-12 0Q0 -12 12 0Q0 12 -12 0Z" fill="#f4a36f"/>',rgt:'<path d="M-12 0Q0 -12 12 0Q0 12 -12 0Z" fill="#a4b8e8"/>'},{id:'bubble',x:260,y:90,r:20,l:'<circle r="9" fill="none" stroke="#e9ffff" stroke-width="4"/>',rgt:'<circle r="5" fill="none" stroke="#e9ffff" stroke-width="4"/>'},{id:'shell',x:90,y:300,r:22,l:'<path d="M-12 8Q-10 -12 0 -12Q10 -12 12 8Z" fill="#f0b5aa"/>',rgt:'<path d="M-12 8Q-10 -12 0 -12Q10 -12 12 8Z" fill="#e6d39d"/>'},{id:'starfish',x:330,y:280,r:22,l:'<path d="M0 -13L4 -4 14 -4 6 3 9 13 0 7 -9 13 -6 3 -14 -4 -4 -4Z" fill="#f2a77e"/>',rgt:'<path d="M0 -13L4 -4 14 -4 6 3 9 13 0 7 -9 13 -6 3 -14 -4 -4 -4Z" fill="#e6c36f"/>'},{id:'sub',x:410,y:170,r:28,l:'<rect x="-15" y="-9" width="30" height="18" rx="9" fill="#f1c56e"/>',rgt:'<rect x="-15" y="-9" width="30" height="18" rx="9" fill="#8bc9c1"/>'},{id:'coral',x:500,y:290,r:23,l:'<path d="M0 12V-10M0 0L-9 -8M0 -3L9 -12" stroke="#e98c8b" stroke-width="6" stroke-linecap="round"/>',rgt:'<path d="M0 12V-10M0 0L-9 -8M0 -3L9 -12" stroke="#e4c17d" stroke-width="6" stroke-linecap="round"/>'},{id:'turtle',x:270,y:220,r:24,l:'<ellipse rx="14" ry="10" fill="#83b99b"/>',rgt:'<ellipse rx="14" ry="10" fill="#d0a1a0"/>'},{id:'seaweed',x:150,y:300,r:20,l:'<path d="M0 12Q-8 0 0 -12Q8 0 0 12Z" fill="#79ad94"/>',rgt:'<path d="M0 12Q-8 0 0 -12Q8 0 0 12Z" fill="#92a9d1"/>'},{id:'fin',x:205,y:155,r:20,l:'<path d="M0 0L10 -12 10 12Z" fill="#f4a36f"/>',rgt:'<path d="M0 0L10 -12 10 12Z" fill="#a4b8e8"/>'},{id:'pearl',x:80,y:260,r:18,l:'<circle r="7" fill="#fff4d7"/>',rgt:'<circle r="4" fill="#fff4d7"/>'},{id:'wave',x:340,y:70,r:18,l:'<path d="M-13 0q7 -10 14 0t14 0" fill="none" stroke="#eaffff" stroke-width="4"/>',rgt:'<path d="M-13 0q7 -10 14 0t14 0" fill="none" stroke="#fff0c5" stroke-width="4"/>'}],
+ [{id:'sign',x:135,y:120,r:24,l:'<rect x="-13" y="-9" width="26" height="18" rx="3" fill="#f7e5c6"/>',rgt:'<rect x="-13" y="-9" width="26" height="18" rx="3" fill="#c4e4df"/>'},{id:'awning',x:135,y:155,r:24,l:'<path d="M-24 0H24" stroke="#f3d08c" stroke-width="9"/>',rgt:'<path d="M-24 0H24" stroke="#8db8b5" stroke-width="9"/>'},{id:'windowcity',x:285,y:185,r:20,l:'<rect x="-9" y="-10" width="18" height="20" rx="3" fill="#f5d9a8"/>',rgt:'<rect x="-9" y="-10" width="18" height="20" rx="3" fill="#8dc9d0"/>'},{id:'wheel',x:380,y:310,r:20,l:'<circle r="9" fill="#38404a"/>',rgt:'<circle r="6" fill="#38404a"/>'},{id:'treecity',x:550,y:220,r:24,l:'<circle r="17" fill="#7eaa8c"/>',rgt:'<circle r="12" fill="#7eaa8c"/>'},{id:'lamp',x:450,y:170,r:22,l:'<circle r="8" fill="#f6d58e"/>',rgt:'<circle r="5" fill="#f6d58e"/>'},{id:'doorcity',x:100,y:240,r:20,l:'<circle r="3" fill="#a86d5f"/>',rgt:'<circle r="3" fill="#6c92a2"/>'},{id:'cloudcity',x:350,y:70,r:20,l:'<circle r="12" fill="#fff"/>',rgt:'<circle r="7" fill="#fff"/>'},{id:'flowercity',x:520,y:320,r:20,l:'<circle r="8" fill="#e99b9c"/>',rgt:'<circle r="8" fill="#e9cb83"/>'},{id:'banner',x:475,y:115,r:20,l:'<path d="M0 -10V10M0 -10H15L10 -2H0" fill="#e98c8c" stroke="#fff"/>',rgt:'<path d="M0 -10V10M0 -10H15L10 -2H0" fill="#91b9b3" stroke="#fff"/>'},{id:'roadmark',x:270,y:330,r:20,l:'<rect x="-12" y="-3" width="24" height="6" rx="3" fill="#fff2d6"/>',rgt:'<rect x="-6" y="-3" width="12" height="6" rx="3" fill="#fff2d6"/>'}],
+ [{id:'sunSafari',x:500,y:75,r:30,l:'<circle r="12" fill="#fff0c3"/>',rgt:'<circle r="12" fill="#f29a7c"/>'},{id:'birdSafari',x:300,y:90,r:20,l:'<path d="M-10 0q10 -12 20 0" fill="none" stroke="#536e6c" stroke-width="4"/>',rgt:'<circle r="6" fill="#536e6c"/>'},{id:'giraffe',x:290,y:230,r:28,l:'<circle r="5" fill="#8f6c4a"/>',rgt:'<circle r="5" fill="#fff0c3"/>'},{id:'treeSafari',x:100,y:170,r:24,l:'<circle r="13" fill="#7e9d70"/>',rgt:'<circle r="9" fill="#7e9d70"/>'},{id:'tent',x:390,y:280,r:25,l:'<path d="M-20 12L0 -15 20 12Z" fill="#e6a477"/>',rgt:'<path d="M-20 12L0 -15 20 12Z" fill="#8fb9ad"/>'},{id:'jeep',x:470,y:310,r:24,l:'<circle r="8" fill="#3e4850"/>',rgt:'<circle r="5" fill="#3e4850"/>'},{id:'rock',x:200,y:320,r:20,l:'<ellipse rx="12" ry="7" fill="#9c8a6c"/>',rgt:'<ellipse rx="7" ry="10" fill="#9c8a6c"/>'},{id:'cloudSafari',x:150,y:65,r:20,l:'<circle r="10" fill="#fff"/>',rgt:'<circle r="6" fill="#fff"/>'},{id:'bush',x:550,y:250,r:22,l:'<circle r="13" fill="#7c9871"/>',rgt:'<circle r="8" fill="#7c9871"/>'},{id:'grass',x:330,y:330,r:18,l:'<path d="M-8 8L0 -8 8 8" fill="none" stroke="#7d9666" stroke-width="4"/>',rgt:'<path d="M-8 8L0 -8 8 8" fill="none" stroke="#d0a96b" stroke-width="4"/>'},{id:'paw',x:80,y:260,r:18,l:'<circle r="7" fill="#8b745d"/>',rgt:'<circle r="4" fill="#8b745d"/>'}]
 ];
 let spotStage=1,spotFound=new Set();
-function spotFlower(x,y,color='#f8a6b8',missing=false){
- if(missing)return '';
- return '<g><path d="M'+x+' '+(y+5)+' v20" stroke="#438e59" stroke-width="5" stroke-linecap="round"/><circle cx="'+x+'" cy="'+y+'" r="8" fill="'+color+'"/><circle cx="'+(x-9)+'" cy="'+(y-5)+'" r="7" fill="'+color+'"/><circle cx="'+(x+9)+'" cy="'+(y-5)+'" r="7" fill="'+color+'"/><circle cx="'+x+'" cy="'+(y-10)+'" r="7" fill="'+color+'"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#ffd45c"/></g>';
-}
 function spotSceneSvg(side){
- const right=side==='right',active=spotDiffs.slice(0,Math.min(11,spotStage+2));
- const has=id=>active.some(d=>d.id===id);
- const diff=(id)=>right&&has(id);
- const flowers=[spotFlower(215,310,diff('petal')?'#f7d56b':'#f8a6b8'),spotFlower(315,310,'#f7d56b',diff('flower')),spotFlower(415,310,'#b4a0e8')].join('');
+ const sceneIndex=(spotStage-1)%spotScenes.length,scene=spotScenes[sceneIndex],diffs=spotDiffs[sceneIndex];
+ const right=side==='right',count=Math.min(11,spotStage+2),active=diffs.slice(0,count);
+ const art=active.map(d=>'<g transform="translate('+d.x+' '+d.y+')">'+(right?d.rgt:d.l)+'</g>').join('');
+ const hotspots=active.map(d=>'<circle class="spot-hotspot" data-spot="'+d.id+'" cx="'+d.x+'" cy="'+d.y+'" r="'+Math.max(22,d.r)+'"/>').join('');
  const markers=active.filter(d=>spotFound.has(d.id)).map(d=>'<circle class="spot-found" cx="'+d.x+'" cy="'+d.y+'" r="'+(d.r*.72)+'"/>').join('');
- return '<svg viewBox="0 0 600 360" role="img" aria-label="'+(right?'오른쪽':'왼쪽')+' 그림" xmlns="http://www.w3.org/2000/svg">'+
- '<defs><linearGradient id="sky'+side+'" x2="0" y2="1"><stop stop-color="#9bdcf5"/><stop offset="1" stop-color="#e8f8ff"/></linearGradient></defs>'+
- '<rect width="600" height="360" rx="12" fill="url(#sky'+side+')"/>'+
- '<circle cx="510" cy="68" r="'+(diff('sun')?25:34)+'" fill="#ffd75e"/>'+
- (diff('sun')?'':'<g stroke="#ffd75e" stroke-width="6" stroke-linecap="round"><path d="M510 20v-12 M510 116v12 M462 68h-12 M558 68h12 M476 34l-9 -9 M544 102l9 9 M544 34l9 -9 M476 102l-9 9"/></g>')+
- '<g fill="#fff"><ellipse cx="105" cy="70" rx="35" ry="17"/><ellipse cx="132" cy="61" rx="25" ry="21"/><ellipse cx="155" cy="72" rx="32" ry="15"/><ellipse cx="265" cy="105" rx="27" ry="13"/><ellipse cx="288" cy="97" rx="23" ry="18"/><ellipse cx="310" cy="106" rx="29" ry="13"/></g>'+
- (diff('cloud')?'<circle cx="278" cy="105" r="5" fill="#9bdcf5"/>':'<path d="M278 105 l4 -7 4 7 -4 6z" fill="#ffe17a"/>')+
- '<path d="M0 235 Q120 160 260 235 T600 215 V360 H0Z" fill="#8bd18b"/><path d="M0 270 Q160 210 320 270 T600 250 V360 H0Z" fill="#65bd78"/>'+
- '<rect x="78" y="185" width="160" height="120" rx="7" fill="#ffcf91"/><path d="M60 190 L158 120 L256 190Z" fill="#e97865"/>'+
- '<rect x="133" y="235" width="44" height="70" rx="5" fill="'+(diff('door')?'#8f79c9':'#9b684e')+'"/><circle cx="168" cy="270" r="3" fill="#ffe38b"/>'+
- '<rect x="92" y="205" width="42" height="38" rx="4" fill="'+(diff('window')?'#f7c65e':'#9de4f2')+'" stroke="#fff" stroke-width="5"/><path d="M113 206v37 M93 224h40" stroke="#fff" stroke-width="3"/>'+
- (diff('chimney')?'':'<path d="M198 144v-30h22v44" fill="#c96e5b"/>')+
- '<rect x="385" y="195" width="24" height="115" rx="8" fill="#9b684e"/><circle cx="397" cy="175" r="63" fill="#4fae68"/><circle cx="360" cy="185" r="36" fill="#63bd75"/><circle cx="432" cy="184" r="38" fill="#63bd75"/>'+
- (diff('apple')?'':'<circle cx="425" cy="177" r="10" fill="#ef5c57"/><path d="M425 166q4 -8 9 -6" stroke="#79543b" stroke-width="3" fill="none"/>')+
- '<path d="M0 330 Q150 300 290 335 T600 320 V360 H0Z" fill="#79c8e9"/>'+
- (diff('fish')?'':'<g transform="translate(465 315)"><ellipse rx="16" ry="9" fill="#ff9e55"/><path d="M-15 0l-12 -9v18z" fill="#ff9e55"/><circle cx="8" cy="-2" r="2" fill="#40352f"/></g>')+
- flowers+
- (diff('butterfly')?'':'<g transform="translate(520 245)"><ellipse cx="-8" cy="-5" rx="9" ry="13" fill="#e68bd4"/><ellipse cx="8" cy="-5" rx="9" ry="13" fill="#e68bd4"/><ellipse cx="-7" cy="8" rx="7" ry="8" fill="#8e9df0"/><ellipse cx="7" cy="8" rx="7" ry="8" fill="#8e9df0"/><path d="M0 -10v25" stroke="#5b4c58" stroke-width="3"/></g>')+
- (diff('kite')?'':'<path d="M490 132l18 18 -18 18 -18 -18z" fill="#f28d9f" stroke="#fff" stroke-width="3"/><path d="M490 168q-20 10 -5 22t-8 16" fill="none" stroke="#9874c8" stroke-width="3"/>')+
- '<g>'+active.map(d=>'<circle class="spot-hotspot" data-spot="'+d.id+'" cx="'+d.x+'" cy="'+d.y+'" r="'+Math.max(24,d.r)+'"/>').join('')+'</g><g class="spot-markers">'+markers+'</g></svg>';
+ return '<svg viewBox="0 0 600 360" role="img" aria-label="'+scene.name+' '+(right?'오른쪽':'왼쪽')+'" xmlns="http://www.w3.org/2000/svg">'+scene.bg+art+'<g>'+hotspots+'</g><g class="spot-markers">'+markers+'</g></svg>';
 }
 function spotStatus(){
  const count=Math.min(11,spotStage+2);
- $('spotStage').textContent='스테이지 '+spotStage;
+ $('spotStage').textContent='스테이지 '+spotStage+' · '+spotScenes[(spotStage-1)%spotScenes.length].name;
  $('spotCount').textContent='찾은 그림 '+spotFound.size+' / '+count;
  $('spotNext').disabled=spotFound.size<count;
  $('spotMessage').textContent=spotFound.size===count?'🎉 모두 찾았어! 다음 스테이지로 가자!':'서로 다른 곳을 찾아 눌러봐!';
@@ -639,20 +608,15 @@ function spotTap(e){
  if(!target)return;
  const id=target.getAttribute('data-spot');
  if(spotFound.has(id))return;
- const count=Math.min(11,spotStage+2);
+ const count=Math.min(11,spotStage+2),diffs=spotDiffs[(spotStage-1)%spotScenes.length],diff=diffs.find(d=>d.id===id);
+ if(!diff)return;
  spotFound.add(id);
- const diff=spotDiffs.find(d=>d.id===id);
- if(diff){
-  ['spotLeft','spotRight'].forEach(side=>{
-   const svg=$(side).querySelector('svg'),group=svg&&svg.querySelector('.spot-markers');
-   if(!group)return;
-   const mark=document.createElementNS('http://www.w3.org/2000/svg','circle');
-   mark.setAttribute('class','spot-found');
-   mark.setAttribute('cx',diff.x);mark.setAttribute('cy',diff.y);
-   mark.setAttribute('r',diff.r*.72);
-   group.appendChild(mark);
-  });
- }
+ ['spotLeft','spotRight'].forEach(side=>{
+  const svg=$(side).querySelector('svg'),group=svg&&svg.querySelector('.spot-markers');
+  if(!group)return;
+  const mark=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  mark.setAttribute('class','spot-found');mark.setAttribute('cx',diff.x);mark.setAttribute('cy',diff.y);mark.setAttribute('r',diff.r*.72);group.appendChild(mark);
+ });
  if(typeof rabbitTone==='function')rabbitTone(880,.12,'triangle',.06);
  spotStatus();
  if(spotFound.size===count&&typeof rabbitSfx==='function')rabbitSfx('win');
