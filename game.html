@@ -1091,17 +1091,44 @@ function brushUpdate(){
  $('brushAnimalName').textContent=brushAnimal.name;
  $('brushToolHint').textContent=brushLoaded?'치약 듬뿍! 충치를 슥슥 닦아 줘':'먼저 치약을 묻혀 줘';
 }
+function brushAdvance(){
+ brushStage=brushStage>=brushAnimals.length?1:brushStage+1;
+ brushStart();
+}
 function brushEnsureResult(){
  let result=$('brushResult');
  if(!result){
   result=document.createElement('div');result.id='brushResult';result.className='brush-result';
-  result.innerHTML='<div id="brushResultFace">😁🫧✨</div><h3 id="brushResultTitle">이가 반짝반짝!</h3><p id="brushResultText">충치를 모두 닦았어!</p><button id="brushContinue" class="brush-action">다음 동물 만나기 ➜</button>';
   $('brushGame')?.querySelector('.brush-panel')?.appendChild(result);
  }
+ const ensureChild=(id,tag,cls,content)=>{
+  let el=$(id);
+  if(!el){el=document.createElement(tag);el.id=id;if(cls)el.className=cls;result.appendChild(el)}
+  if(content&&!el.textContent)el.textContent=content;
+  return el;
+ };
+ ensureChild('brushResultFace','div','','😁🫧✨');
+ ensureChild('brushResultTitle','h3','','이가 반짝반짝!');
+ ensureChild('brushResultText','p','','충치를 모두 닦았어!');
+ const cont=ensureChild('brushContinue','button','brush-action','다음 동물 만나기 ➜');
+ cont.type='button';cont.onclick=brushAdvance;
  return result;
 }
+function brushEnsureNext(){
+ let next=$('brushNext');
+ if(!next){
+  next=document.createElement('button');next.id='brushNext';next.type='button';next.className='brush-action';next.textContent='다음 동물 ➜';
+  const bottom=$('brushGame')?.querySelector('.brush-bottom');
+  (bottom||$('brushGame')?.querySelector('.brush-panel'))?.appendChild(next);
+ }
+ next.onclick=brushAdvance;
+ return next;
+}
 function brushStart(){
- brushEnsureResult().classList.remove('show');
+ const result=brushEnsureResult();
+ result.classList.remove('show');result.style.display='none';result.style.visibility='hidden';result.style.opacity='0';
+ const next=brushEnsureNext();next.hidden=true;
+ const retry=$('brushRetry');if(retry){retry.hidden=false;retry.textContent='다시 하기';retry.onclick=brushStart}
  brushLoaded=false;brushCleaned=new Set();brushDragging=false;brushLastTooth=-1;brushCompleted=false;
  const count=brushCount(),rotten=brushRottenCount();brushTargetCount=rotten;
  brushAnimal=brushAnimals[Math.min(brushAnimals.length-1,Math.floor((brushStage-1)/1))];
@@ -1112,7 +1139,6 @@ function brushStart(){
  const rottenSet=new Set();
  while(rottenSet.size<rotten)rottenSet.add(Math.floor(Math.random()*count));
  $('brushTeeth').innerHTML=Array.from({length:count},(_,i)=>'<button type="button" class="brush-tooth '+(rottenSet.has(i)?'rotten':'')+'" data-tooth="'+i+'" aria-label="이빨 '+(i+1)+'"></button>').join('');
- brushEnsureResult().classList.remove('show');$('brushNext').hidden=true;$('brushRetry').hidden=false;$('brushRetry').textContent='다시 하기';$('brushRetry').onclick=brushStart;
  $('brushPaste').disabled=false;$('brushPaste').classList.remove('loaded');
  $('brushTool').classList.remove('foamy','dragging');
  $('brushTool').style.left='';$('brushTool').style.top='';
@@ -1137,23 +1163,22 @@ function brushCleanTooth(el){
  if(brushCleaned.size>=brushTargetCount)brushComplete();
 }
 function brushComplete(){
- if(brushCompleted)return;brushCompleted=true;
- // 완료 순간에도 진행도를 최종값으로 고정해 팝업과 숫자가 항상 함께 갱신되게 한다.
+ if(brushCompleted)return;
+ brushCompleted=true;
  brushCleaned=new Set(Array.from($('brushTeeth').querySelectorAll('.brush-tooth.clean')).map(el=>Number(el.dataset.tooth)));
  brushUpdate();
  brushLoaded=false;brushDragging=false;$('brushTool').classList.remove('dragging','foamy');
- $('brushPaste').disabled=true;$('brushRetry').hidden=true;
+ $('brushPaste').disabled=true;
  $('brushMessage').textContent='우와! 모든 충치를 깨끗하게 닦았어! 😁';
- $('brushResultFace').textContent='😁🫧✨';
  const finalStage=brushStage>=brushAnimals.length;
- // 팝업이 표시되지 않는 브라우저 환경에서도 다음 동물로 진행할 수 있도록
- // 게임 하단에도 동일한 다음 단계 버튼을 노출한다.
- $('brushNext').hidden=false;
- $('brushNext').textContent=finalStage?'처음부터 다시 ➜':'다음 동물 ➜';
+ const resultCard=brushEnsureResult();
+ $('brushResultFace').textContent='😁🫧✨';
  $('brushResultTitle').textContent=finalStage?'모든 동물을 도와줬어!':'이가 반짝반짝!';
  $('brushResultText').textContent=finalStage?'토끼부터 동물 지킴이까지 모두의 이를 깨끗하게 닦아 줬어! 정말 최고야!':brushAnimal.name+'의 충치를 모두 닦아 줬어! 다음 동물을 만나러 가자!';
- $('brushContinue').textContent=finalStage?'처음부터 다시 ➜':'다음 스테이지로 ➜';
- const resultCard=brushEnsureResult();
+ $('brushContinue').textContent=finalStage?'처음부터 다시 ➜':'다음 동물 만나기 ➜';
+ const next=brushEnsureNext();
+ next.hidden=false;next.textContent=finalStage?'처음부터 다시 ➜':'다음 동물 ➜';
+ const retry=$('brushRetry');if(retry)retry.hidden=true;
  resultCard.classList.add('show');
  resultCard.style.display='flex';resultCard.style.visibility='visible';resultCard.style.opacity='1';
  if(typeof rabbitSfx==='function')rabbitSfx('win');
@@ -1203,12 +1228,9 @@ document.addEventListener('pointerup',brushPointerUp);
 document.addEventListener('pointercancel',brushPointerUp);
 $('brushMode').onclick=()=>{$('brushGame').classList.add('show');brushStage=1;brushStart()};
 $('brushClose').onclick=()=>{$('brushGame').classList.remove('show');brushPointerUp()};
-$('brushRetry').onclick=brushStart;
-$('brushNext').onclick=()=>{brushStage=brushStage>=brushAnimals.length?1:brushStage+1;brushStart()};
-$('brushContinue').onclick=()=>{
- brushStage=brushStage>=brushAnimals.length?1:brushStage+1;
- brushStart();
-};
+if($('brushRetry'))$('brushRetry').onclick=brushStart;
+if($('brushNext'))$('brushNext').onclick=brushAdvance;
+if($('brushContinue'))$('brushContinue').onclick=brushAdvance;
 /* 스테이지마다 테마가 바뀌는 모던 벡터 틀린 그림 찾기 */
 const spotScenes=[
  {name:'꽃이 피는 정원',bg:'<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#c9eafa"/><stop offset="1" stop-color="#f5f0df"/></linearGradient></defs><rect width="600" height="360" fill="url(#bg)"/><circle cx="500" cy="68" r="34" fill="#ffc96b"/><path d="M0 230 Q150 165 300 230 T600 215V360H0Z" fill="#9bc9a4"/><path d="M0 275 Q170 220 340 275 T600 255V360H0Z" fill="#6fae91"/><rect x="90" y="170" width="150" height="130" rx="12" fill="#f5d6b2"/><path d="M72 180L165 105 258 180Z" fill="#d77f70"/><rect x="145" y="230" width="42" height="70" rx="7" fill="#8b6b62"/><rect x="108" y="198" width="34" height="34" rx="5" fill="#a7d8e8"/><rect x="390" y="190" width="22" height="110" rx="8" fill="#886d56"/><circle cx="400" cy="160" r="62" fill="#78ad82"/><circle cx="365" cy="177" r="37" fill="#8fc49a"/><circle cx="435" cy="178" r="36" fill="#8fc49a"/>'},
