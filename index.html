@@ -126,6 +126,13 @@ body>#result[data-mood="happy"]:after{content:"🎉  💖  ✨  💗  🎊  💕
  body>#result .recognized{font-size:clamp(13px,2.5vw,17px)}
  body>#result[data-mood="happy"]:after{font-size:clamp(22px,5vw,38px)}
 }
+
+/* 연한 따라쓰기 글자는 캔버스와 분리해 OCR에는 포함되지 않도록 표시 */
+.canvas-wrap{position:relative;flex:1;min-height:0;border:2px dashed #eadbc9;border-radius:15px;overflow:hidden;background:repeating-linear-gradient(to bottom,#fff 0px,#fff 47px,#f4e9dc 48px,#fff 49px)}
+.canvas-wrap .guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:0;color:rgba(64,53,47,.16);font-weight:900;font-size:clamp(34px,7vh,70px);letter-spacing:2px;white-space:nowrap;pointer-events:none;user-select:none}
+.canvas-wrap canvas{position:relative;z-index:1;display:block;width:100%;height:100%;min-height:0;max-height:none;flex:1;border:0;border-radius:0;background:transparent;touch-action:none}
+@media (orientation:portrait){body>main .canvas-wrap{flex:1;min-height:0}body>main .canvas-wrap canvas{height:100%;min-height:0;max-height:none}}
+@media (orientation:landscape){body>main .canvas-wrap{flex:1;min-height:0}body>main .canvas-wrap canvas{height:100%;min-height:0;max-height:none}}
 </style>
 </head>
 <body>
@@ -134,7 +141,7 @@ body>#result[data-mood="happy"]:after{content:"🎉  💖  ✨  💗  🎊  💕
 <h1>따라 쓰기 놀이!</h1>
 <div class="tabs"><button id="ko" class="active">가나다 한글</button><button id="en">ABC 영어</button></div>
 <section class="prompt"><small>그림을 보고 아래 글자를 따라 써 봐요</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
-<section class="paper"><div class="paperhead">✏️ 여기에 써 보세요 <span>손가락으로 쓸 수 있어요</span></div><canvas id="pad"></canvas><div class="actions"><button class="action clear" id="clear">지우기</button><button class="action done" id="done">다 썼어요! ✨</button></div></section>
+<section class="paper"><div class="paperhead">✏️ 여기에 써 보세요 <span>손가락으로 쓸 수 있어요</span></div><div class="canvas-wrap"><div class="guide" id="guide"></div><canvas id="pad"></canvas></div><div class="actions"><button class="action clear" id="clear">지우기</button><button class="action done" id="done">다 썼어요! ✨</button></div></section>
 
 <p class="foot">글씨 인식은 기기와 글씨 모양에 따라 달라질 수 있어요. 점수는 재미로 확인해요!</p>
 </main>
@@ -150,7 +157,7 @@ let lang='ko',idx=0,total=0,session=null,characters=null,busy=false,drawn=false;
 const $=id=>document.getElementById(id),canvas=$('pad'),ctx=canvas.getContext('2d');
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.max(1,window.devicePixelRatio||1);const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(old.width&&old.height)old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#493b35';if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,w,h)}
 function clear(){ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;$('result').classList.remove('show')}
-function show(){const [w,p]=sets[lang][idx];$('word').textContent=w;$('picture').textContent=p;$('hint').textContent=lang==='ko'?'그림 이름을 보고 써 봐요!':'그림의 영어 이름을 써 봐요!';clear()}
+function show(){const [w,p]=sets[lang][idx];$('word').textContent=w;$('picture').textContent=p;$('guide').textContent=w;$('hint').textContent=lang==='ko'?'그림 이름을 보고 써 봐요!':'그림의 영어 이름을 써 봐요!';clear()}
 function point(e){const r=canvas.getBoundingClientRect();if(matchMedia('(orientation:portrait)').matches){return{x:e.clientY-r.top,y:r.width-(e.clientX-r.left)}}return{x:e.clientX-r.left,y:e.clientY-r.top}}
 let drawing=false;
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;drawn=true;const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
