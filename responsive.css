@@ -311,3 +311,15 @@ body[data-game]:not([data-game="writing"]):not([data-game="drawing"]) main{displ
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* 작은 화면에서 양치 장면이 조작부를 밀어내지 않도록 최소 높이도 화면에 비례 */
+.brush-panel{grid-template-rows:auto auto auto minmax(clamp(84px,20dvh,150px),1fr) auto auto!important}
+.brush-tool{width:clamp(58px,10vmin,84px);height:clamp(42px,7vmin,58px)}
+body[data-game]:not([data-game="writing"]):not([data-game="drawing"]){overflow:hidden}
+@media(max-height:520px){
+ .brush-panel{grid-template-rows:auto auto auto minmax(76px,1fr) auto auto!important}
+ .brush-mouth{min-height:76px}
+ .brush-tools{padding:4px 6px}
+ .brush-tool{width:clamp(54px,8vmin,72px);height:44px}
+}
