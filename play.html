@@ -1611,7 +1611,7 @@ async function animateDrawingToCenter(sourceCanvas){
   {transform:'perspective(900px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateY(0) translateZ(0) scale(1)',filter:'drop-shadow(0 8px 6px #0003)',offset:1}
  ],{duration:1450,easing:'cubic-bezier(.2,.75,.25,1)',fill:'forwards'});
  await awaken.finished.catch(()=>{});
- const maxW=Math.max(120,window.innerWidth*.78),maxH=Math.max(120,window.innerHeight*.34);
+ const maxW=Math.max(1,window.innerWidth*.78),maxH=Math.max(1,window.innerHeight*.34);
  const targetW=Math.min(520,maxW,maxH*ratio),targetH=targetW/ratio;
  const target={left:(window.innerWidth-targetW)/2,top:(window.innerHeight-targetH)/2,width:targetW,height:targetH};
  const move=wrap.animate([{left:start.left+'px',top:start.top+'px',width:start.width+'px',height:start.height+'px'},{left:target.left+'px',top:target.top+'px',width:target.width+'px',height:target.height+'px'}],{duration:850,easing:'cubic-bezier(.18,.8,.22,1)',fill:'forwards'});
