@@ -599,48 +599,21 @@ const spotDiffs=[
 ];
 let spotStage=1,spotFound=new Set();
 function spotSceneSvg(side){
- const right=side==='right',active=spotDiffs.slice(0,Math.min(11,spotStage+2));
- const has=id=>active.some(d=>d.id===id),diff=id=>right&&has(id);
- const themes=[
-  {sky1:'#dceeff',sky2:'#f7f8ff',ground:'#b9dfcf',ground2:'#8dcbb6',accent:'#748bd8',roof:'#d58b82',house:'#f5d7b8',tree:'#68a995',tree2:'#91c8a7',water:'#8ec9df',sun:'#f6c978'},
-  {sky1:'#f9dfc8',sky2:'#fff5df',ground:'#f3d5a4',ground2:'#e8bd83',accent:'#e58c72',roof:'#d98267',house:'#ffe0ae',tree:'#79a9a0',tree2:'#a9c8ae',water:'#78c4d0',sun:'#f3b96d'},
-  {sky1:'#202d58',sky2:'#536b91',ground:'#8294bd',ground2:'#6579a5',accent:'#b8a0e8',roof:'#9a8cc7',house:'#d8d3ef',tree:'#627f91',tree2:'#8ba4b6',water:'#607fa6',sun:'#f4d78b'},
-  {sky1:'#d9eef1',sky2:'#f5fbfa',ground:'#d8e8e5',ground2:'#b5d3ce',accent:'#8ca8a8',roof:'#8caaa8',house:'#f1eee4',tree:'#789d91',tree2:'#a8c7b7',water:'#9bcbd0',sun:'#f2d9a0'}
- ];
- const t=themes[(spotStage-1)%themes.length];
- const cloudFill=(spotStage%4===2)?'#fff0df':'#ffffff';
- const flowers=[spotFlower(215,310,diff('petal')?'#e8b86c':'#e9a7ad'),spotFlower(315,310,'#e8b86c',diff('flower')),spotFlower(415,310,'#9b9bd0')].join('');
- const starField=spotStage%4===2
-  ? '<g fill="#fff4ce"><circle cx="90" cy="55" r="2"/><circle cx="330" cy="42" r="2"/><circle cx="440" cy="110" r="2"/><circle cx="560" cy="160" r="2"/><circle cx="28" cy="145" r="2"/></g>'
-  : '';
- const sceneExtra=spotStage%4===1
-  ? '<path d="M0 225 Q120 190 235 228 T470 220 T600 228" fill="none" stroke="#ffffff" stroke-opacity=".42" stroke-width="3"/>'
-  : spotStage%4===2
-  ? '<path d="M0 285 Q130 270 260 285 T600 280 V360 H0Z" fill="#f6dfb9" opacity=".7"/><path d="M20 315q35 -15 70 0t70 0" fill="none" stroke="#fff8e9" stroke-width="4"/>'
-  : spotStage%4===3
-  ? '<g fill="#f8e7a8"><circle cx="70" cy="260" r="3"/><circle cx="295" cy="240" r="3"/><circle cx="555" cy="270" r="3"/></g>'
-  : '<g fill="#ffffff" opacity=".7"><circle cx="70" cy="250" r="12"/><circle cx="555" cy="225" r="17"/></g>';
- const markers=active.filter(d=>spotFound.has(d.id)).map(d=>'<circle class="spot-found" cx="'+d.x+'" cy="'+d.y+'" r="'+(d.r*.72)+'"/>').join('');
+ const right=side==='right';
+ const sceneIndex=(spotStage-1)%spotScenes.length;
+ const stageDiffs=spotDiffs[sceneIndex];
+ const count=Math.min(11,spotStage+2);
+ const active=stageDiffs.slice(0,count);
+ let background=spotScenes[sceneIndex].bg.replace(/id="bg"/g,'id="spot-bg-'+side+'"');
+ const details=active.map(d=>{
+  const artwork=right?d.rgt:d.l;
+  return '<g transform="translate('+d.x+' '+d.y+')">'+artwork+'</g>';
+ }).join('');
+ const hotspots=active.map(d=>'<circle class="spot-hotspot" data-spot="'+d.id+'" cx="'+d.x+'" cy="'+d.y+'" r="'+Math.max(26,d.r)+'"/>').join('');
+ const markers=active.filter(d=>spotFound.has(d.id)).map(d=>'<circle class="spot-found" cx="'+d.x+'" cy="'+d.y+'" r="'+(d.r*.78)+'"/>').join('');
  return '<svg viewBox="0 0 600 360" role="img" aria-label="'+(right?'오른쪽':'왼쪽')+' 그림" xmlns="http://www.w3.org/2000/svg">'+
- '<defs><linearGradient id="sky'+side+'" x2="0" y2="1"><stop stop-color="'+t.sky1+'"/><stop offset="1" stop-color="'+t.sky2+'"/></linearGradient><linearGradient id="land'+side+'" x2="0" y2="1"><stop stop-color="'+t.ground+'"/><stop offset="1" stop-color="'+t.ground2+'"/></linearGradient></defs>'+
- '<rect width="600" height="360" rx="12" fill="url(#sky'+side+')"/>'+starField+
- '<circle cx="510" cy="68" r="'+(diff('sun')?25:34)+'" fill="'+t.sun+'"/>'+
- (diff('sun')?'':'<g stroke="'+t.sun+'" stroke-width="5" stroke-linecap="round"><path d="M510 20v-12 M510 116v12 M462 68h-12 M558 68h12 M476 34l-9 -9 M544 102l9 9 M544 34l9 -9 M476 102l-9 9"/></g>')+
- '<g fill="'+cloudFill+'"><ellipse cx="105" cy="70" rx="35" ry="17"/><ellipse cx="132" cy="61" rx="25" ry="21"/><ellipse cx="155" cy="72" rx="32" ry="15"/><ellipse cx="265" cy="105" rx="27" ry="13"/><ellipse cx="288" cy="97" rx="23" ry="18"/><ellipse cx="310" cy="106" rx="29" ry="13"/></g>'+
- (diff('cloud')?'<circle cx="278" cy="105" r="5" fill="'+t.sky1+'"/>':'<path d="M278 105l4 -7 4 7 -4 6z" fill="'+t.accent+'"/>')+
- '<path d="M0 235 Q120 160 260 235 T600 215 V360 H0Z" fill="url(#land'+side+')"/>'+sceneExtra+
- '<rect x="78" y="185" width="160" height="120" rx="12" fill="'+t.house+'"/><path d="M60 190L158 120L256 190Z" fill="'+t.roof+'"/>'+
- '<rect x="133" y="235" width="44" height="70" rx="7" fill="'+(diff('door')?t.accent:'#927363')+'"/><circle cx="168" cy="270" r="3" fill="#f9e4ae"/>'+
- '<rect x="92" y="205" width="42" height="38" rx="6" fill="'+(diff('window')?t.sun:'#b9dce3')+'" stroke="#fff" stroke-width="5"/><path d="M113 206v37 M93 224h40" stroke="#fff" stroke-width="3"/>'+
- (diff('chimney')?'':'<path d="M198 144v-30h22v44" fill="'+t.roof+'"/>')+
- '<rect x="385" y="195" width="24" height="115" rx="8" fill="#8b7566"/><circle cx="397" cy="175" r="63" fill="'+t.tree+'"/><circle cx="360" cy="185" r="36" fill="'+t.tree2+'"/><circle cx="432" cy="184" r="38" fill="'+t.tree2+'"/>'+
- (diff('apple')?'':'<circle cx="425" cy="177" r="10" fill="#e87973"/><path d="M425 166q4 -8 9 -6" stroke="#79543b" stroke-width="3" fill="none"/>')+
- '<path d="M0 330Q150 300 290 335T600 320V360H0Z" fill="'+t.water+'"/>'+
- (diff('fish')?'':'<g transform="translate(465 315)"><ellipse rx="16" ry="9" fill="#efa16c"/><path d="M-15 0l-12 -9v18z" fill="#efa16c"/><circle cx="8" cy="-2" r="2" fill="#40352f"/></g>')+
- flowers+
- (diff('butterfly')?'':'<g transform="translate(520 245)"><ellipse cx="-8" cy="-5" rx="9" ry="13" fill="#d79acb"/><ellipse cx="8" cy="-5" rx="9" ry="13" fill="#d79acb"/><ellipse cx="-7" cy="8" rx="7" ry="8" fill="#8d9fd0"/><ellipse cx="7" cy="8" rx="7" ry="8" fill="#8d9fd0"/><path d="M0 -10v25" stroke="#5b4c58" stroke-width="3"/></g>')+
- (diff('kite')?'':'<path d="M490 132l18 18 -18 18 -18 -18z" fill="'+t.accent+'" stroke="#fff" stroke-width="3"/><path d="M490 168q-20 10 -5 22t-8 16" fill="none" stroke="#8f8db4" stroke-width="3"/>')+
- '<g>'+active.map(d=>'<circle class="spot-hotspot" data-spot="'+d.id+'" cx="'+d.x+'" cy="'+d.y+'" r="'+Math.max(24,d.r)+'"/>').join('')+'</g><g class="spot-markers">'+markers+'</g></svg>';
+ background+'<g class="spot-details">'+details+'</g>'+
+ '<g class="spot-hotspots">'+hotspots+'</g><g class="spot-markers">'+markers+'</g></svg>';
 }
 function spotStatus(){
  const count=Math.min(11,spotStage+2);
