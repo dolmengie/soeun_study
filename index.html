@@ -644,7 +644,9 @@ function spotSceneSvg(side){
  const stageDiffs=spotDiffs[sceneIndex];
  const count=Math.min(11,spotStage+2);
  const active=stageDiffs.slice(0,count);
- let background=spotScenes[sceneIndex].bg.replace(/id="bg"/g,'id="spot-bg-'+side+'"');
+ let background=spotScenes[sceneIndex].bg
+  .replace(/id="bg"/g,'id="spot-bg-'+side+'"')
+  .replace(/url\(#bg\)/g,'url(#spot-bg-'+side+')');
  const details=active.map(d=>{
   const artwork=right?d.rgt:d.l;
   return '<g transform="translate('+d.x+' '+d.y+')">'+artwork+'</g>';
@@ -914,18 +916,61 @@ numberCanvas.addEventListener('pointermove',e=>{if(!numberCanvas.hasPointerCaptu
 numberCanvas.addEventListener('pointerup',e=>{if(numberCanvas.hasPointerCapture(e.pointerId))numberCanvas.releasePointerCapture(e.pointerId)});
 numberCanvas.addEventListener('pointercancel',()=>{});
 $('numberErase').onclick=numberClear;
+// 한 자리 숫자는 손글씨 OCR 결과와 별도로 브라우저 내 글꼴 템플릿과 모양을 비교해 보정한다.
+function numberShapeGuess(source){
+ const w=source.width,h=source.height,data=source.getContext('2d').getImageData(0,0,w,h).data;
+ let minX=w,minY=h,maxX=-1,maxY=-1;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=(y*w+x)*4;if(data[p+3]>35){minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y)}}
+ if(maxX<0)return {digit:'',score:0};
+ const cropW=maxX-minX+1,cropH=maxY-minY+1,pad=5,side=48;
+ const sample=document.createElement('canvas');sample.width=side;sample.height=side;
+ const sc=sample.getContext('2d',{willReadFrequently:true});
+ function normalizeTo(ctx,draw){
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,side,side);
+  draw(ctx);
+  const px=ctx.getImageData(0,0,side,side).data,out=new Uint8Array(side*side);
+  for(let i=0;i<out.length;i++)out[i]=px[i*4]<180?1:0;
+  return out;
+ }
+ const scale=Math.min((side-pad*2)/cropW,(side-pad*2)/cropH),dw=cropW*scale,dh=cropH*scale;
+ const sourceMask=normalizeTo(sc,ctx=>{ctx.drawImage(source,minX,minY,cropW,cropH,(side-dw)/2,(side-dh)/2,dw,dh)});
+ const fonts=['Arial','sans-serif','serif','monospace','cursive'];
+ let best={digit:'',score:0};
+ for(let digit=1;digit<=9;digit++)for(const font of fonts){
+  const mask=normalizeTo(sc,ctx=>{
+   ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';
+   let size=40;ctx.font='bold '+size+'px '+font;
+   while(ctx.measureText(String(digit)).width>side-8&&size>20){size-=2;ctx.font='bold '+size+'px '+font}
+   ctx.fillText(String(digit),side/2,side/2+1);
+  });
+  let a=0,b=0,hitA=0,hitB=0;
+  for(let y=0;y<side;y++)for(let x=0;x<side;x++){
+   const i=y*side+x;
+   if(sourceMask[i]){a++;let hit=false;for(let yy=Math.max(0,y-2);yy<=Math.min(side-1,y+2)&&!hit;yy++)for(let xx=Math.max(0,x-2);xx<=Math.min(side-1,x+2);xx++)if(mask[yy*side+xx]){hit=true;break}if(hit)hitA++}
+   if(mask[i]){b++;let hit=false;for(let yy=Math.max(0,y-2);yy<=Math.min(side-1,y+2)&&!hit;yy++)for(let xx=Math.max(0,x-2);xx<=Math.min(side-1,x+2);xx++)if(sourceMask[yy*side+xx]){hit=true;break}if(hit)hitB++}
+  }
+  const score=(hitA/Math.max(1,a)+hitB/Math.max(1,b))/2;
+  if(score>best.score)best={digit:String(digit),score};
+ }
+ return best;
+}
 $('numberCheck').onclick=async()=>{
  if(numberBusy)return;
  if(!numberDrawn){$('numberFeedback').textContent='먼저 숫자를 써 주세요 😊';return}
  numberBusy=true;$('numberCheck').textContent='숫자를 읽고 있어요…';$('numberFeedback').textContent='잠깐만 기다려 줘!';
  try{
   const result=await readHandwriting(numberCanvas,numberCtx),digits=(result.text||'').replace(/[^0-9]/g,'');
-  if(digits===String(numberAnswer)){
+  const shape=numberShapeGuess(numberCanvas);
+  // 두 판독 중 정답과 일치하는 결과가 있으면 통과. 모양 비교 점수가 낮으면 OCR 결과를 우선한다.
+  const shapeAccepted=shape.score>=.43&&shape.digit===String(numberAnswer);
+  const ocrAccepted=digits===String(numberAnswer);
+  if(ocrAccepted||shapeAccepted){
    $('numberWinText').textContent='그림 '+numberAnswer+'개를 정확히 세었어! 정말 멋져!';
    $('numberWin').classList.add('show');rabbitSfx('win');
    if(typeof rabbitTone==='function'){[784,988,1175,1568].forEach((n,i)=>rabbitTone(n,.55,'sine',.12,i*.12))}
   }else{
-   $('numberFeedback').textContent=digits?'읽은 숫자는 '+digits+'이야. 그림을 다시 세어 볼까?':'숫자를 잘 읽지 못했어. 조금 더 크게 써 봐!';
+   const guessed=shape.score>=.43?shape.digit:digits;
+   $('numberFeedback').textContent=guessed?'숫자를 '+guessed+'로 읽었어. 조금 더 크게 또박또박 써 볼까?':'숫자를 잘 읽지 못했어. 칸 가운데 크게 써 봐!';
    rabbitSfx('lose');
   }
  }catch(err){$('numberFeedback').textContent='숫자 인식에 실패했어. 인터넷을 확인하고 다시 해 봐!'}
