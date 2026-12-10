@@ -312,7 +312,37 @@ body>main .prompt .word{
 .draw-win .win-content h2{font-size:clamp(18px,3.2vh,26px);margin:0 0 4px}
 .draw-win .win-content p{font-size:clamp(13px,2.2vh,16px);margin:0 0 7px}
 .draw-win .win-content .next{width:min(78vw,250px);min-height:46px;margin:0 auto}
-.rabbit-game{display:none;position:fixed;inset:0;z-index:20000;background:linear-gradient(145deg,#fff5d9,#e2f8e9);align-items:center;justify-content:center;padding:14px;overflow:auto}.rabbit-game.show{display:flex}.rabbit-panel{width:min(100%,560px);max-height:100%;overflow:auto;background:#fff;border-radius:28px;padding:18px;box-shadow:0 12px 35px #57452b25;text-align:center}.rabbit-head{display:flex;align-items:center;justify-content:space-between;text-align:left}.rabbit-kicker{font-size:12px;font-weight:900;color:#e58a69}.rabbit-head h2{font-size:30px;margin:2px 0 8px;color:#4b3d35}.rabbit-close{border:0;border-radius:50%;width:40px;height:40px;background:#f5eee7;font-size:20px}.rabbit-stats{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;background:#fff5df;border-radius:15px;padding:10px;font-size:13px;font-weight:900}.rabbit-message{font-weight:800;color:#77665a;margin:12px 0}.rabbit-board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:430px;margin:0 auto}.rabbit-hole{position:relative;height:clamp(76px,14vh,116px);border:0;border-radius:20px;background:linear-gradient(#c9edcf 0 65%,#a9d8ae 65%);overflow:hidden;padding:0;touch-action:manipulation}.rabbit-hole:before{content:'';position:absolute;left:12%;right:12%;bottom:8%;height:28%;border-radius:50%;background:#76523b;box-shadow:inset 0 5px 0 #593d30}.rabbit-hole span{position:absolute;left:50%;bottom:8%;width:72%;height:88%;transform:translate(-50%,100%);transition:transform .12s ease-out;font-size:clamp(42px,8vh,68px);line-height:1.25;z-index:1}.rabbit-hole.up span{transform:translate(-50%,0)}.rabbit-hole.hit span{filter:brightness(1.5);transform:translate(-50%,-12%) scale(1.15)}.rabbit-hole span:after{content:'🐰'}.rabbit-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:12px;font-weight:800;color:#8b796b}.rabbit-primary{border:0;border-radius:16px;background:#ff8da1;color:white;font-weight:900;padding:12px 18px;font-size:15px}.rabbit-result{display:none;margin:12px auto 0;padding:12px;background:#fff3d8;border-radius:18px}.rabbit-result.show{display:block}.rabbit-result>div{font-size:38px}.rabbit-result h3{margin:3px}.rabbit-result p{margin:4px 0 10px;font-size:13px}.rabbit-game.finished .rabbit-board{opacity:.45;pointer-events:none}@media(max-height:560px){.rabbit-panel{padding:10px}.rabbit-hole{height:65px}.rabbit-message{margin:6px}.rabbit-stats{padding:7px}}</style>
+.rabbit-game{display:none;position:fixed;inset:0;z-index:20000;background:linear-gradient(145deg,#fff5d9,#e2f8e9);align-items:center;justify-content:center;padding:14px;overflow:auto}.rabbit-game.show{display:flex}.rabbit-panel{width:min(100%,560px);max-height:100%;overflow:auto;background:#fff;border-radius:28px;padding:18px;box-shadow:0 12px 35px #57452b25;text-align:center}.rabbit-head{display:flex;align-items:center;justify-content:space-between;text-align:left}.rabbit-kicker{font-size:12px;font-weight:900;color:#e58a69}.rabbit-head h2{font-size:30px;margin:2px 0 8px;color:#4b3d35}.rabbit-close{border:0;border-radius:50%;width:40px;height:40px;background:#f5eee7;font-size:20px}.rabbit-stats{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;background:#fff5df;border-radius:15px;padding:10px;font-size:13px;font-weight:900}.rabbit-message{font-weight:800;color:#77665a;margin:12px 0}.rabbit-board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:430px;margin:0 auto}.rabbit-hole{position:relative;height:clamp(76px,14vh,116px);border:0;border-radius:20px;background:linear-gradient(#c9edcf 0 65%,#a9d8ae 65%);overflow:hidden;padding:0;touch-action:manipulation}.rabbit-hole:before{content:'';position:absolute;left:12%;right:12%;bottom:8%;height:28%;border-radius:50%;background:#76523b;box-shadow:inset 0 5px 0 #593d30}.rabbit-hole span{position:absolute;left:50%;bottom:8%;width:72%;height:88%;transform:translate(-50%,100%);transition:transform .12s ease-out;font-size:clamp(42px,8vh,68px);line-height:1.25;z-index:1}.rabbit-hole.up span{transform:translate(-50%,0)}.rabbit-hole.hit span{filter:brightness(1.5);transform:translate(-50%,-12%) scale(1.15)}.rabbit-hole span:after{content:'🐰'}.rabbit-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:12px;font-weight:800;color:#8b796b}.rabbit-primary{border:0;border-radius:16px;background:#ff8da1;color:white;font-weight:900;padding:12px 18px;font-size:15px}.rabbit-result{display:none;margin:12px auto 0;padding:12px;background:#fff3d8;border-radius:18px}.rabbit-result.show{display:block}.rabbit-result>div{font-size:38px}.rabbit-result h3{margin:3px}.rabbit-result p{margin:4px 0 10px;font-size:13px}.rabbit-game.finished .rabbit-board{opacity:.45;pointer-events:none}@media(max-height:560px){.rabbit-panel{padding:10px}.rabbit-hole{height:65px}.rabbit-message{margin:6px}.rabbit-stats{padding:7px}}
+/* 토끼 게임은 가로 화면에서 넓은 2열 레이아웃으로 표시 */
+@media(orientation:landscape) and (min-width:600px){
+.rabbit-game{padding:6px;overflow:hidden}
+.rabbit-panel{width:min(98vw,1100px);height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);box-sizing:border-box;padding:10px 16px;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(230px,.75fr);grid-template-rows:auto auto auto 1fr auto;grid-template-areas:"head head" "board stats" "board message" "board result" "board bottom";column-gap:18px;row-gap:5px;align-content:center}
+.rabbit-head{grid-area:head}
+.rabbit-head h2{font-size:clamp(20px,4vh,28px);margin:0}
+.rabbit-stats{grid-area:stats;align-self:end;padding:7px;font-size:clamp(11px,2vh,14px)}
+.rabbit-message{grid-area:message;margin:4px 0;font-size:clamp(12px,2.2vh,15px)}
+.rabbit-board{grid-area:board;width:100%;max-width:100%;align-self:center;gap:clamp(5px,1vw,10px)}
+.rabbit-hole{height:clamp(54px,19vh,112px)}
+.rabbit-hole span{font-size:clamp(34px,8vh,62px)}
+.rabbit-result{grid-area:result;align-self:center;margin:4px 0;padding:8px;width:100%;box-sizing:border-box}
+.rabbit-result>div{font-size:clamp(26px,6vh,38px)}
+.rabbit-result h3{font-size:clamp(16px,3vh,21px)}
+.rabbit-result p{font-size:clamp(11px,2vh,14px);margin:3px 0 7px}
+.rabbit-result .rabbit-primary{width:100%;padding:10px 12px}
+.rabbit-bottom{grid-area:bottom;margin:4px 0 0;font-size:11px;justify-content:center}
+.rabbit-bottom>span{display:none}
+}
+@media(orientation:landscape) and (max-height:430px){
+.rabbit-panel{padding:6px 12px;row-gap:2px}
+.rabbit-hole{height:clamp(46px,17vh,72px)}
+.rabbit-stats{padding:5px}
+.rabbit-message{margin:2px 0}
+.rabbit-result{padding:5px}
+.rabbit-result>div{font-size:24px}
+.rabbit-result h3{margin:0}
+.rabbit-result p{margin:2px 0 4px}
+.rabbit-result .rabbit-primary{padding:7px 10px}
+}</style>
 </head>
 <body>
 <main>
