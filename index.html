@@ -45,6 +45,32 @@ button{cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity
  .result{grid-area:result;margin:0;padding:8px}.stars{font-size:20px}.result strong{font-size:20px}.recognized{font-size:11px;margin:3px 0;min-height:0}.next{margin-top:3px;padding:7px}
  .foot{grid-area:foot;margin:0;font-size:9px}
 }
+
+/* 화면 크기에 맞춰 가로 놀이 화면을 꽉 채움 */
+@media (orientation:portrait){
+ body>main{height:100dvw;min-height:0;grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto auto}
+}
+@media (orientation:landscape){
+ body{overflow:hidden}
+ body>main{height:100dvh;min-height:0}
+}
+.result{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;margin:0!important;padding:20px!important;border-radius:0;background:rgba(55,42,38,.48)!important;backdrop-filter:blur(4px)}
+.result.show{display:flex;animation:fadeIn .22s ease-out}
+.result:before{content:"";position:absolute;width:min(88vw,420px);height:min(70vh,300px);background:#fff;border-radius:28px;box-shadow:0 12px 40px #30201f55;z-index:-1}
+.result>*{position:relative}
+.result .stars{font-size:clamp(30px,7vh,54px);animation:pop .45s cubic-bezier(.2,1.5,.5,1)}
+.result strong{display:inline-block;font-size:clamp(32px,7vh,54px);color:#ff7892;animation:pop .5s .08s both}
+.result .recognized{font-size:clamp(13px,2.5vh,17px);margin:12px 0 16px;color:#66564d}
+.result .next{width:min(70vw,280px);padding:13px 20px;font-size:17px}
+.result[data-mood="sad"] .stars{animation:cry .8s ease-in-out infinite alternate}
+.result[data-mood="sad"] strong{color:#7b9bc9}
+.result[data-mood="happy"]:after{content:"🎉  💖  ✨  💗  🎊  💕";position:absolute;top:12%;left:0;width:100%;font-size:clamp(22px,5vh,38px);letter-spacing:5px;pointer-events:none;animation:confetti 1.8s ease-out infinite}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.45);opacity:0}75%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes cry{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(8px) rotate(5deg)}}
+@keyframes confetti{0%{transform:translateY(-18px) scale(.8);opacity:0}35%{opacity:1}100%{transform:translateY(35px) scale(1.12);opacity:0}}
+@media (prefers-reduced-motion:reduce){.result.show,.result .stars,.result strong,.result:after{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -54,27 +80,29 @@ button{cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity
 <div class="tabs"><button id="ko" class="active">가나다 한글</button><button id="en">ABC 영어</button></div>
 <section class="prompt"><small>그림을 보고 아래 글자를 따라 써 봐요</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
 <section class="paper"><div class="paperhead">✏️ 여기에 써 보세요 <span>손가락으로 쓸 수 있어요</span></div><canvas id="pad"></canvas><div class="actions"><button class="action clear" id="clear">지우기</button><button class="action done" id="done">다 썼어요! ✨</button></div></section>
-<section class="result" id="result"><div class="stars" id="stars">⭐️⭐️⭐️</div><div><strong id="points">100점!</strong></div><div class="recognized" id="recognized"></div><button class="action next" id="next">다음 문제 ➜</button></section>
+<section class="result" id="result" data-mood="okay"><div class="stars" id="stars">⭐️⭐️⭐️</div><div><strong id="points">100점!</strong></div><div class="recognized" id="recognized"></div><button class="action next" id="next">다음 문제 ➜</button></section>
 <p class="foot">글씨 인식은 기기와 글씨 모양에 따라 달라질 수 있어요. 점수는 재미로 확인해요!</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
 <script>
-const sets={ko:[['고양이','🐱'],['강아지','🐶'],['사과','🍎'],['바나나','🍌'],['나비','🦋'],['토끼','🐰'],['자동차','🚗'],['꽃','🌷'],['하트','❤️'],['해','☀️']],en:[['CAT','🐱'],['DOG','🐶'],['APPLE','🍎'],['BANANA','🍌'],['SUN','☀️'],['STAR','⭐'],['FISH','🐟'],['BOOK','📚'],['BIRD','🐦'],['MILK','🥛']]};
+const sets={ko:[['고양이','🐱'],['강아지','🐶'],['사과','🍎'],['바나나','🍌'],['나비','🦋'],['토끼','🐰'],['자동차','🚗'],['꽃','🌷'],['하트','❤️'],['해','☀️'],['기차','🚂'],['우산','☂️'],['포도','🍇'],['수박','🍉'],['딸기','🍓'],['오리','🦆'],['곰돌이','🐻'],['코끼리','🐘'],['기린','🦒'],['사자','🦁'],['물고기','🐟'],['별','⭐'],['달','🌙'],['구름','☁️'],['나무','🌳'],['책','📚'],['연필','✏️'],['모자','🧢'],['신발','👟'],['풍선','🎈'],['케이크','🎂'],['자동차','🚙'],['비행기','✈️'],['무지개','🌈'],['로봇','🤖'],['거북이','🐢']],en:[['CAT','🐱'],['DOG','🐶'],['APPLE','🍎'],['BANANA','🍌'],['SUN','☀️'],['STAR','⭐'],['FISH','🐟'],['BOOK','📚'],['BIRD','🐦'],['MILK','🥛'],['CAKE','🎂'],['BALL','⚽'],['DUCK','🦆'],['BEAR','🐻'],['TREE','🌳'],['MOON','🌙'],['RAIN','🌧️'],['PIG','🐷'],['BUS','🚌'],['CAR','🚗'],['SHIP','🚢'],['EGG','🥚'],['CUP','🥤'],['HAT','🧢'],['FROG','🐸'],['LION','🦁'],['BOOK','📖'],['STARFISH','⭐'],['GRAPE','🍇'],['PANDA','🐼']]};
+const bags={ko:[],en:[]};
+function randomIndex(){const bag=bags[lang];if(!bag.length){bag.push(...sets[lang].map((_,i)=>i));for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}if(bag.length>1&&bag[bag.length-1]===idx) [bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[bag[0]]];}return bag.pop();}
 const MODEL_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/rec_korean_hw.onnx';
 const DICT_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/ppocrv5_korean_dict.txt';
 let lang='ko',idx=0,total=0,session=null,characters=null,busy=false,drawn=false;
 const $=id=>document.getElementById(id),canvas=$('pad'),ctx=canvas.getContext('2d');
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.max(1,window.devicePixelRatio||1);const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(old.width&&old.height)old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#493b35';if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,w,h)}
 function clear(){ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;$('result').classList.remove('show')}
-function show(){const [w,p]=sets[lang][idx%sets[lang].length];$('word').textContent=w;$('picture').textContent=p;$('hint').textContent=lang==='ko'?'그림 이름을 보고 써 봐요!':'그림의 영어 이름을 써 봐요!';clear()}
+function show(){const [w,p]=sets[lang][idx];$('word').textContent=w;$('picture').textContent=p;$('hint').textContent=lang==='ko'?'그림 이름을 보고 써 봐요!':'그림의 영어 이름을 써 봐요!';clear()}
 function point(e){const r=canvas.getBoundingClientRect();if(matchMedia('(orientation:portrait)').matches){return{x:e.clientY-r.top,y:r.width-(e.clientX-r.left)}}return{x:e.clientX-r.left,y:e.clientY-r.top}}
 let drawing=false;
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;drawn=true;const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
 canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
 ['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,()=>drawing=false));
 $('clear').onclick=clear;
-$('ko').onclick=()=>{lang='ko';idx=0;$('ko').classList.add('active');$('en').classList.remove('active');show()};
-$('en').onclick=()=>{lang='en';idx=0;$('en').classList.add('active');$('ko').classList.remove('active');show()};
+$('ko').onclick=()=>{lang='ko';idx=randomIndex();$('ko').classList.add('active');$('en').classList.remove('active');show()};
+$('en').onclick=()=>{lang='en';idx=randomIndex();$('en').classList.add('active');$('ko').classList.remove('active');show()};
 function normalize(s){return(s||'').toUpperCase().replace(/[^가-힣A-Z]/g,'')}
 function similarity(a,b){if(!a||!b)return 0;const d=Array(b.length+1).fill(0).map((_,i)=>i);for(let i=1;i<=a.length;i++){let prev=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return Math.max(0,1-d[b.length]/Math.max(a.length,b.length))}
 async function loadModel(){
@@ -117,25 +145,27 @@ async function readHandwriting(){
 }
 $('done').onclick=async()=>{
  if(busy)return;
- if(!drawn){$('recognized').textContent='먼저 손가락으로 글씨를 써 주세요 😊';$('result').classList.add('show');$('points').textContent='';$('stars').textContent='✏️';return}
+ if(!drawn){$('recognized').textContent='먼저 손가락으로 글씨를 써 주세요 😊';$('points').textContent='';$('stars').textContent='✏️';return}
  busy=true;$('done').textContent='손글씨를 읽고 있어요…';
  try{
-  const target=normalize(sets[lang][idx%sets[lang].length][0]),best=await readHandwriting(),got=best.text,sim=similarity(got,target);
-  if(!got||sim<0.35){
-   $('points').textContent='다시 한 번 해 볼까요?';$('stars').textContent='💛';
+  const target=normalize(sets[lang][idx][0]),best=await readHandwriting(),got=best.text,sim=similarity(got,target);
+  if(!got){
+   $('points').textContent='0점';$('stars').textContent='😭💧';$('result').dataset.mood='sad';
    $('recognized').textContent=got?'읽은 글씨: '+got+' · 조금 더 또박또박 써 볼까요?':'글씨를 읽지 못했어요. 획을 조금 크게 써 보세요!';
   }else{
-   const pts=Math.max(60,Math.min(100,Math.round(60+sim*40)));
+   const pts=Math.max(0,Math.min(100,Math.round(sim*100)));
    total+=pts;$('total').textContent=total;$('points').textContent=pts+'점!';
-   $('stars').textContent=pts>=90?'🌟🌟🌟':pts>=75?'🌟🌟':'🌟';
-   $('recognized').textContent='읽은 글씨: '+got;
+   $('stars').textContent=pts>=85?'🎉💖🎉':pts<=55?'😭💧':'🌟🌟';
+   $('recognized').textContent='읽은 글씨: '+got+(pts>=85?' 정말 잘했어요! 💕':pts<=55?' 괜찮아요, 다시 해 봐요!':' 조금만 더 힘내요!');
+  $('result').dataset.mood=pts>=85?'happy':pts<=55?'sad':'okay';
   }
   $('result').classList.add('show');
  }catch(e){
-  $('recognized').textContent='인식 모델을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.';
+  $('result').dataset.mood='okay';$('recognized').textContent='인식 모델을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.';
   $('points').textContent='';$('stars').textContent='💛';$('result').classList.add('show');
  }finally{busy=false;$('done').textContent='다 썼어요! ✨'}
 };
-$('next').onclick=()=>{idx++;show()};
+$('next').onclick=()=>{idx=randomIndex();show()};
+idx=randomIndex();
 window.addEventListener('resize',resize);resize();show();
 </script></body>
