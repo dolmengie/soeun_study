@@ -822,29 +822,35 @@ function rabbitSfx(kind){
 function rabbitMusicStart(){
  if(!rabbitSoundOn||rabbitMusicTimer)return;
  rabbitAudio();rabbitMusicStep=0;
- // 음색만 바꾸는 것이 아니라 선율과 리듬이 확연히 다른 오리지널 동요풍 4곡
+ // 익숙한 동요 네 곡을 실제 멜로디로 이어 연주한다. 0은 짧은 쉼표.
+ const C=523,D=587,E=659,F=698,G=784,A=880;
  const songs=[
-  {notes:[523,659,784,0,784,880,784,659,587,698,880,0,880,784,659,523,659,784,880,1047,880,784,659,523],bass:[131,165,196,165,147,131]},
-  {notes:[392,523,659,523,440,587,698,587,494,659,784,659,587,698,880,784,698,587,523,440,392,523,392,0],bass:[196,220,247,196,174,196]},
-  {notes:[784,698,659,587,523,0,587,659,698,0,659,587,523,440,392,0,440,523,587,523,440,392,349,392],bass:[196,174,165,147,131,147]},
-  {notes:[523,523,784,659,523,659,784,0,698,698,880,784,698,784,880,0,784,880,1047,880,784,659,523,0],bass:[131,131,175,175,196,131]}
+  // 비행기
+  {name:'비행기',notes:[G,E,E,F,D,D,C,D,E,F,G,G,G,0,G,E,E,F,D,D,C,E,G,C],bass:[131,165,147,131,147,131]},
+  // 학교종이 땡땡땡
+  {name:'학교종이 땡땡땡',notes:[G,G,A,A,G,G,E,0,G,G,E,E,D,0,G,G,A,A,G,G,E,0,G,E,D,C],bass:[196,196,165,147,196,131]},
+  // 나비야
+  {name:'나비야',notes:[G,E,E,F,D,D,C,D,E,F,G,G,G,0,G,E,E,E,F,D,D,D,0],bass:[196,165,147,131,165,196]},
+  // 곰 세 마리
+  {name:'곰 세 마리',notes:[C,C,C,C,C,E,G,0,G,E,C,0,G,E,C,0,G,G,G,G,G,E,G,0],bass:[131,131,196,196,175,131]}
  ];
+ const stepsPerSong=24;
  const play=()=>{
   if(!rabbitSoundOn)return;
-  const songIndex=Math.floor(rabbitMusicStep/24)%songs.length;
-  const step=rabbitMusicStep%24;
+  const songIndex=Math.floor(rabbitMusicStep/stepsPerSong)%songs.length;
+  const step=rabbitMusicStep%stepsPerSong;
   const song=songs[songIndex],n=song.notes[step];
-  if(n)rabbitTone(n,.27,songIndex===2?'sine':'triangle',songIndex===2?.047:.058);
+  if(n)rabbitTone(n,.245,'triangle',.064);
   const bar=Math.floor(step/4);
   if(step%4===0){
-   rabbitTone(song.bass[bar],.48,'sine',.023);
-   rabbitTone(song.bass[bar]*1.5,.32,'sine',.009,.035);
+   rabbitTone(song.bass[bar],.42,'sine',.021);
+   rabbitTone(song.bass[bar]*1.5,.28,'sine',.008,.03);
   }else if(step%4===2){
-   rabbitTone(song.bass[bar]*2,.16,'sine',.011);
+   rabbitTone(song.bass[bar]*2,.14,'sine',.009);
   }
   rabbitMusicStep++;
  };
- play();rabbitMusicTimer=setInterval(play,330);
+ play();rabbitMusicTimer=setInterval(play,290);
 }
 function rabbitMusicStop(){if(rabbitMusicTimer){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null}}
 function rabbitSoundToggle(){
@@ -930,15 +936,21 @@ $('numberClose').onclick=()=>{$('numberGame').classList.remove('show');$('number
 $('numberNext').onclick=()=>{numberStage++;numberNew()};
 
 idx=randomIndex();
-// 페이지 진입 시 자동재생을 시도한다. 모바일 브라우저가 차단하면 첫 터치에서 재생한다.
-window.addEventListener('load',()=>{
- if(rabbitSoundOn){rabbitAudio();rabbitMusicStart()}
-},{once:true});
+// 페이지 진입 즉시 자동재생을 시도한다. 모바일 브라우저가 막으면 첫 터치에서 오디오를 깨운다.
+function rabbitTryAutoplay(){
+ if(!rabbitSoundOn)return;
+ const ac=rabbitAudio();
+ if(ac&&ac.state==='running')rabbitMusicStart();
+}
+if(document.readyState==='complete')rabbitTryAutoplay();
+else window.addEventListener('load',rabbitTryAutoplay,{once:true});
 document.addEventListener('pointerdown',()=>{
  if(!rabbitSoundOn)return;
- rabbitAudio();
- if(!rabbitMusicTimer)rabbitMusicStart();
-},{once:true,capture:true});
+ const ac=rabbitAudio();
+ if(ac&&ac.state==='suspended'){
+  ac.resume().then(()=>{if(rabbitSoundOn){rabbitMusicStop();rabbitMusicStart()}}).catch(()=>{});
+ }else if(!rabbitMusicTimer)rabbitMusicStart();
+},{capture:true});
 window.addEventListener('resize',resize);if('ResizeObserver' in window){const canvasResizeObserver=new ResizeObserver(resize);canvasResizeObserver.observe(canvas)}resize();show();
 </script></body>
 <style>
