@@ -27,10 +27,12 @@ button{cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity
 <section class="result" id="result"><div class="stars" id="stars">⭐️⭐️⭐️</div><div><strong id="points">100점!</strong></div><div class="recognized" id="recognized"></div><button class="action next" id="next">다음 문제 ➜</button></section>
 <p class="foot">글씨 인식은 기기와 글씨 모양에 따라 달라질 수 있어요. 점수는 재미로 확인해요!</p>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
 <script>
 const sets={ko:[['고양이','🐱'],['강아지','🐶'],['사과','🍎'],['바나나','🍌'],['나비','🦋'],['토끼','🐰'],['자동차','🚗'],['꽃','🌷'],['하트','❤️'],['해','☀️']],en:[['CAT','🐱'],['DOG','🐶'],['APPLE','🍎'],['BANANA','🍌'],['SUN','☀️'],['STAR','⭐'],['FISH','🐟'],['BOOK','📚'],['BIRD','🐦'],['MILK','🥛']]};
-let lang='ko',idx=0,total=0,worker=null,busy=false,drawn=false;
+const MODEL_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/rec_korean_hw.onnx';
+const DICT_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/ppocrv5_korean_dict.txt';
+let lang='ko',idx=0,total=0,session=null,characters=null,busy=false,drawn=false;
 const $=id=>document.getElementById(id),canvas=$('pad'),ctx=canvas.getContext('2d');
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.max(1,window.devicePixelRatio||1);const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.round(r.width*d);canvas.height=Math.round(220*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#493b35';if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,220)}
 function clear(){ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;$('result').classList.remove('show')}
@@ -44,57 +46,66 @@ $('clear').onclick=clear;
 $('ko').onclick=()=>{lang='ko';idx=0;$('ko').classList.add('active');$('en').classList.remove('active');show()};
 $('en').onclick=()=>{lang='en';idx=0;$('en').classList.add('active');$('ko').classList.remove('active');show()};
 function normalize(s){return(s||'').toUpperCase().replace(/[^가-힣A-Z]/g,'')}
-function similarity(a,b){if(!a||!b)return 0;const d=Array(b.length+1).fill(0).map((_,i)=>i);for(let i=1;i<=a.length;i++){let prev=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return 1-d[b.length]/Math.max(a.length,b.length)}
-function prepareForOCR(){
+function similarity(a,b){if(!a||!b)return 0;const d=Array(b.length+1).fill(0).map((_,i)=>i);for(let i=1;i<=a.length;i++){let prev=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return Math.max(0,1-d[b.length]/Math.max(a.length,b.length))}
+async function loadModel(){
+ if(session&&characters)return;
+ $('recognized').textContent='손글씨 인식 모델을 처음으로 준비하고 있어요. 잠시만 기다려 주세요…';
+ ort.env.wasm.numThreads=1;
+ ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
+ const [modelResponse,dictResponse]=await Promise.all([fetch(MODEL_URL),fetch(DICT_URL)]);
+ if(!modelResponse.ok||!dictResponse.ok)throw new Error('model-download');
+ const [modelBuffer,dictText]=await Promise.all([modelResponse.arrayBuffer(),dictResponse.text()]);
+ characters=['',...dictText.replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/),' '];
+ session=await ort.InferenceSession.create(modelBuffer,{executionProviders:['wasm'],graphOptimizationLevel:'all'});
+}
+function makeTensor(){
  const src=ctx.getImageData(0,0,canvas.width,canvas.height),w=src.width,h=src.height,d=src.data;
  let minX=w,minY=h,maxX=0,maxY=0,found=false;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(d[i+3]>20){found=true;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y)}}
  if(!found)return null;
  const pad=Math.round(Math.min(w,h)*.035);minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);maxX=Math.min(w-1,maxX+pad);maxY=Math.min(h-1,maxY+pad);
- const cw=maxX-minX+1,ch=maxY-minY+1,scale=Math.min(4,Math.max(2,Math.floor(1100/Math.max(cw,ch))));
- const out=document.createElement('canvas');out.width=cw*scale;out.height=ch*scale;
- const ox=out.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,out.width,out.height);
- const temp=document.createElement('canvas');temp.width=cw;temp.height=ch;
- const tx=temp.getContext('2d');const cropped=tx.createImageData(cw,ch);
- for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const si=((y+minY)*w+(x+minX))*4,di=(y*cw+x)*4;const a=d[si+3]/255;const lum=(d[si]*.299+d[si+1]*.587+d[si+2]*.114);const ink=a>0?Math.min(70,lum):255;cropped.data[di]=ink;cropped.data[di+1]=ink;cropped.data[di+2]=ink;cropped.data[di+3]=255}
- tx.putImageData(cropped,0,0);ox.imageSmoothingEnabled=false;ox.drawImage(temp,0,0,out.width,out.height);return out;
+ const cw=maxX-minX+1,ch=maxY-minY+1,scaledW=Math.max(8,Math.min(960,Math.ceil(48*cw/ch/8)*8));
+ const temp=document.createElement('canvas');temp.width=scaledW;temp.height=48;
+ const tctx=temp.getContext('2d');tctx.fillStyle='#fff';tctx.fillRect(0,0,scaledW,48);tctx.imageSmoothingEnabled=true;tctx.imageSmoothingQuality='high';
+ const crop=document.createElement('canvas');crop.width=cw;crop.height=ch;
+ const cctx=crop.getContext('2d'),im=cctx.createImageData(cw,ch);
+ for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const si=((y+minY)*w+(x+minX))*4,di=(y*cw+x)*4,a=d[si+3]/255,lum=(d[si]*.299+d[si+1]*.587+d[si+2]*.114),v=a*lum+(1-a)*255;im.data[di]=im.data[di+1]=im.data[di+2]=v;im.data[di+3]=255}
+ cctx.putImageData(im,0,0);tctx.drawImage(crop,0,0,scaledW,48);
+ const pixels=tctx.getImageData(0,0,scaledW,48).data,plane=scaledW*48,data=new Float32Array(plane*3);
+ for(let i=0;i<plane;i++){const v=(pixels[i*4]/255-.5)/.5;data[i]=v;data[plane+i]=v;data[plane*2+i]=v}
+ return new ort.Tensor('float32',data,[1,3,48,scaledW]);
 }
-async function readHandwriting(image,target){
- const langCode=lang==='ko'?'kor+eng':'eng';
- if(!worker)worker=await Tesseract.createWorker(langCode);
- else await worker.reinitialize(langCode);
- const attempts=[];
- for(const psm of ['7','6','11']){
-  await worker.setParameters({tessedit_pageseg_mode:psm,preserve_interword_spaces:'1'});
-  const result=await worker.recognize(image);
-  const text=normalize(result.data.text);
-  attempts.push({text,score:similarity(text,target),confidence:result.data.confidence||0});
- }
- attempts.sort((a,b)=>b.score-a.score||b.confidence-a.confidence);
- return attempts[0]||{text:'',score:0};
+async function readHandwriting(){
+ await loadModel();
+ const input=makeTensor();if(!input)return {text:'',score:0};
+ const output=await session.run({x:input}),tensor=output[Object.keys(output)[0]],dims=tensor.dims;
+ const steps=dims[dims.length-2],classes=dims[dims.length-1],values=tensor.data;
+ let text='',previous=0;
+ for(let t=0;t<steps;t++){let best=0,bestValue=-Infinity,offset=t*classes;for(let c=0;c<classes;c++){const v=values[offset+c];if(v>bestValue){bestValue=v;best=c}}
+ if(best!==0&&best!==previous)text+=characters[best]||'';previous=best}
+ return {text:normalize(text),score:0};
 }
 $('done').onclick=async()=>{
  if(busy)return;
  if(!drawn){$('recognized').textContent='먼저 손가락으로 글씨를 써 주세요 😊';$('result').classList.add('show');$('points').textContent='';$('stars').textContent='✏️';return}
- busy=true;$('done').textContent='글씨를 꼼꼼히 읽고 있어요…';
+ busy=true;$('done').textContent='손글씨를 읽고 있어요…';
  try{
-  const target=normalize(sets[lang][idx%sets[lang].length][0]),image=prepareForOCR();
-  if(!image)throw new Error('empty');
-  const best=await readHandwriting(image,target),got=best.text;
-  let sim=best.score;if(got.includes(target))sim=1;
-  if(sim<0.35){
+  const target=normalize(sets[lang][idx%sets[lang].length][0]),best=await readHandwriting(),got=best.text,sim=similarity(got,target);
+  if(!got||sim<0.35){
    $('points').textContent='다시 한 번 해 볼까요?';$('stars').textContent='💛';
-   $('recognized').textContent='글씨를 정확히 읽지 못했어요. 소은이가 쓴 글씨가 틀렸다는 뜻은 아니에요!';
-   $('result').classList.add('show');
+   $('recognized').textContent=got?'읽은 글씨: '+got+' · 조금 더 또박또박 써 볼까요?':'글씨를 읽지 못했어요. 획을 조금 크게 써 보세요!';
   }else{
    const pts=Math.max(60,Math.min(100,Math.round(60+sim*40)));
    total+=pts;$('total').textContent=total;$('points').textContent=pts+'점!';
    $('stars').textContent=pts>=90?'🌟🌟🌟':pts>=75?'🌟🌟':'🌟';
-   $('recognized').textContent=got?'읽은 글씨: '+got:'잘했어요!';$('result').classList.add('show');
+   $('recognized').textContent='읽은 글씨: '+got;
   }
- }catch(e){$('recognized').textContent='글씨 인식에 실패했어요. 인터넷 연결을 확인하고 다시 해 주세요.';$('points').textContent='';$('stars').textContent='💛';$('result').classList.add('show')}
- finally{busy=false;$('done').textContent='다 썼어요! ✨'}
+  $('result').classList.add('show');
+ }catch(e){
+  $('recognized').textContent='인식 모델을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.';
+  $('points').textContent='';$('stars').textContent='💛';$('result').classList.add('show');
+ }finally{busy=false;$('done').textContent='다 썼어요! ✨'}
 };
 $('next').onclick=()=>{idx++;show()};
 window.addEventListener('resize',resize);resize();show();
-</script></body></html>
+</script></body>
