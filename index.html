@@ -488,6 +488,14 @@ body>main .prompt .word{
 @keyframes poopFlush{50%{transform:scale(.7) rotate(-10deg);filter:brightness(1.3)}100%{transform:scale(1)}}@keyframes poopShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media(orientation:portrait){.poop-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}.poop-panel{border-radius:16px;padding:7px 10px;gap:5px}.poop-stats{padding:5px 9px}.poop-board{gap:6px}.poop-toilet .toilet-icon{font-size:clamp(34px,8vw,62px)}.poop-toilet .poop-icon{font-size:clamp(18px,4.5vw,32px)}}
 @media(max-height:420px) and (orientation:landscape){.poop-panel{padding:6px 10px;gap:4px}.poop-stats{padding:5px 9px}.poop-board{gap:5px}}
+
+.poop-board{position:relative}
+.poop-kid{position:absolute;z-index:4;left:-70px;top:10px;font-size:clamp(36px,8vh,66px);line-height:1;pointer-events:none;filter:drop-shadow(0 3px 2px #0002);transition:left 1.05s linear,top .2s ease}
+.poop-kid.running{animation:poopWalk .22s infinite alternate}
+.poop-kid.doing{animation:poopSit .45s infinite alternate}
+@keyframes poopWalk{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-7px) rotate(5deg)}}
+@keyframes poopSit{from{transform:translateY(3px) scale(.95)}to{transform:translateY(7px) scale(1.05)}}
+.poop-toilet .poop-icon{top:23%;font-size:clamp(22px,5vh,40px)}
 </style>
 </head>
 <body>
@@ -918,43 +926,73 @@ $('memoryGrid').addEventListener('click',memoryFlip);
 $('memoryNext').onclick=memoryNextStage;
 $('memoryContinue').onclick=()=>{$('memoryComplete').classList.remove('show');memoryNextStage()};
  
-// 응아한 변기만 골라 물을 내리는 게임. 깨끗한 변기를 누르면 즉시 탈락!
-let poopStage=1,poopDirty=new Set(),poopEnded=true;
+// 꼬마가 걸어와 변기에 응아를 하고 도망가면, 그 변기를 기억해 맞히는 게임
+let poopStage=1,poopDirty=new Set(),poopEnded=true,poopRun=0;
+const poopWait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function poopShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function poopSetup(){
  const toilets=Math.min(16,2+poopStage),dirty=Math.min(toilets-1,poopStage);
- poopDirty=new Set(poopShuffle(Array.from({length:toilets},(_,i)=>i)).slice(0,dirty));poopEnded=true;
- $('poopStage').textContent='스테이지 '+poopStage;$('poopCount').textContent='응아 '+dirty+'개 남음';$('poopToilets').textContent='변기 '+toilets+'개';
- $('poopMessage').textContent='응아가 있는 변기만 찾아서 물을 내려줘!';
- $('poopStart').hidden=false;$('poopNext').hidden=true;$('poopResult').classList.remove('show');
+ poopDirty=new Set();poopEnded=true;
+ $('poopStage').textContent='스테이지 '+poopStage;$('poopCount').textContent='응아 0 / '+dirty+'개';$('poopToilets').textContent='변기 '+toilets+'개';
+ $('poopMessage').textContent='변기만 잘 보고 있어! 꼬마가 찾아올 거야.';
+ $('poopStart').hidden=true;$('poopNext').hidden=true;$('poopResult').classList.remove('show');
  $('poopBoard').style.gridTemplateColumns='repeat('+Math.min(4,Math.ceil(Math.sqrt(toilets*1.25)))+',minmax(0,1fr))';
- $('poopBoard').innerHTML=Array.from({length:toilets},(_,i)=>'<button class="poop-toilet" data-toilet="'+i+'" type="button" aria-label="변기 '+(i+1)+'"><span class="toilet-icon">🚽</span><span class="poop-icon">'+(poopDirty.has(i)?'💩':'')+'</span><small>'+(poopDirty.has(i)?'물 내려줘!':'깨끗해요')+'</small></button>').join('');
+ $('poopBoard').innerHTML=Array.from({length:toilets},(_,i)=>'<button class="poop-toilet" data-toilet="'+i+'" type="button" aria-label="변기 '+(i+1)+'"><span class="toilet-icon">🚽</span><span class="poop-icon"></span><small>깨끗해요</small></button>').join('');
 }
-function poopBegin(){poopSetup();poopEnded=false;$('poopStart').hidden=true;$('poopMessage').textContent='💩가 있는 곳을 정확히 눌러 봐!'}
+async function poopShowVisitors(){
+ const run=++poopRun,board=$('poopBoard'),buttons=[...board.querySelectorAll('.poop-toilet')];
+ const total=Math.min(board.querySelectorAll('.poop-toilet').length-1,poopStage);
+ const targets=poopShuffle(buttons.map((_,i)=>i)).slice(0,total);
+ const actor=document.createElement('div');actor.className='poop-kid';actor.textContent='🧒';
+ board.appendChild(actor);
+ $('poopMessage').textContent='어? 꼬마가 걸어오고 있어! 👀';
+ for(let n=0;n<targets.length;n++){
+  if(run!==poopRun||!$('poopGame').classList.contains('show'))return;
+  const target=buttons[targets[n]],br=board.getBoundingClientRect(),tr=target.getBoundingClientRect();
+  const x=tr.left-br.left+tr.width/2-actor.offsetWidth/2;
+  const y=tr.top-br.top+tr.height*.22-actor.offsetHeight/2;
+  actor.classList.remove('running','doing');actor.style.left='-70px';actor.style.top=Math.max(0,y)+'px';
+  await poopWait(80);if(run!==poopRun)return;
+  actor.classList.add('running');actor.style.left=x+'px';
+  await poopWait(1050);if(run!==poopRun)return;
+  actor.classList.remove('running');actor.classList.add('doing');
+  $('poopMessage').textContent='꼬마가 응아를 하고 있어! 🤭';
+  await poopWait(850);if(run!==poopRun)return;
+  poopDirty.add(targets[n]);
+  target.querySelector('.poop-icon').textContent='💩';
+  target.querySelector('small').textContent='응아 발견!';
+  actor.classList.remove('doing');actor.classList.add('running');
+  actor.style.left=(board.clientWidth+30)+'px';
+  $('poopCount').textContent='응아 '+poopDirty.size+' / '+total+'개';
+  $('poopMessage').textContent='앗! 꼬마가 도망간다! 🏃';
+  await poopWait(900);if(run!==poopRun)return;
+ }
+ actor.remove();
+ if(run!==poopRun)return;
+ poopEnded=false;
+ $('poopMessage').textContent='꼬마가 다녀간 변기를 기억해서 눌러 봐!';
+}
+function poopBegin(){poopSetup();poopShowVisitors()}
 function poopFinish(win){
- poopEnded=true;$('poopResult').classList.add('show');
+ poopEnded=true;poopRun++;$('poopResult').classList.add('show');
  $('poopResultFace').textContent=win?'🚽✨🎉':'😭🚽';
- $('poopResultTitle').textContent=win?'깨끗해졌어! 성공!':'앗! 잘못 눌렀어!';
- $('poopResultText').textContent=win?'모든 응아를 잘 치웠어! 다음 단계는 변기와 응아가 더 많아져.':'깨끗한 변기에 물을 내렸어. 다시 도전해 보자!';
- $('poopRetry').textContent=win?'한 번 더 하기':'다시 도전하기';
- $('poopRetry').onclick=()=>{if(win)poopStage=1;poopSetup()};
+ $('poopResultTitle').textContent=win?'정답! 모두 기억했어!':'앗! 잘못 골랐어!';
+ $('poopResultText').textContent=win?'꼬마가 응아한 변기를 모두 찾았어! 다음 단계는 변기와 꼬마가 더 많아져.':'응아가 없는 변기를 골랐어. 꼬마가 다녀간 곳을 다시 기억해 보자!';
+ $('poopRetry').textContent='다시 도전하기';
 }
 $('poopBoard').addEventListener('click',e=>{
  const b=e.target.closest('.poop-toilet');if(!b||poopEnded)return;
  const i=Number(b.dataset.toilet);
  if(!poopDirty.has(i)){b.classList.add('wrong');poopFinish(false);rabbitSfx('lose');return}
- poopDirty.delete(i);b.classList.add('flushed');b.querySelector('.poop-icon').textContent='';b.querySelector('small').textContent='시원하게 완료!';$('poopCount').textContent='응아 '+poopDirty.size+'개 남음';rabbitSfx('catch');
- if(!poopDirty.size){$('poopMessage').textContent='와! 변기가 모두 깨끗해졌어!';$('poopNext').hidden=false;poopEnded=true;rabbitSfx('win')}
+ poopDirty.delete(i);b.classList.add('flushed');b.querySelector('.poop-icon').textContent='';b.querySelector('small').textContent='물 내렸어!';$('poopCount').textContent='남은 응아 '+poopDirty.size+'개';rabbitSfx('catch');
+ if(!poopDirty.size){$('poopMessage').textContent='와! 꼬마가 다녀간 곳을 전부 찾았어!';$('poopNext').hidden=false;poopEnded=true;poopRun++;rabbitSfx('win')}
 });
-$('poopMode').onclick=()=>{$('poopGame').classList.add('show');poopStage=1;poopSetup()};
-$('poopClose').onclick=()=>$('poopGame').classList.remove('show');
+$('poopMode').onclick=()=>{$('poopGame').classList.add('show');poopStage=1;poopBegin()};
+$('poopClose').onclick=()=>{poopRun++;$('poopGame').classList.remove('show')};
 $('poopStart').onclick=poopBegin;
-$('poopNext').onclick=()=>{poopStage++;poopSetup();poopBegin()};
-$('poopRetry').onclick=()=>{poopSetup()};
-
-
-
-
+$('poopNext').onclick=()=>{poopStage++;poopBegin()};
+$('poopRetry').onclick=()=>{poopResultReset();poopBegin()};
+function poopResultReset(){$('poopResult').classList.remove('show')}
 /* 스테이지마다 테마가 바뀌는 모던 벡터 틀린 그림 찾기 */
 const spotScenes=[
  {name:'꽃이 피는 정원',bg:'<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#c9eafa"/><stop offset="1" stop-color="#f5f0df"/></linearGradient></defs><rect width="600" height="360" fill="url(#bg)"/><circle cx="500" cy="68" r="34" fill="#ffc96b"/><path d="M0 230 Q150 165 300 230 T600 215V360H0Z" fill="#9bc9a4"/><path d="M0 275 Q170 220 340 275 T600 255V360H0Z" fill="#6fae91"/><rect x="90" y="170" width="150" height="130" rx="12" fill="#f5d6b2"/><path d="M72 180L165 105 258 180Z" fill="#d77f70"/><rect x="145" y="230" width="42" height="70" rx="7" fill="#8b6b62"/><rect x="108" y="198" width="34" height="34" rx="5" fill="#a7d8e8"/><rect x="390" y="190" width="22" height="110" rx="8" fill="#886d56"/><circle cx="400" cy="160" r="62" fill="#78ad82"/><circle cx="365" cy="177" r="37" fill="#8fc49a"/><circle cx="435" cy="178" r="36" fill="#8fc49a"/>'},
