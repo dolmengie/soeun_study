@@ -449,26 +449,50 @@ function updateLiveDrawingScore(force=false){
 }
 function point(e){const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;let x,y;if(matchMedia('(orientation:portrait)').matches){x=(e.clientY-r.top)/r.height*w;y=(r.right-e.clientX)/r.width*h}else{x=(e.clientX-r.left)/r.width*w;y=(e.clientY-r.top)/r.height*h}return{x:Math.max(0,Math.min(w,x)),y:Math.max(0,Math.min(h,y))}}
 let drawing=false,activePointerId=null,lastDrawPoint=null;
+function startDrawing(e){
+ drawing=true;drawn=true;lastDrawPoint=point(e);
+ ctx.beginPath();ctx.moveTo(lastDrawPoint.x,lastDrawPoint.y);
+}
+function moveDrawing(e){
+ if(!drawing)return;
+ const p=point(e);ctx.lineTo(p.x,p.y);lastDrawPoint=p;ctx.stroke();
+}
+function finishDrawing(){
+ if(!drawing)return;
+ drawing=false;activePointerId=null;lastDrawPoint=null;
+ updateLiveDrawingScore(true);
+}
+// 모바일은 PointerEvent 대신 TouchEvent로 직접 처리해 한 손가락 입력을 안정화한다.
+canvas.addEventListener('touchstart',e=>{
+ e.preventDefault();
+ if(drawing)return;
+ if(e.changedTouches.length)startDrawing(e.changedTouches[0]);
+},{passive:false});
+canvas.addEventListener('touchmove',e=>{
+ if(!drawing)return;
+ e.preventDefault();
+ const touch=e.touches[0];if(touch)moveDrawing(touch);
+},{passive:false});
+canvas.addEventListener('touchend',e=>{
+ e.preventDefault();
+ if(!e.touches.length)finishDrawing();
+},{passive:false});
+canvas.addEventListener('touchcancel',finishDrawing,{passive:false});
+// 마우스/펜 입력은 기존 PointerEvent 경로를 유지한다. 터치 포인터는 중복 처리하지 않는다.
 canvas.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch')return;
  e.preventDefault();
  if(e.pointerType==='mouse'&&e.button!==0)return;
- drawing=true;activePointerId=e.pointerId;drawn=true;
- lastDrawPoint=point(e);ctx.beginPath();ctx.moveTo(lastDrawPoint.x,lastDrawPoint.y);
+ activePointerId=e.pointerId;startDrawing(e);
  try{canvas.setPointerCapture(e.pointerId)}catch(_){}
 },{passive:false});
 window.addEventListener('pointermove',e=>{
- if(!drawing||e.pointerId!==activePointerId)return;
- e.preventDefault();
- const events=typeof e.getCoalescedEvents==='function'?e.getCoalescedEvents():[e];
- for(const ev of events){const p=point(ev);ctx.lineTo(p.x,p.y);lastDrawPoint=p}
- ctx.stroke();
- // 점수 계산은 손가락을 움직이는 도중 실행하지 않는다.
- // 모바일에서 큰 캔버스의 픽셀 비교가 터치 이벤트를 막아 선이 끊기는 현상을 방지한다.
+ if(e.pointerType==='touch'||!drawing||e.pointerId!==activePointerId)return;
+ e.preventDefault();moveDrawing(e);
 },{passive:false});
 function finishPointer(e){
- if(!drawing||e.pointerId!==activePointerId)return;
- drawing=false;activePointerId=null;lastDrawPoint=null;
- updateLiveDrawingScore(true);
+ if(e.pointerType==='touch'||!drawing||e.pointerId!==activePointerId)return;
+ finishDrawing();
 }
 window.addEventListener('pointerup',finishPointer);
 window.addEventListener('pointercancel',finishPointer);
