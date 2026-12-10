@@ -401,11 +401,37 @@ body>main .prompt .word{
 @keyframes numberSpark{to{transform:scale(1.1);filter:hue-rotate(65deg)}}
 @keyframes numberBurst{0%{opacity:0;transform:scale(.4) translateY(20px)}35%{opacity:1}100%{opacity:0;transform:scale(1.3) translateY(-25px)}}
 @media(orientation:portrait){.number-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}.number-panel{border-radius:16px;padding:7px 10px;gap:5px}.number-work{gap:7px}.number-picture-card,.number-write-card{padding:6px}.number-items{grid-template-columns:repeat(3,minmax(0,1fr))}.number-item{font-size:clamp(25px,6vw,50px)}.number-write-card canvas{height:min(37vw,210px);min-height:85px}.number-actions button{padding:8px;font-size:12px}}
+
+/* 소은이 요리하기 */
+.cooking-game{display:none;position:fixed;inset:0;z-index:24000;background:linear-gradient(145deg,#fff0d8,#dff6ef);padding:10px;align-items:center;justify-content:center;overflow:auto}
+.cooking-game.show{display:flex}
+.cooking-panel{width:min(100%,1050px);height:min(100%,760px);background:#fffdf8;border:3px solid #fff;border-radius:25px;padding:12px 16px;box-shadow:0 12px 35px #57452b25;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px}
+.cooking-head{display:flex;align-items:center;justify-content:space-between}.cooking-head h2{font-size:clamp(19px,3vh,27px);margin:0;color:#75513c}
+.cooking-stats{display:flex;justify-content:space-between;gap:8px;background:#fff3dc;border-radius:13px;padding:8px 12px;font-weight:900;font-size:13px;color:#866343}
+.cooking-main{display:grid;grid-template-columns:.9fr 1.1fr;gap:12px;min-height:0}
+.cooking-scene{border:2px solid #f2e4d1;border-radius:20px;background:linear-gradient(#e5f6ff 0 55%,#d5edce 55%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;min-height:0;position:relative;overflow:hidden}
+.cooking-chef{font-size:clamp(42px,9vh,76px);line-height:1.1}.cooking-dish{font-size:clamp(54px,13vh,104px);line-height:1.25;filter:drop-shadow(0 4px 2px #0001);transition:transform .25s}
+.cooking-scene-label{font-size:clamp(13px,2.4vh,19px);font-weight:1000;color:#5c7556;text-align:center}
+.cooking-work{border:2px solid #f4e8d9;border-radius:20px;background:#fffaf4;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.cooking-instruction{font-size:clamp(16px,2.8vh,23px);font-weight:1000;text-align:center;color:#74543d}
+.cooking-sub{font-size:clamp(11px,1.8vh,14px);text-align:center;color:#9b8877;font-weight:800}
+.cooking-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:center;flex:1;min-height:0}
+.cooking-option{border:2px solid #eadfce;border-radius:17px;background:#fff;padding:7px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:clamp(29px,7vh,55px);min-width:0;min-height:0}
+.cooking-option span{font-size:clamp(10px,1.8vh,14px);font-weight:900;color:#806d5b}
+.cooking-option:active{background:#fff0c9}
+.cooking-feedback{text-align:center;min-height:22px;font-size:clamp(12px,2vh,15px);font-weight:900;color:#63936c}
+.cooking-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.cooking-progress{display:flex;gap:5px;align-items:center}.cooking-dot{width:clamp(10px,1.8vh,15px);height:clamp(10px,1.8vh,15px);border-radius:50%;background:#e8dfd4}.cooking-dot.done{background:#7bc99b}
+.cooking-result{display:none;position:fixed;inset:0;z-index:24100;align-items:center;justify-content:center;background:#27433499;padding:15px}
+.cooking-result.show{display:flex}.cooking-result-card{width:min(88vw,430px);padding:24px 18px;border-radius:27px;background:#fff;text-align:center;box-shadow:0 14px 45px #17243b55;animation:numberPop .45s cubic-bezier(.2,1.5,.4,1)}
+.cooking-result-card .dish{font-size:clamp(65px,14vh,100px)}.cooking-result-card h3{font-size:clamp(25px,5vh,36px);color:#e88c59;margin:5px}.cooking-result-card p{font-weight:800;color:#75685c}
+.cooking-result-card button{border:0;border-radius:14px;background:#ffcf68;padding:13px 24px;font-size:16px;font-weight:900;color:#5b4935}
+@media(orientation:portrait){.cooking-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}.cooking-panel{border-radius:16px;padding:7px 10px;gap:5px}.cooking-main{gap:7px}.cooking-scene,.cooking-work{padding:6px}.cooking-options{gap:5px}.cooking-option{border-radius:12px}.cooking-bottom{min-height:28px}}
+@media(max-height:420px) and (orientation:landscape){.cooking-panel{padding:6px 10px;gap:4px}.cooking-work{padding:6px;gap:4px}.cooking-stats{padding:5px 9px}.cooking-option{font-size:35px}}
 </style>
 </head>
 <body>
 <main>
-<div class="top"><div class="brand">🌼 소은이 놀이터</div><div class="mode-switch"><button id="writingMode" class="active">✏️ 글씨</button><button id="drawingMode">🎨 그림</button><button id="rabbitMode">🐰 토끼</button><button id="spotMode">🔎 틀린그림</button><button id="numberMode">🔢 숫자</button></div><div class="score">⭐ <b id="total">0</b>점</div></div>
+<div class="top"><div class="brand">🌼 소은이 놀이터</div><div class="mode-switch"><button id="writingMode" class="active">✏️ 글씨</button><button id="drawingMode">🎨 그림</button><button id="rabbitMode">🐰 토끼</button><button id="spotMode">🔎 틀린그림</button><button id="numberMode">🔢 숫자</button><button id="cookingMode">👩‍🍳 요리</button></div><div class="score">⭐ <b id="total">0</b>점</div></div>
 <h1>따라 쓰기 놀이!</h1>
 <div class="tabs"><button id="ko" class="active">가나다 한글</button><button id="en">ABC 영어</button></div>
 <section class="prompt"><small id="promptLabel">그림을 보고 아래 글자를 따라 써 봐요</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
@@ -444,6 +470,18 @@ body>main .prompt .word{
  </div>
 </section>
 <section id="numberWin" class="number-win"><div class="number-fireworks"></div><div class="number-win-card"><div class="face">🎉🏆🎊</div><h3>정답이야!</h3><p id="numberWinText">정말 잘했어!</p><button id="numberNext">다음 문제 ➜</button></div></section>
+<section id="cookingGame" class="cooking-game">
+ <div class="cooking-panel">
+  <header class="cooking-head"><div><div class="spot-kicker">👩‍🍳 소은이 꼬마 요리사</div><h2>오늘은 무슨 요리를 할까?</h2></div><button id="cookingClose" class="rabbit-close">✕</button></header>
+  <div class="cooking-stats"><b id="cookingStage">요리 1</b><span id="cookingRecipe">맛있는 요리를 만들자!</span><span id="cookingStep">1 / 5</span></div>
+  <div class="cooking-main">
+   <div class="cooking-scene"><div class="cooking-chef">👩‍🍳</div><div id="cookingDish" class="cooking-dish">🍽️</div><div id="cookingSceneLabel" class="cooking-scene-label">꼬마 요리사 출동!</div></div>
+   <div class="cooking-work"><div id="cookingInstruction" class="cooking-instruction">먼저 재료를 골라 볼까?</div><div id="cookingSub" class="cooking-sub">만들고 싶은 요리의 재료를 찾아 톡!</div><div id="cookingOptions" class="cooking-options"></div><div id="cookingFeedback" class="cooking-feedback">재료를 눌러 시작해 봐! 😊</div></div>
+  </div>
+  <div class="cooking-bottom"><div id="cookingProgress" class="cooking-progress"><i class="cooking-dot"></i><i class="cooking-dot"></i><i class="cooking-dot"></i><i class="cooking-dot"></i><i class="cooking-dot"></i></div><span>차근차근 만들면 완성! ⭐</span></div>
+ </div>
+</section>
+<section id="cookingResult" class="cooking-result"><div class="cooking-result-card"><div id="cookingResultDish" class="dish">🍓</div><h3>요리 완성! 🎉</h3><p id="cookingResultText">정말 멋진 요리사야!</p><button id="cookingAgain">다음 요리 만들기 ➜</button></div></section>
 <section class="result" id="result" data-mood="okay"><div class="stars" id="stars">⭐️⭐️⭐️</div><div><strong id="points">100점!</strong></div><div class="recognized" id="recognized"></div><button class="action next" id="next">다음 문제 ➜</button></section>
 <section id="drawFail" class="draw-fail"><div class="fail-card"><div class="fail-face">😭</div><h2>다시 그려주세요!</h2><p id="failScore">점선에 맞춰 천천히 그려 봐요.</p><button id="drawRetry" class="action next">다시 그리기</button></div></section>
 <section id="drawWin" class="draw-win"><div class="rainbow"></div><div class="win-content"><div class="alive-stage"><div class="alive-shadow"></div><div class="alive-scene" id="winArt"></div><div class="alive-spark">✨</div></div><h2>우와! 정말 잘 그렸어! 🎉</h2><p>멋진 그림이 살아났어요!</p><button id="drawNext" class="action next">다음 그림 ➜</button></div></section>
@@ -621,7 +659,95 @@ window.addEventListener('pointerup',finishPointer);
 window.addEventListener('pointercancel',finishPointer);
 $('clear').onclick=clear;
 $('drawPalette').addEventListener('click',e=>{const b=e.target.closest('button[data-color]');if(!b)return;selectedDrawColor=b.dataset.color;ctx.strokeStyle=selectedDrawColor;$('drawPalette').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});
-$('ko').onclick=()=>{lang='ko';idx=randomIndex();$('ko').classList.add('active');$('en').classList.remove('active');show()};
+$('ko').onclick=()=>{lang='ko';
+/* 요리하기 게임 */
+const cookingRecipes=[
+ {name:'과일 샐러드',dish:'🥗',main:'🍓',options:['🍓','🥕','🐟'],labels:['딸기','당근','생선'],finish:'🍓🍇🍊'},
+ {name:'맛있는 피자',dish:'🍕',main:'🧀',options:['🧀','🍦','🍉'],labels:['치즈','아이스크림','수박'],finish:'🍕'},
+ {name:'토마토 수프',dish:'🍲',main:'🍅',options:['🍅','🍪','🍌'],labels:['토마토','과자','바나나'],finish:'🍲'},
+ {name:'달콤한 샌드위치',dish:'🥪',main:'🍞',options:['🍞','🍭','🍋'],labels:['빵','막대사탕','레몬'],finish:'🥪'}
+];
+const cookingActions=[
+ {emoji:'🚿',label:'깨끗이 씻기',instruction:'재료를 깨끗이 씻어 볼까?',sub:'물방울을 톡 눌러 씻어 줘!'},
+ {emoji:'🔪',label:'쓱쓱 자르기',instruction:'이제 먹기 좋게 잘라 보자!',sub:'안전한 요리 도구로 싹둑!'},
+ {emoji:'🍳',label:'보글보글 요리',instruction:'냄비에서 맛있게 익혀 보자!',sub:'프라이팬을 톡톡 눌러 요리해!'},
+ {emoji:'🍽️',label:'예쁘게 담기',instruction:'마지막으로 접시에 담아 볼까?',sub:'접시를 눌러 예쁘게 담아 줘!'}
+];
+let cookingStage=1,cookingStep=0,cookingRecipe=null;
+function cookingNew(){
+ cookingStage++;
+ cookingRecipe=cookingRecipes[Math.floor(Math.random()*cookingRecipes.length)];
+ cookingStep=0;
+ $('cookingStage').textContent='요리 '+cookingStage;
+ $('cookingRecipe').textContent='오늘의 메뉴: '+cookingRecipe.name;
+ $('cookingDish').textContent='🧺';
+ $('cookingSceneLabel').textContent='재료를 준비해요!';
+ $('cookingFeedback').textContent='재료를 골라 시작해 봐! 😊';
+ $('cookingResult').classList.remove('show');
+ cookingRender();
+}
+function cookingStart(){
+ cookingStage=1;
+ cookingRecipe=cookingRecipes[Math.floor(Math.random()*cookingRecipes.length)];
+ cookingStep=0;
+ $('cookingGame').classList.add('show');
+ $('cookingStage').textContent='요리 '+cookingStage;
+ $('cookingRecipe').textContent='오늘의 메뉴: '+cookingRecipe.name;
+ $('cookingDish').textContent='🧺';
+ $('cookingSceneLabel').textContent='재료를 준비해요!';
+ $('cookingFeedback').textContent='재료를 골라 시작해 봐! 😊';
+ $('cookingResult').classList.remove('show');
+ cookingRender();
+}
+function cookingRender(){
+ $('cookingStep').textContent=(cookingStep+1)+' / 5';
+ $('cookingProgress').innerHTML=Array.from({length:5},(_,i)=>'<i class="cooking-dot '+(i<cookingStep?'done':'')+'"></i>').join('');
+ if(cookingStep===0){
+  $('cookingInstruction').textContent='오늘의 요리 재료를 골라 볼까?';
+  $('cookingSub').textContent='메뉴에 어울리는 재료를 찾아 톡!';
+  $('cookingOptions').innerHTML=cookingRecipe.options.map((v,i)=>'<button class="cooking-option" data-cook="'+i+'">'+v+'<span>'+cookingRecipe.labels[i]+'</span></button>').join('');
+ }else{
+  const action=cookingActions[cookingStep-1];
+  $('cookingInstruction').textContent=action.instruction;
+  $('cookingSub').textContent=action.sub;
+  $('cookingOptions').innerHTML='<button class="cooking-option" data-cook-action="1" style="grid-column:1/-1;font-size:clamp(48px,12vh,88px)">'+action.emoji+'<span>'+action.label+'</span></button>';
+ }
+}
+function cookingTap(e){
+ const option=e.target.closest('[data-cook],[data-cook-action]');
+ if(!option)return;
+ if(cookingStep===0){
+  const chosen=Number(option.dataset.cook);
+  if(cookingRecipe.options[chosen]!==cookingRecipe.main){
+   $('cookingFeedback').textContent='앗, 이 재료는 아니야! 메뉴를 다시 살펴볼까? 😊';
+   rabbitSfx('lose');return;
+  }
+  $('cookingDish').textContent=cookingRecipe.main;
+  $('cookingSceneLabel').textContent='재료를 골랐어요!';
+ }else{
+  const action=cookingActions[cookingStep-1];
+  $('cookingDish').textContent=['🫧','🥕','🍲','🍽️'][cookingStep-1];
+  $('cookingSceneLabel').textContent=action.label+'!';
+ }
+ cookingStep++;
+ $('cookingFeedback').textContent=['좋아! 딱 맞는 재료야!','깨끗해졌어! 반짝반짝!','쓱싹쓱싹 잘했어!','보글보글 맛있게 익고 있어!','짜잔! 근사한 요리가 완성됐어!'][cookingStep-1];
+ rabbitSfx(cookingStep===5?'win':'catch');
+ if(cookingStep>=5){
+  $('cookingStep').textContent='완성!';
+  $('cookingProgress').innerHTML=Array.from({length:5},()=>'<i class="cooking-dot done"></i>').join('');
+  $('cookingDish').textContent=cookingRecipe.dish;
+  $('cookingSceneLabel').textContent='최고의 꼬마 요리사!';
+  $('cookingResultDish').textContent=cookingRecipe.finish;
+  $('cookingResultText').textContent=cookingRecipe.name+' 완성! 소은이는 정말 멋진 요리사야!';
+  setTimeout(()=>$('cookingResult').classList.add('show'),300);
+ }else cookingRender();
+}
+$('cookingOptions').addEventListener('click',cookingTap);
+$('cookingMode').onclick=cookingStart;
+$('cookingClose').onclick=()=>{$('cookingGame').classList.remove('show');$('cookingResult').classList.remove('show')};
+$('cookingAgain').onclick=cookingNew;
+
+idx=randomIndex();$('ko').classList.add('active');$('en').classList.remove('active');show()};
 /* 스테이지마다 테마가 바뀌는 모던 벡터 틀린 그림 찾기 */
 const spotScenes=[
  {name:'꽃이 피는 정원',bg:'<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#c9eafa"/><stop offset="1" stop-color="#f5f0df"/></linearGradient></defs><rect width="600" height="360" fill="url(#bg)"/><circle cx="500" cy="68" r="34" fill="#ffc96b"/><path d="M0 230 Q150 165 300 230 T600 215V360H0Z" fill="#9bc9a4"/><path d="M0 275 Q170 220 340 275 T600 255V360H0Z" fill="#6fae91"/><rect x="90" y="170" width="150" height="130" rx="12" fill="#f5d6b2"/><path d="M72 180L165 105 258 180Z" fill="#d77f70"/><rect x="145" y="230" width="42" height="70" rx="7" fill="#8b6b62"/><rect x="108" y="198" width="34" height="34" rx="5" fill="#a7d8e8"/><rect x="390" y="190" width="22" height="110" rx="8" fill="#886d56"/><circle cx="400" cy="160" r="62" fill="#78ad82"/><circle cx="365" cy="177" r="37" fill="#8fc49a"/><circle cx="435" cy="178" r="36" fill="#8fc49a"/>'},
