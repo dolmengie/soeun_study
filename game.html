@@ -1142,10 +1142,14 @@ function brushComplete(){
  brushCleaned=new Set(Array.from($('brushTeeth').querySelectorAll('.brush-tooth.clean')).map(el=>Number(el.dataset.tooth)));
  brushUpdate();
  brushLoaded=false;brushDragging=false;$('brushTool').classList.remove('dragging','foamy');
- $('brushPaste').disabled=true;$('brushNext').hidden=true;$('brushRetry').hidden=true;
+ $('brushPaste').disabled=true;$('brushRetry').hidden=true;
  $('brushMessage').textContent='우와! 모든 충치를 깨끗하게 닦았어! 😁';
  $('brushResultFace').textContent='😁🫧✨';
  const finalStage=brushStage>=brushAnimals.length;
+ // 팝업이 표시되지 않는 브라우저 환경에서도 다음 동물로 진행할 수 있도록
+ // 게임 하단에도 동일한 다음 단계 버튼을 노출한다.
+ $('brushNext').hidden=false;
+ $('brushNext').textContent=finalStage?'처음부터 다시 ➜':'다음 동물 ➜';
  $('brushResultTitle').textContent=finalStage?'모든 동물을 도와줬어!':'이가 반짝반짝!';
  $('brushResultText').textContent=finalStage?'토끼부터 동물 지킴이까지 모두의 이를 깨끗하게 닦아 줬어! 정말 최고야!':brushAnimal.name+'의 충치를 모두 닦아 줬어! 다음 동물을 만나러 가자!';
  $('brushContinue').textContent=finalStage?'처음부터 다시 ➜':'다음 스테이지로 ➜';
@@ -1200,7 +1204,7 @@ document.addEventListener('pointercancel',brushPointerUp);
 $('brushMode').onclick=()=>{$('brushGame').classList.add('show');brushStage=1;brushStart()};
 $('brushClose').onclick=()=>{$('brushGame').classList.remove('show');brushPointerUp()};
 $('brushRetry').onclick=brushStart;
-$('brushNext').onclick=()=>{brushStage++;brushStart()};
+$('brushNext').onclick=()=>{brushStage=brushStage>=brushAnimals.length?1:brushStage+1;brushStart()};
 $('brushContinue').onclick=()=>{
  brushStage=brushStage>=brushAnimals.length?1:brushStage+1;
  brushStart();
