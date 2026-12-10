@@ -591,7 +591,7 @@ $('writingMode').onclick=()=>setMode('writing');$('drawingMode').onclick=()=>set
 
 /* 토끼 게임 효과음과 배경음악: 외부 파일 없이 Web Audio로 생성 */
 let rabbitAudioCtx=null,rabbitMusicTimer=null,rabbitMusicStep=0,rabbitSoundOn=true;
-const rabbitMelody=[659.25,783.99,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99,880,1046.5,880,783.99,659.25,587.33];
+const rabbitMelody=[659.25,783.99,880,783.99,659.25,523.25,587.33,659.25,783.99,880,1046.5,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,659.25,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99];
 function rabbitAudio(){
  if(!rabbitAudioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;rabbitAudioCtx=new AC()}
  if(rabbitAudioCtx.state==='suspended')rabbitAudioCtx.resume();
@@ -615,8 +615,22 @@ function rabbitSfx(kind){
 function rabbitMusicStart(){
  if(!rabbitSoundOn||rabbitMusicTimer)return;
  rabbitAudio();rabbitMusicStep=0;
- const play=()=>{if(!rabbitSoundOn)return;const n=rabbitMelody[rabbitMusicStep%rabbitMelody.length];rabbitTone(n,.22,'sine',.085);if(rabbitMusicStep%4===0)rabbitTone(n/2,.34,'triangle',.028);rabbitMusicStep++};
- play();rabbitMusicTimer=setInterval(play,330);
+ const bass=[261.63,196,220,174.61,261.63,196,220,174.61];
+ const play=()=>{
+  if(!rabbitSoundOn)return;
+  const step=rabbitMusicStep%rabbitMelody.length;
+  const n=rabbitMelody[step];
+  // 밝고 가벼운 실로폰 느낌의 멜로디, 중간중간 숨 쉴 틈을 둡니다.
+  if(step%8!==7)rabbitTone(n,.15,'triangle',.052);
+  if(step%4===0){
+   const b=bass[Math.floor(step/4)%bass.length];
+   rabbitTone(b,.30,'sine',.018);
+   rabbitTone(b*1.5,.22,'sine',.012,.025);
+  }
+  if(step%8===3)rabbitTone(n*1.25,.10,'sine',.018,.06);
+  rabbitMusicStep++;
+ };
+ play();rabbitMusicTimer=setInterval(play,270);
 }
 function rabbitMusicStop(){if(rabbitMusicTimer){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null}}
 function rabbitSoundToggle(){
