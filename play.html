@@ -766,7 +766,7 @@ function updateLiveDrawingScore(force=false){
   $('liveScore').style.color=currentDrawScore>=50?'#25a56a':currentDrawScore>=50?'#e39b32':'#ff7892';
   return currentDrawScore;
 }
-function point(e){const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;let x,y;if(window.matchMedia('(orientation: portrait)').matches){/* 세로모드에서는 main 전체가 시계방향 90도 회전되어 있으므로 터치 좌표를 역회전 */x=(e.clientY-r.top)/r.height*w;y=(r.right-e.clientX)/r.width*h;}else{x=(e.clientX-r.left)/r.width*w;y=(e.clientY-r.top)/r.height*h;}return{x:Math.max(0,Math.min(w,x)),y:Math.max(0,Math.min(h,y))}}
+function point(e){const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;const sx=w/(r.width||w),sy=h/(r.height||h);const x=(e.clientX-r.left)*sx,y=(e.clientY-r.top)*sy;return{x:Math.max(0,Math.min(w,x)),y:Math.max(0,Math.min(h,y))}}
 let drawing=false,activePointerId=null,lastDrawPoint=null;
 let lastStrokeSoundAt=0;
 function startDrawing(e){
@@ -781,25 +781,27 @@ function moveDrawing(e){
 }
 function finishDrawing(){
  if(!drawing)return;
- drawing=false;activePointerId=null;lastDrawPoint=null;
+ drawing=false;activePointerId=null;activeTouchId=null;lastDrawPoint=null;
  updateLiveDrawingScore(true);
 }
-// 모바일은 PointerEvent 대신 TouchEvent로 직접 처리해 한 손가락 입력을 안정화한다.
+// 모바일은 한 손가락의 TouchEvent 식별자를 고정해 좌표와 입력 종료를 안정적으로 추적한다.
+let activeTouchId=null;
 canvas.addEventListener('touchstart',e=>{
  e.preventDefault();
- if(drawing)return;
- if(e.changedTouches.length)startDrawing(e.changedTouches[0]);
+ if(drawing||!e.changedTouches.length)return;
+ const touch=e.changedTouches[0];activeTouchId=touch.identifier;startDrawing(touch);
 },{passive:false});
 canvas.addEventListener('touchmove',e=>{
- if(!drawing)return;
+ if(!drawing||activeTouchId===null)return;
  e.preventDefault();
- const touch=e.touches[0];if(touch)moveDrawing(touch);
+ const touch=Array.from(e.changedTouches).find(t=>t.identifier===activeTouchId)||Array.from(e.touches).find(t=>t.identifier===activeTouchId);
+ if(touch)moveDrawing(touch);
 },{passive:false});
 canvas.addEventListener('touchend',e=>{
  e.preventDefault();
- if(!e.touches.length)finishDrawing();
+ if(activeTouchId!==null&&Array.from(e.changedTouches).some(t=>t.identifier===activeTouchId)){activeTouchId=null;finishDrawing()}
 },{passive:false});
-canvas.addEventListener('touchcancel',finishDrawing,{passive:false});
+canvas.addEventListener('touchcancel',()=>{activeTouchId=null;finishDrawing()},{passive:false});
 // 마우스/펜 입력은 기존 PointerEvent 경로를 유지한다. 터치 포인터는 중복 처리하지 않는다.
 canvas.addEventListener('pointerdown',e=>{
  if(e.pointerType==='touch')return;
