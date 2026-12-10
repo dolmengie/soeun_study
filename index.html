@@ -445,10 +445,34 @@ body>main .prompt .word{
 @media(orientation:portrait){.cooking-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}.cooking-panel{border-radius:16px;padding:7px 10px;gap:5px}.cooking-main{gap:7px}.cooking-scene,.cooking-work{padding:6px}.cooking-options{gap:5px}.cooking-option{border-radius:12px}.cooking-bottom{min-height:28px}}
 @media(max-height:420px) and (orientation:landscape){.cooking-panel{padding:6px 10px;gap:4px}.cooking-work{padding:6px;gap:4px}.cooking-stats{padding:5px 9px}.cooking-option{font-size:35px}}
 </style>
+<style>
+.memory-game{display:none;position:fixed;inset:0;z-index:25000;background:linear-gradient(145deg,#e9eaff,#fff0d9);padding:10px;align-items:center;justify-content:center;overflow:auto}
+.memory-game.show{display:flex}
+.memory-panel{width:min(100%,1050px);height:min(100%,760px);background:#fffdf9;border:3px solid white;border-radius:24px;padding:12px 16px;box-shadow:0 12px 35px #57452b25;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:8px}
+.memory-head{display:flex;align-items:center;justify-content:space-between}.memory-head h2{margin:0;color:#554b80;font-size:clamp(20px,3vh,28px)}
+.memory-stats{display:flex;justify-content:space-between;gap:8px;background:#f0efff;border-radius:13px;padding:8px 12px;font-weight:900;color:#62588d;font-size:13px}
+.memory-message{text-align:center;font-size:clamp(13px,2.2vh,18px);font-weight:900;color:#776b8b}
+.memory-grid{--memory-cols:3;display:grid;grid-template-columns:repeat(var(--memory-cols),minmax(0,1fr));grid-template-rows:repeat( auto-fit,minmax(0,1fr));gap:clamp(5px,1.2vw,12px);min-height:0;align-content:center;overflow:auto;padding:2px}
+.memory-card{border:0;border-radius:clamp(10px,2vw,18px);background:linear-gradient(145deg,#8d9ce9,#6b73c9);box-shadow:0 4px 0 #515ba7;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;touch-action:manipulation}
+.memory-card:before{content:'★';font-size:clamp(20px,5vh,42px);color:#fff8;position:absolute}
+.memory-card-face{display:none;font-size:clamp(27px,6.5vh,62px);line-height:1}
+.memory-card.flipped,.memory-card.preview,.memory-card.matched{background:#fff;border:3px solid #e5d9ff;box-shadow:0 3px 0 #d7c9ed}
+.memory-card.flipped:before,.memory-card.preview:before,.memory-card.matched:before{display:none}
+.memory-card.flipped .memory-card-face,.memory-card.preview .memory-card-face,.memory-card.matched .memory-card-face{display:block}
+.memory-card.matched{background:#e5f9e9;border-color:#8ed6a1;opacity:.82}
+.memory-footer{display:flex;justify-content:center;gap:10px}
+.memory-start,.memory-complete-card button{border:0;border-radius:16px;padding:11px 25px;background:#8879d8;color:white;font-size:clamp(15px,2.5vh,20px);font-weight:1000;box-shadow:0 4px 0 #6758b4}
+.memory-complete{display:none;position:absolute;inset:0;background:#fff9;align-items:center;justify-content:center;z-index:2}
+.memory-complete.show{display:flex}
+.memory-complete-card{background:white;border:3px solid #f1e8ff;border-radius:24px;padding:24px;text-align:center;box-shadow:0 12px 35px #57452b25;width:min(90%,420px)}
+.memory-complete-card>div{font-size:50px}.memory-complete-card h3{font-size:24px;color:#6255a1;margin:8px}.memory-complete-card p{font-weight:800;color:#80748e}
+@media(orientation:portrait){.memory-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}.memory-panel{border-radius:16px;padding:7px 10px;gap:5px}.memory-stats{padding:5px 9px}.memory-grid{gap:6px}.memory-card-face{font-size:clamp(24px,5vw,48px)}}
+@media(max-height:420px) and (orientation:landscape){.memory-panel{padding:6px 10px;gap:4px}.memory-stats{padding:5px 9px}.memory-card-face{font-size:clamp(25px,7vh,48px)}}
+</style>
 </head>
 <body>
 <main>
-<div class="top"><div class="brand">🌼 소은이 놀이터</div><div class="mode-switch"><button id="writingMode" class="active">✏️ 글씨</button><button id="drawingMode">🎨 그림</button><button id="rabbitMode">🐰 토끼</button><button id="spotMode">🔎 틀린그림</button><button id="numberMode">🔢 숫자</button><button id="cookingMode">👩‍🍳 요리</button></div><div class="score">⭐ <b id="total">0</b>점</div></div>
+<div class="top"><div class="brand">🌼 소은이 놀이터</div><div class="mode-switch"><button id="writingMode" class="active">✏️ 글씨</button><button id="drawingMode">🎨 그림</button><button id="rabbitMode">🐰 토끼</button><button id="spotMode">🔎 틀린그림</button><button id="numberMode">🔢 숫자</button><button id="cookingMode">👩‍🍳 요리</button><button id="memoryMode">🃏 짝맞추기</button></div><div class="score">⭐ <b id="total">0</b>점</div></div>
 <h1>따라 쓰기 놀이!</h1>
 <div class="tabs"><button id="ko" class="active">가나다 한글</button><button id="en">ABC 영어</button></div>
 <section class="prompt"><small id="promptLabel">그림을 보고 아래 글자를 따라 써 봐요</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
@@ -500,6 +524,16 @@ body>main .prompt .word{
  </div>
 </section>
 <section id="cookingResult" class="cooking-result"><div class="cooking-result-card"><div id="cookingResultDish" class="dish">🍓</div><h3>요리 완성! 🎉</h3><p id="cookingResultText">정말 멋진 요리사야!</p><button id="cookingAgain">다음 요리 만들기 ➜</button></div></section>
+<section id="memoryGame" class="memory-game">
+ <div class="memory-panel">
+  <header class="memory-head"><div><div class="spot-kicker">🃏 소은이 기억력 놀이</div><h2>그림 짝맞추기</h2></div><button id="memoryClose" class="rabbit-close">✕</button></header>
+  <div class="memory-stats"><b id="memoryStage">스테이지 1</b><span id="memoryCount">짝 0 / 3</span><span id="memoryMoves">시도 0회</span></div>
+  <div class="memory-message" id="memoryMessage">그림카드를 잘 기억해 봐! 시작하면 모두 뒤집혀.</div>
+  <div class="memory-grid" id="memoryGrid"></div>
+  <div class="memory-footer"><button id="memoryStart" class="memory-start">▶ 시작하기</button><button id="memoryNext" class="memory-start" hidden>다음 스테이지 ➜</button></div>
+ </div>
+ <div id="memoryComplete" class="memory-complete"><div class="memory-complete-card"><div>🎉🧠🎉</div><h3>짝을 모두 찾았어!</h3><p id="memoryCompleteText">정말 잘 기억했어!</p><button id="memoryContinue">다음 스테이지 ➜</button></div></div>
+</section>
 <section class="result" id="result" data-mood="okay"><div class="stars" id="stars">⭐️⭐️⭐️</div><div><strong id="points">100점!</strong></div><div class="recognized" id="recognized"></div><button class="action next" id="next">다음 문제 ➜</button></section>
 <section id="drawFail" class="draw-fail"><div class="fail-card"><div class="fail-face">😭</div><h2>다시 그려주세요!</h2><p id="failScore">점선에 맞춰 천천히 그려 봐요.</p><button id="drawRetry" class="action next">다시 그리기</button></div></section>
 <section id="drawWin" class="draw-win"><div class="rainbow"></div><div class="win-content"><div class="alive-stage"><div class="alive-shadow"></div><div class="alive-scene" id="winArt"></div><div class="alive-spark">✨</div></div><h2>우와! 정말 잘 그렸어! 🎉</h2><p>멋진 그림이 살아났어요!</p><button id="drawNext" class="action next">다음 그림 ➜</button></div></section>
@@ -680,10 +714,12 @@ $('drawPalette').addEventListener('click',e=>{const b=e.target.closest('button[d
 $('ko').onclick=()=>{lang='ko';idx=randomIndex();$('ko').classList.add('active');$('en').classList.remove('active');show()};
 /* 요리하기 게임 */
 const cookingRecipes=[
- {name:'과일 샐러드',dish:'🥗',finish:'🥗🍓🍇',ingredients:[['🍓','딸기'],['🍇','포도'],['🍌','바나나']]},
- {name:'맛있는 피자',dish:'🍕',finish:'🍕🧀',ingredients:[['🍞','도우'],['🍅','토마토'],['🧀','치즈'],['🫑','피망']]},
- {name:'토마토 수프',dish:'🍲',finish:'🍲🍅',ingredients:[['🍅','토마토'],['🥕','당근'],['🧅','양파']]},
- {name:'달콤한 샌드위치',dish:'🥪',finish:'🥪🍅',ingredients:[['🍞','빵'],['🥬','상추'],['🧀','치즈'],['🍅','토마토']]}
+ {name:'과일 샐러드',dish:'🥗',finish:'🥗🍓🍇',ingredients:[['🍓','딸기'],['🍇','포도'],['🍌','바나나'],['🍊','오렌지'],['🥝','키위'],['🍍','파인애플'],['🫐','블루베리']]},
+ {name:'맛있는 피자',dish:'🍕',finish:'🍕🧀',ingredients:[['🍞','도우'],['🍅','토마토'],['🧀','치즈'],['🫑','피망'],['🍄','버섯'],['🫒','올리브'],['🌽','옥수수']]},
+ {name:'토마토 수프',dish:'🍲',finish:'🍲🍅',ingredients:[['🍅','토마토'],['🥕','당근'],['🧅','양파'],['🥔','감자'],['🥦','브로콜리'],['🌽','옥수수'],['🧄','마늘']]},
+ {name:'달콤한 샌드위치',dish:'🥪',finish:'🥪🍅',ingredients:[['🍞','빵'],['🥬','상추'],['🧀','치즈'],['🍅','토마토'],['🥒','오이'],['🥚','달걀'],['🥓','베이컨']]},
+ {name:'김밥 만들기',dish:'🍙',finish:'🍙🥕',ingredients:[['🍚','밥'],['🌿','김'],['🥕','당근'],['🥒','오이'],['🥚','달걀'],['🥬','시금치'],['🌭','햄']]},
+ {name:'맛있는 볶음밥',dish:'🍛',finish:'🍛🥕',ingredients:[['🍚','밥'],['🥕','당근'],['🧅','양파'],['🥚','달걀'],['🌽','옥수수'],['🫛','완두콩'],['🍤','새우']]}
 ];
 let cookingStage=1,cookingRecipe=null,cookingAdded=[],cookingDrag=null,cookingIntroPending=true;
 function cookingShowIntro(){
@@ -696,7 +732,11 @@ function cookingShowIntro(){
  $('cookingIntroIngredients').innerHTML=cookingRecipe.ingredients.map(x=>'<span>'+x[0]+' '+x[1]+'</span>').join('');
  $('cookingResult').classList.remove('show');
 }
-function cookingPickRecipe(){cookingRecipe=cookingRecipes[Math.floor(Math.random()*cookingRecipes.length)];cookingAdded=[];cookingShowIntro()}
+function cookingPickRecipe(){
+ cookingRecipe=cookingRecipes[(cookingStage-1)%cookingRecipes.length];
+ cookingRecipe={...cookingRecipe,ingredients:cookingRecipe.ingredients.slice(0,Math.min(2+cookingStage,7))};
+ cookingAdded=[];cookingShowIntro()
+}
 function cookingStart(){cookingStage=1;$('cookingGame').classList.add('show');cookingPickRecipe()}
 function cookingNew(){cookingStage++;cookingPickRecipe()}
 function cookingBegin(){
@@ -776,7 +816,76 @@ document.addEventListener('pointercancel',()=>{cookingDrag=null;$('cookingGhost'
 $('cookingBegin').onclick=cookingBegin;
 $('cookingMode').onclick=cookingStart;
 $('cookingClose').onclick=()=>{$('cookingGame').classList.remove('show');$('cookingResult').classList.remove('show');cookingDrag=null;$('cookingGhost')?.remove()};
+
 $('cookingAgain').onclick=cookingNew;
+
+// 그림 짝맞추기: 미리 카드 그림을 보여준 뒤 시작하면 모두 뒤집는다.
+const memoryPictures=['🐱','🐶','🐰','🐻','🦊','🐼','🐸','🐵','🦁','🐯','🐷','🐮','🐥','🦋','🐢','🐙','🍎','🍓','🍉','🍇','🍌','🍒','🍍','🥕','🌈','⭐','🌙','☀️','🚗','🚀','⚽','🎈','🍰','🍦','🌷','🐳'];
+let memoryStage=1,memoryDeck=[],memoryOpen=[],memoryMatched=0,memoryMoves=0,memoryLocked=false,memoryStarted=false,memoryTimer=null;
+function memoryShuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+function memoryMakeDeck(){
+ const pairs=Math.min(3+memoryStage-1,12);
+ const chosen=memoryShuffle([...memoryPictures]).slice(0,pairs);
+ memoryDeck=memoryShuffle(chosen.flatMap((emoji,id)=>[{emoji,id},{emoji,id}]));
+ memoryOpen=[];memoryMatched=0;memoryMoves=0;memoryLocked=false;memoryStarted=false;
+ $('memoryStage').textContent='스테이지 '+memoryStage;
+ $('memoryCount').textContent='짝 0 / '+pairs;
+ $('memoryMoves').textContent='시도 0회';
+ $('memoryMessage').textContent='그림카드를 잘 기억해 봐! 시작하면 모두 뒤집혀.';
+ $('memoryStart').hidden=false;$('memoryNext').hidden=true;
+ $('memoryGrid').style.setProperty('--memory-cols',pairs<=3?3:pairs<=5?4:5);
+ $('memoryGrid').innerHTML=memoryDeck.map((card,i)=>'<button type="button" class="memory-card preview" data-card="'+i+'" aria-label="카드 '+(i+1)+'"><span class="memory-card-face">'+card.emoji+'</span></button>').join('');
+}
+function memoryStart(){
+ memoryStarted=true;memoryOpen=[];memoryLocked=false;
+ $('memoryGrid').querySelectorAll('.memory-card').forEach(card=>{card.classList.remove('preview','flipped');card.classList.add('back')});
+ $('memoryMessage').textContent='같은 그림 두 장을 찾아 봐!';
+ $('memoryStart').hidden=true;
+}
+function memoryFlip(e){
+ const card=e.target.closest('.memory-card');if(!card||!memoryStarted||memoryLocked)return;
+ const index=Number(card.dataset.card),item=memoryDeck[index];
+ if(card.classList.contains('matched')||card.classList.contains('flipped'))return;
+ card.classList.remove('back');card.classList.add('flipped');
+ memoryOpen.push({index,item,el:card});
+ rabbitSfx('pop');
+ if(memoryOpen.length===2){
+  memoryMoves++;$('memoryMoves').textContent='시도 '+memoryMoves+'회';
+  const [a,b]=memoryOpen;
+  if(a.item.id===b.item.id){
+   a.el.classList.add('matched');b.el.classList.add('matched');
+   memoryMatched++;$('memoryCount').textContent='짝 '+memoryMatched+' / '+Math.min(3+memoryStage-1,12);
+   memoryOpen=[];rabbitSfx('catch');
+   if(memoryMatched===Math.min(3+memoryStage-1,12)){
+    $('memoryMessage').textContent='와! 모든 그림의 짝을 찾았어! 🎉';
+    $('memoryNext').hidden=false;
+   }else $('memoryMessage').textContent='정답! 다른 짝도 찾아 보자! ⭐';
+  }else{
+   memoryLocked=true;$('memoryMessage').textContent='아깝다! 그림을 기억하고 다시 찾아 보자.';
+   memoryTimer=setTimeout(()=>{
+    a.el.classList.remove('flipped');a.el.classList.add('back');
+    b.el.classList.remove('flipped');b.el.classList.add('back');
+    memoryOpen=[];memoryLocked=false;
+   },850);
+  }
+ }
+}
+function memoryOpenGame(){
+ $('memoryGame').classList.add('show');$('memoryComplete').classList.remove('show');memoryStage=1;memoryMakeDeck();
+}
+function memoryCloseGame(){
+ clearTimeout(memoryTimer);memoryLocked=false;$('memoryComplete').classList.remove('show');$('memoryGame').classList.remove('show');
+}
+function memoryNextStage(){
+ memoryStage++;memoryMakeDeck();
+}
+$('memoryMode').onclick=memoryOpenGame;
+$('memoryClose').onclick=memoryCloseGame;
+$('memoryStart').onclick=memoryStart;
+$('memoryGrid').addEventListener('click',memoryFlip);
+$('memoryNext').onclick=memoryNextStage;
+$('memoryContinue').onclick=()=>{$('memoryComplete').classList.remove('show');memoryNextStage()};
+
 
 
 /* 스테이지마다 테마가 바뀌는 모던 벡터 틀린 그림 찾기 */
