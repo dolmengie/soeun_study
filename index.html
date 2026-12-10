@@ -479,19 +479,19 @@ body>main .prompt .word{
 .brush-message{text-align:center;font-size:clamp(13px,2.2vh,18px);font-weight:900;color:#776b5e;margin:0}
 .brush-scene{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at 50% 70%,#fff 0 28%,#f4fbff 70%);border:2px solid #e5f4ec}
 .brush-animal{position:relative;width:min(70vw,570px);height:100%;max-height:410px;display:flex;align-items:center;justify-content:center;transition:transform .5s ease;transform:scale(var(--animal-scale,1))}
-.brush-animal-emoji{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:clamp(130px,29vh,250px);line-height:1.05;filter:drop-shadow(0 9px 5px #493b3525);animation:animalBreathe 2.6s ease-in-out infinite;z-index:1}
+.brush-animal-emoji{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:clamp(130px,29vh,250px);line-height:1.05;filter:drop-shadow(0 9px 5px #493b3525);animation:animalBreathe 2.6s ease-in-out infinite;z-index:1;pointer-events:none}
 .brush-cheek{position:absolute;z-index:2;top:34%;width:16%;height:17%;border-radius:50%;background:#ff9c9c;opacity:.45;filter:blur(5px)}
 .brush-cheek.left{left:13%}.brush-cheek.right{right:13%}
-.brush-mouth{position:absolute;z-index:3;top:42%;left:50%;transform:translateX(-50%);width:min(66%,430px);height:48%;min-height:100px;border:9px solid #77404b;border-radius:48% 48% 44% 44%;background:radial-gradient(ellipse at 50% 55%,#8b203e,#4c142b 72%);box-shadow:inset 0 8px 0 #e98b9b,0 7px 0 #b96b68;overflow:hidden;animation:mouthOpen .75s cubic-bezier(.2,1.5,.4,1) both}
+.brush-mouth{position:absolute;z-index:6;top:37%;left:50%;transform:translateX(-50%);width:min(72%,470px);height:56%;min-height:120px;border:9px solid #77404b;border-radius:48% 48% 44% 44%;background:radial-gradient(ellipse at 50% 55%,#8b203e,#4c142b 72%);box-shadow:inset 0 8px 0 #e98b9b,0 7px 0 #b96b68;overflow:hidden;animation:mouthOpen .75s cubic-bezier(.2,1.5,.4,1) both}
 .brush-gum{position:absolute;top:0;left:0;right:0;height:18%;background:linear-gradient(#ffb0b4,#e77c8e);border-radius:50% 50% 20% 20%}
-.brush-teeth{position:absolute;inset:12% 4% 13%;display:grid;grid-template-columns:repeat(var(--tooth-cols,6),minmax(0,1fr));grid-template-rows:1fr 1fr;gap:5px 3px;align-items:center;z-index:2}
-.brush-tooth{position:relative;min-width:0;min-height:0;border:0;border-radius:7px 7px 11px 11px;background:linear-gradient(110deg,#fff,#e9f4f1);box-shadow:inset -3px -4px 0 #d6e8e3,0 2px 2px #2e0e1b55;padding:0;touch-action:none;transition:background .2s,filter .2s,transform .2s}
+.brush-teeth{position:absolute;inset:9% 3% 9%;display:grid;grid-template-columns:repeat(var(--tooth-cols,6),minmax(0,1fr));grid-template-rows:1fr 1fr;gap:5px 4px;align-items:stretch;z-index:8;min-height:0}
+.brush-tooth{appearance:none;-webkit-appearance:none;display:block;position:relative;width:100%;height:100%;min-width:0;min-height:18px;border:2px solid #d5e8e2;border-radius:7px 7px 11px 11px;background:linear-gradient(110deg,#fff,#e9f4f1);box-shadow:inset -3px -4px 0 #d6e8e3,0 2px 2px #2e0e1b55;padding:0;touch-action:none;transition:background .2s,filter .2s,transform .2s}
 .brush-tooth:nth-child(n+7){transform:rotate(180deg)}
 .brush-tooth.rotten{background:linear-gradient(135deg,#d6a65d,#8f603c 65%,#65442f);box-shadow:inset -3px -4px 0 #70482f,0 2px 2px #2e0e1b55}
 .brush-tooth.rotten:after{content:"";position:absolute;right:12%;top:12%;width:35%;height:35%;border-radius:50%;background:#493021;box-shadow:-9px 8px 0 -2px #76502f}
 .brush-tooth.clean{background:linear-gradient(120deg,#fff,#dffff5);box-shadow:inset -3px -4px 0 #b9e8db,0 0 9px #fff;animation:toothShine .45s ease}
 .brush-tooth.clean:after{content:"✦";position:absolute;top:-15%;right:-12%;font-size:clamp(10px,2vh,18px);color:#ffe16b}
-.brush-tongue{position:absolute;bottom:-12%;left:26%;width:48%;height:34%;border-radius:50% 50% 0 0;background:linear-gradient(#ed7897,#c94e78);z-index:1;animation:tongueWiggle 1.8s ease-in-out infinite alternate}
+.brush-tongue{position:absolute;bottom:-12%;left:26%;width:48%;height:25%;border-radius:50% 50% 0 0;background:linear-gradient(#ed7897,#c94e78);z-index:3;animation:tongueWiggle 1.8s ease-in-out infinite alternate}
 .brush-sparkles{position:absolute;top:8%;right:8%;font-size:clamp(22px,5vh,38px);opacity:0;pointer-events:none}
 .brush-scene.sparkle .brush-sparkles{animation:sparklePop .8s ease-out}
 .brush-tools{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,20px);min-height:62px;background:#fff8e8;border-radius:16px;padding:6px 10px}
