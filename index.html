@@ -659,7 +659,7 @@ window.addEventListener('pointerup',finishPointer);
 window.addEventListener('pointercancel',finishPointer);
 $('clear').onclick=clear;
 $('drawPalette').addEventListener('click',e=>{const b=e.target.closest('button[data-color]');if(!b)return;selectedDrawColor=b.dataset.color;ctx.strokeStyle=selectedDrawColor;$('drawPalette').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});
-$('ko').onclick=()=>{lang='ko';
+$('ko').onclick=()=>{lang='ko';idx=randomIndex();$('ko').classList.add('active');$('en').classList.remove('active');show()};
 /* 요리하기 게임 */
 const cookingRecipes=[
  {name:'과일 샐러드',dish:'🥗',main:'🍓',options:['🍓','🥕','🐟'],labels:['딸기','당근','생선'],finish:'🍓🍇🍊'},
@@ -747,7 +747,7 @@ $('cookingMode').onclick=cookingStart;
 $('cookingClose').onclick=()=>{$('cookingGame').classList.remove('show');$('cookingResult').classList.remove('show')};
 $('cookingAgain').onclick=cookingNew;
 
-idx=randomIndex();$('ko').classList.add('active');$('en').classList.remove('active');show()};
+
 /* 스테이지마다 테마가 바뀌는 모던 벡터 틀린 그림 찾기 */
 const spotScenes=[
  {name:'꽃이 피는 정원',bg:'<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#c9eafa"/><stop offset="1" stop-color="#f5f0df"/></linearGradient></defs><rect width="600" height="360" fill="url(#bg)"/><circle cx="500" cy="68" r="34" fill="#ffc96b"/><path d="M0 230 Q150 165 300 230 T600 215V360H0Z" fill="#9bc9a4"/><path d="M0 275 Q170 220 340 275 T600 255V360H0Z" fill="#6fae91"/><rect x="90" y="170" width="150" height="130" rx="12" fill="#f5d6b2"/><path d="M72 180L165 105 258 180Z" fill="#d77f70"/><rect x="145" y="230" width="42" height="70" rx="7" fill="#8b6b62"/><rect x="108" y="198" width="34" height="34" rx="5" fill="#a7d8e8"/><rect x="390" y="190" width="22" height="110" rx="8" fill="#886d56"/><circle cx="400" cy="160" r="62" fill="#78ad82"/><circle cx="365" cy="177" r="37" fill="#8fc49a"/><circle cx="435" cy="178" r="36" fill="#8fc49a"/>'},
@@ -947,40 +947,10 @@ function rabbitSfx(kind){
  if(kind==='win'){[523.25,659.25,783.99,1046.5].forEach((n,i)=>rabbitTone(n,.34,'triangle',.09,i*.12))}
  if(kind==='lose'){rabbitTone(440,.22,'sine',.085);rabbitTone(349.23,.32,'sine',.075,.18)}
 }
-function rabbitMusicStart(){
- if(!rabbitSoundOn||rabbitMusicTimer)return;
- rabbitAudio();rabbitMusicStep=0;
- // 익숙한 동요 네 곡을 실제 멜로디로 이어 연주한다. 0은 짧은 쉼표.
- const C=523,D=587,E=659,F=698,G=784,A=880;
- const songs=[
-  // 비행기
-  {name:'비행기',notes:[G,E,E,F,D,D,C,D,E,F,G,G,G,0,G,E,E,F,D,D,C,E,G,C],bass:[131,165,147,131,147,131]},
-  // 학교종이 땡땡땡
-  {name:'학교종이 땡땡땡',notes:[G,G,A,A,G,G,E,0,G,G,E,E,D,0,G,G,A,A,G,G,E,0,G,E,D,C],bass:[196,196,165,147,196,131]},
-  // 나비야
-  {name:'나비야',notes:[G,E,E,F,D,D,C,D,E,F,G,G,G,0,G,E,E,E,F,D,D,D,0],bass:[196,165,147,131,165,196]},
-  // 곰 세 마리
-  {name:'곰 세 마리',notes:[C,C,C,C,C,E,G,0,G,E,C,0,G,E,C,0,G,G,G,G,G,E,G,0],bass:[131,131,196,196,175,131]}
- ];
- const stepsPerSong=24;
- const play=()=>{
-  if(!rabbitSoundOn)return;
-  const songIndex=Math.floor(rabbitMusicStep/stepsPerSong)%songs.length;
-  const step=rabbitMusicStep%stepsPerSong;
-  const song=songs[songIndex],n=song.notes[step];
-  if(n)rabbitTone(n,.245,'triangle',.064);
-  const bar=Math.floor(step/4);
-  if(step%4===0){
-   rabbitTone(song.bass[bar],.42,'sine',.021);
-   rabbitTone(song.bass[bar]*1.5,.28,'sine',.008,.03);
-  }else if(step%4===2){
-   rabbitTone(song.bass[bar]*2,.14,'sine',.009);
-  }
-  rabbitMusicStep++;
- };
- play();rabbitMusicTimer=setInterval(play,290);
-}
-function rabbitMusicStop(){if(rabbitMusicTimer){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null}}
+const rabbitBgm=new Audio('https://wsos.app/media/music/music-box-moonbeams.m4a');
+rabbitBgm.loop=true;rabbitBgm.preload='auto';rabbitBgm.volume=0.32;
+function rabbitMusicStart(){if(!rabbitSoundOn)return;rabbitBgm.play().catch(()=>{});}
+function rabbitMusicStop(){rabbitBgm.pause()}
 function rabbitSoundToggle(){
  rabbitSoundOn=!rabbitSoundOn;
  const b=document.getElementById('rabbitSoundToggle');
@@ -988,6 +958,8 @@ function rabbitSoundToggle(){
  if(rabbitSoundOn){rabbitAudio();if(document.getElementById('rabbitGame').classList.contains('show')&&rabbitRunning)rabbitMusicStart()}
  else rabbitMusicStop();
 }
+rabbitMusicStart();
+document.addEventListener('pointerdown',()=>{if(rabbitSoundOn&&rabbitBgm.paused)rabbitMusicStart()},{once:true});
 let rabbitStage=1,rabbitHits=0,rabbitTarget=5,rabbitSeconds=20,rabbitActive=-1,rabbitTick=null,rabbitSpawner=null,rabbitRunning=false,rabbitPopToken=0;
 function rabbitStop(){rabbitRunning=false;rabbitPopToken++;clearInterval(rabbitTick);clearInterval(rabbitSpawner);rabbitTick=rabbitSpawner=null;rabbitActive=-1;document.querySelectorAll('.rabbit-hole').forEach(h=>h.classList.remove('up','hit'))}
 function rabbitRenderBoard(){
