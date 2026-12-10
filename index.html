@@ -412,7 +412,7 @@ function updateLiveDrawingScore(force=false){
   $('liveScore').style.color=currentDrawScore>=50?'#25a56a':currentDrawScore>=50?'#e39b32':'#ff7892';
   return currentDrawScore;
 }
-function point(e){const r=canvas.getBoundingClientRect();if(matchMedia('(orientation:portrait)').matches){return{x:e.clientY-r.top,y:r.width-(e.clientX-r.left)}}return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function point(e){const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;if(matchMedia('(orientation:portrait)').matches){return{x:Math.max(0,Math.min(w,(e.clientY-r.top)/r.height*w)),y:Math.max(0,Math.min(h,(r.right-e.clientX)/r.width*h))}}return{x:Math.max(0,Math.min(w,(e.clientX-r.left)/r.width*w)),y:Math.max(0,Math.min(h,(e.clientY-r.top)/r.height*h))}}
 let drawing=false;
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;drawn=true;const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
 canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();updateLiveDrawingScore()});
