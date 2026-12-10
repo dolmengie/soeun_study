@@ -322,7 +322,7 @@ body>main .prompt .word{
 .rabbit-stats{grid-area:stats;align-self:end;padding:7px;font-size:clamp(11px,2vh,14px)}
 .rabbit-message{grid-area:message;margin:4px 0;font-size:clamp(12px,2.2vh,15px)}
 .rabbit-board{grid-area:board;width:100%;max-width:100%;align-self:center;gap:clamp(5px,1vw,10px)}
-.rabbit-hole{height:clamp(54px,19vh,112px)}
+.rabbit-hole{height:clamp(34px,calc((68vh - 30px)/var(--rabbit-rows,3)),112px)}
 .rabbit-hole span{font-size:clamp(34px,8vh,62px)}
 .rabbit-result{grid-area:result;align-self:center;margin:4px 0;padding:8px;width:100%;box-sizing:border-box}
 .rabbit-result>div{font-size:clamp(26px,6vh,38px)}
@@ -334,7 +334,7 @@ body>main .prompt .word{
 }
 @media(orientation:landscape) and (max-height:430px){
 .rabbit-panel{padding:6px 12px;row-gap:2px}
-.rabbit-hole{height:clamp(46px,17vh,72px)}
+.rabbit-hole{height:clamp(30px,calc((62vh - 24px)/var(--rabbit-rows,3)),72px)}
 .rabbit-stats{padding:5px}
 .rabbit-message{margin:2px 0}
 .rabbit-result{padding:5px}
