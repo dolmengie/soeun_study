@@ -489,8 +489,8 @@ body>main .prompt .word{
 @media(orientation:portrait){.poop-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}.poop-panel{border-radius:16px;padding:7px 10px;gap:5px}.poop-stats{padding:5px 9px}.poop-board{gap:6px}.poop-toilet .toilet-icon{font-size:clamp(34px,8vw,62px)}.poop-toilet .poop-icon{font-size:clamp(18px,4.5vw,32px)}}
 @media(max-height:420px) and (orientation:landscape){.poop-panel{padding:6px 10px;gap:4px}.poop-stats{padding:5px 9px}.poop-board{gap:5px}}
 
-.poop-board{position:relative;overflow:visible}
-.poop-kid{position:absolute;z-index:5;left:-76px;top:10px;width:58px;height:92px;pointer-events:none;filter:drop-shadow(0 3px 2px #0002);transition:left 1.05s linear,top .2s ease}
+.poop-board{position:relative;overflow:visible;isolation:isolate}
+.poop-kid{position:absolute;z-index:50;left:0;top:10px;width:58px;height:92px;pointer-events:none;filter:drop-shadow(0 3px 2px #0002);transition:left 1.05s linear,top .2s ease;will-change:left,top}
 .poop-kid .kid-head{position:absolute;left:16px;top:0;width:29px;height:29px;border-radius:48% 48% 45% 45%;background:#ffd4ad;border:2px solid #805b49;z-index:2}
 .poop-kid .kid-hair{position:absolute;left:14px;top:-3px;width:31px;height:15px;border-radius:18px 18px 7px 7px;background:#684532;z-index:3}
 .poop-kid .kid-eye{position:absolute;left:8px;top:12px;width:3px;height:4px;border-radius:50%;background:#49352d;box-shadow:10px 0 #49352d}
@@ -963,10 +963,13 @@ async function poopShowVisitors(){
   const target=buttons[targets[n]],br=board.getBoundingClientRect(),tr=target.getBoundingClientRect();
   const x=tr.left-br.left+tr.width/2-actor.offsetWidth/2;
   const y=tr.top-br.top+tr.height*.22-actor.offsetHeight/2;
-  actor.classList.remove('running','doing');actor.style.left='-70px';actor.style.top=Math.max(0,y)+'px';
-  await poopWait(80);if(run!==poopRun)return;
-  actor.classList.add('running');actor.style.left=x+'px';
-  await poopWait(1050);if(run!==poopRun)return;
+  actor.classList.remove('running','doing');actor.style.transition='none';actor.style.left='0px';actor.style.top=Math.max(0,Math.min(board.clientHeight-actor.offsetHeight,y))+'px';
+  // 모바일 브라우저에서도 시작 위치를 먼저 그린 뒤 이동 애니메이션을 적용
+  actor.offsetHeight;
+  actor.style.transition='left 1.05s linear,top .2s ease';
+  await poopWait(60);if(run!==poopRun)return;
+  actor.classList.add('running');actor.style.left=Math.max(0,Math.min(board.clientWidth-actor.offsetWidth,x))+'px';
+  await poopWait(1120);if(run!==poopRun)return;
   actor.classList.remove('running');actor.classList.add('doing');
   $('poopMessage').textContent='꼬마가 응아를 하고 있어! 🤭';
   await poopWait(850);if(run!==poopRun)return;
