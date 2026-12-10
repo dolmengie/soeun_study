@@ -762,27 +762,32 @@ function rabbitSfx(kind){
 function rabbitMusicStart(){
  if(!rabbitSoundOn||rabbitMusicTimer)return;
  rabbitAudio();rabbitMusicStep=0;
- const bass=[130.81,146.83,164.81,146.83];
- const chords=[[523.25,659.25,783.99],[587.33,698.46,880],[659.25,783.99,987.77],[587.33,698.46,880]];
+ // 서로 다른 분위기의 오리지널 동요풍 멜로디 4곡을 차례로 연주
+ const songs=[
+  {notes:[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,659.25,783.99,1046.5,783.99,698.46,659.25,587.33,523.25],bass:[130.81,174.61,196,130.81],chords:[[523.25,659.25,783.99],[523.25,698.46,880],[587.33,698.46,880],[523.25,659.25,783.99]]},
+  {notes:[392,523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,659.25,783.99,880,783.99,659.25,587.33],bass:[196,146.83,174.61,196],chords:[[392,493.88,587.33],[440,554.37,659.25],[523.25,659.25,783.99],[392,493.88,587.33]]},
+  {notes:[659.25,783.99,880,1046.5,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99,659.25,587.33,523.25,523.25],bass:[164.81,130.81,146.83,130.81],chords:[[659.25,783.99,987.77],[523.25,659.25,783.99],[587.33,698.46,880],[523.25,659.25,783.99]]},
+  {notes:[523.25,587.33,659.25,783.99,698.46,659.25,587.33,523.25,783.99,880,783.99,659.25,587.33,659.25,523.25,523.25],bass:[130.81,146.83,196,130.81],chords:[[523.25,659.25,783.99],[587.33,698.46,880],[392,493.88,587.33],[523.25,659.25,783.99]]}
+ ];
  const play=()=>{
   if(!rabbitSoundOn)return;
+  const songIndex=Math.floor(rabbitMusicStep/16)%songs.length;
   const step=rabbitMusicStep%16;
-  const n=rabbitMelody[step];
-  // 부르기 쉬운 4마디 선율 + 동요처럼 경쾌한 쿵짝 반주
-  rabbitTone(n,.24,'triangle',.085);
-  rabbitTone(n*2,.13,'sine',.018,.025);
+  const song=songs[songIndex],n=song.notes[step];
+  const timbre=['triangle','sine','triangle','sine'][songIndex];
+  // 멜로디를 조금 부드럽게, 고음 장식은 드물게 넣어 귀가 덜 피곤하도록
+  rabbitTone(n,.25,timbre,.060);
+  if(step%4===3)rabbitTone(n*2,.09,'sine',.009,.04);
   const bar=Math.floor(step/4);
   if(step%4===0){
-   rabbitTone(bass[bar],.38,'sine',.038);
-   const chord=chords[bar];
-   chord.forEach((f,j)=>rabbitTone(f,.22,'triangle',.014,j*.025));
+   rabbitTone(song.bass[bar],.42,'sine',.026);
+   song.chords[bar].forEach((f,j)=>rabbitTone(f,.24,'sine',.010,j*.022));
   }else if(step%4===2){
-   rabbitTone(bass[bar]*2,.12,'sine',.018);
-   rabbitTone(chords[bar][1],.14,'triangle',.022);
+   rabbitTone(song.bass[bar]*2,.14,'sine',.012);
   }
   rabbitMusicStep++;
  };
- play();rabbitMusicTimer=setInterval(play,320);
+ play();rabbitMusicTimer=setInterval(play,340);
 }
 function rabbitMusicStop(){if(rabbitMusicTimer){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null}}
 function rabbitSoundToggle(){
