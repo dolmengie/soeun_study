@@ -296,6 +296,21 @@ body>main .prompt .word{
 .win-content h2{font-size:clamp(20px,4vh,32px);line-height:1.2;margin:4px 0}
 .win-content p{font-size:clamp(14px,2.5vh,18px);margin:2px 0}
 .win-content .next{display:block;position:relative;z-index:5;flex:none;width:min(80vw,280px);min-height:48px;margin:4px auto 0}
+
+/* Revive the guide in place; keep the success message out of the drawing area. */
+.canvas-wrap .guide svg.alive-in-place{overflow:visible}
+.canvas-wrap .guide svg.alive-in-place *{stroke:#ff8a45!important;stroke-width:7!important;stroke-dasharray:1400!important;stroke-dashoffset:1400;animation:inPlaceDraw 1s ease-out forwards, inPlaceGlow 1.6s ease-in-out 1s infinite alternate}
+.canvas-wrap .guide svg.alive-in-place *:nth-child(2n){stroke:#45b9a0!important}
+.canvas-wrap .guide svg.alive-in-place *:nth-child(3n){stroke:#e88bb3!important}
+@keyframes inPlaceDraw{to{stroke-dashoffset:0}}
+@keyframes inPlaceGlow{from{filter:drop-shadow(0 0 1px #ffd66b)}to{filter:drop-shadow(0 0 8px #ff9ac1)}}
+.draw-win{background:transparent!important;pointer-events:none!important;overflow:visible!important}
+.draw-win .rainbow,.draw-win .alive-stage{display:none!important}
+.draw-win .win-content{position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%)!important;width:min(92vw,440px);max-width:92vw;max-height:34dvh;overflow:auto;box-sizing:border-box;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 5px 24px #493b3528;animation:winToast .35s ease-out both;pointer-events:auto}
+@keyframes winToast{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.draw-win .win-content h2{font-size:clamp(18px,3.2vh,26px);margin:0 0 4px}
+.draw-win .win-content p{font-size:clamp(13px,2.2vh,16px);margin:0 0 7px}
+.draw-win .win-content .next{width:min(78vw,250px);min-height:46px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -446,7 +461,7 @@ async function readHandwriting(){
 }
 $('done').onclick=async()=>{
  if(busy)return;
- if(gameMode==='drawing'){if(!drawn){$('paperHint').textContent='먼저 점선을 따라 그림을 그려 주세요 😊';return;}const score=updateLiveDrawingScore(true);if(score<80){$('failScore').textContent='따라 그리기 점수 '+score+'점 · 점선을 따라 다시 그려 봐요!';$('drawFail').classList.add('show');return;}const alive=$('winArt');alive.innerHTML=drawSets[drawIndex].svg;const aliveSvg=alive.querySelector('svg');if(aliveSvg){aliveSvg.classList.add('alive-svg');aliveSvg.setAttribute('preserveAspectRatio','xMidYMid meet');} $('drawWin').classList.remove('show');void $('drawWin').offsetWidth;$('drawWin').classList.add('show');return;}
+ if(gameMode==='drawing'){if(!drawn){$('paperHint').textContent='먼저 점선을 따라 그림을 그려 주세요 😊';return;}const score=updateLiveDrawingScore(true);if(score<80){$('failScore').textContent='따라 그리기 점수 '+score+'점 · 점선을 따라 다시 그려 봐요!';$('drawFail').classList.add('show');return;}const guideSvg=$('guide').querySelector('svg');if(guideSvg){guideSvg.classList.remove('alive-in-place');void guideSvg.getBoundingClientRect();guideSvg.classList.add('alive-in-place');} $('drawWin').classList.remove('show');void $('drawWin').offsetWidth;$('drawWin').classList.add('show');return;}
  if(!drawn){$('recognized').textContent='먼저 손가락으로 글씨를 써 주세요 😊';$('points').textContent='';$('stars').textContent='✏️';return}
  busy=true;$('done').textContent='손글씨를 읽고 있어요…';
  try{
