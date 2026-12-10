@@ -1128,7 +1128,8 @@ function brushComplete(){
  $('brushMessage').textContent='우와! 모든 충치를 깨끗하게 닦았어! 😁';
  $('brushResultFace').textContent='😁🫧✨';$('brushResultTitle').textContent='이가 반짝반짝!';
  $('brushResultText').textContent=brushAnimal.name+'의 충치를 모두 닦아 줬어! 다음 동물은 더 크고 이빨도 많아!';
- $('brushResult').classList.add('show');
+ $('brushResult').classList.remove('show');
+ $('brushNext').textContent='다음 동물 만나기 ➜';
  if(typeof rabbitSfx==='function')rabbitSfx('win');
 }
 function brushPointerDown(e){
