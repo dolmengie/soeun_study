@@ -554,6 +554,194 @@ body>main .prompt .word{
 .poop-kid.running{animation:poopWalk .22s infinite alternate}.poop-kid.doing{animation:poopSit .45s infinite alternate}
 .poop-toilet .poop-icon{top:23%;font-size:clamp(22px,5vh,40px)}
 </style>
+<style id="soeun-universal-responsive">
+/* 공통 반응형 기준: 기기 방향과 화면 크기에 따라 여백·글자·패널을 함께 조정 */
+:root{
+ --ui-gap:clamp(5px,1.35vmin,14px);
+ --ui-pad:clamp(7px,1.8vmin,18px);
+ --ui-radius:clamp(14px,2.4vmin,26px);
+ --ui-font:clamp(12px,1.75vmin,17px);
+ --ui-edge:max(6px,env(safe-area-inset-left),env(safe-area-inset-right));
+}
+html{width:100%;min-width:0;min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;margin:0}
+*,*:before,*:after{box-sizing:border-box}
+body{min-width:0;min-height:100dvh;overflow-x:hidden}
+button{max-width:100%;min-width:0;touch-action:manipulation}
+img,svg,canvas{max-width:100%}
+body[data-game]{--game-edge:clamp(6px,1.5vmin,16px)}
+/* 글씨쓰기·그림그리기: 세로는 자연스러운 위아래 흐름, 가로는 화면 높이에 맞춰 캔버스 확장 */
+body[data-game="writing"],body[data-game="drawing"]{overflow-x:hidden!important;overflow-y:auto!important}
+body[data-game="writing"]>main,body[data-game="drawing"]>main{
+ width:min(100%,1100px)!important;max-width:1100px!important;min-width:0!important;
+ height:auto!important;min-height:100dvh!important;margin:0 auto!important;
+ padding:clamp(8px,2vmin,18px) clamp(9px,2.5vw,26px) max(12px,env(safe-area-inset-bottom))!important;
+ display:flex!important;flex-direction:column!important;gap:clamp(6px,1.3vmin,13px)!important;
+ overflow:visible!important;transform:none!important;position:relative!important;
+}
+body[data-game="writing"]>main .top,body[data-game="drawing"]>main .top{width:100%;min-width:0}
+body[data-game="writing"]>main h1,body[data-game="drawing"]>main h1{font-size:clamp(20px,4vmin,34px);line-height:1.15;margin:2px 0}
+body[data-game="writing"]>main .sub{font-size:clamp(11px,1.7vmin,14px);margin:0 0 3px}
+body[data-game="writing"]>main .tabs{width:min(100%,560px);margin:0 auto;gap:var(--ui-gap)}
+body[data-game="writing"]>main .tabs button{font-size:clamp(12px,1.8vmin,16px);padding:clamp(7px,1.4vmin,12px)}
+body[data-game="writing"]>main .prompt,body[data-game="drawing"]>main .prompt{
+ width:100%;min-width:0;min-height:0;padding:var(--ui-pad);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px
+}
+body[data-game="writing"]>main .picture,body[data-game="drawing"]>main .picture{font-size:clamp(38px,9vmin,82px);line-height:1.05}
+body[data-game="writing"]>main .word,body[data-game="drawing"]>main .word{font-size:clamp(30px,7vmin,58px);line-height:1.12}
+body[data-game="writing"]>main .paper,body[data-game="drawing"]>main .paper{
+ width:100%;min-width:0;min-height:clamp(230px,42dvh,560px);height:auto;margin:0;
+ padding:var(--ui-pad);display:flex;flex-direction:column;flex:1 1 auto;overflow:hidden
+}
+body[data-game="writing"]>main .canvas-wrap,body[data-game="drawing"]>main .canvas-wrap{
+ width:100%;height:clamp(180px,42dvh,560px);min-height:180px;max-height:none;flex:1 1 auto;min-width:0
+}
+body[data-game="writing"]>main .canvas-wrap canvas,body[data-game="drawing"]>main .canvas-wrap canvas{
+ display:block;width:100%;height:100%;min-width:0;min-height:0;max-height:none;touch-action:none
+}
+body[data-game="writing"]>main .actions,body[data-game="drawing"]>main .actions{gap:var(--ui-gap);flex-wrap:wrap}
+body[data-game="writing"]>main .actions button,body[data-game="drawing"]>main .actions button{min-height:clamp(38px,6vmin,52px);font-size:clamp(13px,1.8vmin,17px)}
+/* 모든 미니게임을 실제 화면 안에 수용하고 내부 콘텐츠만 필요한 경우 스크롤 */
+.rabbit-game,.spot-game,.number-game,.number-win,.cooking-game,.cooking-result,.memory-game,.poop-game,.brush-game{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+ max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;
+ padding:var(--game-edge)!important;overflow:auto!important;overscroll-behavior:contain;
+}
+.rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{
+ width:min(100%,1100px)!important;max-width:1100px!important;
+ height:calc(100dvh - var(--game-edge) - var(--game-edge))!important;
+ max-height:calc(100dvh - var(--game-edge) - var(--game-edge))!important;min-height:0!important;
+ min-width:0!important;margin:auto!important;padding:var(--ui-pad)!important;
+ gap:var(--ui-gap)!important;border-radius:var(--ui-radius)!important;
+ overflow:hidden!important;box-shadow:var(--shadow,0 10px 30px #0002)!important;
+}
+.rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{display:grid!important;grid-template-rows:auto auto minmax(0,1fr) auto;align-content:stretch}
+.rabbit-head,.spot-header,.number-head,.cooking-head,.memory-head,.poop-head,.brush-head{min-width:0;gap:6px}
+.rabbit-head h2,.spot-header h2,.number-head h2,.cooking-head h2,.memory-head h2,.poop-head h2,.brush-head h2{
+ font-size:clamp(17px,2.7vmin,27px)!important;line-height:1.15;margin:0;overflow-wrap:anywhere
+}
+.rabbit-stats,.spot-info,.number-stats,.cooking-stats,.memory-stats,.poop-stats,.brush-stats{
+ min-width:0;gap:clamp(4px,1vmin,10px)!important;padding:clamp(5px,1.2vmin,10px)!important;
+ font-size:clamp(10px,1.55vmin,14px)!important;line-height:1.25;flex-wrap:wrap
+}
+.rabbit-message,.spot-message,.number-feedback,.cooking-feedback,.memory-message,.poop-message,.brush-message{
+ min-width:0;font-size:clamp(11px,1.7vmin,16px)!important;line-height:1.25;margin:0
+}
+.rabbit-board,.spot-pair,.number-work,.cooking-main,.memory-grid,.poop-board,.brush-scene{
+ min-width:0;min-height:0;width:100%;max-width:100%
+}
+.rabbit-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(var(--rabbit-rows,3),minmax(0,1fr));gap:var(--ui-gap);overflow:auto}
+.rabbit-hole{min-width:0;min-height:0}
+.rabbit-hole>*{max-width:100%;max-height:100%}
+.rabbit-bottom,.poop-bottom,.brush-bottom,.spot-footer,.memory-footer,.number-actions,.cooking-bottom{
+ min-width:0;display:flex;align-items:center;justify-content:space-between;gap:var(--ui-gap);flex-wrap:wrap
+}
+.rabbit-primary,.poop-start,.memory-start,.cooking-begin,.number-check,.number-clear,.spot-hint-button,.brush-action{
+ min-height:clamp(36px,5.5vmin,50px);padding:clamp(6px,1.4vmin,12px) clamp(10px,2vmin,20px);
+ font-size:clamp(12px,1.8vmin,17px)!important;line-height:1.15
+}
+/* 틀린 그림: 가로 2열, 세로 2단으로 비율에 맞춰 축소 */
+.rabbit-panel{grid-template-rows:auto auto auto minmax(0,1fr) auto}\n.spot-panel{grid-template-rows:auto auto minmax(0,1fr) auto}
+.spot-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ui-gap);overflow:auto}
+.spot-card{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.spot-art{width:100%;height:auto;min-height:0;flex:1;aspect-ratio:5/3;overflow:hidden}
+.spot-art svg{width:100%!important;height:100%!important;max-height:100%;object-fit:contain}
+.spot-footer-actions{display:flex;gap:var(--ui-gap);flex-wrap:wrap;justify-content:flex-end}
+/* 숫자 세기: 캔버스의 표시 비율을 원본 900:360 비율과 일치 */
+.number-panel{grid-template-rows:auto auto minmax(0,1fr)}
+.number-work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ui-gap);overflow:auto}
+.number-picture-card,.number-write-card{min-width:0;min-height:0;overflow:auto}
+.number-items{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:clamp(4px,1.4vmin,14px);min-width:0}
+#numberCanvas{display:block;width:100%!important;height:auto!important;aspect-ratio:2.5/1;max-height:34dvh;min-height:90px;touch-action:none}
+.number-actions{justify-content:center}
+/* 요리: 소개와 실제 조리 영역 모두 남은 공간에 맞춤 */
+.cooking-panel{grid-template-rows:auto auto minmax(0,1fr)}
+.cooking-intro,.cooking-main{min-width:0;min-height:0;overflow:auto}
+.cooking-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ui-gap);padding:var(--ui-pad)}
+.cooking-intro-dish{font-size:clamp(42px,10vmin,90px);line-height:1}
+.cooking-intro-title{font-size:clamp(19px,3vmin,30px);text-align:center}
+.cooking-intro-ingredients{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--ui-gap)}
+.cooking-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ui-gap)}
+.cooking-scene,.cooking-work{min-width:0;min-height:0;overflow:auto}
+.cooking-scene{display:flex;align-items:center;justify-content:center;position:relative}
+.cooking-dish{max-width:100%;max-height:100%}
+/* 기억력: 카드 수와 화면비에 따라 카드 셀을 균등 분배 */
+.memory-panel{grid-template-rows:auto auto auto minmax(0,1fr) auto}
+.memory-grid{display:grid!important;grid-template-columns:repeat(var(--memory-cols,3),minmax(0,1fr))!important;
+ grid-auto-rows:minmax(0,1fr)!important;gap:clamp(4px,1.1vmin,12px)!important;
+ min-height:0!important;max-height:100%;overflow:auto;align-content:stretch;padding:2px}
+.memory-card{min-width:0;min-height:0;max-height:100%;touch-action:manipulation}
+.memory-card-face{font-size:clamp(22px,6vmin,58px)!important}
+/* 응아 치우기: 변기 보드가 남은 영역을 균등하게 채움 */
+.poop-panel{grid-template-rows:auto auto auto minmax(0,1fr) auto}
+.poop-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-auto-rows:minmax(0,1fr)!important;gap:var(--ui-gap)!important;min-height:0!important;overflow:auto;padding:2px}
+.poop-toilet{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+.poop-toilet .toilet-icon,.poop-icon{font-size:clamp(28px,7vmin,68px)!important;line-height:1}
+.poop-bottom{font-size:clamp(10px,1.5vmin,14px)}
+/* 양치: 동물·입·치아가 장면 크기에 비례 */
+.brush-panel{grid-template-rows:auto auto auto minmax(0,1fr) auto}
+.brush-scene{display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0!important}
+.brush-animal{width:min(90%,650px)!important;height:100%;max-height:100%!important;min-height:0}
+.brush-animal-emoji{font-size:clamp(70px,20vmin,220px)!important}
+.brush-mouth{width:min(72%,470px);height:56%;min-height:0;border-width:clamp(4px,1vmin,9px)}
+.brush-teeth{gap:clamp(2px,.7vmin,6px)}
+.brush-tooth{min-height:0!important;border-width:clamp(1px,.35vmin,2px);touch-action:none}
+.brush-tools{min-width:0;display:flex;justify-content:center;align-items:center;gap:var(--ui-gap);flex-wrap:wrap}
+.brush-tool{min-height:clamp(34px,5vmin,48px);padding:6px 10px;font-size:clamp(11px,1.6vmin,15px)}
+/* 성공·실패·완료 팝업은 회전하지 않고 현재 화면의 정중앙에 배치 */
+body>#result,body>#drawFail,body>#drawWin,.draw-fail,.draw-win,
+#numberWin,.number-win,#cookingResult,.cooking-result,
+#spotCelebrate,.spot-celebrate,#memoryComplete,.memory-complete,
+#poopResult,.poop-result,#brushResult,.brush-result,
+.rabbit-result{
+ transform:none!important;position:fixed!important;inset:0!important;
+ width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+ margin:0!important;padding:var(--ui-pad)!important;overflow:auto!important;
+ align-items:center;justify-content:center;z-index:40000!important;
+}
+body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-win.show,
+#numberWin.show,.number-win.show,#cookingResult.show,.cooking-result.show,
+#spotCelebrate.show,.spot-celebrate.show,#memoryComplete.show,.memory-complete.show,
+#poopResult.show,.poop-result.show,#brushResult.show,.brush-result.show,.rabbit-result.show{display:flex!important}
+.result:before,body>#result:before{width:min(88vw,430px);height:min(76dvh,340px)}
+.fail-card,.memory-complete-card,.spot-celebrate-card,.cooking-result-card{
+ width:min(92vw,440px);max-height:88dvh;overflow:auto;padding:clamp(14px,3vmin,26px)
+}
+#soeunHomeButton{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));padding:clamp(7px,1.4vmin,11px) clamp(10px,1.8vmin,16px);font-size:clamp(11px,1.5vmin,14px)}
+/* 세로형 기기: 세로 공간을 우선 사용하고, 긴 콘텐츠는 해당 패널 안에서 스크롤 */
+@media(orientation:portrait){
+ body[data-game="writing"]>main,body[data-game="drawing"]>main{min-height:100dvh!important}
+ body[data-game="writing"]>main .paper,body[data-game="drawing"]>main .paper{min-height:42dvh}
+ body[data-game="writing"]>main .canvas-wrap,body[data-game="drawing"]>main .canvas-wrap{height:42dvh;min-height:190px}
+ .spot-pair{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(2,minmax(0,1fr));}
+ .spot-card{min-height:0}
+ .number-work{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,.8fr) minmax(0,1fr)}
+ .number-items{max-height:100%;overflow:auto}
+ #numberCanvas{max-height:22dvh;min-height:80px}
+ .cooking-main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ .brush-scene{min-height:0!important}
+}
+/* 가로형 기기: 넓은 공간을 좌우로 활용 */
+@media(orientation:landscape){
+ body[data-game="writing"]>main,body[data-game="drawing"]>main{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important}
+ body[data-game="writing"]>main .paper,body[data-game="drawing"]>main .paper{min-height:0;height:auto;max-height:calc(100dvh - 150px)}
+ body[data-game="writing"]>main .canvas-wrap,body[data-game="drawing"]>main .canvas-wrap{height:auto;min-height:0;max-height:none}
+ .spot-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .number-work{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cooking-main{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* 매우 낮은 화면 높이에서도 제목·버튼이 콘텐츠를 밀어내지 않도록 축소 */
+@media(max-height:460px){
+ .rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{padding:5px!important;gap:4px!important}
+ .rabbit-stats,.spot-info,.number-stats,.cooking-stats,.memory-stats,.poop-stats,.brush-stats{padding:3px 6px!important}
+ .rabbit-head h2,.spot-header h2,.number-head h2,.cooking-head h2,.memory-head h2,.poop-head h2,.brush-head h2{font-size:clamp(15px,4vh,20px)!important}
+ .rabbit-primary,.poop-start,.memory-start,.cooking-begin,.number-check,.number-clear,.spot-hint-button,.brush-action{min-height:30px;padding:4px 8px}
+ .brush-tools{min-height:0!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <main>
@@ -1650,194 +1838,7 @@ else window.addEventListener('load',rabbitTryAutoplay,{once:true});
 document.addEventListener('pointerdown',rabbitEnableMusic,{capture:true});
 window.addEventListener('resize',resize);if('ResizeObserver' in window){const canvasResizeObserver=new ResizeObserver(resize);canvasResizeObserver.observe(canvas)}resize();show();
 </script>
-<style id="soeun-universal-responsive">
-/* 공통 반응형 기준: 기기 방향과 화면 크기에 따라 여백·글자·패널을 함께 조정 */
-:root{
- --ui-gap:clamp(5px,1.35vmin,14px);
- --ui-pad:clamp(7px,1.8vmin,18px);
- --ui-radius:clamp(14px,2.4vmin,26px);
- --ui-font:clamp(12px,1.75vmin,17px);
- --ui-edge:max(6px,env(safe-area-inset-left),env(safe-area-inset-right));
-}
-html{width:100%;min-width:0;min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html,body{max-width:100%;margin:0}
-*,*:before,*:after{box-sizing:border-box}
-body{min-width:0;min-height:100dvh;overflow-x:hidden}
-button{max-width:100%;min-width:0;touch-action:manipulation}
-img,svg,canvas{max-width:100%}
-body[data-game]{--game-edge:clamp(6px,1.5vmin,16px)}
-/* 글씨쓰기·그림그리기: 세로는 자연스러운 위아래 흐름, 가로는 화면 높이에 맞춰 캔버스 확장 */
-body[data-game="writing"],body[data-game="drawing"]{overflow-x:hidden!important;overflow-y:auto!important}
-body[data-game="writing"]>main,body[data-game="drawing"]>main{
- width:min(100%,1100px)!important;max-width:1100px!important;min-width:0!important;
- height:auto!important;min-height:100dvh!important;margin:0 auto!important;
- padding:clamp(8px,2vmin,18px) clamp(9px,2.5vw,26px) max(12px,env(safe-area-inset-bottom))!important;
- display:flex!important;flex-direction:column!important;gap:clamp(6px,1.3vmin,13px)!important;
- overflow:visible!important;transform:none!important;position:relative!important;
-}
-body[data-game="writing"]>main .top,body[data-game="drawing"]>main .top{width:100%;min-width:0}
-body[data-game="writing"]>main h1,body[data-game="drawing"]>main h1{font-size:clamp(20px,4vmin,34px);line-height:1.15;margin:2px 0}
-body[data-game="writing"]>main .sub{font-size:clamp(11px,1.7vmin,14px);margin:0 0 3px}
-body[data-game="writing"]>main .tabs{width:min(100%,560px);margin:0 auto;gap:var(--ui-gap)}
-body[data-game="writing"]>main .tabs button{font-size:clamp(12px,1.8vmin,16px);padding:clamp(7px,1.4vmin,12px)}
-body[data-game="writing"]>main .prompt,body[data-game="drawing"]>main .prompt{
- width:100%;min-width:0;min-height:0;padding:var(--ui-pad);
- display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px
-}
-body[data-game="writing"]>main .picture,body[data-game="drawing"]>main .picture{font-size:clamp(38px,9vmin,82px);line-height:1.05}
-body[data-game="writing"]>main .word,body[data-game="drawing"]>main .word{font-size:clamp(30px,7vmin,58px);line-height:1.12}
-body[data-game="writing"]>main .paper,body[data-game="drawing"]>main .paper{
- width:100%;min-width:0;min-height:clamp(230px,42dvh,560px);height:auto;margin:0;
- padding:var(--ui-pad);display:flex;flex-direction:column;flex:1 1 auto;overflow:hidden
-}
-body[data-game="writing"]>main .canvas-wrap,body[data-game="drawing"]>main .canvas-wrap{
- width:100%;height:clamp(180px,42dvh,560px);min-height:180px;max-height:none;flex:1 1 auto;min-width:0
-}
-body[data-game="writing"]>main .canvas-wrap canvas,body[data-game="drawing"]>main .canvas-wrap canvas{
- display:block;width:100%;height:100%;min-width:0;min-height:0;max-height:none;touch-action:none
-}
-body[data-game="writing"]>main .actions,body[data-game="drawing"]>main .actions{gap:var(--ui-gap);flex-wrap:wrap}
-body[data-game="writing"]>main .actions button,body[data-game="drawing"]>main .actions button{min-height:clamp(38px,6vmin,52px);font-size:clamp(13px,1.8vmin,17px)}
-/* 모든 미니게임을 실제 화면 안에 수용하고 내부 콘텐츠만 필요한 경우 스크롤 */
-.rabbit-game,.spot-game,.number-game,.number-win,.cooking-game,.cooking-result,.memory-game,.poop-game,.brush-game{
- position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
- max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;
- padding:var(--game-edge)!important;overflow:auto!important;overscroll-behavior:contain;
-}
-.rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{
- width:min(100%,1100px)!important;max-width:1100px!important;
- height:calc(100dvh - var(--game-edge) - var(--game-edge))!important;
- max-height:calc(100dvh - var(--game-edge) - var(--game-edge))!important;min-height:0!important;
- min-width:0!important;margin:auto!important;padding:var(--ui-pad)!important;
- gap:var(--ui-gap)!important;border-radius:var(--ui-radius)!important;
- overflow:hidden!important;box-shadow:var(--shadow,0 10px 30px #0002)!important;
-}
-.rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{display:grid!important;grid-template-rows:auto auto minmax(0,1fr) auto;align-content:stretch}
-.rabbit-head,.spot-header,.number-head,.cooking-head,.memory-head,.poop-head,.brush-head{min-width:0;gap:6px}
-.rabbit-head h2,.spot-header h2,.number-head h2,.cooking-head h2,.memory-head h2,.poop-head h2,.brush-head h2{
- font-size:clamp(17px,2.7vmin,27px)!important;line-height:1.15;margin:0;overflow-wrap:anywhere
-}
-.rabbit-stats,.spot-info,.number-stats,.cooking-stats,.memory-stats,.poop-stats,.brush-stats{
- min-width:0;gap:clamp(4px,1vmin,10px)!important;padding:clamp(5px,1.2vmin,10px)!important;
- font-size:clamp(10px,1.55vmin,14px)!important;line-height:1.25;flex-wrap:wrap
-}
-.rabbit-message,.spot-message,.number-feedback,.cooking-feedback,.memory-message,.poop-message,.brush-message{
- min-width:0;font-size:clamp(11px,1.7vmin,16px)!important;line-height:1.25;margin:0
-}
-.rabbit-board,.spot-pair,.number-work,.cooking-main,.memory-grid,.poop-board,.brush-scene{
- min-width:0;min-height:0;width:100%;max-width:100%
-}
-.rabbit-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(var(--rabbit-rows,3),minmax(0,1fr));gap:var(--ui-gap);overflow:auto}
-.rabbit-hole{min-width:0;min-height:0}
-.rabbit-hole>*{max-width:100%;max-height:100%}
-.rabbit-bottom,.poop-bottom,.brush-bottom,.spot-footer,.memory-footer,.number-actions,.cooking-bottom{
- min-width:0;display:flex;align-items:center;justify-content:space-between;gap:var(--ui-gap);flex-wrap:wrap
-}
-.rabbit-primary,.poop-start,.memory-start,.cooking-begin,.number-check,.number-clear,.spot-hint-button,.brush-action{
- min-height:clamp(36px,5.5vmin,50px);padding:clamp(6px,1.4vmin,12px) clamp(10px,2vmin,20px);
- font-size:clamp(12px,1.8vmin,17px)!important;line-height:1.15
-}
-/* 틀린 그림: 가로 2열, 세로 2단으로 비율에 맞춰 축소 */
-.rabbit-panel{grid-template-rows:auto auto auto minmax(0,1fr) auto}\n.spot-panel{grid-template-rows:auto auto minmax(0,1fr) auto}
-.spot-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ui-gap);overflow:auto}
-.spot-card{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.spot-art{width:100%;height:auto;min-height:0;flex:1;aspect-ratio:5/3;overflow:hidden}
-.spot-art svg{width:100%!important;height:100%!important;max-height:100%;object-fit:contain}
-.spot-footer-actions{display:flex;gap:var(--ui-gap);flex-wrap:wrap;justify-content:flex-end}
-/* 숫자 세기: 캔버스의 표시 비율을 원본 900:360 비율과 일치 */
-.number-panel{grid-template-rows:auto auto minmax(0,1fr)}
-.number-work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ui-gap);overflow:auto}
-.number-picture-card,.number-write-card{min-width:0;min-height:0;overflow:auto}
-.number-items{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:clamp(4px,1.4vmin,14px);min-width:0}
-#numberCanvas{display:block;width:100%!important;height:auto!important;aspect-ratio:2.5/1;max-height:34dvh;min-height:90px;touch-action:none}
-.number-actions{justify-content:center}
-/* 요리: 소개와 실제 조리 영역 모두 남은 공간에 맞춤 */
-.cooking-panel{grid-template-rows:auto auto minmax(0,1fr)}
-.cooking-intro,.cooking-main{min-width:0;min-height:0;overflow:auto}
-.cooking-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ui-gap);padding:var(--ui-pad)}
-.cooking-intro-dish{font-size:clamp(42px,10vmin,90px);line-height:1}
-.cooking-intro-title{font-size:clamp(19px,3vmin,30px);text-align:center}
-.cooking-intro-ingredients{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--ui-gap)}
-.cooking-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ui-gap)}
-.cooking-scene,.cooking-work{min-width:0;min-height:0;overflow:auto}
-.cooking-scene{display:flex;align-items:center;justify-content:center;position:relative}
-.cooking-dish{max-width:100%;max-height:100%}
-/* 기억력: 카드 수와 화면비에 따라 카드 셀을 균등 분배 */
-.memory-panel{grid-template-rows:auto auto auto minmax(0,1fr) auto}
-.memory-grid{display:grid!important;grid-template-columns:repeat(var(--memory-cols,3),minmax(0,1fr))!important;
- grid-auto-rows:minmax(0,1fr)!important;gap:clamp(4px,1.1vmin,12px)!important;
- min-height:0!important;max-height:100%;overflow:auto;align-content:stretch;padding:2px}
-.memory-card{min-width:0;min-height:0;max-height:100%;touch-action:manipulation}
-.memory-card-face{font-size:clamp(22px,6vmin,58px)!important}
-/* 응아 치우기: 변기 보드가 남은 영역을 균등하게 채움 */
-.poop-panel{grid-template-rows:auto auto auto minmax(0,1fr) auto}
-.poop-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;
- grid-auto-rows:minmax(0,1fr)!important;gap:var(--ui-gap)!important;min-height:0!important;overflow:auto;padding:2px}
-.poop-toilet{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
-.poop-toilet .toilet-icon,.poop-icon{font-size:clamp(28px,7vmin,68px)!important;line-height:1}
-.poop-bottom{font-size:clamp(10px,1.5vmin,14px)}
-/* 양치: 동물·입·치아가 장면 크기에 비례 */
-.brush-panel{grid-template-rows:auto auto auto minmax(0,1fr) auto}
-.brush-scene{display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0!important}
-.brush-animal{width:min(90%,650px)!important;height:100%;max-height:100%!important;min-height:0}
-.brush-animal-emoji{font-size:clamp(70px,20vmin,220px)!important}
-.brush-mouth{width:min(72%,470px);height:56%;min-height:0;border-width:clamp(4px,1vmin,9px)}
-.brush-teeth{gap:clamp(2px,.7vmin,6px)}
-.brush-tooth{min-height:0!important;border-width:clamp(1px,.35vmin,2px);touch-action:none}
-.brush-tools{min-width:0;display:flex;justify-content:center;align-items:center;gap:var(--ui-gap);flex-wrap:wrap}
-.brush-tool{min-height:clamp(34px,5vmin,48px);padding:6px 10px;font-size:clamp(11px,1.6vmin,15px)}
-/* 성공·실패·완료 팝업은 회전하지 않고 현재 화면의 정중앙에 배치 */
-body>#result,body>#drawFail,body>#drawWin,.draw-fail,.draw-win,
-#numberWin,.number-win,#cookingResult,.cooking-result,
-#spotCelebrate,.spot-celebrate,#memoryComplete,.memory-complete,
-#poopResult,.poop-result,#brushResult,.brush-result,
-.rabbit-result{
- transform:none!important;position:fixed!important;inset:0!important;
- width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;
- margin:0!important;padding:var(--ui-pad)!important;overflow:auto!important;
- align-items:center;justify-content:center;z-index:40000!important;
-}
-body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-win.show,
-#numberWin.show,.number-win.show,#cookingResult.show,.cooking-result.show,
-#spotCelebrate.show,.spot-celebrate.show,#memoryComplete.show,.memory-complete.show,
-#poopResult.show,.poop-result.show,#brushResult.show,.brush-result.show,.rabbit-result.show{display:flex!important}
-.result:before,body>#result:before{width:min(88vw,430px);height:min(76dvh,340px)}
-.fail-card,.memory-complete-card,.spot-celebrate-card,.cooking-result-card{
- width:min(92vw,440px);max-height:88dvh;overflow:auto;padding:clamp(14px,3vmin,26px)
-}
-#soeunHomeButton{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));padding:clamp(7px,1.4vmin,11px) clamp(10px,1.8vmin,16px);font-size:clamp(11px,1.5vmin,14px)}
-/* 세로형 기기: 세로 공간을 우선 사용하고, 긴 콘텐츠는 해당 패널 안에서 스크롤 */
-@media(orientation:portrait){
- body[data-game="writing"]>main,body[data-game="drawing"]>main{min-height:100dvh!important}
- body[data-game="writing"]>main .paper,body[data-game="drawing"]>main .paper{min-height:42dvh}
- body[data-game="writing"]>main .canvas-wrap,body[data-game="drawing"]>main .canvas-wrap{height:42dvh;min-height:190px}
- .spot-pair{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(2,minmax(0,1fr));}
- .spot-card{min-height:0}
- .number-work{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,.8fr) minmax(0,1fr)}
- .number-items{max-height:100%;overflow:auto}
- #numberCanvas{max-height:22dvh;min-height:80px}
- .cooking-main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
- .brush-scene{min-height:0!important}
-}
-/* 가로형 기기: 넓은 공간을 좌우로 활용 */
-@media(orientation:landscape){
- body[data-game="writing"]>main,body[data-game="drawing"]>main{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important}
- body[data-game="writing"]>main .paper,body[data-game="drawing"]>main .paper{min-height:0;height:auto;max-height:calc(100dvh - 150px)}
- body[data-game="writing"]>main .canvas-wrap,body[data-game="drawing"]>main .canvas-wrap{height:auto;min-height:0;max-height:none}
- .spot-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
- .number-work{grid-template-columns:repeat(2,minmax(0,1fr))}
- .cooking-main{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-/* 매우 낮은 화면 높이에서도 제목·버튼이 콘텐츠를 밀어내지 않도록 축소 */
-@media(max-height:460px){
- .rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{padding:5px!important;gap:4px!important}
- .rabbit-stats,.spot-info,.number-stats,.cooking-stats,.memory-stats,.poop-stats,.brush-stats{padding:3px 6px!important}
- .rabbit-head h2,.spot-header h2,.number-head h2,.cooking-head h2,.memory-head h2,.poop-head h2,.brush-head h2{font-size:clamp(15px,4vh,20px)!important}
- .rabbit-primary,.poop-start,.memory-start,.cooking-begin,.number-check,.number-clear,.spot-hint-button,.brush-action{min-height:30px;padding:4px 8px}
- .brush-tools{min-height:0!important}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important}}
-</style>
+
 
 </body>
 <style>
