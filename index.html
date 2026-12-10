@@ -155,6 +155,47 @@ body>#result[data-mood="happy"]:after{content:"🎉  💖  ✨  💗  🎊  💕
  body>main .prompt .word{font-size:clamp(48px,11vh,86px);line-height:1.15;margin:4px 0 10px}
 }
 
+/* 마지막 화면 보정: 왼쪽 제시 영역이 남는 높이를 전부 사용하고 점선 그림은 가로세로 꽉 채움 */
+@media (orientation:portrait){
+  body>main{
+    grid-template-rows:auto auto auto minmax(0,1fr) auto auto!important;
+    grid-template-areas:"top top" "heading paper" "tabs paper" "prompt paper" "result paper" "foot foot"!important;
+  }
+  body>main .prompt{
+    grid-area:prompt;height:100%;min-height:0;align-self:stretch;
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding:8px 10px!important;
+  }
+  body>main .prompt small{flex:0 0 auto;font-size:clamp(12px,2.5vh,17px)}
+  body>main .prompt .picture{
+    flex:1 1 0;min-height:0;width:100%;display:flex;
+    align-items:center;justify-content:center;
+    font-size:clamp(76px,22vh,180px)!important;line-height:1;margin:0;
+  }
+  body>main .prompt .word{
+    flex:0 0 auto;font-size:clamp(48px,12vh,92px)!important;
+    line-height:1.08;margin:2px 0 4px;
+  }
+}
+@media (orientation:landscape){
+  body>main .prompt{
+    height:100%;min-height:0;align-self:stretch;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  body>main .prompt .picture{
+    flex:1 1 0;min-height:0;width:100%;
+    font-size:clamp(76px,22vh,180px)!important;
+  }
+}
+.canvas-wrap .guide{inset:0!important;overflow:hidden}
+.canvas-wrap .guide svg{
+  display:block;width:100%!important;height:100%!important;
+  max-width:none!important;padding:0!important;overflow:visible;
+}
+.canvas-wrap .guide svg *{
+  stroke-width:6!important;stroke-dasharray:7 8!important;
+}
+
 </style>
 </head>
 <body>
