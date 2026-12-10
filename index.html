@@ -196,6 +196,36 @@ body>#result[data-mood="happy"]:after{content:"🎉  💖  ✨  💗  🎊  💕
   stroke-width:6!important;stroke-dasharray:7 8!important;
 }
 
+/* 제시 카드 안에서 그림과 글자가 겹치거나 넘치지 않도록 크기 재조정 */
+body>main .prompt{
+  min-width:0;min-height:0;overflow:hidden;
+  justify-content:space-evenly!important;gap:4px;
+}
+body>main .prompt small{
+  flex:0 0 auto;max-width:100%;font-size:clamp(11px,1.8vh,14px)!important;
+  line-height:1.25;white-space:normal;
+}
+body>main .prompt .picture{
+  flex:1 1 0;min-height:0;max-height:100%;
+  font-size:clamp(42px,12vh,100px)!important;line-height:1;
+  overflow:hidden;
+}
+body>main .prompt .word{
+  flex:0 1 auto;max-width:100%;font-size:clamp(30px,7vh,58px)!important;
+  line-height:1.08;letter-spacing:0;margin:0!important;
+  overflow-wrap:anywhere;
+}
+@media (orientation:portrait){
+  body>main .prompt{padding:7px 9px!important;gap:3px}
+  body>main .prompt .picture{font-size:clamp(42px,12vh,100px)!important}
+  body>main .prompt .word{font-size:clamp(30px,7vh,58px)!important}
+}
+@media (orientation:landscape){
+  body>main .prompt{padding:7px 9px!important;gap:3px}
+  body>main .prompt .picture{font-size:clamp(42px,12vh,100px)!important}
+  body>main .prompt .word{font-size:clamp(30px,7vh,58px)!important}
+}
+
 </style>
 </head>
 <body>
