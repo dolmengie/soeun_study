@@ -329,8 +329,8 @@ async function prepareDrawingReference(){
   const w=canvas.width,h=canvas.height;
   if(!w||!h)return;
   let svg=drawSets[requestedIndex].svg;
-  svg=svg.replace(/<(path|circle|ellipse|line|polyline|polygon)([^>]*)>/g,
-    '<$1$2 fill="none" stroke="#555" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">');
+  svg=svg.replace(/<(path|circle|ellipse|line|polyline|polygon)\\b([^>]*?)\\/?>/g,
+    (_,tag,attrs)=>'<'+tag+attrs.replace(/\\/\\s*$/,'')+' fill="none" stroke="#555" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />');
   svg=svg.replace('<svg ','<svg preserveAspectRatio="none" ');
   const img=new Image();
   img.onload=()=>{
@@ -340,9 +340,12 @@ async function prepareDrawingReference(){
     const rctx=ref.getContext('2d',{willReadFrequently:true});
     rctx.clearRect(0,0,w,h);rctx.drawImage(img,0,0,w,h);
     drawReference={canvas:ref,width:w,height:h};
+    $('paperHint').textContent='점선을 따라 그려 보세요!';
     updateLiveDrawingScore(true);
   };
-  img.onerror=()=>{if(token===referenceToken)$('paperHint').textContent='점선 준비 중 오류가 났어요. 화면을 다시 열어 주세요.';};
+  img.onerror=()=>{
+    if(token===referenceToken)$('paperHint').textContent='점선 준비 오류 · 새로고침해 주세요.';
+  };
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 function updateLiveDrawingScore(force=false){
