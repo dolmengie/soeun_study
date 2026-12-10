@@ -794,18 +794,19 @@ canvas.addEventListener('pointerdown',e=>{
  try{canvas.setPointerCapture(e.pointerId)}catch(_){}
  startDrawing(e);
 },{passive:false});
-canvas.addEventListener('pointermove',e=>{
+// 이동/종료 이벤트는 window 캡처 단계에서 받아 캔버스 밖으로 나가도 선이 이어지게 한다.
+window.addEventListener('pointermove',e=>{
  if(!drawing||e.pointerId!==activePointerId)return;
  e.preventDefault();
  moveDrawing(e);
-},{passive:false});
+},{capture:true,passive:false});
 function finishPointer(e){
  if(!drawing||e.pointerId!==activePointerId)return;
- try{if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId)}catch(_){}
  finishDrawing();
+ try{if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId)}catch(_){}
 }
-canvas.addEventListener('pointerup',finishPointer);
-canvas.addEventListener('pointercancel',finishPointer);
+window.addEventListener('pointerup',finishPointer,true);
+window.addEventListener('pointercancel',finishPointer,true);
 canvas.addEventListener('lostpointercapture',finishPointer);
 $('clear').onclick=clear;
 $('drawPalette').addEventListener('click',e=>{const b=e.target.closest('button[data-color]');if(!b)return;selectedDrawColor=b.dataset.color;ctx.strokeStyle=selectedDrawColor;$('drawPalette').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});
