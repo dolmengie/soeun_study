@@ -372,11 +372,40 @@ body>main .prompt .word{
 @keyframes spotPop{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
 @media(orientation:portrait){.spot-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}.spot-panel{border-radius:16px;padding:7px 10px;gap:4px}.spot-card{padding:3px}.spot-card>b{font-size:10px}}
 @media(max-height:420px) and (orientation:landscape){.spot-panel{padding:5px 10px;gap:4px}.spot-info{padding:4px 9px}.spot-footer{min-height:30px}.spot-footer button{padding:7px 12px}}
+
+/* 숫자 세기 게임 */
+.number-game{display:none;position:fixed;inset:0;z-index:22000;background:linear-gradient(140deg,#e6f5ff,#fff0d9);padding:10px;overflow:auto;align-items:center;justify-content:center}
+.number-game.show{display:flex}
+.number-panel{width:min(100%,1050px);height:min(100%,760px);background:#fff;border-radius:24px;padding:12px 16px;box-shadow:0 12px 35px #57452b25;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px}
+.number-head{display:flex;align-items:center;justify-content:space-between}.number-head h2{font-size:clamp(19px,3vh,27px);margin:0;color:#40566c}
+.number-stats{display:flex;justify-content:space-between;gap:8px;background:#eff7ff;border-radius:13px;padding:8px 12px;font-weight:900;font-size:13px;color:#49647d}
+.number-work{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}
+.number-picture-card,.number-write-card{border:2px solid #e7f0f6;border-radius:18px;padding:10px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.number-picture-card{background:#f8fcff}.number-picture-card strong,.number-write-card strong{font-size:clamp(15px,2.5vh,20px);color:#58718a}
+.number-items{width:100%;flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;align-items:center;justify-items:center;gap:3px;padding:6px}
+.number-item{font-size:clamp(28px,7vh,62px);line-height:1;filter:drop-shadow(0 2px 1px #0001)}
+.number-write-card{background:#fffaf1;gap:7px}
+.number-write-card canvas{width:100%;height:min(38vh,250px);min-height:100px;border:2px dashed #e8cfae;border-radius:14px;background:repeating-linear-gradient(to bottom,#fff 0,#fff 48px,#f4e9dc 49px,#fff 50px);touch-action:none}
+.number-actions{display:flex;gap:8px;width:100%}.number-actions button{flex:1;border:0;border-radius:13px;padding:11px 10px;font-weight:900;font-size:14px}
+.number-clear{background:#f0ece7;color:#65574e}.number-check{background:#ff8da1;color:#fff}
+.number-feedback{text-align:center;min-height:22px;font-size:14px;font-weight:900;color:#64816b}
+.number-win{display:none;position:fixed;inset:0;z-index:23000;align-items:center;justify-content:center;background:#1e355c88;overflow:hidden;padding:16px}
+.number-win.show{display:flex}
+.number-win-card{position:relative;z-index:2;width:min(88vw,420px);padding:25px 18px;border-radius:28px;background:#fff;text-align:center;box-shadow:0 14px 45px #17243b55;animation:numberPop .45s cubic-bezier(.2,1.5,.4,1)}
+.number-win-card .face{font-size:clamp(48px,10vh,76px)}.number-win-card h3{font-size:clamp(27px,5vh,38px);color:#ff7190;margin:5px}.number-win-card p{font-weight:800;color:#6d625c}
+.number-win-card button{border:0;border-radius:14px;background:#ffcf68;padding:13px 24px;font-size:16px;font-weight:900;color:#5b4935}
+.number-fireworks{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 18% 22%,#ffdf68 0 3px,transparent 4px),radial-gradient(circle at 75% 18%,#ff8ca6 0 4px,transparent 5px),radial-gradient(circle at 82% 75%,#7be0bd 0 3px,transparent 4px),radial-gradient(circle at 24% 78%,#a6a4ff 0 4px,transparent 5px);animation:numberSpark .65s ease-out infinite alternate}
+.number-fireworks:before,.number-fireworks:after{content:"🎆 ✨ 🎇 ✨ 🎆";position:absolute;left:0;width:100%;font-size:clamp(25px,6vh,48px);letter-spacing:8px;animation:numberBurst 1.4s ease-out infinite}
+.number-fireworks:before{top:12%}.number-fireworks:after{bottom:12%;animation-delay:.6s}
+@keyframes numberPop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes numberSpark{to{transform:scale(1.1);filter:hue-rotate(65deg)}}
+@keyframes numberBurst{0%{opacity:0;transform:scale(.4) translateY(20px)}35%{opacity:1}100%{opacity:0;transform:scale(1.3) translateY(-25px)}}
+@media(orientation:portrait){.number-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}.number-panel{border-radius:16px;padding:7px 10px;gap:5px}.number-work{gap:7px}.number-picture-card,.number-write-card{padding:6px}.number-items{grid-template-columns:repeat(3,minmax(0,1fr))}.number-item{font-size:clamp(25px,6vw,50px)}.number-write-card canvas{height:min(37vw,210px);min-height:85px}.number-actions button{padding:8px;font-size:12px}}
 </style>
 </head>
 <body>
 <main>
-<div class="top"><div class="brand">🌼 소은이 놀이터</div><div class="mode-switch"><button id="writingMode" class="active">✏️ 글씨</button><button id="drawingMode">🎨 그림</button><button id="rabbitMode">🐰 토끼</button><button id="spotMode">🔎 틀린그림</button></div><div class="score">⭐ <b id="total">0</b>점</div></div>
+<div class="top"><div class="brand">🌼 소은이 놀이터</div><div class="mode-switch"><button id="writingMode" class="active">✏️ 글씨</button><button id="drawingMode">🎨 그림</button><button id="rabbitMode">🐰 토끼</button><button id="spotMode">🔎 틀린그림</button><button id="numberMode">🔢 숫자</button></div><div class="score">⭐ <b id="total">0</b>점</div></div>
 <h1>따라 쓰기 놀이!</h1>
 <div class="tabs"><button id="ko" class="active">가나다 한글</button><button id="en">ABC 영어</button></div>
 <section class="prompt"><small id="promptLabel">그림을 보고 아래 글자를 따라 써 봐요</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
@@ -404,6 +433,17 @@ body>main .prompt .word{
   </div>
  </div>
 </section>
+<section id="numberGame" class="number-game">
+ <div class="number-panel">
+  <header class="number-head"><div><div class="spot-kicker">🔢 소은이 숫자 놀이</div><h2>그림을 세고 숫자를 써 봐!</h2></div><button id="numberClose" class="rabbit-close">✕</button></header>
+  <div class="number-stats"><b id="numberStage">스테이지 1</b><span id="numberPrompt">그림은 몇 개일까?</span><span>✏️ 숫자를 써 봐!</span></div>
+  <div class="number-work">
+   <div class="number-picture-card"><strong>🍎 그림을 세어 보세요</strong><div id="numberItems" class="number-items"></div></div>
+   <div class="number-write-card"><strong>숫자를 써 주세요!</strong><canvas id="numberCanvas" width="900" height="360"></canvas><div class="number-actions"><button id="numberErase" class="number-clear">지우기</button><button id="numberCheck" class="number-check">정답 확인 ✨</button></div><div id="numberFeedback" class="number-feedback">손가락으로 숫자를 크게 써 봐!</div></div>
+  </div>
+ </div>
+</section>
+<section id="numberWin" class="number-win"><div class="number-fireworks"></div><div class="number-win-card"><div class="face">🎉🏆🎊</div><h3>정답이야!</h3><p id="numberWinText">정말 잘했어!</p><button id="numberNext">다음 문제 ➜</button></div></section>
 <section class="result" id="result" data-mood="okay"><div class="stars" id="stars">⭐️⭐️⭐️</div><div><strong id="points">100점!</strong></div><div class="recognized" id="recognized"></div><button class="action next" id="next">다음 문제 ➜</button></section>
 <section id="drawFail" class="draw-fail"><div class="fail-card"><div class="fail-face">😭</div><h2>다시 그려주세요!</h2><p id="failScore">점선에 맞춰 천천히 그려 봐요.</p><button id="drawRetry" class="action next">다시 그리기</button></div></section>
 <section id="drawWin" class="draw-win"><div class="rainbow"></div><div class="win-content"><div class="alive-stage"><div class="alive-shadow"></div><div class="alive-scene" id="winArt"></div><div class="alive-spark">✨</div></div><h2>우와! 정말 잘 그렸어! 🎉</h2><p>멋진 그림이 살아났어요!</p><button id="drawNext" class="action next">다음 그림 ➜</button></div></section>
@@ -670,7 +710,7 @@ function spotGoNext(){if(spotFound.size<Math.min(11,spotStage+2))return;spotStag
 $('spotNext').onclick=spotGoNext;
 $('spotCelebrateNext').onclick=spotGoNext;
 $('en').onclick=()=>{lang='en';idx=randomIndex();$('en').classList.add('active');$('ko').classList.remove('active');show()};
-function normalize(s){return(s||'').toUpperCase().replace(/[^가-힣A-Z]/g,'')}
+function normalize(s){return(s||'').toUpperCase().replace(/[^가-힣A-Z0-9]/g,'')}
 function similarity(a,b){if(!a||!b)return 0;const d=Array(b.length+1).fill(0).map((_,i)=>i);for(let i=1;i<=a.length;i++){let prev=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return Math.max(0,1-d[b.length]/Math.max(a.length,b.length))}
 async function loadModel(){
  if(session&&characters)return;
@@ -683,8 +723,8 @@ async function loadModel(){
  characters=['',...dictText.replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/),' '];
  session=await ort.InferenceSession.create(modelBuffer,{executionProviders:['wasm'],graphOptimizationLevel:'all'});
 }
-function makeTensor(){
- const src=ctx.getImageData(0,0,canvas.width,canvas.height),w=src.width,h=src.height,d=src.data;
+function makeTensor(sourceCanvas=canvas,sourceCtx=ctx){
+ const src=sourceCtx.getImageData(0,0,sourceCanvas.width,sourceCanvas.height),w=src.width,h=src.height,d=src.data;
  let minX=w,minY=h,maxX=0,maxY=0,found=false;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(d[i+3]>20){found=true;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y)}}
  if(!found)return null;
@@ -700,9 +740,9 @@ function makeTensor(){
  for(let i=0;i<plane;i++){const v=(pixels[i*4]/255-.5)/.5;data[i]=v;data[plane+i]=v;data[plane*2+i]=v}
  return new ort.Tensor('float32',data,[1,3,48,scaledW]);
 }
-async function readHandwriting(){
+async function readHandwriting(sourceCanvas=canvas,sourceCtx=ctx){
  await loadModel();
- const input=makeTensor();if(!input)return {text:'',score:0};
+ const input=makeTensor(sourceCanvas,sourceCtx);if(!input)return {text:'',score:0};
  const output=await session.run({x:input}),tensor=output[Object.keys(output)[0]],dims=tensor.dims;
  const steps=dims[dims.length-2],classes=dims[dims.length-1],values=tensor.data;
  let text='',previous=0;
@@ -844,6 +884,50 @@ $('rabbitContinue').onclick=()=>{
  $('rabbitGame').classList.remove('finished');
  rabbitBegin();
 };
+
+
+// 숫자 세기 게임: 기존 손글씨 OCR 모델을 재사용해 숫자만 판독
+const numberCanvas=$('numberCanvas'),numberCtx=numberCanvas.getContext('2d');
+let numberStage=1,numberAnswer=0,numberDrawn=false,numberBusy=false;
+const numberThings=['🍎','🍌','🍓','🍊','🍇','🍉','🐱','🐶','🐰','🐻','🐼','🦊','🐸','🐥','🦋','🐢'];
+function numberClear(){numberCtx.clearRect(0,0,numberCanvas.width,numberCanvas.height);numberDrawn=false;$('numberFeedback').textContent='손가락으로 숫자를 크게 써 봐!'}
+function numberNew(){
+ const thing=numberThings[Math.floor(Math.random()*numberThings.length)];
+ numberAnswer=1+Math.floor(Math.random()*9);
+ $('numberStage').textContent='스테이지 '+numberStage;
+ $('numberPrompt').textContent='몇 개일까?';
+ $('numberItems').innerHTML=Array.from({length:numberAnswer},()=>'<span class="number-item">'+thing+'</span>').join('');
+ $('numberWin').classList.remove('show');numberClear();
+}
+function numberPoint(e){
+ const r=numberCanvas.getBoundingClientRect();
+ return {x:(e.clientX-r.left)/r.width*numberCanvas.width,y:(e.clientY-r.top)/r.height*numberCanvas.height};
+}
+numberCanvas.addEventListener('pointerdown',e=>{e.preventDefault();numberCanvas.setPointerCapture(e.pointerId);const p=numberPoint(e);numberCtx.beginPath();numberCtx.moveTo(p.x,p.y);numberCtx.lineWidth=22;numberCtx.lineCap='round';numberCtx.lineJoin='round';numberCtx.strokeStyle='#3f3a36';numberDrawn=true});
+numberCanvas.addEventListener('pointermove',e=>{if(!numberCanvas.hasPointerCapture(e.pointerId))return;e.preventDefault();const p=numberPoint(e);numberCtx.lineTo(p.x,p.y);numberCtx.stroke()});
+numberCanvas.addEventListener('pointerup',e=>{if(numberCanvas.hasPointerCapture(e.pointerId))numberCanvas.releasePointerCapture(e.pointerId)});
+numberCanvas.addEventListener('pointercancel',()=>{});
+$('numberErase').onclick=numberClear;
+$('numberCheck').onclick=async()=>{
+ if(numberBusy)return;
+ if(!numberDrawn){$('numberFeedback').textContent='먼저 숫자를 써 주세요 😊';return}
+ numberBusy=true;$('numberCheck').textContent='숫자를 읽고 있어요…';$('numberFeedback').textContent='잠깐만 기다려 줘!';
+ try{
+  const result=await readHandwriting(numberCanvas,numberCtx),digits=(result.text||'').replace(/[^0-9]/g,'');
+  if(digits===String(numberAnswer)){
+   $('numberWinText').textContent='그림 '+numberAnswer+'개를 정확히 세었어! 정말 멋져!';
+   $('numberWin').classList.add('show');rabbitSfx('win');
+   if(typeof rabbitTone==='function'){[784,988,1175,1568].forEach((n,i)=>rabbitTone(n,.55,'sine',.12,i*.12))}
+  }else{
+   $('numberFeedback').textContent=digits?'읽은 숫자는 '+digits+'이야. 그림을 다시 세어 볼까?':'숫자를 잘 읽지 못했어. 조금 더 크게 써 봐!';
+   rabbitSfx('lose');
+  }
+ }catch(err){$('numberFeedback').textContent='숫자 인식에 실패했어. 인터넷을 확인하고 다시 해 봐!'}
+ finally{numberBusy=false;$('numberCheck').textContent='정답 확인 ✨'}
+};
+$('numberMode').onclick=()=>{$('numberGame').classList.add('show');numberStage=1;numberNew()};
+$('numberClose').onclick=()=>{$('numberGame').classList.remove('show');$('numberWin').classList.remove('show')};
+$('numberNext').onclick=()=>{numberStage++;numberNew()};
 
 idx=randomIndex();
 // 페이지 진입 시 자동재생을 시도한다. 모바일 브라우저가 차단하면 첫 터치에서 재생한다.
