@@ -489,12 +489,24 @@ body>main .prompt .word{
 @media(orientation:portrait){.poop-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}.poop-panel{border-radius:16px;padding:7px 10px;gap:5px}.poop-stats{padding:5px 9px}.poop-board{gap:6px}.poop-toilet .toilet-icon{font-size:clamp(34px,8vw,62px)}.poop-toilet .poop-icon{font-size:clamp(18px,4.5vw,32px)}}
 @media(max-height:420px) and (orientation:landscape){.poop-panel{padding:6px 10px;gap:4px}.poop-stats{padding:5px 9px}.poop-board{gap:5px}}
 
-.poop-board{position:relative}
-.poop-kid{position:absolute;z-index:4;left:-70px;top:10px;font-size:clamp(36px,8vh,66px);line-height:1;pointer-events:none;filter:drop-shadow(0 3px 2px #0002);transition:left 1.05s linear,top .2s ease}
-.poop-kid.running{animation:poopWalk .22s infinite alternate}
-.poop-kid.doing{animation:poopSit .45s infinite alternate}
-@keyframes poopWalk{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-7px) rotate(5deg)}}
-@keyframes poopSit{from{transform:translateY(3px) scale(.95)}to{transform:translateY(7px) scale(1.05)}}
+.poop-board{position:relative;overflow:visible}
+.poop-kid{position:absolute;z-index:5;left:-76px;top:10px;width:58px;height:92px;pointer-events:none;filter:drop-shadow(0 3px 2px #0002);transition:left 1.05s linear,top .2s ease}
+.poop-kid .kid-head{position:absolute;left:16px;top:0;width:29px;height:29px;border-radius:48% 48% 45% 45%;background:#ffd4ad;border:2px solid #805b49;z-index:2}
+.poop-kid .kid-hair{position:absolute;left:14px;top:-3px;width:31px;height:15px;border-radius:18px 18px 7px 7px;background:#684532;z-index:3}
+.poop-kid .kid-eye{position:absolute;left:8px;top:12px;width:3px;height:4px;border-radius:50%;background:#49352d;box-shadow:10px 0 #49352d}
+.poop-kid .kid-body{position:absolute;left:13px;top:28px;width:34px;height:35px;border:2px solid #3c8fba;border-radius:12px 12px 8px 8px;background:#68c5e8}
+.poop-kid .kid-arm{position:absolute;top:33px;width:8px;height:29px;border-radius:8px;background:#ffd4ad;border:2px solid #805b49;transform-origin:top center}
+.poop-kid .kid-arm.left{left:7px;transform:rotate(25deg)}.poop-kid .kid-arm.right{right:5px;transform:rotate(-25deg)}
+.poop-kid .kid-leg{position:absolute;top:58px;width:10px;height:29px;border-radius:7px;background:#526caa;border:2px solid #394c7c;transform-origin:top center}
+.poop-kid .kid-leg.left{left:18px}.poop-kid .kid-leg.right{left:34px}
+.poop-kid.running .kid-arm.left{animation:kidArm .22s infinite alternate}.poop-kid.running .kid-arm.right{animation:kidArmBack .22s infinite alternate}
+.poop-kid.running .kid-leg.left{animation:kidLeg .22s infinite alternate}.poop-kid.running .kid-leg.right{animation:kidLegBack .22s infinite alternate}
+.poop-kid.doing .kid-leg{transform:rotate(65deg);top:54px}.poop-kid.doing .kid-body{transform:rotate(12deg);top:34px}
+@keyframes kidArm{to{transform:rotate(-35deg)}}@keyframes kidArmBack{to{transform:rotate(35deg)}}
+@keyframes kidLeg{to{transform:rotate(28deg)}}@keyframes kidLegBack{to{transform:rotate(-28deg)}}
+@keyframes poopWalk{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes poopSit{from{transform:translateY(2px)}to{transform:translateY(5px)}}
+.poop-kid.running{animation:poopWalk .22s infinite alternate}.poop-kid.doing{animation:poopSit .45s infinite alternate}
 .poop-toilet .poop-icon{top:23%;font-size:clamp(22px,5vh,40px)}
 </style>
 </head>
@@ -943,7 +955,7 @@ async function poopShowVisitors(){
  const run=++poopRun,board=$('poopBoard'),buttons=[...board.querySelectorAll('.poop-toilet')];
  const total=Math.min(board.querySelectorAll('.poop-toilet').length-1,poopStage);
  const targets=poopShuffle(buttons.map((_,i)=>i)).slice(0,total);
- const actor=document.createElement('div');actor.className='poop-kid';actor.textContent='🧒';
+ const actor=document.createElement('div');actor.className='poop-kid';actor.innerHTML='<span class="kid-hair"></span><span class="kid-head"><i class="kid-eye"></i></span><span class="kid-body"></span><span class="kid-arm left"></span><span class="kid-arm right"></span><span class="kid-leg left"></span><span class="kid-leg right"></span>';
  board.appendChild(actor);
  $('poopMessage').textContent='어? 꼬마가 걸어오고 있어! 👀';
  for(let n=0;n<targets.length;n++){
@@ -958,9 +970,8 @@ async function poopShowVisitors(){
   actor.classList.remove('running');actor.classList.add('doing');
   $('poopMessage').textContent='꼬마가 응아를 하고 있어! 🤭';
   await poopWait(850);if(run!==poopRun)return;
+  // 응아 위치는 내부 정답으로만 기록하고 화면에는 절대 표시하지 않는다.
   poopDirty.add(targets[n]);
-  target.querySelector('.poop-icon').textContent='💩';
-  target.querySelector('small').textContent='응아 발견!';
   actor.classList.remove('doing');actor.classList.add('running');
   actor.style.left=(board.clientWidth+30)+'px';
   $('poopCount').textContent='응아 '+poopDirty.size+' / '+total+'개';
