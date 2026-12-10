@@ -1030,8 +1030,12 @@ async function poopShowVisitors(){
   actor.classList.add('running');actor.style.left=Math.max(0,Math.min(board.clientWidth-actor.offsetWidth,x))+'px';
   await poopWait(1120);if(run!==poopRun)return;
   actor.classList.remove('running');actor.classList.add('doing');
-  $('poopMessage').textContent='꼬마가 응아를 하고 있어! 🤭';
+  // 아이가 멈춘 변기만 잠깐 부드럽게 빛나게 해 동선을 알아보기 쉽게 한다.
+  // 아이가 떠난 뒤에는 표시를 지워 정답(응아 위치)이 노출되지 않게 한다.
+  target.classList.add('visited');
+  $('poopMessage').textContent='꼬마가 이 변기에서 응아를 하고 있어! 🤭';
   await poopWait(850);if(run!==poopRun)return;
+  target.classList.remove('visited');
   // 응아 위치는 내부 정답으로만 기록하고 화면에는 절대 표시하지 않는다.
   poopDirty.add(targets[n]);
   actor.classList.remove('doing');actor.classList.add('running');
@@ -1698,3 +1702,19 @@ body[data-game="writing"]>main canvas,body[data-game="drawing"]>main canvas{widt
 })();
 </script>
 </body></html>
+<style id="soeun-qa-fixes">
+/* 응아치우기: 꼬마가 실제로 멈춘 변기를 짧게 강조하되, 떠난 뒤에는 흔적을 남기지 않는다. */
+.poop-toilet.visited{border-color:#ffbd62!important;background:linear-gradient(145deg,#fff5d7,#ffe5a8)!important;box-shadow:0 0 0 4px #ffc75a55,0 5px 0 #dfaa4b!important;animation:poopVisited .42s ease-in-out infinite alternate}
+@keyframes poopVisited{from{transform:scale(1)}to{transform:scale(1.035)}}
+/* 작은 가로 화면에서 하단 안내와 버튼이 잘리지 않도록 세로 공간을 재배분한다. */
+@media(max-height:500px) and (orientation:landscape){
+ .poop-panel{padding:4px 9px!important;gap:3px!important}
+ .poop-head h2{font-size:18px!important}
+ .poop-stats{padding:4px 8px!important;font-size:11px!important}
+ .poop-message{font-size:11px!important;line-height:1.1!important}
+ .poop-bottom{font-size:10px!important;line-height:1.1!important;gap:5px!important}
+ .poop-start{padding:6px 12px!important;font-size:12px!important;box-shadow:0 2px 0 #34876b!important}
+ .poop-board{gap:4px!important;padding:1px!important}
+ .poop-toilet .toilet-icon{font-size:clamp(30px,7vh,54px)!important}
+}
+</style>
