@@ -619,16 +619,19 @@ function spotSceneSvg(side){
  flowers+
  (diff('butterfly')?'':'<g transform="translate(520 245)"><ellipse cx="-8" cy="-5" rx="9" ry="13" fill="#e68bd4"/><ellipse cx="8" cy="-5" rx="9" ry="13" fill="#e68bd4"/><ellipse cx="-7" cy="8" rx="7" ry="8" fill="#8e9df0"/><ellipse cx="7" cy="8" rx="7" ry="8" fill="#8e9df0"/><path d="M0 -10v25" stroke="#5b4c58" stroke-width="3"/></g>')+
  (diff('kite')?'':'<path d="M490 132l18 18 -18 18 -18 -18z" fill="#f28d9f" stroke="#fff" stroke-width="3"/><path d="M490 168q-20 10 -5 22t-8 16" fill="none" stroke="#9874c8" stroke-width="3"/>')+
- '<g>'+active.map(d=>'<circle class="spot-hotspot" data-spot="'+d.id+'" cx="'+d.x+'" cy="'+d.y+'" r="'+Math.max(24,d.r)+'"/>').join('')+markers+'</g></svg>';
+ '<g>'+active.map(d=>'<circle class="spot-hotspot" data-spot="'+d.id+'" cx="'+d.x+'" cy="'+d.y+'" r="'+Math.max(24,d.r)+'"/>').join('')+'</g><g class="spot-markers">'+markers+'</g></svg>';
 }
-function spotRender(){
+function spotStatus(){
  const count=Math.min(11,spotStage+2);
  $('spotStage').textContent='스테이지 '+spotStage;
  $('spotCount').textContent='찾은 그림 '+spotFound.size+' / '+count;
- $('spotLeft').innerHTML=spotSceneSvg('left');
- $('spotRight').innerHTML=spotSceneSvg('right');
  $('spotNext').disabled=spotFound.size<count;
  $('spotMessage').textContent=spotFound.size===count?'🎉 모두 찾았어! 다음 스테이지로 가자!':'서로 다른 곳을 찾아 눌러봐!';
+}
+function spotRender(){
+ $('spotLeft').innerHTML=spotSceneSvg('left');
+ $('spotRight').innerHTML=spotSceneSvg('right');
+ spotStatus();
 }
 function spotStart(){spotFound=new Set();$('spotNext').disabled=true;spotRender()}
 function spotTap(e){
@@ -638,8 +641,20 @@ function spotTap(e){
  if(spotFound.has(id))return;
  const count=Math.min(11,spotStage+2);
  spotFound.add(id);
- if(typeof rabbitTone==='function')rabbitTone(spotDiffs.find(d=>d.id===id)?880:880,.12,'triangle',.06);
- spotRender();
+ const diff=spotDiffs.find(d=>d.id===id);
+ if(diff){
+  ['spotLeft','spotRight'].forEach(side=>{
+   const svg=$(side).querySelector('svg'),group=svg&&svg.querySelector('.spot-markers');
+   if(!group)return;
+   const mark=document.createElementNS('http://www.w3.org/2000/svg','circle');
+   mark.setAttribute('class','spot-found');
+   mark.setAttribute('cx',diff.x);mark.setAttribute('cy',diff.y);
+   mark.setAttribute('r',diff.r*.72);
+   group.appendChild(mark);
+  });
+ }
+ if(typeof rabbitTone==='function')rabbitTone(880,.12,'triangle',.06);
+ spotStatus();
  if(spotFound.size===count&&typeof rabbitSfx==='function')rabbitSfx('win');
 }
 $('spotLeft').addEventListener('click',spotTap);
