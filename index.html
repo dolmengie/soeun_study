@@ -461,11 +461,14 @@ window.addEventListener('pointermove',e=>{
  e.preventDefault();
  const events=typeof e.getCoalescedEvents==='function'?e.getCoalescedEvents():[e];
  for(const ev of events){const p=point(ev);ctx.lineTo(p.x,p.y);lastDrawPoint=p}
- ctx.stroke();updateLiveDrawingScore();
+ ctx.stroke();
+ // 점수 계산은 손가락을 움직이는 도중 실행하지 않는다.
+ // 모바일에서 큰 캔버스의 픽셀 비교가 터치 이벤트를 막아 선이 끊기는 현상을 방지한다.
 },{passive:false});
 function finishPointer(e){
  if(!drawing||e.pointerId!==activePointerId)return;
- drawing=false;activePointerId=null;lastDrawPoint=null;updateLiveDrawingScore(true);
+ drawing=false;activePointerId=null;lastDrawPoint=null;
+ updateLiveDrawingScore(true);
 }
 window.addEventListener('pointerup',finishPointer);
 window.addEventListener('pointercancel',finishPointer);
