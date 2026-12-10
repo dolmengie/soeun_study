@@ -1379,7 +1379,7 @@ function brushMove(e){
    const r=tooth.getBoundingClientRect();
    const cx=Math.max(r.left,Math.min(e.clientX,r.right));
    const cy=Math.max(r.top,Math.min(e.clientY,r.bottom));
-   if(Math.hypot(e.clientX-cx,e.clientY-cy)<=34){hit=tooth;break}
+   const hitRadius=Math.max(8,Math.min(34,Math.min(r.width,r.height)*.45));\n    if(Math.hypot(e.clientX-cx,e.clientY-cy)<=hitRadius){hit=tooth;break}
   }
  }
  if(hit){brushLastTooth=Number(hit.dataset.tooth);brushCleanTooth(hit)}
