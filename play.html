@@ -769,6 +769,7 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
  body[data-game="writing"]>main .foot,body[data-game="drawing"]>main .foot{grid-area:foot;margin:0;font-size:clamp(8px,1.2vmin,10px)}
 }
 </style>
+<link rel="stylesheet" href="./responsive.css">
 </head>
 <body>
 <main>
@@ -917,8 +918,24 @@ function setPromptPicture(emoji){
  img.src='https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/'+code+'.png';
 }
 let canvasCssWidth=0,canvasCssHeight=0;
- function resize(){const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.max(1,window.devicePixelRatio||1),pixelW=Math.round(w*d),pixelH=Math.round(h*d);if(!w||!h)return;if(w===canvasCssWidth&&h===canvasCssHeight&&canvas.width===pixelW&&canvas.height===pixelH)return;canvasCssWidth=w;canvasCssHeight=h;const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(old.width&&old.height)old.getContext('2d').drawImage(canvas,0,0);canvas.width=pixelW;canvas.height=pixelH;ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle=selectedDrawColor;if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,w,h);fitGuide()}
-function clear(){rabbitTone(392,.08,'sine',.055);ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;currentDrawScore=0;$('liveScore').textContent='🎯 0점';$('result').classList.remove('show');$('drawFail').classList.remove('show');}
+function resize(){
+ const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
+ const d=Math.min(3,Math.max(1,window.devicePixelRatio||1));
+ if(!w||!h)return;
+ const pixelW=Math.max(1,Math.round(w*d)),pixelH=Math.max(1,Math.round(h*d));
+ if(Math.abs(w-canvasCssWidth)<.5&&Math.abs(h-canvasCssHeight)<.5&&canvas.width===pixelW&&canvas.height===pixelH)return;
+ const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;
+ if(old.width&&old.height)old.getContext('2d').drawImage(canvas,0,0);
+ const oldCssW=canvasCssWidth||(old.width/d),oldCssH=canvasCssHeight||(old.height/d);
+ canvasCssWidth=w;canvasCssHeight=h;canvas.width=pixelW;canvas.height=pixelH;
+ ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle=selectedDrawColor;
+ if(old.width&&old.height&&oldCssW>0&&oldCssH>0){
+  const scale=Math.min(w/oldCssW,h/oldCssH),drawW=oldCssW*scale,drawH=oldCssH*scale;
+  ctx.drawImage(old,0,0,old.width,old.height,(w-drawW)/2,(h-drawH)/2,drawW,drawH);
+ }
+ fitGuide();
+ }
+function clear(){rabbitTone(392,.08,'sine',.055);ctx.clearRect(0,0,canvasCssWidth||canvas.clientWidth,canvasCssHeight||canvas.clientHeight);drawn=false;currentDrawScore=0;$('liveScore').textContent='🎯 0점';$('result').classList.remove('show');$('drawFail').classList.remove('show');}
 function fitGuide(){const el=$('guide'),wrap=el.parentElement;if(gameMode==='drawing'){el.innerHTML=drawSets[drawIndex].svg;const svg=el.querySelector('svg');if(svg){svg.setAttribute('preserveAspectRatio','none');svg.style.cssText='display:block;width:100%;height:100%;padding:8%;overflow:visible';svg.querySelectorAll('path,circle,ellipse,line,polyline,polygon').forEach(shape=>{shape.setAttribute('fill','none');shape.setAttribute('stroke','#b9aaa0');shape.setAttribute('stroke-width','4');shape.setAttribute('stroke-dasharray','5 9');shape.setAttribute('stroke-linecap','round');shape.setAttribute('stroke-linejoin','round');shape.style.opacity='1'})}prepareDrawingReference();return}if(!el.textContent)return;const w=wrap.clientWidth-28,h=wrap.clientHeight-24,n=Array.from(el.textContent).length,factor=lang==='ko'?1:.66;const size=Math.max(32,Math.floor(Math.min(h*.84,w*.92/(n*factor))));el.style.fontSize=size+'px'}
 function setMode(mode){gameMode=mode;const drawing=mode==='drawing';$('writingMode').classList.toggle('active',!drawing);$('drawingMode').classList.toggle('active',drawing);$('ko').style.display=drawing?'none':'';$('en').style.display=drawing?'none':'';$('done').textContent=drawing?'그림 완성! ✨':'다 썼어요! ✨';$('paperTitle').textContent=drawing?'🎨 점선을 따라 그림을 그려 봐요':'✏️ 여기에 써 보세요';$('paperHint').textContent=drawing?'점선을 따라 그리고 색칠해요':'손가락으로 쓸 수 있어요';$('drawPalette').classList.toggle('show',drawing);$('paletteLabel').classList.toggle('show',drawing);$('promptLabel').textContent=drawing?'이 그림을 완성해 봐요!':'그림을 보고 아래 글자를 따라 써 봐요';if(drawing){const d=drawSets[drawIndex];$('word').textContent=d.word;setPromptPicture(d.emoji);$('guide').innerHTML=d.svg}else show();clear();fitGuide()}
 function nextDrawing(){let next=drawIndex;if(drawSets.length>1)while(next===drawIndex)next=Math.floor(Math.random()*drawSets.length);drawIndex=next;const d=drawSets[drawIndex];$('word').textContent=d.word;setPromptPicture(d.emoji);$('guide').innerHTML=d.svg;clear();fitGuide()}
@@ -1575,22 +1592,32 @@ async function readHandwriting(sourceCanvas=canvas,sourceCtx=ctx){
  return {text:normalize(text),score:0};
 }
 async function animateDrawingToCenter(sourceCanvas){
- const rect=sourceCanvas.getBoundingClientRect(),portrait=matchMedia('(orientation:portrait)').matches,snapshot=sourceCanvas.toDataURL('image/png');
- const start={left:rect.left,top:rect.top,width:rect.width,height:rect.height},localW=portrait?rect.height:rect.width,localH=portrait?rect.width:rect.height,ratio=sourceCanvas.width/sourceCanvas.height;
+ const rect=sourceCanvas.getBoundingClientRect(),snapshot=sourceCanvas.toDataURL('image/png');
+ const start={left:rect.left,top:rect.top,width:rect.width,height:rect.height};
+ const ratio=sourceCanvas.width/Math.max(1,sourceCanvas.height);
  sourceCanvas.style.visibility='hidden';
- const drawing=document.createElement('img');drawing.src=snapshot;drawing.alt='소은이가 직접 그린 그림';drawing.draggable=false;drawing.style.cssText='display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 3px #0003)';
- const wrap=document.createElement('div');wrap.style.cssText='position:fixed;z-index:10003;left:'+start.left+'px;top:'+start.top+'px;width:'+start.width+'px;height:'+start.height+'px;overflow:visible;pointer-events:none;perspective:900px;transform-style:preserve-3d';
- const rotation=portrait?'90deg':'0deg',orient=document.createElement('div');orient.style.cssText='position:absolute;left:50%;top:50%;width:'+localW+'px;height:'+localH+'px;transform:translate(-50%,-50%) rotate('+rotation+');transform-origin:center center;transform-style:preserve-3d';
+ const drawing=document.createElement('img');drawing.src=snapshot;drawing.alt='소은이가 직접 그린 그림';drawing.draggable=false;
+ drawing.style.cssText='display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 3px #0003)';
+ const wrap=document.createElement('div');
+ wrap.style.cssText='position:fixed;z-index:10003;left:'+start.left+'px;top:'+start.top+'px;width:'+start.width+'px;height:'+start.height+'px;overflow:visible;pointer-events:none;perspective:900px;transform-style:preserve-3d';
+ const orient=document.createElement('div');
+ orient.style.cssText='position:absolute;left:50%;top:50%;width:'+start.width+'px;height:'+start.height+'px;transform:translate(-50%,-50%);transform-origin:center center;transform-style:preserve-3d';
  orient.appendChild(drawing);wrap.appendChild(orient);document.body.appendChild(wrap);
  await new Promise(resolve=>{if(drawing.complete)resolve();else{drawing.onload=resolve;drawing.onerror=resolve}});
- const awaken=drawing.animate([{transform:'perspective(900px) rotateX(78deg) rotateY(-10deg) rotateZ(-6deg) translateY(18px) translateZ(-70px) scale(.68)',filter:'drop-shadow(0 1px 0 #0001) saturate(.8)',offset:0},{transform:'perspective(900px) rotateX(-10deg) rotateY(5deg) rotateZ(3deg) translateY(-8px) translateZ(24px) scale(1.12)',filter:'drop-shadow(0 18px 12px #0004) saturate(1.2)',offset:.62},{transform:'perspective(900px) rotateX(5deg) rotateY(-2deg) rotateZ(-1deg) translateY(2px) translateZ(6px) scale(.98)',filter:'drop-shadow(0 10px 7px #0003) saturate(1.1)',offset:.82},{transform:'perspective(900px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateY(0) translateZ(0) scale(1)',filter:'drop-shadow(0 8px 6px #0003)',offset:1}],{duration:1450,easing:'cubic-bezier(.2,.75,.25,1)',fill:'forwards'});
+ const awaken=drawing.animate([
+  {transform:'perspective(900px) rotateX(78deg) rotateY(-10deg) rotateZ(-6deg) translateY(18px) translateZ(-70px) scale(.68)',filter:'drop-shadow(0 1px 0 #0001) saturate(.8)',offset:0},
+  {transform:'perspective(900px) rotateX(-10deg) rotateY(5deg) rotateZ(3deg) translateY(-8px) translateZ(24px) scale(1.12)',filter:'drop-shadow(0 18px 12px #0004) saturate(1.2)',offset:.62},
+  {transform:'perspective(900px) rotateX(5deg) rotateY(-2deg) rotateZ(-1deg) translateY(2px) translateZ(6px) scale(.98)',filter:'drop-shadow(0 10px 7px #0003)',offset:.82},
+  {transform:'perspective(900px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateY(0) translateZ(0) scale(1)',filter:'drop-shadow(0 8px 6px #0003)',offset:1}
+ ],{duration:1450,easing:'cubic-bezier(.2,.75,.25,1)',fill:'forwards'});
  await awaken.finished.catch(()=>{});
- let targetW,targetH,target;
- if(portrait){targetW=Math.min(window.innerHeight*.72,440,window.innerWidth*.82*ratio);targetH=targetW/ratio;target={left:(window.innerWidth-targetH)/2,top:(window.innerHeight-targetW)/2,width:targetH,height:targetW}}
- else{targetW=Math.min(window.innerWidth*.72,440,window.innerHeight*.42*ratio);targetH=targetW/ratio;target={left:(window.innerWidth-targetW)/2,top:(window.innerHeight-targetH)/2,width:targetW,height:targetH}}
+ const maxW=Math.max(120,window.innerWidth*.78),maxH=Math.max(120,window.innerHeight*.34);
+ const targetW=Math.min(520,maxW,maxH*ratio),targetH=targetW/ratio;
+ const target={left:(window.innerWidth-targetW)/2,top:(window.innerHeight-targetH)/2,width:targetW,height:targetH};
  const move=wrap.animate([{left:start.left+'px',top:start.top+'px',width:start.width+'px',height:start.height+'px'},{left:target.left+'px',top:target.top+'px',width:target.width+'px',height:target.height+'px'}],{duration:850,easing:'cubic-bezier(.18,.8,.22,1)',fill:'forwards'});
- const straighten=orient.animate([{width:localW+'px',height:localH+'px',transform:'translate(-50%,-50%) rotate('+rotation+')'},{width:targetW+'px',height:targetH+'px',transform:'translate(-50%,-50%) rotate('+rotation+')'}],{duration:850,easing:'cubic-bezier(.18,.8,.22,1)',fill:'forwards'});
- await Promise.all([move.finished.catch(()=>{}),straighten.finished.catch(()=>{})]);sourceCanvas.style.visibility='';wrap.remove();$('drawWin').classList.add('message-visible');
+ const straighten=orient.animate([{width:start.width+'px',height:start.height+'px',transform:'translate(-50%,-50%)'},{width:targetW+'px',height:targetH+'px',transform:'translate(-50%,-50%)'}],{duration:850,easing:'cubic-bezier(.18,.8,.22,1)',fill:'forwards'});
+ await Promise.all([move.finished.catch(()=>{}),straighten.finished.catch(()=>{})]);
+ sourceCanvas.style.visibility='';wrap.remove();$('drawWin').classList.add('message-visible');
 }
 $('done').onclick=async()=>{
  if(busy)return;
@@ -1755,21 +1782,37 @@ $('rabbitContinue').onclick=()=>{
 // 숫자 세기 게임: 기존 손글씨 OCR 모델을 재사용해 숫자만 판독
 const numberCanvas=$('numberCanvas'),numberCtx=numberCanvas.getContext('2d');
 let numberStage=1,numberAnswer=0,numberDrawn=false,numberBusy=false;
+let numberCanvasCssWidth=0,numberCanvasCssHeight=0;
+function numberResize(){
+ const rect=numberCanvas.getBoundingClientRect(),w=rect.width,h=rect.height,d=Math.min(3,Math.max(1,window.devicePixelRatio||1));
+ if(!w||!h)return;
+ const pw=Math.max(1,Math.round(w*d)),ph=Math.max(1,Math.round(h*d));
+ if(Math.abs(w-numberCanvasCssWidth)<.5&&Math.abs(h-numberCanvasCssHeight)<.5&&numberCanvas.width===pw&&numberCanvas.height===ph)return;
+ const old=document.createElement('canvas');old.width=numberCanvas.width;old.height=numberCanvas.height;
+ if(old.width&&old.height)old.getContext('2d').drawImage(numberCanvas,0,0);
+ const oldW=numberCanvasCssWidth||(old.width/d),oldH=numberCanvasCssHeight||(old.height/d);
+ numberCanvasCssWidth=w;numberCanvasCssHeight=h;numberCanvas.width=pw;numberCanvas.height=ph;
+ numberCtx.setTransform(d,0,0,d,0,0);numberCtx.lineCap='round';numberCtx.lineJoin='round';numberCtx.strokeStyle='#3f3a36';
+ if(old.width&&old.height&&oldW>0&&oldH>0){
+  const scale=Math.min(w/oldW,h/oldH),dw=oldW*scale,dh=oldH*scale;
+  numberCtx.drawImage(old,0,0,old.width,old.height,(w-dw)/2,(h-dh)/2,dw,dh);
+ }
+}
 const numberThings=['🍎','🍌','🍓','🍊','🍇','🍉','🐱','🐶','🐰','🐻','🐼','🦊','🐸','🐥','🦋','🐢'];
-function numberClear(){numberCtx.clearRect(0,0,numberCanvas.width,numberCanvas.height);numberDrawn=false;$('numberFeedback').textContent='손가락으로 숫자를 크게 써 봐!'}
+function numberClear(){numberResize();numberCtx.clearRect(0,0,numberCanvasCssWidth||numberCanvas.clientWidth,numberCanvasCssHeight||numberCanvas.clientHeight);numberDrawn=false;$('numberFeedback').textContent='손가락으로 숫자를 크게 써 봐!'}
 function numberNew(){
  const thing=numberThings[Math.floor(Math.random()*numberThings.length)];
  numberAnswer=1+Math.floor(Math.random()*9);
  $('numberStage').textContent='스테이지 '+numberStage;
  $('numberPrompt').textContent='몇 개일까?';
  $('numberItems').innerHTML=Array.from({length:numberAnswer},()=>'<span class="number-item">'+thing+'</span>').join('');
- $('numberWin').classList.remove('show');numberClear();
+ $('numberWin').classList.remove('show');numberClear();requestAnimationFrame(numberResize);
 }
 function numberPoint(e){
- const r=numberCanvas.getBoundingClientRect();
- return {x:(e.clientX-r.left)/r.width*numberCanvas.width,y:(e.clientY-r.top)/r.height*numberCanvas.height};
+ const r=numberCanvas.getBoundingClientRect(),w=numberCanvasCssWidth||numberCanvas.clientWidth,h=numberCanvasCssHeight||numberCanvas.clientHeight;
+ return {x:Math.max(0,Math.min(w,(e.clientX-r.left)*w/(r.width||1))),y:Math.max(0,Math.min(h,(e.clientY-r.top)*h/(r.height||1)))};
 }
-numberCanvas.addEventListener('pointerdown',e=>{e.preventDefault();numberCanvas.setPointerCapture(e.pointerId);const p=numberPoint(e);numberCtx.beginPath();numberCtx.moveTo(p.x,p.y);numberCtx.lineWidth=22;numberCtx.lineCap='round';numberCtx.lineJoin='round';numberCtx.strokeStyle='#3f3a36';numberDrawn=true});
+numberCanvas.addEventListener('pointerdown',e=>{e.preventDefault();numberCanvas.setPointerCapture(e.pointerId);const p=numberPoint(e);numberCtx.beginPath();numberCtx.moveTo(p.x,p.y);numberCtx.lineWidth=9;numberCtx.lineCap='round';numberCtx.lineJoin='round';numberCtx.strokeStyle='#3f3a36';numberDrawn=true});
 numberCanvas.addEventListener('pointermove',e=>{if(!numberCanvas.hasPointerCapture(e.pointerId))return;e.preventDefault();const p=numberPoint(e);numberCtx.lineTo(p.x,p.y);numberCtx.stroke()});
 numberCanvas.addEventListener('pointerup',e=>{if(numberCanvas.hasPointerCapture(e.pointerId))numberCanvas.releasePointerCapture(e.pointerId)});
 numberCanvas.addEventListener('pointercancel',()=>{});
@@ -1864,7 +1907,14 @@ function rabbitTryAutoplay(){if(rabbitSoundOn)rabbitMusicStart()}
 if(document.readyState==='complete')rabbitTryAutoplay();
 else window.addEventListener('load',rabbitTryAutoplay,{once:true});
 document.addEventListener('pointerdown',rabbitEnableMusic,{capture:true});
-window.addEventListener('resize',resize);if('ResizeObserver' in window){const canvasResizeObserver=new ResizeObserver(resize);canvasResizeObserver.observe(canvas)}resize();show();
+window.addEventListener('resize',()=>{resize();numberResize()},{passive:true});
+window.addEventListener('orientationchange',()=>requestAnimationFrame(()=>{resize();numberResize()}),{passive:true});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',()=>{resize();numberResize()},{passive:true});
+if('ResizeObserver' in window){
+ const canvasResizeObserver=new ResizeObserver(()=>{resize();numberResize()});
+ canvasResizeObserver.observe(canvas);canvasResizeObserver.observe(numberCanvas);
+}
+requestAnimationFrame(()=>{resize();numberResize();show()});
 </script>
 
 
@@ -1882,57 +1932,7 @@ window.addEventListener('resize',resize);if('ResizeObserver' in window){const ca
 .draw-win .win-content{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 .draw-win.message-visible .win-content{opacity:1!important;visibility:visible!important;pointer-events:auto!important;animation:winToast .4s ease-out both!important}
 </style>
-<style id="soeun-responsive-overrides">
-:root{--shadow:0 14px 34px rgba(94,68,47,.13)}
-html,body{width:100%;min-height:100%;margin:0}
-body{background:radial-gradient(circle at 15% 10%,#fff 0,transparent 35%),linear-gradient(135deg,#fff8ed,#f6f1ff 55%,#eaf9f2);overflow:auto!important}
-.mode-switch[hidden]{display:none!important}body[data-game='writing'] #soeunHomeButton,body[data-game='drawing'] #soeunHomeButton{display:none!important}.rabbit-close{display:none!important}.memory-grid{min-height:240px!important;grid-auto-rows:minmax(70px,1fr)!important}.poop-board{min-height:240px!important}.home-brand{display:inline-flex;align-items:center;text-decoration:none;color:#654a43;background:#fff;padding:10px 15px;border-radius:18px;box-shadow:0 5px 0 #eadccf;font-weight:1000}
-body[data-game]:not([data-game="writing"]):not([data-game="drawing"]) main{display:none!important}
-body[data-game="writing"] .mode-switch,body[data-game="drawing"] .mode-switch{display:none!important}
-body[data-game="writing"] .rabbit-game,body[data-game="writing"] .spot-game,body[data-game="writing"] .number-game,body[data-game="writing"] .number-win,body[data-game="writing"] .cooking-game,body[data-game="writing"] .cooking-result,body[data-game="writing"] .memory-game,body[data-game="writing"] .poop-game,body[data-game="writing"] .brush-game,
-body[data-game="drawing"] .rabbit-game,body[data-game="drawing"] .spot-game,body[data-game="drawing"] .number-game,body[data-game="drawing"] .number-win,body[data-game="drawing"] .cooking-game,body[data-game="drawing"] .cooking-result,body[data-game="drawing"] .memory-game,body[data-game="drawing"] .poop-game,body[data-game="drawing"] .brush-game{display:none!important}
-body[data-game="rabbit"] #rabbitGame,body[data-game="spot"] #spotGame,body[data-game="number"] #numberGame,body[data-game="cooking"] #cookingGame,body[data-game="memory"] #memoryGame,body[data-game="poop"] #poopGame,body[data-game="brush"] #brushGame{display:flex!important}
-body[data-game="rabbit"] #spotGame,body[data-game="rabbit"] #numberGame,body[data-game="rabbit"] #numberWin,body[data-game="rabbit"] #cookingGame,body[data-game="rabbit"] #cookingResult,body[data-game="rabbit"] #memoryGame,body[data-game="rabbit"] #poopGame,body[data-game="rabbit"] #brushGame,
-body[data-game="spot"] #rabbitGame,body[data-game="spot"] #numberGame,body[data-game="spot"] #numberWin,body[data-game="spot"] #cookingGame,body[data-game="spot"] #cookingResult,body[data-game="spot"] #memoryGame,body[data-game="spot"] #poopGame,body[data-game="spot"] #brushGame,
-body[data-game="number"] #rabbitGame,body[data-game="number"] #spotGame,body[data-game="number"] #cookingGame,body[data-game="number"] #cookingResult,body[data-game="number"] #memoryGame,body[data-game="number"] #poopGame,body[data-game="number"] #brushGame,
-body[data-game="cooking"] #rabbitGame,body[data-game="cooking"] #spotGame,body[data-game="cooking"] #numberGame,body[data-game="cooking"] #numberWin,body[data-game="cooking"] #memoryGame,body[data-game="cooking"] #poopGame,body[data-game="cooking"] #brushGame,
-body[data-game="memory"] #rabbitGame,body[data-game="memory"] #spotGame,body[data-game="memory"] #numberGame,body[data-game="memory"] #numberWin,body[data-game="memory"] #cookingGame,body[data-game="memory"] #cookingResult,body[data-game="memory"] #poopGame,body[data-game="memory"] #brushGame,
-body[data-game="poop"] #rabbitGame,body[data-game="poop"] #spotGame,body[data-game="poop"] #numberGame,body[data-game="poop"] #numberWin,body[data-game="poop"] #cookingGame,body[data-game="poop"] #cookingResult,body[data-game="poop"] #memoryGame,body[data-game="poop"] #brushGame,
-body[data-game="brush"] #rabbitGame,body[data-game="brush"] #spotGame,body[data-game="brush"] #numberGame,body[data-game="brush"] #numberWin,body[data-game="brush"] #cookingGame,body[data-game="brush"] #cookingResult,body[data-game="brush"] #memoryGame,body[data-game="brush"] #poopGame{display:none!important}
-body[data-game="writing"],body[data-game="drawing"]{overflow:auto!important}
-body[data-game="writing"]>main,body[data-game="drawing"]>main{position:relative!important;inset:auto!important;transform:none!important;width:min(100%,1100px)!important;height:auto!important;min-height:100dvh!important;max-width:1100px!important;margin:0 auto!important;padding:12px clamp(12px,3vw,28px) 24px!important;display:flex!important;flex-direction:column!important;gap:12px!important;overflow:visible!important}
-body[data-game="writing"]>main .top,body[data-game="drawing"]>main .top{width:100%;display:flex;justify-content:space-between}
-body[data-game="writing"]>main h1,body[data-game="drawing"]>main h1{text-align:center;font-size:clamp(24px,4vw,38px);margin:8px 0 0}
-body[data-game="writing"]>main .tabs{width:min(100%,520px);margin:0 auto;display:flex}
-body[data-game="writing"]>main .prompt,body[data-game="drawing"]>main .prompt{width:100%;min-height:130px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-body[data-game="writing"]>main .picture,body[data-game="drawing"]>main .picture{font-size:clamp(48px,10vw,90px)}
-body[data-game="writing"]>main .word,body[data-game="drawing"]>main .word{font-size:clamp(32px,7vw,58px)}
-body[data-game="writing"]>main .paper,body[data-game="drawing"]>main .paper{width:100%;margin:0;min-height:40dvh;display:flex;flex-direction:column;flex:1}
-body[data-game="writing"]>main .canvas-wrap,body[data-game="drawing"]>main .canvas-wrap{height:clamp(220px,45dvh,520px);flex:1}
 
-body[data-game="writing"]>main canvas,body[data-game="drawing"]>main canvas{width:100%;height:100%;touch-action:none}
-.rabbit-game,.spot-game,.number-game,.number-win,.cooking-game,.cooking-result,.memory-game,.poop-game,.brush-game,#result,#drawFail,#drawWin,.draw-win,.draw-fail{transform:none!important}
-.rabbit-game,.spot-game,.number-game,.number-win,.cooking-game,.cooking-result,.memory-game,.poop-game,.brush-game{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;min-height:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;padding:10px!important;overflow:auto!important}
-.rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{width:min(100%,1100px)!important;max-width:1100px!important;max-height:calc(100dvh - 20px)!important;height:auto!important;min-height:min(500px,calc(100dvh - 20px));margin:auto!important;overflow:auto!important;border-radius:26px!important;box-shadow:var(--shadow)!important}
-#soeunHomeButton{position:fixed;z-index:50000;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));border:0;border-radius:999px;padding:10px 15px;background:#fff;color:#65463b;font-weight:1000;box-shadow:0 5px 16px #533b3026;text-decoration:none}
-#numberWin,#cookingResult,#result,#drawFail,#drawWin{z-index:35000!important}
-.spot-art svg{width:100%;height:auto;display:block}
-@media(orientation:portrait){
- .rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{min-height:0!important;max-height:none!important;height:calc(100dvh - 20px)!important;padding:clamp(10px,3vw,18px)!important;gap:8px!important}
- .spot-pair{grid-template-columns:1fr!important;overflow:auto!important}.spot-card{min-height:0}.spot-art{height:auto;aspect-ratio:5/3}
- .number-work{grid-template-columns:1fr!important;overflow:auto!important}#numberCanvas{height:170px!important}
- .memory-grid{grid-template-columns:repeat(var(--memory-cols,3),minmax(0,1fr));grid-auto-rows:minmax(65px,1fr)}
- .poop-board{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(75px,1fr)!important}
- .brush-scene{min-height:150px!important}
-}
-@media(orientation:landscape){
- .rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{height:calc(100dvh - 20px)!important;min-height:0!important;display:flex;flex-direction:column}
- .spot-pair,.number-work,.cooking-main{flex:1;min-height:0}.spot-card,.number-picture-card,.number-write-card{min-height:0}
- .spot-art{height:100%;min-height:160px}.brush-scene{flex:1;min-height:130px!important}.brush-animal{max-height:100%!important}.poop-board{flex:1;min-height:0}
-}
-@media(max-height:500px) and (orientation:landscape){.rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{padding:7px 12px!important;gap:4px!important}.brush-tools{min-height:42px!important}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style>
 <script>
 (()=>{
  const requested=new URLSearchParams(location.search).get('game')||'writing';
@@ -1978,24 +1978,3 @@ body[data-game="writing"]>main canvas,body[data-game="drawing"]>main canvas{widt
 #brushGame .brush-panel #brushResult.show .brush-action{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:101}
 </style>
 </body></html>
-<style id="soeun-qa-fixes">
-/* 응아치우기: 꼬마가 실제로 멈춘 변기를 짧게 강조하되, 떠난 뒤에는 흔적을 남기지 않는다. */
-.poop-toilet.visited{border-color:#ffbd62!important;background:linear-gradient(145deg,#fff5d7,#ffe5a8)!important;box-shadow:0 0 0 4px #ffc75a55,0 5px 0 #dfaa4b!important;animation:poopVisited .42s ease-in-out infinite alternate}
-@keyframes poopVisited{from{transform:scale(1)}to{transform:scale(1.035)}}
-/* 작은 가로 화면에서 하단 안내와 버튼이 잘리지 않도록 세로 공간을 재배분한다. */
-@media(max-height:500px) and (orientation:landscape){
- .poop-panel{padding:4px 9px!important;gap:3px!important}
- .poop-head h2{font-size:18px!important}
- .poop-stats{padding:4px 8px!important;font-size:11px!important}
- .poop-message{font-size:11px!important;line-height:1.1!important}
- .poop-bottom{font-size:10px!important;line-height:1.1!important;gap:5px!important}
- .poop-start{padding:6px 12px!important;font-size:12px!important;box-shadow:0 2px 0 #34876b!important}
- .poop-board{gap:4px!important;padding:1px!important}
- .poop-toilet .toilet-icon{font-size:clamp(30px,7vh,54px)!important}
-}
-</style>
-
-<style id="brush-completion-visibility-fix">
-#brushGame .brush-panel #brushResult.show{display:flex!important;visibility:visible!important;opacity:1!important;z-index:100!important;pointer-events:auto!important}
-#brushGame .brush-panel #brushResult.show .brush-action{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:101}
-</style>
