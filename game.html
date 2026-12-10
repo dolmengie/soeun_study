@@ -1223,6 +1223,13 @@ $('brushTeeth').addEventListener('click',e=>{
  if(tooth)brushCleanTooth(tooth);
 });
 $('brushTool').addEventListener('pointerdown',brushPointerDown);
+// 이빨의 class가 바뀐 뒤에도 완료 판정을 한 번 더 수행해 모바일 탭/드래그 이벤트 차이를 흡수한다.
+if('MutationObserver' in window){
+ const brushCompletionObserver=new MutationObserver(()=>{
+  if(brushLoaded&&!brushCompleted&&brushTargetCount>0&&$('brushTeeth').querySelectorAll('.brush-tooth.rotten').length===0)brushComplete();
+ });
+ brushCompletionObserver.observe($('brushTeeth'),{subtree:true,attributes:true,attributeFilter:['class']});
+}
 document.addEventListener('pointermove',brushMove,{passive:false});
 document.addEventListener('pointerup',brushPointerUp);
 document.addEventListener('pointercancel',brushPointerUp);
