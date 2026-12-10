@@ -385,7 +385,7 @@ function setPromptPicture(emoji){
 }
 let canvasCssWidth=0,canvasCssHeight=0;
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.max(1,window.devicePixelRatio||1),pixelW=Math.round(w*d),pixelH=Math.round(h*d);if(!w||!h)return;if(w===canvasCssWidth&&h===canvasCssHeight&&canvas.width===pixelW&&canvas.height===pixelH)return;canvasCssWidth=w;canvasCssHeight=h;const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(old.width&&old.height)old.getContext('2d').drawImage(canvas,0,0);canvas.width=pixelW;canvas.height=pixelH;ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle=selectedDrawColor;if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,w,h);fitGuide()}
-function clear(){ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;currentDrawScore=0;$('liveScore').textContent='🎯 0점';$('result').classList.remove('show');$('drawFail').classList.remove('show');}
+function clear(){rabbitTone(392,.08,'sine',.018);ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;currentDrawScore=0;$('liveScore').textContent='🎯 0점';$('result').classList.remove('show');$('drawFail').classList.remove('show');}
 function fitGuide(){const el=$('guide'),wrap=el.parentElement;if(gameMode==='drawing'){el.innerHTML=drawSets[drawIndex].svg;const svg=el.querySelector('svg');if(svg){svg.setAttribute('preserveAspectRatio','none');svg.style.cssText='display:block;width:100%;height:100%;padding:8%;overflow:visible';svg.querySelectorAll('path,circle,ellipse,line,polyline,polygon').forEach(shape=>{shape.setAttribute('fill','none');shape.setAttribute('stroke','#b9aaa0');shape.setAttribute('stroke-width','4');shape.setAttribute('stroke-dasharray','5 9');shape.setAttribute('stroke-linecap','round');shape.setAttribute('stroke-linejoin','round');shape.style.opacity='1'})}prepareDrawingReference();return}if(!el.textContent)return;const w=wrap.clientWidth-28,h=wrap.clientHeight-24,n=Array.from(el.textContent).length,factor=lang==='ko'?1:.66;const size=Math.max(32,Math.floor(Math.min(h*.84,w*.92/(n*factor))));el.style.fontSize=size+'px'}
 function setMode(mode){gameMode=mode;const drawing=mode==='drawing';$('writingMode').classList.toggle('active',!drawing);$('drawingMode').classList.toggle('active',drawing);$('ko').style.display=drawing?'none':'';$('en').style.display=drawing?'none':'';$('done').textContent=drawing?'그림 완성! ✨':'다 썼어요! ✨';$('paperTitle').textContent=drawing?'🎨 점선을 따라 그림을 그려 봐요':'✏️ 여기에 써 보세요';$('paperHint').textContent=drawing?'점선을 따라 그리고 색칠해요':'손가락으로 쓸 수 있어요';$('drawPalette').classList.toggle('show',drawing);$('paletteLabel').classList.toggle('show',drawing);$('promptLabel').textContent=drawing?'이 그림을 완성해 봐요!':'그림을 보고 아래 글자를 따라 써 봐요';if(drawing){const d=drawSets[drawIndex];$('word').textContent=d.word;setPromptPicture(d.emoji);$('guide').innerHTML=d.svg}else show();clear();fitGuide()}
 function nextDrawing(){let next=drawIndex;if(drawSets.length>1)while(next===drawIndex)next=Math.floor(Math.random()*drawSets.length);drawIndex=next;const d=drawSets[drawIndex];$('word').textContent=d.word;setPromptPicture(d.emoji);$('guide').innerHTML=d.svg;clear();fitGuide()}
@@ -450,13 +450,16 @@ function updateLiveDrawingScore(force=false){
 }
 function point(e){const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;let x,y;if(matchMedia('(orientation:portrait)').matches){x=(e.clientY-r.top)/r.height*w;y=(r.right-e.clientX)/r.width*h}else{x=(e.clientX-r.left)/r.width*w;y=(e.clientY-r.top)/r.height*h}return{x:Math.max(0,Math.min(w,x)),y:Math.max(0,Math.min(h,y))}}
 let drawing=false,activePointerId=null,lastDrawPoint=null;
+let lastStrokeSoundAt=0;
 function startDrawing(e){
+ rabbitAudio();rabbitMusicStart();rabbitTone(659.25,.07,'sine',.012);
  drawing=true;drawn=true;lastDrawPoint=point(e);
  ctx.beginPath();ctx.moveTo(lastDrawPoint.x,lastDrawPoint.y);
 }
 function moveDrawing(e){
  if(!drawing)return;
  const p=point(e);ctx.lineTo(p.x,p.y);lastDrawPoint=p;ctx.stroke();
+ const now=Date.now();if(now-lastStrokeSoundAt>115){lastStrokeSoundAt=now;rabbitTone(520+Math.random()*180,.045,'sine',.006)}
 }
 function finishDrawing(){
  if(!drawing)return;
@@ -561,16 +564,17 @@ async function animateDrawingToCenter(sourceCanvas){
 }
 $('done').onclick=async()=>{
  if(busy)return;
- if(gameMode==='drawing'){if(!drawn){$('paperHint').textContent='먼저 점선을 따라 그림을 그려 주세요 😊';return;}const score=updateLiveDrawingScore(true);if(score<50){$('failScore').textContent='따라 그리기 점수 '+score+'점 · 점선을 따라 다시 그려 봐요!';$('drawFail').classList.add('show');return;}if(!canvas.toDataURL)return;$('drawWin').classList.remove('show');void $('drawWin').offsetWidth;$('drawWin').classList.add('show');animateDrawingToCenter(canvas);return;}
+ if(gameMode==='drawing'){if(!drawn){$('paperHint').textContent='먼저 점선을 따라 그림을 그려 주세요 😊';return;}const score=updateLiveDrawingScore(true);if(score<50){rabbitSfx('lose');$('failScore').textContent='따라 그리기 점수 '+score+'점 · 점선을 따라 다시 그려 봐요!';$('drawFail').classList.add('show');return;}if(!canvas.toDataURL)return;$('drawWin').classList.remove('show');void $('drawWin').offsetWidth;$('drawWin').classList.add('show');rabbitSfx('win');animateDrawingToCenter(canvas);return;}
  if(!drawn){$('recognized').textContent='먼저 손가락으로 글씨를 써 주세요 😊';$('points').textContent='';$('stars').textContent='✏️';return}
  busy=true;$('done').textContent='손글씨를 읽고 있어요…';
  try{
   const target=normalize(sets[lang][idx][0]),best=await readHandwriting(),got=best.text,sim=similarity(got,target);
   if(!got){
+   rabbitSfx('lose');
    $('points').textContent='0점';$('stars').textContent='😭💧';$('result').dataset.mood='sad';
    $('recognized').textContent=got?'읽은 글씨: '+got+' · 조금 더 또박또박 써 볼까요?':'글씨를 읽지 못했어요. 획을 조금 크게 써 보세요!';
   }else{
-   const pts=Math.max(0,Math.min(100,Math.round(sim*100)));
+   const pts=Math.max(0,Math.min(100,Math.round(sim*100)));rabbitSfx(pts>=85?'win':pts<=55?'lose':'catch');
    total+=pts;$('total').textContent=total;$('points').textContent=pts+'점!';
    $('stars').textContent=pts>=85?'🎉💖🎉':pts<=55?'😭💧':'🌟🌟';
    $('recognized').textContent='읽은 글씨: '+got+(pts>=85?' 정말 잘했어요! 💕':pts<=55?' 괜찮아요, 다시 해 봐요!':' 조금만 더 힘내요!');
@@ -582,8 +586,8 @@ $('done').onclick=async()=>{
   $('points').textContent='';$('stars').textContent='💛';$('result').classList.add('show');
  }finally{busy=false;$('done').textContent='다 썼어요! ✨'}
 };
-$('next').onclick=()=>{idx=randomIndex();show()};
-$('writingMode').onclick=()=>setMode('writing');$('drawingMode').onclick=()=>setMode('drawing');$('drawNext').onclick=()=>{$('drawWin').classList.remove('show','message-visible');nextDrawing()};$('drawRetry').onclick=()=>{$('drawFail').classList.remove('show');clear()};
+$('next').onclick=()=>{rabbitTone(784,.1,'triangle',.025);idx=randomIndex();show()};
+$('writingMode').onclick=()=>setMode('writing');$('drawingMode').onclick=()=>setMode('drawing');$('drawNext').onclick=()=>{rabbitTone(784,.1,'triangle',.025);$('drawWin').classList.remove('show','message-visible');nextDrawing()};$('drawRetry').onclick=()=>{rabbitTone(587,.1,'triangle',.02);$('drawFail').classList.remove('show');clear()};
 
 /* 토끼 게임 효과음과 배경음악: 외부 파일 없이 Web Audio로 생성 */
 let rabbitAudioCtx=null,rabbitMusicTimer=null,rabbitMusicStep=0,rabbitSoundOn=true;
@@ -618,7 +622,7 @@ function rabbitMusicStop(){if(rabbitMusicTimer){clearInterval(rabbitMusicTimer);
 function rabbitSoundToggle(){
  rabbitSoundOn=!rabbitSoundOn;
  const b=document.getElementById('rabbitSoundToggle');
- if(b){b.textContent=rabbitSoundOn?'🔊 소리 켜짐':'🔇 소리 꺼짐';b.setAttribute('aria-pressed',String(rabbitSoundOn))}
+ if(b){b.textContent=rabbitSoundOn?'🔊 소리 켜짐':'🔇 소리 꺼짐';b.setAttribute('aria-pressed',String(rabbitSoundOn))}const p=document.getElementById('practiceSoundToggle');if(p){p.textContent=rabbitSoundOn?'🔊':'🔇';p.title=rabbitSoundOn?'소리 끄기':'소리 켜기'}
  if(rabbitSoundOn){rabbitAudio();if(document.getElementById('rabbitGame').classList.contains('show')&&rabbitRunning)rabbitMusicStart()}
  else rabbitMusicStop();
 }
@@ -633,6 +637,7 @@ $('rabbitMode').onclick=()=>{$('rabbitGame').classList.add('show');rabbitStage=1
 let rabbitWon=false;
 const originalRabbitFinish=rabbitFinish;
 rabbitFinish=function(won){rabbitWon=won;originalRabbitFinish(won)};
+const practiceSoundButton=document.createElement('button');practiceSoundButton.id='practiceSoundToggle';practiceSoundButton.type='button';practiceSoundButton.textContent='🔊';practiceSoundButton.title='소리 켜기/끄기';practiceSoundButton.setAttribute('aria-label','소리 켜기/끄기');practiceSoundButton.style.cssText='border:0;border-radius:12px;padding:8px 10px;background:#fff0c9;font-size:18px';practiceSoundButton.onclick=rabbitSoundToggle;$('rabbitMode').parentElement.appendChild(practiceSoundButton);
 const rabbitSoundButton=document.createElement('button');rabbitSoundButton.id='rabbitSoundToggle';rabbitSoundButton.type='button';rabbitSoundButton.className='rabbit-primary';rabbitSoundButton.style.cssText='background:#fff;color:#66564e;border:1px solid #eadbc9;padding:9px 12px;font-size:12px';rabbitSoundButton.textContent='🔊 소리 켜짐';rabbitSoundButton.setAttribute('aria-pressed','true');rabbitSoundButton.onclick=rabbitSoundToggle;$('rabbitStart').parentElement.insertBefore(rabbitSoundButton,$('rabbitStart'));
 $('rabbitClose').onclick=()=>{rabbitStop();rabbitMusicStop();$('rabbitGame').classList.remove('show')};
 $('rabbitStart').onclick=()=>{rabbitWon=false;rabbitBegin()};
