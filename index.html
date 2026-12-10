@@ -468,6 +468,26 @@ body>main .prompt .word{
 .memory-complete-card>div{font-size:50px}.memory-complete-card h3{font-size:24px;color:#6255a1;margin:8px}.memory-complete-card p{font-weight:800;color:#80748e}
 @media(orientation:portrait){.memory-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}.memory-panel{border-radius:16px;padding:7px 10px;gap:5px}.memory-stats{padding:5px 9px}.memory-grid{gap:6px}.memory-card-face{font-size:clamp(24px,5vw,48px)}}
 @media(max-height:420px) and (orientation:landscape){.memory-panel{padding:6px 10px;gap:4px}.memory-stats{padding:5px 9px}.memory-card-face{font-size:clamp(25px,7vh,48px)}}
+
+/* 응아 치우기 */
+.poop-game{display:none;position:fixed;inset:0;z-index:26000;background:linear-gradient(145deg,#dff7ed,#fff0d8);padding:10px;align-items:center;justify-content:center;overflow:auto}
+.poop-game.show{display:flex}.poop-panel{position:relative;width:min(100%,1050px);height:min(100%,760px);background:#fffdf9;border:3px solid white;border-radius:24px;padding:12px 16px;box-shadow:0 12px 35px #57452b25;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:8px}
+.poop-head{display:flex;align-items:center;justify-content:space-between}.poop-head h2{margin:0;color:#388a70;font-size:clamp(20px,3vh,28px)}
+.poop-stats{display:flex;justify-content:space-between;gap:8px;background:#e8f7ef;border-radius:13px;padding:8px 12px;font-weight:900;color:#397c64;font-size:13px}
+.poop-message{text-align:center;font-size:clamp(13px,2.2vh,18px);font-weight:900;color:#776b5e;margin:0}
+.poop-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(5px,1.2vw,12px);min-height:0;align-content:center;overflow:auto;padding:3px}
+.poop-toilet{position:relative;min-height:0;border:3px solid #d8eee3;border-radius:18px;background:linear-gradient(#f8fffb,#e9f6ef);box-shadow:0 4px 0 #c4dfd0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation}
+.poop-toilet .toilet-icon{font-size:clamp(38px,9vh,78px);line-height:1.1}.poop-toilet .poop-icon{position:absolute;top:8%;left:50%;transform:translateX(-50%);font-size:clamp(20px,5vh,38px);filter:drop-shadow(0 2px 1px #0002)}
+.poop-toilet small{font-size:clamp(10px,1.8vh,14px);font-weight:900;color:#54816c}
+.poop-toilet.flushed{background:#e6f5ff;border-color:#8bc9ec;opacity:.8}.poop-toilet.flushed .toilet-icon{animation:poopFlush .5s ease-out}.poop-toilet.flushed .poop-icon{display:none}
+.poop-toilet.wrong{background:#ffe9e9;border-color:#f3a1a1;animation:poopShake .35s}
+.poop-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(11px,1.8vh,14px);font-weight:800;color:#8b7c70}
+.poop-start{border:0;border-radius:15px;padding:10px 20px;background:#55b994;color:white;font-size:clamp(14px,2.3vh,18px);font-weight:1000;box-shadow:0 4px 0 #34876b}
+.poop-result{display:none;position:absolute;inset:0;z-index:3;background:#fffF;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;border-radius:20px}
+.poop-result.show{display:flex}.poop-result>div{font-size:clamp(48px,10vh,76px)}.poop-result h3{font-size:clamp(22px,4vh,32px);color:#398b70;margin:8px}.poop-result p{font-weight:800;color:#776b5e}
+@keyframes poopFlush{50%{transform:scale(.7) rotate(-10deg);filter:brightness(1.3)}100%{transform:scale(1)}}@keyframes poopShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(orientation:portrait){.poop-game{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:6px}.poop-panel{border-radius:16px;padding:7px 10px;gap:5px}.poop-stats{padding:5px 9px}.poop-board{gap:6px}.poop-toilet .toilet-icon{font-size:clamp(34px,8vw,62px)}.poop-toilet .poop-icon{font-size:clamp(18px,4.5vw,32px)}}
+@media(max-height:420px) and (orientation:landscape){.poop-panel{padding:6px 10px;gap:4px}.poop-stats{padding:5px 9px}.poop-board{gap:5px}}
 </style>
 </head>
 <body>
@@ -533,6 +553,16 @@ body>main .prompt .word{
   <div class="memory-footer"><button id="memoryStart" class="memory-start">▶ 시작하기</button><button id="memoryNext" class="memory-start" hidden>다음 스테이지 ➜</button></div>
  </div>
  <div id="memoryComplete" class="memory-complete"><div class="memory-complete-card"><div>🎉🧠🎉</div><h3>짝을 모두 찾았어!</h3><p id="memoryCompleteText">정말 잘 기억했어!</p><button id="memoryContinue">다음 스테이지 ➜</button></div></div>
+</section>
+<section id="poopGame" class="poop-game">
+ <div class="poop-panel">
+  <header class="poop-head"><div><div class="spot-kicker">🚽 소은이 깨끗이 청소 놀이</div><h2>응아한 곳 물 내리기!</h2></div><button id="poopClose" class="rabbit-close">✕</button></header>
+  <div class="poop-stats"><b id="poopStage">스테이지 1</b><span id="poopCount">응아 1개 남음</span><span id="poopToilets">변기 3개</span></div>
+  <p id="poopMessage" class="poop-message">응아가 있는 변기를 찾아 눌러 물을 내려줘!</p>
+  <div id="poopBoard" class="poop-board"></div>
+  <div class="poop-bottom"><span>💩 있는 변기만 눌러야 해!</span><button id="poopStart" class="poop-start">게임 시작!</button><button id="poopNext" class="poop-start" hidden>다음 스테이지 ➜</button></div>
+  <div id="poopResult" class="poop-result"><div id="poopResultFace">🎉</div><h3 id="poopResultTitle">잘했어!</h3><p id="poopResultText"></p><button id="poopRetry" class="poop-start">다시 도전하기</button></div>
+ </div>
 </section>
 <section class="result" id="result" data-mood="okay"><div class="stars" id="stars">⭐️⭐️⭐️</div><div><strong id="points">100점!</strong></div><div class="recognized" id="recognized"></div><button class="action next" id="next">다음 문제 ➜</button></section>
 <section id="drawFail" class="draw-fail"><div class="fail-card"><div class="fail-face">😭</div><h2>다시 그려주세요!</h2><p id="failScore">점선에 맞춰 천천히 그려 봐요.</p><button id="drawRetry" class="action next">다시 그리기</button></div></section>
@@ -887,6 +917,41 @@ $('memoryStart').onclick=memoryStart;
 $('memoryGrid').addEventListener('click',memoryFlip);
 $('memoryNext').onclick=memoryNextStage;
 $('memoryContinue').onclick=()=>{$('memoryComplete').classList.remove('show');memoryNextStage()};
+ 
+// 응아한 변기만 골라 물을 내리는 게임. 깨끗한 변기를 누르면 즉시 탈락!
+let poopStage=1,poopDirty=new Set(),poopEnded=true;
+function poopShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function poopSetup(){
+ const toilets=Math.min(16,2+poopStage),dirty=Math.min(toilets-1,poopStage);
+ poopDirty=new Set(poopShuffle(Array.from({length:toilets},(_,i)=>i)).slice(0,dirty));poopEnded=true;
+ $('poopStage').textContent='스테이지 '+poopStage;$('poopCount').textContent='응아 '+dirty+'개 남음';$('poopToilets').textContent='변기 '+toilets+'개';
+ $('poopMessage').textContent='응아가 있는 변기만 찾아서 물을 내려줘!';
+ $('poopStart').hidden=false;$('poopNext').hidden=true;$('poopResult').classList.remove('show');
+ $('poopBoard').style.gridTemplateColumns='repeat('+Math.min(4,Math.ceil(Math.sqrt(toilets*1.25)))+',minmax(0,1fr))';
+ $('poopBoard').innerHTML=Array.from({length:toilets},(_,i)=>'<button class="poop-toilet" data-toilet="'+i+'" type="button" aria-label="변기 '+(i+1)+'"><span class="toilet-icon">🚽</span><span class="poop-icon">'+(poopDirty.has(i)?'💩':'')+'</span><small>'+(poopDirty.has(i)?'물 내려줘!':'깨끗해요')+'</small></button>').join('');
+}
+function poopBegin(){poopSetup();poopEnded=false;$('poopStart').hidden=true;$('poopMessage').textContent='💩가 있는 곳을 정확히 눌러 봐!'}
+function poopFinish(win){
+ poopEnded=true;$('poopResult').classList.add('show');
+ $('poopResultFace').textContent=win?'🚽✨🎉':'😭🚽';
+ $('poopResultTitle').textContent=win?'깨끗해졌어! 성공!':'앗! 잘못 눌렀어!';
+ $('poopResultText').textContent=win?'모든 응아를 잘 치웠어! 다음 단계는 변기와 응아가 더 많아져.':'깨끗한 변기에 물을 내렸어. 다시 도전해 보자!';
+ $('poopRetry').textContent=win?'한 번 더 하기':'다시 도전하기';
+ $('poopRetry').onclick=()=>{if(win)poopStage=1;poopSetup()};
+}
+$('poopBoard').addEventListener('click',e=>{
+ const b=e.target.closest('.poop-toilet');if(!b||poopEnded)return;
+ const i=Number(b.dataset.toilet);
+ if(!poopDirty.has(i)){b.classList.add('wrong');poopFinish(false);rabbitSfx('lose');return}
+ poopDirty.delete(i);b.classList.add('flushed');b.querySelector('.poop-icon').textContent='';b.querySelector('small').textContent='시원하게 완료!';$('poopCount').textContent='응아 '+poopDirty.size+'개 남음';rabbitSfx('catch');
+ if(!poopDirty.size){$('poopMessage').textContent='와! 변기가 모두 깨끗해졌어!';$('poopNext').hidden=false;poopEnded=true;rabbitSfx('win')}
+});
+$('poopMode').onclick=()=>{$('poopGame').classList.add('show');poopStage=1;poopSetup()};
+$('poopClose').onclick=()=>$('poopGame').classList.remove('show');
+$('poopStart').onclick=poopBegin;
+$('poopNext').onclick=()=>{poopStage++;poopSetup();poopBegin()};
+$('poopRetry').onclick=()=>{poopSetup()};
+
 
 
 
