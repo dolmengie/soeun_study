@@ -6,7 +6,7 @@
 <style>
 :root{--ink:#40352f;--pink:#ff8da1;--cream:#fff7e8;--mint:#dff5e9;--yellow:#ffe9a8}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
-main{max-width:620px;margin:auto;padding:18px 16px 30px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;font-size:19px}.score{background:white;border-radius:20px;padding:9px 14px;font-weight:800}
+main{position:relative;max-width:620px;margin:auto;padding:18px 16px 30px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;font-size:19px}.score{background:white;border-radius:20px;padding:9px 14px;font-weight:800}
 h1{text-align:center;font-size:27px;margin:18px 0 4px}.sub{text-align:center;color:#88796d;font-size:14px;margin:0 0 18px}
 .tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button,.action{border:0;border-radius:16px;padding:12px 16px;font-weight:800;font-size:16px;background:white;color:var(--ink)}.tabs button{flex:1}.tabs button.active{background:var(--pink);color:white}
 .prompt{background:white;border-radius:24px;padding:15px;text-align:center;box-shadow:0 5px 0 #f0e2ce}.prompt small{color:#9a8b7e;font-weight:700}.picture{font-size:78px;line-height:1.3;margin:3px}.word{font-size:34px;font-weight:900;letter-spacing:2px}.hint{font-size:13px;color:#9a8b7e;margin-top:5px}
@@ -16,6 +16,16 @@ canvas{display:block;width:100%;height:220px;border:2px dashed #eadbc9;border-ra
 .result{display:none;margin-top:14px;background:var(--mint);border-radius:20px;padding:16px;text-align:center}.result.show{display:block}.stars{font-size:28px}.result strong{font-size:25px}.recognized{font-size:14px;color:#52675b;margin:7px 0 12px;min-height:20px}
 .next{width:100%;background:#ffcf68!important;margin-top:8px}.foot{text-align:center;font-size:11px;color:#a99b8e;margin:15px 4px}
 button{cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.6}
+body:not(.playing) main> :not(#home){display:none!important}
+#home{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:18px}
+#home h1{font-size:clamp(25px,5vw,38px);margin:0}
+#home p{margin:0;color:#88796d}
+.homeChoices{display:flex;gap:16px;width:min(100%,620px)}
+.homeChoice{flex:1;min-height:150px;border:0;border-radius:26px;background:white;box-shadow:0 6px 0 #f0e2ce;color:var(--ink);font-size:clamp(20px,4vw,28px);font-weight:900}
+.homeChoice span{display:block;font-size:clamp(42px,8vw,64px);margin-bottom:8px}
+.homeChoice:first-child{background:#ffe4e9}.homeChoice:last-child{background:#e4f2ff}
+.homeBack{border:0;border-radius:12px;padding:6px 10px;background:#fff;font-weight:700;color:var(--ink);font-size:12px}
+
 @media (orientation:portrait){
  body{overflow:hidden}
  body>main{position:fixed;top:0;left:0;width:100dvh;height:100dvw;min-height:0;margin:0;padding:12px 18px 16px;overflow:hidden;transform-origin:top left;transform:translateX(100vw) rotate(90deg);display:grid;grid-template-columns:minmax(220px,.68fr) minmax(0,1.85fr);grid-template-areas:"top top" "heading paper" "sub paper" "tabs paper" "prompt paper" "result paper" "foot foot";grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto;column-gap:20px;row-gap:8px;align-content:stretch}
@@ -49,7 +59,16 @@ button{cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity
 </head>
 <body>
 <main>
-<div class="top"><div class="brand">🌼 소은이 글씨 놀이터</div><div class="score">⭐ <b id="total">0</b>점</div></div>
+<section id="home">
+ <div style="font-size:54px">🌼✏️</div>
+ <h1>소은이 글씨 놀이터</h1>
+ <p>오늘은 어떤 글씨를 써 볼까요?</p>
+ <div class="homeChoices">
+  <button class="homeChoice" id="startKo"><span>가나다</span>한글 놀이</button>
+  <button class="homeChoice" id="startEn"><span>ABC</span>영어 놀이</button>
+ </div>
+</section>
+<div class="top"><div class="brand">🌼 소은이 글씨 놀이터</div><div style="display:flex;align-items:center;gap:7px"><button class="homeBack" id="homeBtn">처음으로</button><div class="score">⭐ <b id="total">0</b>점</div></div></div>
 <h1>따라 쓰기 놀이!</h1><p class="sub">그림을 보고 글씨를 써 보세요 💛</p>
 <div class="tabs"><button id="ko" class="active">가나다 한글</button><button id="en">ABC 영어</button></div>
 <section class="prompt"><small>그림을 보고 아래 글자를 따라 써 봐요</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
@@ -59,7 +78,17 @@ button{cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity
 </main>
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
 <script>
-const sets={ko:[['고양이','🐱'],['강아지','🐶'],['사과','🍎'],['바나나','🍌'],['나비','🦋'],['토끼','🐰'],['자동차','🚗'],['꽃','🌷'],['하트','❤️'],['해','☀️']],en:[['CAT','🐱'],['DOG','🐶'],['APPLE','🍎'],['BANANA','🍌'],['SUN','☀️'],['STAR','⭐'],['FISH','🐟'],['BOOK','📚'],['BIRD','🐦'],['MILK','🥛']]};
+const sets={ko:[
+ ['고양이','🐱'],['강아지','🐶'],['사과','🍎'],['바나나','🍌'],['나비','🦋'],['토끼','🐰'],['자동차','🚗'],['꽃','🌷'],['하트','❤️'],['해','☀️'],
+ ['기차','🚆'],['비행기','✈️'],['코끼리','🐘'],['기린','🦒'],['원숭이','🐵'],['곰돌이','🧸'],['수박','🍉'],['딸기','🍓'],['포도','🍇'],['우유','🥛'],
+ ['아이스크림','🍦'],['케이크','🎂'],['공룡','🦖'],['무지개','🌈'],['별','⭐'],['구름','☁️'],['바다','🌊'],['가방','🎒'],['연필','✏️'],['책','📚'],
+ ['박종범','👨🏻'],['김민주','👩🏻'],['박소은','👧🏻']
+],en:[
+ ['CAT','🐱'],['DOG','🐶'],['APPLE','🍎'],['BANANA','🍌'],['SUN','☀️'],['STAR','⭐'],['FISH','🐟'],['BOOK','📚'],['BIRD','🐦'],['MILK','🥛'],
+ ['BEAR','🧸'],['LION','🦁'],['TIGER','🐯'],['MONKEY','🐵'],['ELEPHANT','🐘'],['GIRAFFE','🦒'],['TRAIN','🚆'],['PLANE','✈️'],['CAR','🚗'],['BICYCLE','🚲'],
+ ['STRAWBERRY','🍓'],['WATERMELON','🍉'],['GRAPE','🍇'],['CAKE','🎂'],['PIZZA','🍕'],['ICE CREAM','🍦'],['RAINBOW','🌈'],['CLOUD','☁️'],['OCEAN','🌊'],['PENCIL','✏️'],
+ ['SCHOOL','🏫'],['FLOWER','🌷'],['HOUSE','🏠'],['FAMILY','👨‍👩‍👧'],['HAPPY','😊']
+]};
 const MODEL_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/rec_korean_hw.onnx';
 const DICT_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/ppocrv5_korean_dict.txt';
 let lang='ko',idx=0,total=0,session=null,characters=null,busy=false,drawn=false;
@@ -73,6 +102,10 @@ canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCa
 canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
 ['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,()=>drawing=false));
 $('clear').onclick=clear;
+function chooseLanguage(next){lang=next;idx=0;$('ko').classList.toggle('active',lang==='ko');$('en').classList.toggle('active',lang==='en');document.body.classList.add('playing');show()}
+$('startKo').onclick=()=>chooseLanguage('ko');
+$('startEn').onclick=()=>chooseLanguage('en');
+$('homeBtn').onclick=()=>{document.body.classList.remove('playing');clear()};
 $('ko').onclick=()=>{lang='ko';idx=0;$('ko').classList.add('active');$('en').classList.remove('active');show()};
 $('en').onclick=()=>{lang='en';idx=0;$('en').classList.add('active');$('ko').classList.remove('active');show()};
 function normalize(s){return(s||'').toUpperCase().replace(/[^가-힣A-Z]/g,'')}
