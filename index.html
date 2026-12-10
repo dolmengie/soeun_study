@@ -1068,7 +1068,7 @@ $('poopRetry').onclick=()=>{poopResultReset();poopBegin()};
 function poopResultReset(){$('poopResult').classList.remove('show')}
 
 // 동물 양치 게임: 치약을 묻힌 칫솔을 직접 드래그해 충치 이빨을 닦는다.
-let brushStage=1,brushLoaded=false,brushCleaned=new Set(),brushDragging=false,brushLastTooth=-1,brushAnimal=null;
+let brushStage=1,brushLoaded=false,brushCleaned=new Set(),brushDragging=false,brushLastTooth=-1,brushAnimal=null,brushTargetCount=0,brushCompleted=false;
 const brushAnimals=[
  {name:'토끼',emoji:'🐰',scale:1},
  {name:'고양이',emoji:'🐱',scale:1.08},
@@ -1080,13 +1080,13 @@ function brushCount(){return Math.min(20,6+(brushStage-1)*2)}
 function brushRottenCount(){return Math.min(brushCount()-1,2+Math.floor((brushStage-1)*1.35))}
 function brushUpdate(){
  $('brushStage').textContent='스테이지 '+brushStage;
- $('brushProgress').textContent='깨끗한 이빨 '+brushCleaned.size+' / '+brushRottenCount();
+ $('brushProgress').textContent='깨끗한 이빨 '+brushCleaned.size+' / '+brushTargetCount;
  $('brushAnimalName').textContent=brushAnimal.name;
  $('brushToolHint').textContent=brushLoaded?'치약 듬뿍! 충치를 슥슥 닦아 줘':'먼저 치약을 묻혀 줘';
 }
 function brushStart(){
- brushLoaded=false;brushCleaned=new Set();brushDragging=false;brushLastTooth=-1;
- const count=brushCount(),rotten=brushRottenCount();
+ brushLoaded=false;brushCleaned=new Set();brushDragging=false;brushLastTooth=-1;brushCompleted=false;
+ const count=brushCount(),rotten=brushRottenCount();brushTargetCount=rotten;
  brushAnimal=brushAnimals[Math.min(brushAnimals.length-1,Math.floor((brushStage-1)/1))];
  $('brushAnimalEmoji').textContent=brushAnimal.emoji;
  $('brushAnimalName').textContent=brushAnimal.name;
@@ -1110,16 +1110,17 @@ function brushLoadPaste(){
  brushUpdate();if(typeof rabbitTone==='function')rabbitTone(740,.12,'sine',.06);
 }
 function brushCleanTooth(el){
- if(!brushLoaded||!el||!el.classList.contains('rotten')||el.classList.contains('clean'))return;
+ if(!brushLoaded||brushCompleted||!el||!el.classList.contains('rotten')||el.classList.contains('clean'))return;
  const id=Number(el.dataset.tooth);if(brushCleaned.has(id))return;
  brushCleaned.add(id);el.classList.remove('rotten');el.classList.add('clean');
  if(typeof rabbitTone==='function'){rabbitTone(880,.09,'triangle',.07);rabbitTone(1175,.12,'sine',.05,.06)}
  $('brushMessage').textContent='반짝! 충치가 사라졌어! 계속 닦아 보자 ✨';
  $('brushScene')?.classList.remove('sparkle');void $('brushScene').offsetWidth;$('brushScene').classList.add('sparkle');
  brushUpdate();
- if(brushCleaned.size>=brushRottenCount())brushComplete();
+ if(!$('brushTeeth').querySelector('.brush-tooth.rotten'))brushComplete();
 }
 function brushComplete(){
+ if(brushCompleted)return;brushCompleted=true;
  brushLoaded=false;brushDragging=false;$('brushTool').classList.remove('dragging','foamy');
  $('brushPaste').disabled=true;$('brushNext').hidden=true;$('brushRetry').hidden=true;
  $('brushMessage').textContent='우와! 모든 충치를 깨끗하게 닦았어! 😁';
@@ -1130,7 +1131,7 @@ function brushComplete(){
  if(typeof rabbitSfx==='function')rabbitSfx('win');
 }
 function brushPointerDown(e){
- if(!brushLoaded||brushCleaned.size>=brushRottenCount())return;
+ if(!brushLoaded||brushCompleted||brushCleaned.size>=brushTargetCount)return;
  e.preventDefault();brushDragging=true;brushLastTooth=-1;
  const t=$('brushTool');t.classList.add('dragging');
  brushMove(e);
