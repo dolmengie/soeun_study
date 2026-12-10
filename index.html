@@ -385,7 +385,7 @@ function setPromptPicture(emoji){
 }
 let canvasCssWidth=0,canvasCssHeight=0;
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.max(1,window.devicePixelRatio||1),pixelW=Math.round(w*d),pixelH=Math.round(h*d);if(!w||!h)return;if(w===canvasCssWidth&&h===canvasCssHeight&&canvas.width===pixelW&&canvas.height===pixelH)return;canvasCssWidth=w;canvasCssHeight=h;const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(old.width&&old.height)old.getContext('2d').drawImage(canvas,0,0);canvas.width=pixelW;canvas.height=pixelH;ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle=selectedDrawColor;if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,w,h);fitGuide()}
-function clear(){rabbitTone(392,.08,'sine',.018);ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;currentDrawScore=0;$('liveScore').textContent='🎯 0점';$('result').classList.remove('show');$('drawFail').classList.remove('show');}
+function clear(){rabbitTone(392,.08,'sine',.055);ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;currentDrawScore=0;$('liveScore').textContent='🎯 0점';$('result').classList.remove('show');$('drawFail').classList.remove('show');}
 function fitGuide(){const el=$('guide'),wrap=el.parentElement;if(gameMode==='drawing'){el.innerHTML=drawSets[drawIndex].svg;const svg=el.querySelector('svg');if(svg){svg.setAttribute('preserveAspectRatio','none');svg.style.cssText='display:block;width:100%;height:100%;padding:8%;overflow:visible';svg.querySelectorAll('path,circle,ellipse,line,polyline,polygon').forEach(shape=>{shape.setAttribute('fill','none');shape.setAttribute('stroke','#b9aaa0');shape.setAttribute('stroke-width','4');shape.setAttribute('stroke-dasharray','5 9');shape.setAttribute('stroke-linecap','round');shape.setAttribute('stroke-linejoin','round');shape.style.opacity='1'})}prepareDrawingReference();return}if(!el.textContent)return;const w=wrap.clientWidth-28,h=wrap.clientHeight-24,n=Array.from(el.textContent).length,factor=lang==='ko'?1:.66;const size=Math.max(32,Math.floor(Math.min(h*.84,w*.92/(n*factor))));el.style.fontSize=size+'px'}
 function setMode(mode){gameMode=mode;const drawing=mode==='drawing';$('writingMode').classList.toggle('active',!drawing);$('drawingMode').classList.toggle('active',drawing);$('ko').style.display=drawing?'none':'';$('en').style.display=drawing?'none':'';$('done').textContent=drawing?'그림 완성! ✨':'다 썼어요! ✨';$('paperTitle').textContent=drawing?'🎨 점선을 따라 그림을 그려 봐요':'✏️ 여기에 써 보세요';$('paperHint').textContent=drawing?'점선을 따라 그리고 색칠해요':'손가락으로 쓸 수 있어요';$('drawPalette').classList.toggle('show',drawing);$('paletteLabel').classList.toggle('show',drawing);$('promptLabel').textContent=drawing?'이 그림을 완성해 봐요!':'그림을 보고 아래 글자를 따라 써 봐요';if(drawing){const d=drawSets[drawIndex];$('word').textContent=d.word;setPromptPicture(d.emoji);$('guide').innerHTML=d.svg}else show();clear();fitGuide()}
 function nextDrawing(){let next=drawIndex;if(drawSets.length>1)while(next===drawIndex)next=Math.floor(Math.random()*drawSets.length);drawIndex=next;const d=drawSets[drawIndex];$('word').textContent=d.word;setPromptPicture(d.emoji);$('guide').innerHTML=d.svg;clear();fitGuide()}
@@ -452,14 +452,14 @@ function point(e){const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=
 let drawing=false,activePointerId=null,lastDrawPoint=null;
 let lastStrokeSoundAt=0;
 function startDrawing(e){
- rabbitAudio();rabbitMusicStart();rabbitTone(659.25,.07,'sine',.012);
+ rabbitAudio();rabbitMusicStart();rabbitTone(659.25,.07,'sine',.085);
  drawing=true;drawn=true;lastDrawPoint=point(e);
  ctx.beginPath();ctx.moveTo(lastDrawPoint.x,lastDrawPoint.y);
 }
 function moveDrawing(e){
  if(!drawing)return;
  const p=point(e);ctx.lineTo(p.x,p.y);lastDrawPoint=p;ctx.stroke();
- const now=Date.now();if(now-lastStrokeSoundAt>115){lastStrokeSoundAt=now;rabbitTone(520+Math.random()*180,.045,'sine',.006)}
+ const now=Date.now();if(now-lastStrokeSoundAt>115){lastStrokeSoundAt=now;rabbitTone(520+Math.random()*180,.045,'sine',.065)}
 }
 function finishDrawing(){
  if(!drawing)return;
@@ -597,7 +597,7 @@ function rabbitAudio(){
  if(rabbitAudioCtx.state==='suspended')rabbitAudioCtx.resume();
  return rabbitAudioCtx;
 }
-function rabbitTone(freq,duration=.12,type='sine',volume=.035,delay=0){
+function rabbitTone(freq,duration=.12,type='sine',volume=.09,delay=0){
  if(!rabbitSoundOn)return;
  const a=rabbitAudio();if(!a)return;
  const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+delay;
@@ -607,15 +607,15 @@ function rabbitTone(freq,duration=.12,type='sine',volume=.035,delay=0){
 }
 function rabbitSfx(kind){
  if(!rabbitSoundOn)return;
- if(kind==='pop'){rabbitTone(620,.09,'sine',.025);rabbitTone(880,.11,'sine',.018,.055)}
- if(kind==='catch'){rabbitTone(880,.08,'triangle',.045);rabbitTone(1175,.13,'triangle',.035,.07);rabbitTone(1568,.16,'sine',.025,.14)}
- if(kind==='win'){[523.25,659.25,783.99,1046.5].forEach((n,i)=>rabbitTone(n,.34,'triangle',.04,i*.12))}
- if(kind==='lose'){rabbitTone(440,.22,'sine',.035);rabbitTone(349.23,.32,'sine',.03,.18)}
+ if(kind==='pop'){rabbitTone(620,.09,'sine',.065);rabbitTone(880,.11,'sine',.055,.055)}
+ if(kind==='catch'){rabbitTone(880,.08,'triangle',.10);rabbitTone(1175,.13,'triangle',.085,.07);rabbitTone(1568,.16,'sine',.065,.14)}
+ if(kind==='win'){[523.25,659.25,783.99,1046.5].forEach((n,i)=>rabbitTone(n,.34,'triangle',.09,i*.12))}
+ if(kind==='lose'){rabbitTone(440,.22,'sine',.085);rabbitTone(349.23,.32,'sine',.075,.18)}
 }
 function rabbitMusicStart(){
  if(!rabbitSoundOn||rabbitMusicTimer)return;
  rabbitAudio();rabbitMusicStep=0;
- const play=()=>{if(!rabbitSoundOn)return;const n=rabbitMelody[rabbitMusicStep%rabbitMelody.length];rabbitTone(n,.22,'sine',.012);if(rabbitMusicStep%4===0)rabbitTone(n/2,.34,'triangle',.009);rabbitMusicStep++};
+ const play=()=>{if(!rabbitSoundOn)return;const n=rabbitMelody[rabbitMusicStep%rabbitMelody.length];rabbitTone(n,.22,'sine',.085);if(rabbitMusicStep%4===0)rabbitTone(n/2,.34,'triangle',.028);rabbitMusicStep++};
  play();rabbitMusicTimer=setInterval(play,330);
 }
 function rabbitMusicStop(){if(rabbitMusicTimer){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null}}
