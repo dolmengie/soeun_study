@@ -361,7 +361,7 @@ const drawSets=[
  {word:'해핑',emoji:'🌞',svg:'<svg viewBox="0 0 300 220"><circle cx="150" cy="115" r="75"/><path d="M115 105 Q130 90 140 105 M160 105 Q175 90 185 105 M125 145 Q150 160 175 145 M150 20 V5 M150 210 V195 M55 115 H30 M270 115 H245 M80 45 L65 30 M220 45 L235 30"/></svg>'},
  {word:'키키핑',emoji:'✨',svg:'<svg viewBox="0 0 300 220"><path d="M150 20 L170 85 L240 105 L170 125 L150 195 L130 125 L60 105 L130 85 Z M105 165 L115 185 L135 195 L115 205 L105 225 L95 205 L75 195 L95 185 Z"/></svg>'}
 ];
-let drawIndex=0,gameMode='writing',drawReference=null,lastScoreAt=0,currentDrawScore=0,selectedDrawColor='#493b35';
+let drawIndex=Math.floor(Math.random()*drawSets.length),gameMode='writing',drawReference=null,lastScoreAt=0,currentDrawScore=0,selectedDrawColor='#493b35';
 function randomIndex(){const bag=bags[lang];if(!bag.length){bag.push(...sets[lang].map((_,i)=>i));for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}if(bag.length>1&&bag[bag.length-1]===idx) [bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[bag[0]]];}return bag.pop();}
 const MODEL_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/rec_korean_hw.onnx';
 const DICT_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/ppocrv5_korean_dict.txt';
