@@ -584,18 +584,57 @@ $('done').onclick=async()=>{
 };
 $('next').onclick=()=>{idx=randomIndex();show()};
 $('writingMode').onclick=()=>setMode('writing');$('drawingMode').onclick=()=>setMode('drawing');$('drawNext').onclick=()=>{$('drawWin').classList.remove('show','message-visible');nextDrawing()};$('drawRetry').onclick=()=>{$('drawFail').classList.remove('show');clear()};
+
+/* 토끼 게임 효과음과 배경음악: 외부 파일 없이 Web Audio로 생성 */
+let rabbitAudioCtx=null,rabbitMusicTimer=null,rabbitMusicStep=0,rabbitSoundOn=true;
+const rabbitMelody=[659.25,783.99,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99,880,1046.5,880,783.99,659.25,587.33];
+function rabbitAudio(){
+ if(!rabbitAudioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;rabbitAudioCtx=new AC()}
+ if(rabbitAudioCtx.state==='suspended')rabbitAudioCtx.resume();
+ return rabbitAudioCtx;
+}
+function rabbitTone(freq,duration=.12,type='sine',volume=.035,delay=0){
+ if(!rabbitSoundOn)return;
+ const a=rabbitAudio();if(!a)return;
+ const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+delay;
+ o.type=type;o.frequency.setValueAtTime(freq,t);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+ o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+duration+.03);
+}
+function rabbitSfx(kind){
+ if(!rabbitSoundOn)return;
+ if(kind==='pop'){rabbitTone(620,.09,'sine',.025);rabbitTone(880,.11,'sine',.018,.055)}
+ if(kind==='catch'){rabbitTone(880,.08,'triangle',.045);rabbitTone(1175,.13,'triangle',.035,.07);rabbitTone(1568,.16,'sine',.025,.14)}
+ if(kind==='win'){[523.25,659.25,783.99,1046.5].forEach((n,i)=>rabbitTone(n,.34,'triangle',.04,i*.12))}
+ if(kind==='lose'){rabbitTone(440,.22,'sine',.035);rabbitTone(349.23,.32,'sine',.03,.18)}
+}
+function rabbitMusicStart(){
+ if(!rabbitSoundOn||rabbitMusicTimer)return;
+ rabbitAudio();rabbitMusicStep=0;
+ const play=()=>{if(!rabbitSoundOn)return;const n=rabbitMelody[rabbitMusicStep%rabbitMelody.length];rabbitTone(n,.22,'sine',.012);if(rabbitMusicStep%4===0)rabbitTone(n/2,.34,'triangle',.009);rabbitMusicStep++};
+ play();rabbitMusicTimer=setInterval(play,330);
+}
+function rabbitMusicStop(){if(rabbitMusicTimer){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null}}
+function rabbitSoundToggle(){
+ rabbitSoundOn=!rabbitSoundOn;
+ const b=document.getElementById('rabbitSoundToggle');
+ if(b){b.textContent=rabbitSoundOn?'🔊 소리 켜짐':'🔇 소리 꺼짐';b.setAttribute('aria-pressed',String(rabbitSoundOn))}
+ if(rabbitSoundOn){rabbitAudio();if(document.getElementById('rabbitGame').classList.contains('show')&&rabbitRunning)rabbitMusicStart()}
+ else rabbitMusicStop();
+}
 let rabbitStage=1,rabbitHits=0,rabbitTarget=5,rabbitSeconds=20,rabbitActive=-1,rabbitTick=null,rabbitSpawner=null,rabbitRunning=false,rabbitPopToken=0;
 function rabbitStop(){rabbitRunning=false;rabbitPopToken++;clearInterval(rabbitTick);clearInterval(rabbitSpawner);rabbitTick=rabbitSpawner=null;rabbitActive=-1;document.querySelectorAll('.rabbit-hole').forEach(h=>h.classList.remove('up','hit'))}
 function rabbitPaint(){$('rabbitStage').textContent='스테이지 '+rabbitStage;$('rabbitHits').textContent='잡은 토끼 '+rabbitHits+' / '+rabbitTarget;$('rabbitTime').textContent=rabbitSeconds+'초'}
-function rabbitPop(){if(!rabbitRunning)return;document.querySelectorAll('.rabbit-hole').forEach(h=>h.classList.remove('up','hit'));const holes=Array.from(document.querySelectorAll('.rabbit-hole'));let next=Math.floor(Math.random()*holes.length);if(holes.length>1&&next===rabbitActive)next=(next+1+Math.floor(Math.random()*(holes.length-1)))%holes.length;rabbitActive=next;holes[next].classList.add('up');const token=++rabbitPopToken,visible=Math.max(430,1150-(rabbitStage-1)*85);setTimeout(()=>{if(rabbitRunning&&token===rabbitPopToken&&rabbitActive===next){holes[next].classList.remove('up');rabbitActive=-1}},visible)}
-function rabbitBegin(){rabbitStop();rabbitHits=0;rabbitTarget=5+Math.min(12,(rabbitStage-1)*2);rabbitSeconds=Math.max(12,20-Math.floor((rabbitStage-1)/2));rabbitPaint();$('rabbitResult').classList.remove('show');$('rabbitGame').classList.remove('finished');$('rabbitMessage').textContent='토끼가 나오면 재빨리 눌러 잡아봐!';rabbitRunning=true;rabbitPop();rabbitSpawner=setInterval(rabbitPop,Math.max(600,1450-(rabbitStage-1)*90));rabbitTick=setInterval(()=>{rabbitSeconds--;rabbitPaint();if(rabbitSeconds<=0)rabbitFinish(false)},1000)}
-function rabbitFinish(won){rabbitStop();$('rabbitGame').classList.add('finished');$('rabbitResult').classList.add('show');if(won){$('rabbitResultFace').textContent='🏆🐰';$('rabbitResultTitle').textContent='스테이지 성공!';$('rabbitResultText').textContent='토끼 '+rabbitHits+'마리를 잡았어! 다음 단계는 더 빨라져!';$('rabbitContinue').textContent='다음 스테이지 ➜'}else{$('rabbitResultFace').textContent='🐰💨';$('rabbitResultTitle').textContent='아깝다! 다시 도전!';$('rabbitResultText').textContent='토끼 '+rabbitHits+'마리를 잡았어. 조금만 더 해보자!';$('rabbitContinue').textContent='다시 도전하기'}}
-document.querySelectorAll('.rabbit-hole').forEach(h=>h.addEventListener('click',()=>{if(!rabbitRunning||!h.classList.contains('up'))return;h.classList.remove('up');h.classList.add('hit');rabbitHits++;rabbitActive=-1;rabbitPopToken++;rabbitPaint();if(rabbitHits>=rabbitTarget)rabbitFinish(true)}));
+function rabbitPop(){if(!rabbitRunning)return;document.querySelectorAll('.rabbit-hole').forEach(h=>h.classList.remove('up','hit'));const holes=Array.from(document.querySelectorAll('.rabbit-hole'));let next=Math.floor(Math.random()*holes.length);if(holes.length>1&&next===rabbitActive)next=(next+1+Math.floor(Math.random()*(holes.length-1)))%holes.length;rabbitActive=next;holes[next].classList.add('up');rabbitSfx('pop');const token=++rabbitPopToken,visible=Math.max(430,1150-(rabbitStage-1)*85);setTimeout(()=>{if(rabbitRunning&&token===rabbitPopToken&&rabbitActive===next){holes[next].classList.remove('up');rabbitActive=-1}},visible)}
+function rabbitBegin(){rabbitStop();rabbitMusicStart();rabbitHits=0;rabbitTarget=5+Math.min(12,(rabbitStage-1)*2);rabbitSeconds=Math.max(12,20-Math.floor((rabbitStage-1)/2));rabbitPaint();$('rabbitResult').classList.remove('show');$('rabbitGame').classList.remove('finished');$('rabbitMessage').textContent='토끼가 나오면 재빨리 눌러 잡아봐!';rabbitRunning=true;rabbitPop();rabbitSpawner=setInterval(rabbitPop,Math.max(600,1450-(rabbitStage-1)*90));rabbitTick=setInterval(()=>{rabbitSeconds--;rabbitPaint();if(rabbitSeconds<=0)rabbitFinish(false)},1000)}
+function rabbitFinish(won){rabbitStop();$('rabbitGame').classList.add('finished');$('rabbitResult').classList.add('show');if(won){rabbitSfx('win');$('rabbitResultFace').textContent='🏆🐰';$('rabbitResultTitle').textContent='스테이지 성공!';$('rabbitResultText').textContent='토끼 '+rabbitHits+'마리를 잡았어! 다음 단계는 더 빨라져!';$('rabbitContinue').textContent='다음 스테이지 ➜'}else{rabbitSfx('lose');$('rabbitResultFace').textContent='🐰💨';$('rabbitResultTitle').textContent='아깝다! 다시 도전!';$('rabbitResultText').textContent='토끼 '+rabbitHits+'마리를 잡았어. 조금만 더 해보자!';$('rabbitContinue').textContent='다시 도전하기'}}
+document.querySelectorAll('.rabbit-hole').forEach(h=>h.addEventListener('click',()=>{if(!rabbitRunning||!h.classList.contains('up'))return;h.classList.remove('up');h.classList.add('hit');rabbitHits++;rabbitSfx('catch');rabbitActive=-1;rabbitPopToken++;rabbitPaint();if(rabbitHits>=rabbitTarget)rabbitFinish(true)}));
 $('rabbitMode').onclick=()=>{$('rabbitGame').classList.add('show');rabbitStage=1;$('rabbitResult').classList.remove('show');$('rabbitGame').classList.remove('finished');$('rabbitMessage').textContent='토끼를 잡을 준비가 됐니?'};
 let rabbitWon=false;
 const originalRabbitFinish=rabbitFinish;
 rabbitFinish=function(won){rabbitWon=won;originalRabbitFinish(won)};
-$('rabbitClose').onclick=()=>{rabbitStop();$('rabbitGame').classList.remove('show')};
+const rabbitSoundButton=document.createElement('button');rabbitSoundButton.id='rabbitSoundToggle';rabbitSoundButton.type='button';rabbitSoundButton.className='rabbit-primary';rabbitSoundButton.style.cssText='background:#fff;color:#66564e;border:1px solid #eadbc9;padding:9px 12px;font-size:12px';rabbitSoundButton.textContent='🔊 소리 켜짐';rabbitSoundButton.setAttribute('aria-pressed','true');rabbitSoundButton.onclick=rabbitSoundToggle;$('rabbitStart').parentElement.insertBefore(rabbitSoundButton,$('rabbitStart'));
+$('rabbitClose').onclick=()=>{rabbitStop();rabbitMusicStop();$('rabbitGame').classList.remove('show')};
 $('rabbitStart').onclick=()=>{rabbitWon=false;rabbitBegin()};
 $('rabbitContinue').onclick=()=>{
  if(rabbitWon){rabbitStage++;$('rabbitMessage').textContent='좋아! 스테이지 '+rabbitStage+' 시작!';}
