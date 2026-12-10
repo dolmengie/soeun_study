@@ -193,6 +193,8 @@ body>#result[data-mood="happy"]:after{content:"🎉  💖  ✨  💗  🎊  💕
 @keyframes afterRainbow{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.alive-svg,.draw-win .rainbow,.win-content h2,.win-content p,.win-content .next{animation:none!important;opacity:1!important;transform:none!important}}
 @media (orientation:portrait){body>.draw-win{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}}
+@media (orientation:portrait){body>.draw-fail{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}}
+.draw-win.show .alive-shadow{animation:shadowDrop 2.25s ease-in both!important}
 
 /* Fill the left prompt column and maximize the tracing sketch */
 @media (orientation:landscape){
