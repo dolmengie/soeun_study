@@ -1663,6 +1663,15 @@ window.addEventListener('resize',resize);if('ResizeObserver' in window){const ca
 .draw-win .win-content{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 .draw-win.message-visible .win-content{opacity:1!important;visibility:visible!important;pointer-events:auto!important;animation:winToast .4s ease-out both!important}
 </style>
+<style id="landscape-only-support">
+/* 이 놀이터는 가로 화면만 지원한다. 세로 화면에서는 회전 안내만 표시한다. */
+#landscapeNotice{display:none;position:fixed;inset:0;z-index:100000;background:linear-gradient(145deg,#fff8ed,#eaf9f2);align-items:center;justify-content:center;text-align:center;padding:28px;color:#51443c}
+#landscapeNotice .notice-card{background:#fff;border-radius:28px;padding:30px 24px;max-width:340px;box-shadow:0 12px 34px #493b3520}
+#landscapeNotice .phone-icon{font-size:64px;line-height:1.3;display:block;margin-bottom:12px}
+#landscapeNotice h2{font-size:25px;margin:0 0 10px}
+#landscapeNotice p{font-size:16px;line-height:1.6;margin:0;color:#88796d;font-weight:700}
+@media(orientation:portrait){html,body{overflow:hidden!important}#landscapeNotice{display:flex!important}}
+</style>
 <style id="soeun-responsive-overrides">
 :root{--shadow:0 14px 34px rgba(94,68,47,.13)}
 html,body{width:100%;min-height:100%;margin:0}
@@ -1720,6 +1729,10 @@ body[data-game="writing"]>main canvas,body[data-game="drawing"]>main canvas{widt
  const allowed=['writing','drawing','rabbit','spot','number','cooking','memory','poop','brush'];
  const selected=allowed.includes(requested)?requested:'writing';
  document.body.dataset.game=selected;
+ const landscapeNotice=document.createElement('div');
+ landscapeNotice.id='landscapeNotice';
+ landscapeNotice.innerHTML='<div class="notice-card"><span class="phone-icon">📱 ↻</span><h2>가로로 돌려 주세요!</h2><p>소은이 놀이터는<br>가로 화면에서 즐길 수 있어요.</p></div>';
+ document.body.appendChild(landscapeNotice);
  const home=document.createElement('a');home.id='soeunHomeButton';home.href='./index.html';home.textContent='🏡 메인으로';home.setAttribute('aria-label','메인페이지로 돌아가기');document.body.appendChild(home);
  const goHome=()=>{location.href='./index.html'};
  ['rabbitClose','spotClose','numberClose','cookingClose','memoryClose','poopClose','brushClose'].forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=goHome});
