@@ -461,6 +461,7 @@ async function readHandwriting(){
 }
 function animateDrawingToCenter(sourceSvg){
  const start=sourceSvg.getBoundingClientRect();
+ sourceSvg.style.visibility='hidden';
  const clone=sourceSvg.cloneNode(true);
  clone.removeAttribute('id');clone.setAttribute('width','100%');clone.setAttribute('height','100%');
  clone.setAttribute('preserveAspectRatio','xMidYMid meet');
@@ -519,6 +520,6 @@ window.addEventListener('resize',resize);resize();show();
 .canvas-wrap .guide svg.alive-in-place{visibility:hidden}
 .draw-win{background:rgba(255,255,255,.08)!important;pointer-events:none!important;overflow:visible!important}
 .draw-win .rainbow,.draw-win .alive-stage{display:none!important}
-.draw-win .win-content{position:fixed!important;left:50%!important;bottom:max(10px,env(safe-area-inset-bottom))!important;top:auto!important;transform:translateX(-50%)!important;width:min(92vw,440px);max-width:92vw;max-height:34dvh;overflow:auto;box-sizing:border-box;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 5px 24px #493b3528;animation:winToast .35s ease-out both;pointer-events:auto}
+.draw-win .win-content{position:absolute!important;left:50%!important;bottom:max(10px,env(safe-area-inset-bottom))!important;top:auto!important;transform:translateX(-50%)!important;width:min(92vw,440px);max-width:92vw;max-height:34dvh;overflow:auto;box-sizing:border-box;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 5px 24px #493b3528;animation:winToast .35s ease-out both;pointer-events:auto}
 .draw-win .win-content h2,.draw-win .win-content p,.draw-win .win-content .next{opacity:1!important;animation:none!important}
 </style>
