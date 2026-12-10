@@ -129,27 +129,42 @@ body>#result[data-mood="happy"]:after{content:"🎉  💖  ✨  💗  🎊  💕
 
 /* 연한 따라쓰기 글자는 캔버스와 분리해 OCR에는 포함되지 않도록 표시 */
 .canvas-wrap{position:relative;flex:1;min-height:0;border:2px dashed #eadbc9;border-radius:15px;overflow:hidden;background:repeating-linear-gradient(to bottom,#fff 0px,#fff 47px,#f4e9dc 48px,#fff 49px)}
-.canvas-wrap .guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:0;color:rgba(64,53,47,.16);font-weight:900;font-size:100%;line-height:1;letter-spacing:0;white-space:nowrap;pointer-events:none;user-select:none}
+.canvas-wrap .guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:0;color:transparent;background-image:radial-gradient(circle,rgba(120,108,100,.22) 1px,transparent 1.5px);background-size:5px 5px;background-clip:text;-webkit-background-clip:text;-webkit-text-stroke:1px rgba(120,108,100,.12);font-weight:900;font-size:100%;line-height:1;letter-spacing:0;white-space:nowrap;pointer-events:none;user-select:none}.canvas-wrap .guide svg{width:100%;height:100%;padding:8%;overflow:visible}.canvas-wrap .guide svg *{fill:none;stroke:rgba(120,108,100,.26);stroke-width:3;stroke-dasharray:5 9;stroke-linecap:round;stroke-linejoin:round}
 .canvas-wrap canvas{position:relative;z-index:1;display:block;width:100%;height:100%;min-height:0;max-height:none;flex:1;border:0;border-radius:0;background:transparent;touch-action:none}
 @media (orientation:portrait){body>main .canvas-wrap{flex:1;min-height:0}body>main .canvas-wrap canvas{height:100%;min-height:0;max-height:none}}
 @media (orientation:landscape){body>main .canvas-wrap{flex:1;min-height:0}body>main .canvas-wrap canvas{height:100%;min-height:0;max-height:none}}
+.mode-switch{display:flex;gap:5px}.mode-switch button{border:0;border-radius:12px;background:#fff;padding:7px 10px;font-size:12px;font-weight:800;color:#65564e}.mode-switch button.active{background:#ff8da1;color:#fff}
+.draw-win{display:none;position:fixed;inset:0;z-index:10001;align-items:center;justify-content:center;overflow:hidden;background:rgba(255,255,255,.94)}
+.draw-win.show{display:flex}.rainbow{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,80,120,.16) 0deg 12deg,rgba(255,190,70,.16) 12deg 24deg,rgba(100,210,150,.16) 24deg 36deg,rgba(90,170,255,.16) 36deg 48deg,rgba(180,120,255,.16) 48deg 60deg);animation:rainbowSpin 8s linear infinite}
+.win-content{position:relative;text-align:center;padding:20px;animation:winPop .65s cubic-bezier(.2,1.6,.4,1);max-width:90vw}.win-art{font-size:clamp(90px,24vh,180px);filter:drop-shadow(0 10px 5px #0002);animation:artBounce .8s ease-in-out infinite alternate}.win-content h2{font-size:clamp(23px,5vh,38px);color:#ff6590;margin:8px 0}.win-content p{font-size:clamp(15px,3vh,21px);font-weight:800}.win-content .next{max-width:280px}
+@keyframes rainbowSpin{to{transform:rotate(360deg)}}@keyframes winPop{0%{transform:scale(.1);opacity:0}75%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}@keyframes artBounce{to{transform:translateY(-16px) rotate(5deg)}}
+@media (orientation:portrait){body>.draw-win{width:100dvh;height:100dvw;left:0;top:0;right:auto;bottom:auto;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}}
 </style>
 </head>
 <body>
 <main>
-<div class="top"><div class="brand">🌼 소은이 글씨 놀이터</div><div class="score">⭐ <b id="total">0</b>점</div></div>
+<div class="top"><div class="brand">🌼 소은이 놀이 놀이터</div><div class="mode-switch"><button id="writingMode" class="active">✏️ 글씨</button><button id="drawingMode">🎨 그림</button></div><div class="score">⭐ <b id="total">0</b>점</div></div>
 <h1>따라 쓰기 놀이!</h1>
 <div class="tabs"><button id="ko" class="active">가나다 한글</button><button id="en">ABC 영어</button></div>
-<section class="prompt"><small>그림을 보고 아래 글자를 따라 써 봐요</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
-<section class="paper"><div class="paperhead">✏️ 여기에 써 보세요 <span>손가락으로 쓸 수 있어요</span></div><div class="canvas-wrap"><div class="guide" id="guide"></div><canvas id="pad"></canvas></div><div class="actions"><button class="action clear" id="clear">지우기</button><button class="action done" id="done">다 썼어요! ✨</button></div></section>
+<section class="prompt"><small id="promptLabel">그림을 보고 아래 글자를 따라 써 봐요</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
+<section class="paper"><div class="paperhead"><b id="paperTitle">✏️ 여기에 써 보세요</b><span id="paperHint">손가락으로 쓸 수 있어요</span></div><div class="canvas-wrap"><div class="guide" id="guide"></div><canvas id="pad"></canvas></div><div class="actions"><button class="action clear" id="clear">지우기</button><button class="action done" id="done">다 썼어요! ✨</button></div></section>
 
 <p class="foot">글씨 인식은 기기와 글씨 모양에 따라 달라질 수 있어요. 점수는 재미로 확인해요!</p>
 </main>
 <section class="result" id="result" data-mood="okay"><div class="stars" id="stars">⭐️⭐️⭐️</div><div><strong id="points">100점!</strong></div><div class="recognized" id="recognized"></div><button class="action next" id="next">다음 문제 ➜</button></section>
+<section id="drawWin" class="draw-win"><div class="rainbow"></div><div class="win-content"><div class="win-art" id="winArt">🏠</div><h2>우와! 정말 잘 그렸어! 🎉</h2><p>멋진 그림이 살아났어요!</p><button id="drawNext" class="action next">다음 그림 ➜</button></div></section>
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
 <script>
 const sets={ko:[['고양이','🐱'],['강아지','🐶'],['사과','🍎'],['바나나','🍌'],['나비','🦋'],['토끼','🐰'],['자동차','🚗'],['꽃','🌷'],['하트','❤️'],['해','☀️'],['기차','🚂'],['우산','☂️'],['포도','🍇'],['수박','🍉'],['딸기','🍓'],['오리','🦆'],['곰돌이','🐻'],['코끼리','🐘'],['기린','🦒'],['사자','🦁'],['물고기','🐟'],['별','⭐'],['달','🌙'],['구름','☁️'],['나무','🌳'],['책','📚'],['연필','✏️'],['모자','🧢'],['신발','👟'],['풍선','🎈'],['케이크','🎂'],['자동차','🚙'],['비행기','✈️'],['무지개','🌈'],['로봇','🤖'],['거북이','🐢']],en:[['CAT','🐱'],['DOG','🐶'],['APPLE','🍎'],['BANANA','🍌'],['SUN','☀️'],['STAR','⭐'],['FISH','🐟'],['BOOK','📚'],['BIRD','🐦'],['MILK','🥛'],['CAKE','🎂'],['BALL','⚽'],['DUCK','🦆'],['BEAR','🐻'],['TREE','🌳'],['MOON','🌙'],['RAIN','🌧️'],['PIG','🐷'],['BUS','🚌'],['CAR','🚗'],['SHIP','🚢'],['EGG','🥚'],['CUP','🥤'],['HAT','🧢'],['FROG','🐸'],['LION','🦁'],['BOOK','📖'],['STARFISH','⭐'],['GRAPE','🍇'],['PANDA','🐼']]};
 const bags={ko:[],en:[]};
+const drawSets=[
+ {word:'집',emoji:'🏠',svg:'<svg viewBox="0 0 300 220"><path d="M35 105 L150 20 L265 105 M58 91 V195 H242 V91 M125 195 V125 H175 V195 M85 120 H115 V150 H85 Z M190 120 H220 V150 H190 Z"/></svg>'},
+ {word:'나무',emoji:'🌳',svg:'<svg viewBox="0 0 300 220"><path d="M132 195 V125 H168 V195 M150 22 C105 22 83 55 95 83 C60 92 68 140 111 145 C126 170 174 170 189 145 C232 140 240 92 205 83 C217 55 195 22 150 22 Z"/></svg>'},
+ {word:'꽃',emoji:'🌼',svg:'<svg viewBox="0 0 300 220"><path d="M150 95 V205 M150 155 C105 125 92 170 145 178 M150 95 C120 78 125 42 150 55 C175 42 180 78 150 95 Z M150 55 C120 25 85 48 105 75 C70 90 90 125 120 110 C140 145 170 125 165 95 C200 100 215 65 185 50 C190 18 150 12 150 55 Z"/></svg>'},
+ {word:'물고기',emoji:'🐟',svg:'<svg viewBox="0 0 300 220"><path d="M45 110 C90 35 205 35 245 110 C205 185 90 185 45 110 Z M45 110 L12 65 V155 Z M205 75 L235 35 L225 90 M205 145 L235 185 L225 130"/></svg>'},
+ {word:'해',emoji:'☀️',svg:'<svg viewBox="0 0 300 220"><circle cx="150" cy="110" r="58"/><path d="M150 15 V35 M150 185 V205 M55 110 H30 M270 110 H245 M83 43 L68 28 M217 177 L232 192 M217 43 L232 28 M83 177 L68 192"/></svg>'}
+];
+let drawIndex=0,gameMode='writing';
 function randomIndex(){const bag=bags[lang];if(!bag.length){bag.push(...sets[lang].map((_,i)=>i));for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}if(bag.length>1&&bag[bag.length-1]===idx) [bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[bag[0]]];}return bag.pop();}
 const MODEL_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/rec_korean_hw.onnx';
 const DICT_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/ppocrv5_korean_dict.txt';
@@ -157,7 +172,9 @@ let lang='ko',idx=0,total=0,session=null,characters=null,busy=false,drawn=false;
 const $=id=>document.getElementById(id),canvas=$('pad'),ctx=canvas.getContext('2d');
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.max(1,window.devicePixelRatio||1);const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(old.width&&old.height)old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#493b35';if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,w,h);fitGuide()}
 function clear(){ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;$('result').classList.remove('show')}
-function fitGuide(){const el=$('guide'),wrap=el.parentElement;if(!el.textContent)return;const w=wrap.clientWidth-28,h=wrap.clientHeight-24,n=Array.from(el.textContent).length,factor=lang==='ko'?1:.66;const size=Math.max(32,Math.floor(Math.min(h*.84,w*.92/(n*factor))));el.style.fontSize=size+'px'}
+function fitGuide(){const el=$('guide'),wrap=el.parentElement;if(gameMode==='drawing'){el.innerHTML=drawSets[drawIndex].svg;return}if(!el.textContent)return;const w=wrap.clientWidth-28,h=wrap.clientHeight-24,n=Array.from(el.textContent).length,factor=lang==='ko'?1:.66;const size=Math.max(32,Math.floor(Math.min(h*.84,w*.92/(n*factor))));el.style.fontSize=size+'px'}
+function setMode(mode){gameMode=mode;const drawing=mode==='drawing';$('writingMode').classList.toggle('active',!drawing);$('drawingMode').classList.toggle('active',drawing);$('ko').style.display=drawing?'none':'';$('en').style.display=drawing?'none':'';$('done').textContent=drawing?'그림 완성! ✨':'다 썼어요! ✨';$('paperTitle').textContent=drawing?'🎨 점선을 따라 그림을 그려 봐요':'✏️ 여기에 써 보세요';$('paperHint').textContent=drawing?'스케치를 따라 손가락으로 그려요':'손가락으로 쓸 수 있어요';$('promptLabel').textContent=drawing?'이 그림을 완성해 봐요!':'그림을 보고 아래 글자를 따라 써 봐요';if(drawing){const d=drawSets[drawIndex];$('word').textContent=d.word;$('picture').textContent=d.emoji;$('guide').innerHTML=d.svg}else show();clear();fitGuide()}
+function nextDrawing(){drawIndex=(drawIndex+1)%drawSets.length;const d=drawSets[drawIndex];$('word').textContent=d.word;$('picture').textContent=d.emoji;$('guide').innerHTML=d.svg;clear();fitGuide()}
 function show(){const [w,p]=sets[lang][idx];$('word').textContent=w;$('picture').textContent=p;$('guide').textContent=w;$('hint').textContent=lang==='ko'?'그림 이름을 보고 써 봐요!':'그림의 영어 이름을 써 봐요!';fitGuide();clear()}
 function point(e){const r=canvas.getBoundingClientRect();if(matchMedia('(orientation:portrait)').matches){return{x:e.clientY-r.top,y:r.width-(e.clientX-r.left)}}return{x:e.clientX-r.left,y:e.clientY-r.top}}
 let drawing=false;
@@ -209,6 +226,7 @@ async function readHandwriting(){
 }
 $('done').onclick=async()=>{
  if(busy)return;
+ if(gameMode==='drawing'){if(!drawn){$('recognized').textContent='먼저 점선을 따라 그림을 그려 주세요 😊';$('points').textContent='';$('stars').textContent='🎨';$('result').classList.add('show');return;}$('drawWin').classList.add('show');return;}
  if(!drawn){$('recognized').textContent='먼저 손가락으로 글씨를 써 주세요 😊';$('points').textContent='';$('stars').textContent='✏️';return}
  busy=true;$('done').textContent='손글씨를 읽고 있어요…';
  try{
@@ -230,6 +248,7 @@ $('done').onclick=async()=>{
  }finally{busy=false;$('done').textContent='다 썼어요! ✨'}
 };
 $('next').onclick=()=>{idx=randomIndex();show()};
+$('writingMode').onclick=()=>setMode('writing');$('drawingMode').onclick=()=>setMode('drawing');$('drawNext').onclick=()=>{$('drawWin').classList.remove('show');nextDrawing()};
 idx=randomIndex();
 window.addEventListener('resize',resize);resize();show();
 </script></body>
