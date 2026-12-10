@@ -361,7 +361,7 @@ body>main .prompt .word{
 .spot-found{fill:none;stroke:#ed5872;stroke-width:6;pointer-events:none;filter:drop-shadow(0 1px 2px #fff)}
 .spot-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px}
 .spot-footer span{font-size:clamp(11px,2vh,14px);font-weight:800;color:#536965}
-.spot-footer button{min-width:155px}
+.spot-footer button{min-width:155px}.spot-footer-actions{display:flex;align-items:center;gap:8px}.spot-footer-actions button{white-space:nowrap}.spot-hint-button{border:0;border-radius:13px;padding:9px 13px;background:#fff1c9;color:#80601c;font-weight:900;font-size:13px}.spot-hint-button:disabled{opacity:.45}.spot-hint-ring{fill:rgba(255,205,65,.13);stroke:#ff9d28;stroke-width:7;stroke-dasharray:12 7;pointer-events:none;animation:spotHintPulse .8s ease-in-out infinite alternate;vector-effect:non-scaling-stroke}@keyframes spotHintPulse{from{opacity:.45;stroke-width:4}to{opacity:1;stroke-width:8}}.spot-details{pointer-events:none}.spot-markers{pointer-events:none}
 .spot-celebrate{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:18px;background:#182b3dcc;backdrop-filter:blur(5px)}
 .spot-celebrate.show{display:flex}
 .spot-celebrate-card{width:min(440px,92%);text-align:center;background:linear-gradient(155deg,#fff,#f4f8ff);border:1px solid #fff;border-radius:26px;padding:clamp(22px,5vh,38px) 22px;box-shadow:0 20px 70px #10243b55;animation:spotPop .28s ease-out}
@@ -393,7 +393,7 @@ body>main .prompt .word{
    <div class="spot-card"><b>왼쪽 그림</b><div id="spotLeft" class="spot-art"></div></div>
    <div class="spot-card"><b>오른쪽 그림</b><div id="spotRight" class="spot-art"></div></div>
   </div>
-  <div class="spot-footer"><span id="spotMessage">두 그림을 자세히 비교해 봐!</span><button id="spotNext" class="rabbit-primary" disabled>다음 스테이지 ➜</button></div>
+  <div class="spot-footer"><span id="spotMessage">두 그림을 자세히 비교해 봐!</span><div class="spot-footer-actions"><button id="spotHintButton" class="spot-hint-button">💡 힌트 <b id="spotHintCount">3</b></button><button id="spotNext" class="rabbit-primary" disabled>다음 스테이지 ➜</button></div></div>
  </div>
  <div id="spotCelebrate" class="spot-celebrate">
   <div class="spot-celebrate-card">
@@ -597,7 +597,7 @@ const spotDiffs=[
  [{id:'sign',x:135,y:120,r:24,l:'<rect x="-13" y="-9" width="26" height="18" rx="3" fill="#f7e5c6"/>',rgt:'<rect x="-13" y="-9" width="26" height="18" rx="3" fill="#c4e4df"/>'},{id:'awning',x:135,y:155,r:24,l:'<path d="M-24 0H24" stroke="#f3d08c" stroke-width="9"/>',rgt:'<path d="M-24 0H24" stroke="#8db8b5" stroke-width="9"/>'},{id:'windowcity',x:285,y:185,r:20,l:'<rect x="-9" y="-10" width="18" height="20" rx="3" fill="#f5d9a8"/>',rgt:'<rect x="-9" y="-10" width="18" height="20" rx="3" fill="#8dc9d0"/>'},{id:'wheel',x:380,y:310,r:20,l:'<circle r="9" fill="#38404a"/>',rgt:'<circle r="6" fill="#38404a"/>'},{id:'treecity',x:550,y:220,r:24,l:'<circle r="17" fill="#7eaa8c"/>',rgt:'<circle r="12" fill="#7eaa8c"/>'},{id:'lamp',x:450,y:170,r:22,l:'<circle r="8" fill="#f6d58e"/>',rgt:'<circle r="5" fill="#f6d58e"/>'},{id:'doorcity',x:100,y:240,r:20,l:'<circle r="3" fill="#a86d5f"/>',rgt:'<circle r="3" fill="#6c92a2"/>'},{id:'cloudcity',x:350,y:70,r:20,l:'<circle r="12" fill="#fff"/>',rgt:'<circle r="7" fill="#fff"/>'},{id:'flowercity',x:520,y:320,r:20,l:'<circle r="8" fill="#e99b9c"/>',rgt:'<circle r="8" fill="#e9cb83"/>'},{id:'banner',x:475,y:115,r:20,l:'<path d="M0 -10V10M0 -10H15L10 -2H0" fill="#e98c8c" stroke="#fff"/>',rgt:'<path d="M0 -10V10M0 -10H15L10 -2H0" fill="#91b9b3" stroke="#fff"/>'},{id:'roadmark',x:270,y:330,r:20,l:'<rect x="-12" y="-3" width="24" height="6" rx="3" fill="#fff2d6"/>',rgt:'<rect x="-6" y="-3" width="12" height="6" rx="3" fill="#fff2d6"/>'}],
  [{id:'sunSafari',x:500,y:75,r:30,l:'<circle r="12" fill="#fff0c3"/>',rgt:'<circle r="12" fill="#f29a7c"/>'},{id:'birdSafari',x:300,y:90,r:20,l:'<path d="M-10 0q10 -12 20 0" fill="none" stroke="#536e6c" stroke-width="4"/>',rgt:'<circle r="6" fill="#536e6c"/>'},{id:'giraffe',x:290,y:230,r:28,l:'<circle r="5" fill="#8f6c4a"/>',rgt:'<circle r="5" fill="#fff0c3"/>'},{id:'treeSafari',x:100,y:170,r:24,l:'<circle r="13" fill="#7e9d70"/>',rgt:'<circle r="9" fill="#7e9d70"/>'},{id:'tent',x:390,y:280,r:25,l:'<path d="M-20 12L0 -15 20 12Z" fill="#e6a477"/>',rgt:'<path d="M-20 12L0 -15 20 12Z" fill="#8fb9ad"/>'},{id:'jeep',x:470,y:310,r:24,l:'<circle r="8" fill="#3e4850"/>',rgt:'<circle r="5" fill="#3e4850"/>'},{id:'rock',x:200,y:320,r:20,l:'<ellipse rx="12" ry="7" fill="#9c8a6c"/>',rgt:'<ellipse rx="7" ry="10" fill="#9c8a6c"/>'},{id:'cloudSafari',x:150,y:65,r:20,l:'<circle r="10" fill="#fff"/>',rgt:'<circle r="6" fill="#fff"/>'},{id:'bush',x:550,y:250,r:22,l:'<circle r="13" fill="#7c9871"/>',rgt:'<circle r="8" fill="#7c9871"/>'},{id:'grass',x:330,y:330,r:18,l:'<path d="M-8 8L0 -8 8 8" fill="none" stroke="#7d9666" stroke-width="4"/>',rgt:'<path d="M-8 8L0 -8 8 8" fill="none" stroke="#d0a96b" stroke-width="4"/>'},{id:'paw',x:80,y:260,r:18,l:'<circle r="7" fill="#8b745d"/>',rgt:'<circle r="4" fill="#8b745d"/>'}]
 ];
-let spotStage=1,spotFound=new Set();
+let spotStage=1,spotFound=new Set(),spotHints=3,spotHintTarget=null;
 function spotSceneSvg(side){
  const right=side==='right';
  const sceneIndex=(spotStage-1)%spotScenes.length;
@@ -611,9 +611,11 @@ function spotSceneSvg(side){
  }).join('');
  const hotspots=active.map(d=>'<circle class="spot-hotspot" data-spot="'+d.id+'" cx="'+d.x+'" cy="'+d.y+'" r="'+Math.max(26,d.r)+'"/>').join('');
  const markers=active.filter(d=>spotFound.has(d.id)).map(d=>'<circle class="spot-found" cx="'+d.x+'" cy="'+d.y+'" r="'+(d.r*.78)+'"/>').join('');
+ const hint=spotHintTarget&&active.find(d=>d.id===spotHintTarget);
+ const hintMark=hint?'<circle class="spot-hint-ring" cx="'+hint.x+'" cy="'+hint.y+'" r="'+(hint.r+13)+'"/>':'';
  return '<svg viewBox="0 0 600 360" role="img" aria-label="'+(right?'오른쪽':'왼쪽')+' 그림" xmlns="http://www.w3.org/2000/svg">'+
  background+'<g class="spot-details">'+details+'</g>'+
- '<g class="spot-hotspots">'+hotspots+'</g><g class="spot-markers">'+markers+'</g></svg>';
+ '<g class="spot-hotspots">'+hotspots+'</g><g class="spot-markers">'+markers+hintMark+'</g></svg>';
 }
 function spotStatus(){
  const count=Math.min(11,spotStage+2);
@@ -621,18 +623,21 @@ function spotStatus(){
  $('spotCount').textContent='찾은 그림 '+spotFound.size+' / '+count;
  $('spotNext').disabled=spotFound.size<count;
  $('spotMessage').textContent=spotFound.size===count?'🎉 모두 찾았어!':'서로 다른 곳을 찾아 눌러봐!';
+ $('spotHintCount').textContent=spotHints;
+ $('spotHintButton').disabled=spotHints<=0||spotFound.size===count;
 }
 function spotRender(){
  $('spotLeft').innerHTML=spotSceneSvg('left');
  $('spotRight').innerHTML=spotSceneSvg('right');
  spotStatus();
 }
-function spotStart(){spotFound=new Set();$('spotCelebrate').classList.remove('show');$('spotNext').disabled=true;spotRender()}
+function spotStart(){spotFound=new Set();spotHints=3;spotHintTarget=null;$('spotCelebrate').classList.remove('show');$('spotNext').disabled=true;spotRender()}
 function spotComplete(){
  $('spotCelebrateText').textContent='스테이지 '+spotStage+' 성공! 다음 그림도 찾아볼까?';
  $('spotCelebrate').classList.add('show');
 }
 function spotTap(e){
+ e.preventDefault();
  const target=e.target.closest('[data-spot]');
  if(!target)return;
  const id=target.getAttribute('data-spot');
@@ -640,16 +645,23 @@ function spotTap(e){
  const count=Math.min(11,spotStage+2),diffs=spotDiffs[(spotStage-1)%spotScenes.length],diff=diffs.find(d=>d.id===id);
  if(!diff)return;
  spotFound.add(id);
- ['spotLeft','spotRight'].forEach(side=>{
-  const svg=$(side).querySelector('svg'),group=svg&&svg.querySelector('.spot-markers');
-  if(!group)return;
-  const mark=document.createElementNS('http://www.w3.org/2000/svg','circle');
-  mark.setAttribute('class','spot-found');mark.setAttribute('cx',diff.x);mark.setAttribute('cy',diff.y);mark.setAttribute('r',diff.r*.72);group.appendChild(mark);
- });
+ if(spotHintTarget===id)spotHintTarget=null;
+ // SVG를 부분 수정하지 않고 상태에서 두 그림을 함께 다시 렌더링해 터치 후 깨짐을 방지
+ spotRender();
  if(typeof rabbitTone==='function')rabbitTone(880,.12,'triangle',.06);
- spotStatus();
  if(spotFound.size===count){if(typeof rabbitSfx==='function')rabbitSfx('win');setTimeout(spotComplete,220)}
 }
+function spotUseHint(){
+ if(spotHints<=0||spotFound.size>=Math.min(11,spotStage+2))return;
+ const diffs=spotDiffs[(spotStage-1)%spotScenes.length];
+ const remaining=diffs.slice(0,Math.min(11,spotStage+2)).filter(d=>!spotFound.has(d.id));
+ if(!remaining.length)return;
+ spotHints--;
+ spotHintTarget=remaining[Math.floor(Math.random()*remaining.length)].id;
+ spotRender();
+ if(typeof rabbitTone==='function')rabbitTone(659,.16,'sine',.045);
+}
+$('spotHintButton').onclick=spotUseHint;
 $('spotLeft').addEventListener('click',spotTap);
 $('spotRight').addEventListener('click',spotTap);
 $('spotMode').onclick=()=>{$('spotGame').classList.add('show');spotStage=1;spotStart()};
