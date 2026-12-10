@@ -1091,7 +1091,17 @@ function brushUpdate(){
  $('brushAnimalName').textContent=brushAnimal.name;
  $('brushToolHint').textContent=brushLoaded?'치약 듬뿍! 충치를 슥슥 닦아 줘':'먼저 치약을 묻혀 줘';
 }
+function brushEnsureResult(){
+ let result=$('brushResult');
+ if(!result){
+  result=document.createElement('div');result.id='brushResult';result.className='brush-result';
+  result.innerHTML='<div id="brushResultFace">😁🫧✨</div><h3 id="brushResultTitle">이가 반짝반짝!</h3><p id="brushResultText">충치를 모두 닦았어!</p><button id="brushContinue" class="brush-action">다음 동물 만나기 ➜</button>';
+  $('brushGame')?.querySelector('.brush-panel')?.appendChild(result);
+ }
+ return result;
+}
 function brushStart(){
+ brushEnsureResult().classList.remove('show');
  brushLoaded=false;brushCleaned=new Set();brushDragging=false;brushLastTooth=-1;brushCompleted=false;
  const count=brushCount(),rotten=brushRottenCount();brushTargetCount=rotten;
  brushAnimal=brushAnimals[Math.min(brushAnimals.length-1,Math.floor((brushStage-1)/1))];
@@ -1102,7 +1112,7 @@ function brushStart(){
  const rottenSet=new Set();
  while(rottenSet.size<rotten)rottenSet.add(Math.floor(Math.random()*count));
  $('brushTeeth').innerHTML=Array.from({length:count},(_,i)=>'<button type="button" class="brush-tooth '+(rottenSet.has(i)?'rotten':'')+'" data-tooth="'+i+'" aria-label="이빨 '+(i+1)+'"></button>').join('');
- $('brushResult').classList.remove('show');$('brushNext').hidden=true;$('brushRetry').hidden=false;$('brushRetry').textContent='다시 하기';$('brushRetry').onclick=brushStart;
+ brushEnsureResult().classList.remove('show');$('brushNext').hidden=true;$('brushRetry').hidden=false;$('brushRetry').textContent='다시 하기';$('brushRetry').onclick=brushStart;
  $('brushPaste').disabled=false;$('brushPaste').classList.remove('loaded');
  $('brushTool').classList.remove('foamy','dragging');
  $('brushTool').style.left='';$('brushTool').style.top='';
@@ -1124,7 +1134,7 @@ function brushCleanTooth(el){
  $('brushMessage').textContent='반짝! 충치가 사라졌어! 계속 닦아 보자 ✨';
  $('brushScene')?.classList.remove('sparkle');void $('brushScene').offsetWidth;$('brushScene').classList.add('sparkle');
  brushUpdate();
- if(!$('brushTeeth').querySelector('.brush-tooth.rotten'))brushComplete();
+ if(brushCleaned.size>=brushTargetCount)brushComplete();
 }
 function brushComplete(){
  if(brushCompleted)return;brushCompleted=true;
@@ -1139,7 +1149,9 @@ function brushComplete(){
  $('brushResultTitle').textContent=finalStage?'모든 동물을 도와줬어!':'이가 반짝반짝!';
  $('brushResultText').textContent=finalStage?'토끼부터 동물 지킴이까지 모두의 이를 깨끗하게 닦아 줬어! 정말 최고야!':brushAnimal.name+'의 충치를 모두 닦아 줬어! 다음 동물을 만나러 가자!';
  $('brushContinue').textContent=finalStage?'처음부터 다시 ➜':'다음 스테이지로 ➜';
- $('brushResult').classList.add('show');
+ const resultCard=brushEnsureResult();
+ resultCard.classList.add('show');
+ resultCard.style.display='flex';resultCard.style.visibility='visible';resultCard.style.opacity='1';
  if(typeof rabbitSfx==='function')rabbitSfx('win');
 }
 function brushPointerDown(e){
@@ -1717,4 +1729,9 @@ body[data-game="writing"]>main canvas,body[data-game="drawing"]>main canvas{widt
  .poop-board{gap:4px!important;padding:1px!important}
  .poop-toilet .toilet-icon{font-size:clamp(30px,7vh,54px)!important}
 }
+</style>
+
+<style id="brush-completion-visibility-fix">
+#brushGame .brush-panel #brushResult.show{display:flex!important;visibility:visible!important;opacity:1!important;z-index:100!important;pointer-events:auto!important}
+#brushGame .brush-panel #brushResult.show .brush-action{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:101}
 </style>
