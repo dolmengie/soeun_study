@@ -766,7 +766,7 @@ function updateLiveDrawingScore(force=false){
   $('liveScore').style.color=currentDrawScore>=50?'#25a56a':currentDrawScore>=50?'#e39b32':'#ff7892';
   return currentDrawScore;
 }
-function point(e){const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;const sx=w/(r.width||w),sy=h/(r.height||h);const x=(e.clientX-r.left)*sx,y=(e.clientY-r.top)*sy;return{x:Math.max(0,Math.min(w,x)),y:Math.max(0,Math.min(h,y))}}
+function point(e){const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;let x,y;if(window.matchMedia('(orientation: portrait)').matches){/* main이 세로 화면에서 90도 회전되어 있으므로 화면 좌표를 캔버스 좌표로 역회전 */x=(e.clientY-r.top)/(r.height||h)*w;y=(r.right-e.clientX)/(r.width||w)*h;}else{x=(e.clientX-r.left)/(r.width||w)*w;y=(e.clientY-r.top)/(r.height||h)*h;}return{x:Math.max(0,Math.min(w,x)),y:Math.max(0,Math.min(h,y))}}
 let drawing=false,activePointerId=null,lastDrawPoint=null;
 let lastStrokeSoundAt=0;
 function startDrawing(e){
