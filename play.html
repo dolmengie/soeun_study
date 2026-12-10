@@ -19,7 +19,7 @@ canvas{display:block;width:100%;height:220px;border:2px dashed #eadbc9;border-ra
 button{cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.6}
 @media (orientation:portrait){
  body{overflow:hidden}
- body>main{position:fixed;top:0;left:0;width:100dvh;height:100dvw;min-height:0;margin:0;padding:12px 18px 16px;overflow:hidden;transform-origin:top left;transform:translateX(100vw) rotate(90deg);display:grid;grid-template-columns:minmax(220px,.68fr) minmax(0,1.85fr);grid-template-areas:"top top" "heading paper" "tabs paper" "prompt paper" "result paper" "foot foot";grid-template-rows:auto auto auto minmax(0,1fr) auto auto;column-gap:20px;row-gap:8px;align-content:stretch}
+ body>main{position:fixed;top:0;left:0;width:100dvh;height:100dvw;min-height:0;margin:0;padding:12px 18px 16px;overflow:hidden;transform-origin:top left;transform:translateX(100vw) rotate(90deg);display:grid;grid-template-columns:minmax(180px,.5fr) minmax(0,2.4fr);grid-template-areas:"top top" "heading paper" "tabs paper" "prompt paper" "result paper" "foot foot";grid-template-rows:auto auto auto minmax(0,1fr) auto auto;column-gap:20px;row-gap:8px;align-content:stretch}
  body>main .top{grid-area:top}.top .brand{font-size:16px}
  body>main h1{grid-area:heading;text-align:left;font-size:21px;margin:3px 0 0}
  body>main .sub{grid-area:sub;text-align:left;margin:0 0 3px;font-size:12px}
@@ -1702,7 +1702,7 @@ body[data-game="writing"]>main .picture,body[data-game="drawing"]>main .picture{
 body[data-game="writing"]>main .word,body[data-game="drawing"]>main .word{font-size:clamp(32px,7vw,58px)}
 body[data-game="writing"]>main .paper,body[data-game="drawing"]>main .paper{width:100%;margin:0;min-height:40dvh;display:flex;flex-direction:column;flex:1}
 body[data-game="writing"]>main .canvas-wrap,body[data-game="drawing"]>main .canvas-wrap{height:clamp(220px,45dvh,520px);flex:1}
-@media(orientation:portrait){body[data-game="writing"]>main .canvas-wrap{height:clamp(320px,65dvh,680px)!important;min-height:320px!important;flex:0 0 auto!important}body[data-game="writing"]>main .canvas-wrap canvas{height:100%!important;min-height:100%!important}}
+
 body[data-game="writing"]>main canvas,body[data-game="drawing"]>main canvas{width:100%;height:100%;touch-action:none}
 .rabbit-game,.spot-game,.number-game,.number-win,.cooking-game,.cooking-result,.memory-game,.poop-game,.brush-game,#result,#drawFail,#drawWin,.draw-win,.draw-fail{transform:none!important}
 .rabbit-game,.spot-game,.number-game,.number-win,.cooking-game,.cooking-result,.memory-game,.poop-game,.brush-game{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;min-height:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;padding:10px!important;overflow:auto!important}
