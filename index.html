@@ -463,11 +463,9 @@ async function animateDrawingToCenter(sourceSvg){
  const rect=sourceSvg.getBoundingClientRect();
  /* 세로 기기에서는 main 전체가 90도 회전되어 bounding box의 가로/세로가 뒤집힘.
     애니메이션 복제본은 body 직속이므로 회전된 부모의 좌표계를 직접 보정한다. */
- const portrait=window.matchMedia('(orientation:portrait)').matches;
- const startWidth=portrait?rect.height:rect.width;
- const startHeight=portrait?rect.width:rect.height;
- const centerX=rect.left+rect.width/2,centerY=rect.top+rect.height/2;
- const start={left:centerX-startWidth/2,top:centerY-startHeight/2,width:startWidth,height:startHeight};
+ /* getBoundingClientRect()는 부모의 90도 회전까지 반영한 화면 기준 크기를 반환한다.
+    여기서 다시 가로/세로를 바꾸면 그림이 세로로 눕게 되므로 원본 화면 좌표를 그대로 사용한다. */
+ const start={left:rect.left,top:rect.top,width:rect.width,height:rect.height};
  sourceSvg.style.visibility='hidden';
  const clone=sourceSvg.cloneNode(true);
  clone.removeAttribute('id');clone.setAttribute('width','100%');clone.setAttribute('height','100%');
