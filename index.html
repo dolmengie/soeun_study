@@ -448,10 +448,27 @@ function updateLiveDrawingScore(force=false){
   return currentDrawScore;
 }
 function point(e){const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;let x,y;if(matchMedia('(orientation:portrait)').matches){x=(e.clientY-r.top)/r.height*w;y=(r.right-e.clientX)/r.width*h}else{x=(e.clientX-r.left)/r.width*w;y=(e.clientY-r.top)/r.height*h}return{x:Math.max(0,Math.min(w,x)),y:Math.max(0,Math.min(h,y))}}
-let drawing=false;
-canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;drawn=true;const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
-canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();updateLiveDrawingScore()});
-['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,()=>{drawing=false;updateLiveDrawingScore(true)}));
+let drawing=false,activePointerId=null,lastDrawPoint=null;
+canvas.addEventListener('pointerdown',e=>{
+ e.preventDefault();
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ drawing=true;activePointerId=e.pointerId;drawn=true;
+ lastDrawPoint=point(e);ctx.beginPath();ctx.moveTo(lastDrawPoint.x,lastDrawPoint.y);
+ try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+},{passive:false});
+window.addEventListener('pointermove',e=>{
+ if(!drawing||e.pointerId!==activePointerId)return;
+ e.preventDefault();
+ const events=typeof e.getCoalescedEvents==='function'?e.getCoalescedEvents():[e];
+ for(const ev of events){const p=point(ev);ctx.lineTo(p.x,p.y);lastDrawPoint=p}
+ ctx.stroke();updateLiveDrawingScore();
+},{passive:false});
+function finishPointer(e){
+ if(!drawing||e.pointerId!==activePointerId)return;
+ drawing=false;activePointerId=null;lastDrawPoint=null;updateLiveDrawingScore(true);
+}
+window.addEventListener('pointerup',finishPointer);
+window.addEventListener('pointercancel',finishPointer);
 $('clear').onclick=clear;
 $('drawPalette').addEventListener('click',e=>{const b=e.target.closest('button[data-color]');if(!b)return;selectedDrawColor=b.dataset.color;ctx.strokeStyle=selectedDrawColor;$('drawPalette').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});
 $('ko').onclick=()=>{lang='ko';idx=randomIndex();$('ko').classList.add('active');$('en').classList.remove('active');show()};
