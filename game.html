@@ -1628,7 +1628,7 @@ window.addEventListener('resize',resize);if('ResizeObserver' in window){const ca
 :root{--shadow:0 14px 34px rgba(94,68,47,.13)}
 html,body{width:100%;min-height:100%;margin:0}
 body{background:radial-gradient(circle at 15% 10%,#fff 0,transparent 35%),linear-gradient(135deg,#fff8ed,#f6f1ff 55%,#eaf9f2);overflow:auto!important}
-.home-brand{display:inline-flex;align-items:center;text-decoration:none;color:#654a43;background:#fff;padding:10px 15px;border-radius:18px;box-shadow:0 5px 0 #eadccf;font-weight:1000}
+.mode-switch[hidden]{display:none!important}.memory-grid{min-height:240px!important;grid-auto-rows:minmax(70px,1fr)!important}.poop-board{min-height:240px!important}.home-brand{display:inline-flex;align-items:center;text-decoration:none;color:#654a43;background:#fff;padding:10px 15px;border-radius:18px;box-shadow:0 5px 0 #eadccf;font-weight:1000}
 body[data-game]:not([data-game="writing"]):not([data-game="drawing"]) main{display:none!important}
 body[data-game="writing"] .mode-switch,body[data-game="drawing"] .mode-switch{display:none!important}
 body[data-game="writing"] .rabbit-game,body[data-game="writing"] .spot-game,body[data-game="writing"] .number-game,body[data-game="writing"] .number-win,body[data-game="writing"] .cooking-game,body[data-game="writing"] .cooking-result,body[data-game="writing"] .memory-game,body[data-game="writing"] .poop-game,body[data-game="writing"] .brush-game,
@@ -1684,11 +1684,15 @@ body[data-game="writing"]>main canvas,body[data-game="drawing"]>main canvas{widt
  const goHome=()=>{location.href='./index.html'};
  ['rabbitClose','spotClose','numberClose','cookingClose','memoryClose','poopClose','brushClose'].forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=goHome});
  const launch={
-  writing:()=>setMode('writing'),drawing:()=>setMode('drawing'),
-  rabbit:()=>document.getElementById('rabbitMode').click(),spot:()=>document.getElementById('spotMode').click(),
-  number:()=>document.getElementById('numberMode').click(),cooking:()=>document.getElementById('cookingMode').click(),
-  memory:()=>document.getElementById('memoryMode').click(),poop:()=>document.getElementById('poopMode').click(),
-  brush:()=>document.getElementById('brushMode').click()
+  writing:()=>setMode('writing'),
+  drawing:()=>setMode('drawing'),
+  rabbit:()=>{rabbitStage=1;document.getElementById('rabbitGame').classList.add('show');rabbitBegin()},
+  spot:()=>{spotStage=1;document.getElementById('spotGame').classList.add('show');spotStart()},
+  number:()=>{document.getElementById('numberGame').classList.add('show');numberStage=1;numberNew()},
+  cooking:()=>cookingStart(),
+  memory:()=>memoryOpenGame(),
+  poop:()=>{document.getElementById('poopGame').classList.add('show');poopStage=1;poopBegin()},
+  brush:()=>{document.getElementById('brushGame').classList.add('show');brushStage=1;brushStart()}
  };
  requestAnimationFrame(()=>{launch[selected]();if(selected==='writing'||selected==='drawing'){const h=document.querySelector('main h1');if(h)h.textContent=selected==='writing'?'따라 쓰기 놀이!':'그림 그리기 놀이!'}});
 })();
