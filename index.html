@@ -833,7 +833,9 @@ function memoryMakeDeck(){
  $('memoryMoves').textContent='시도 0회';
  $('memoryMessage').textContent='그림카드를 잘 기억해 봐! 시작하면 모두 뒤집혀.';
  $('memoryStart').hidden=false;$('memoryNext').hidden=true;
- $('memoryGrid').style.setProperty('--memory-cols',pairs<=3?3:pairs<=5?4:5);
+ const cols=pairs<=3?3:pairs<=5?4:5;
+ $('memoryGrid').style.setProperty('--memory-cols',cols);
+ $('memoryGrid').style.gridTemplateRows='repeat('+Math.ceil(memoryDeck.length/cols)+',minmax(0,1fr))';
  $('memoryGrid').innerHTML=memoryDeck.map((card,i)=>'<button type="button" class="memory-card preview" data-card="'+i+'" aria-label="카드 '+(i+1)+'"><span class="memory-card-face">'+card.emoji+'</span></button>').join('');
 }
 function memoryStart(){
