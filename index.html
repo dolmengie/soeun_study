@@ -344,7 +344,8 @@ const MODEL_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/re
 const DICT_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/ppocrv5_korean_dict.txt';
 let lang='ko',idx=0,total=0,session=null,characters=null,busy=false,drawn=false;
 const $=id=>document.getElementById(id),canvas=$('pad'),ctx=canvas.getContext('2d');
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.max(1,window.devicePixelRatio||1);const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(old.width&&old.height)old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle=selectedDrawColor;if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,w,h);fitGuide()}
+let canvasCssWidth=0,canvasCssHeight=0;
+ function resize(){const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.max(1,window.devicePixelRatio||1),pixelW=Math.round(w*d),pixelH=Math.round(h*d);if(!w||!h)return;if(w===canvasCssWidth&&h===canvasCssHeight&&canvas.width===pixelW&&canvas.height===pixelH)return;canvasCssWidth=w;canvasCssHeight=h;const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(old.width&&old.height)old.getContext('2d').drawImage(canvas,0,0);canvas.width=pixelW;canvas.height=pixelH;ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle=selectedDrawColor;if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,w,h);fitGuide()}
 function clear(){ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;currentDrawScore=0;$('liveScore').textContent='🎯 0점';$('result').classList.remove('show');$('drawFail').classList.remove('show');}
 function fitGuide(){const el=$('guide'),wrap=el.parentElement;if(gameMode==='drawing'){el.innerHTML=drawSets[drawIndex].svg;const svg=el.querySelector('svg');if(svg)svg.setAttribute('preserveAspectRatio','none');prepareDrawingReference();return}if(!el.textContent)return;const w=wrap.clientWidth-28,h=wrap.clientHeight-24,n=Array.from(el.textContent).length,factor=lang==='ko'?1:.66;const size=Math.max(32,Math.floor(Math.min(h*.84,w*.92/(n*factor))));el.style.fontSize=size+'px'}
 function setMode(mode){gameMode=mode;const drawing=mode==='drawing';$('writingMode').classList.toggle('active',!drawing);$('drawingMode').classList.toggle('active',drawing);$('ko').style.display=drawing?'none':'';$('en').style.display=drawing?'none':'';$('done').textContent=drawing?'그림 완성! ✨':'다 썼어요! ✨';$('paperTitle').textContent=drawing?'🎨 점선을 따라 그림을 그려 봐요':'✏️ 여기에 써 보세요';$('paperHint').textContent=drawing?'점선을 따라 그리고 색칠해요':'손가락으로 쓸 수 있어요';$('drawPalette').classList.toggle('show',drawing);$('paletteLabel').classList.toggle('show',drawing);$('promptLabel').textContent=drawing?'이 그림을 완성해 봐요!':'그림을 보고 아래 글자를 따라 써 봐요';if(drawing){const d=drawSets[drawIndex];$('word').textContent=d.word;$('picture').textContent=d.emoji;$('guide').innerHTML=d.svg}else show();clear();fitGuide()}
@@ -412,7 +413,7 @@ function updateLiveDrawingScore(force=false){
   $('liveScore').style.color=currentDrawScore>=50?'#25a56a':currentDrawScore>=50?'#e39b32':'#ff7892';
   return currentDrawScore;
 }
-function point(e){const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;if(matchMedia('(orientation:portrait)').matches){return{x:Math.max(0,Math.min(w,(e.clientY-r.top)/r.height*w)),y:Math.max(0,Math.min(h,(r.right-e.clientX)/r.width*h))}}return{x:Math.max(0,Math.min(w,(e.clientX-r.left)/r.width*w)),y:Math.max(0,Math.min(h,(e.clientY-r.top)/r.height*h))}}
+function point(e){const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;let x,y;if(matchMedia('(orientation:portrait)').matches){x=(e.clientY-r.top)/r.height*w;y=(r.right-e.clientX)/r.width*h}else{x=(e.clientX-r.left)/r.width*w;y=(e.clientY-r.top)/r.height*h}return{x:Math.max(0,Math.min(w,x)),y:Math.max(0,Math.min(h,y))}}
 let drawing=false;
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;drawn=true;const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
 canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();updateLiveDrawingScore()});
@@ -542,7 +543,7 @@ $('done').onclick=async()=>{
 $('next').onclick=()=>{idx=randomIndex();show()};
 $('writingMode').onclick=()=>setMode('writing');$('drawingMode').onclick=()=>setMode('drawing');$('drawNext').onclick=()=>{$('drawWin').classList.remove('show','message-visible');nextDrawing()};$('drawRetry').onclick=()=>{$('drawFail').classList.remove('show');clear()};
 idx=randomIndex();
-window.addEventListener('resize',resize);resize();show();
+window.addEventListener('resize',resize);if('ResizeObserver' in window){const canvasResizeObserver=new ResizeObserver(resize);canvasResizeObserver.observe(canvas)}resize();show();
 </script></body>
 <style>
 /* 성공 그림은 점선이 있던 실제 좌표에서 그려진 뒤 화면 중앙으로 이동 */
