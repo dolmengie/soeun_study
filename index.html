@@ -174,7 +174,7 @@ function resize(){const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.max(1,
 function clear(){ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;$('result').classList.remove('show')}
 function fitGuide(){const el=$('guide'),wrap=el.parentElement;if(gameMode==='drawing'){el.innerHTML=drawSets[drawIndex].svg;return}if(!el.textContent)return;const w=wrap.clientWidth-28,h=wrap.clientHeight-24,n=Array.from(el.textContent).length,factor=lang==='ko'?1:.66;const size=Math.max(32,Math.floor(Math.min(h*.84,w*.92/(n*factor))));el.style.fontSize=size+'px'}
 function setMode(mode){gameMode=mode;const drawing=mode==='drawing';$('writingMode').classList.toggle('active',!drawing);$('drawingMode').classList.toggle('active',drawing);$('ko').style.display=drawing?'none':'';$('en').style.display=drawing?'none':'';$('done').textContent=drawing?'그림 완성! ✨':'다 썼어요! ✨';$('paperTitle').textContent=drawing?'🎨 점선을 따라 그림을 그려 봐요':'✏️ 여기에 써 보세요';$('paperHint').textContent=drawing?'스케치를 따라 손가락으로 그려요':'손가락으로 쓸 수 있어요';$('promptLabel').textContent=drawing?'이 그림을 완성해 봐요!':'그림을 보고 아래 글자를 따라 써 봐요';if(drawing){const d=drawSets[drawIndex];$('word').textContent=d.word;$('picture').textContent=d.emoji;$('guide').innerHTML=d.svg}else show();clear();fitGuide()}
-function nextDrawing(){drawIndex=(drawIndex+1)%drawSets.length;const d=drawSets[drawIndex];$('word').textContent=d.word;$('picture').textContent=d.emoji;$('guide').innerHTML=d.svg;clear();fitGuide()}
+function nextDrawing(){drawIndex=(drawIndex+1)%drawSets.length;const d=drawSets[drawIndex];$('word').textContent=d.word;$('picture').textContent=d.emoji;$('winArt').textContent=d.emoji;$('guide').innerHTML=d.svg;clear();fitGuide()}
 function show(){const [w,p]=sets[lang][idx];$('word').textContent=w;$('picture').textContent=p;$('guide').textContent=w;$('hint').textContent=lang==='ko'?'그림 이름을 보고 써 봐요!':'그림의 영어 이름을 써 봐요!';fitGuide();clear()}
 function point(e){const r=canvas.getBoundingClientRect();if(matchMedia('(orientation:portrait)').matches){return{x:e.clientY-r.top,y:r.width-(e.clientX-r.left)}}return{x:e.clientX-r.left,y:e.clientY-r.top}}
 let drawing=false;
@@ -226,7 +226,7 @@ async function readHandwriting(){
 }
 $('done').onclick=async()=>{
  if(busy)return;
- if(gameMode==='drawing'){if(!drawn){$('recognized').textContent='먼저 점선을 따라 그림을 그려 주세요 😊';$('points').textContent='';$('stars').textContent='🎨';$('result').classList.add('show');return;}$('drawWin').classList.add('show');return;}
+ if(gameMode==='drawing'){if(!drawn){$('paperHint').textContent='먼저 점선을 따라 그림을 그려 주세요 😊';return;}$('winArt').textContent=drawSets[drawIndex].emoji;$('drawWin').classList.add('show');return;}
  if(!drawn){$('recognized').textContent='먼저 손가락으로 글씨를 써 주세요 😊';$('points').textContent='';$('stars').textContent='✏️';return}
  busy=true;$('done').textContent='손글씨를 읽고 있어요…';
  try{
