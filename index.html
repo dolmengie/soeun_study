@@ -947,9 +947,19 @@ function rabbitSfx(kind){
  if(kind==='win'){[523.25,659.25,783.99,1046.5].forEach((n,i)=>rabbitTone(n,.34,'triangle',.09,i*.12))}
  if(kind==='lose'){rabbitTone(440,.22,'sine',.085);rabbitTone(349.23,.32,'sine',.075,.18)}
 }
-const rabbitBgm=new Audio('audio/duru-zoneout-02-nosebubble-polka.mp3');
-rabbitBgm.loop=true;rabbitBgm.preload='auto';rabbitBgm.volume=0.32;
-function rabbitMusicStart(){if(!rabbitSoundOn)return;rabbitBgm.play().catch(()=>{});}
+const rabbitBgmTracks=[
+ 'https://wsos.app/media/music/bubble-wand-bounce.m4a',
+ 'https://wsos.app/media/music/tin-whistle-march.m4a',
+ 'https://wsos.app/media/music/crayon-box-sunshine.m4a'
+];
+let rabbitBgmIndex=-1;
+const rabbitBgm=new Audio();rabbitBgm.preload='auto';rabbitBgm.volume=0.28;
+rabbitBgm.addEventListener('ended',()=>{if(!rabbitSoundOn)return;rabbitBgmIndex=(rabbitBgmIndex+1)%rabbitBgmTracks.length;rabbitBgm.src=rabbitBgmTracks[rabbitBgmIndex];rabbitBgm.play().catch(()=>{});});
+function rabbitMusicStart(){
+ if(!rabbitSoundOn)return;
+ if(!rabbitBgm.src){rabbitBgmIndex=0;rabbitBgm.src=rabbitBgmTracks[rabbitBgmIndex];}
+ rabbitBgm.play().catch(()=>{});
+}
 function rabbitMusicStop(){rabbitBgm.pause()}
 function rabbitSoundToggle(){
  rabbitSoundOn=!rabbitSoundOn;
