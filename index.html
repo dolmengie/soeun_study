@@ -17,14 +17,17 @@ canvas{display:block;width:100%;height:220px;border:2px dashed #eadbc9;border-ra
 .next{width:100%;background:#ffcf68!important;margin-top:8px}.foot{text-align:center;font-size:11px;color:#a99b8e;margin:15px 4px}
 button{cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.6}
 body:not(.playing) main> :not(#home){display:none!important}
-#home{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:18px}
-#home h1{font-size:clamp(25px,5vw,38px);margin:0}
-#home p{margin:0;color:#88796d}
-.homeChoices{display:flex;gap:16px;width:min(100%,620px)}
-.homeChoice{flex:1;min-height:150px;border:0;border-radius:26px;background:white;box-shadow:0 6px 0 #f0e2ce;color:var(--ink);font-size:clamp(20px,4vw,28px);font-weight:900}
-.homeChoice span{display:block;font-size:clamp(42px,8vw,64px);margin-bottom:8px}
-.homeChoice:first-child{background:#ffe4e9}.homeChoice:last-child{background:#e4f2ff}
+#home{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,24px);text-align:center;padding:clamp(18px,5vw,42px);background:radial-gradient(ellipse at 50% 15%,#fff 0%,#fff7e8 68%)}
+#home .homeMark{width:clamp(66px,12vw,104px);height:clamp(66px,12vw,104px);display:grid;place-items:center;border-radius:30px;background:#ffe9a8;box-shadow:0 7px 0 #f0d99b;font-size:clamp(38px,7vw,58px)}
+#home h1{font-size:clamp(26px,5vw,40px);margin:0;letter-spacing:-1px}
+#home p{margin:0;color:#88796d;font-size:clamp(13px,2.5vw,17px)}
+.homeChoices{display:flex;gap:clamp(10px,2.5vw,20px);width:min(100%,650px);margin-top:8px}
+.homeChoice{flex:1;min-height:clamp(126px,24vh,190px);border:2px solid #fff;border-radius:26px;box-shadow:0 7px 0 #f0e2ce;color:var(--ink);font-size:clamp(18px,3.2vw,27px);font-weight:900;transition:transform .15s,box-shadow .15s}
+.homeChoice span{display:block;font-size:clamp(38px,7vw,62px);margin-bottom:10px}
+.homeChoice:first-child{background:linear-gradient(145deg,#fff0f2,#ffdce4)}.homeChoice:last-child{background:linear-gradient(145deg,#eff8ff,#dceeff)}
+.homeChoice:active{transform:translateY(4px);box-shadow:0 3px 0 #f0e2ce}
 .homeBack{border:0;border-radius:12px;padding:6px 10px;background:#fff;font-weight:700;color:var(--ink);font-size:12px}
+body.playing #home{display:none!important}
 
 @media (orientation:portrait){
  body{overflow:hidden}
@@ -60,9 +63,9 @@ body:not(.playing) main> :not(#home){display:none!important}
 <body>
 <main>
 <section id="home">
- <div style="font-size:54px">🌼✏️</div>
+ <div class="homeMark">🌼</div>
  <h1>소은이 글씨 놀이터</h1>
- <p>오늘은 어떤 글씨를 써 볼까요?</p>
+ <p>그림을 보고 재미있게 글씨를 써 봐요!</p>
  <div class="homeChoices">
   <button class="homeChoice" id="startKo"><span>가나다</span>한글 놀이</button>
   <button class="homeChoice" id="startEn"><span>ABC</span>영어 놀이</button>
