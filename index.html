@@ -991,7 +991,7 @@ const originalRabbitFinish=rabbitFinish;
 rabbitFinish=function(won){rabbitWon=won;originalRabbitFinish(won)};
 const practiceSoundButton=document.createElement('button');practiceSoundButton.id='practiceSoundToggle';practiceSoundButton.type='button';practiceSoundButton.textContent='🔊';practiceSoundButton.title='소리 켜기/끄기';practiceSoundButton.setAttribute('aria-label','소리 켜기/끄기');practiceSoundButton.style.cssText='border:0;border-radius:12px;padding:8px 10px;background:#fff0c9;font-size:18px';practiceSoundButton.onclick=rabbitSoundToggle;$('rabbitMode').parentElement.appendChild(practiceSoundButton);
 const rabbitSoundButton=document.createElement('button');rabbitSoundButton.id='rabbitSoundToggle';rabbitSoundButton.type='button';rabbitSoundButton.className='rabbit-primary';rabbitSoundButton.style.cssText='background:#fff;color:#66564e;border:1px solid #eadbc9;padding:9px 12px;font-size:12px';rabbitSoundButton.textContent='🔊 소리 켜짐';rabbitSoundButton.setAttribute('aria-pressed','true');rabbitSoundButton.onclick=rabbitSoundToggle;$('rabbitStart').parentElement.insertBefore(rabbitSoundButton,$('rabbitStart'));
-$('rabbitClose').onclick=()=>{rabbitStop();rabbitMusicStop();$('rabbitGame').classList.remove('show')};
+$('rabbitClose').onclick=()=>{rabbitStop();$('rabbitGame').classList.remove('show')};
 $('rabbitStart').onclick=()=>{rabbitWon=false;rabbitBegin()};
 $('rabbitContinue').onclick=()=>{
  if(rabbitWon){rabbitStage++;$('rabbitMessage').textContent='좋아! 스테이지 '+rabbitStage+' 시작!';}
