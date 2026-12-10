@@ -336,8 +336,7 @@ const drawSets=[
  {word:'나무',emoji:'🌳',svg:'<svg viewBox="0 0 300 220"><path d="M132 195 V125 H168 V195 M150 22 C105 22 83 55 95 83 C60 92 68 140 111 145 C126 170 174 170 189 145 C232 140 240 92 205 83 C217 55 195 22 150 22 Z"/></svg>'},
  {word:'꽃',emoji:'🌼',svg:'<svg viewBox="0 0 300 220"><path d="M150 95 V205 M150 155 C105 125 92 170 145 178 M150 95 C120 78 125 42 150 55 C175 42 180 78 150 95 Z M150 55 C120 25 85 48 105 75 C70 90 90 125 120 110 C140 145 170 125 165 95 C200 100 215 65 185 50 C190 18 150 12 150 55 Z"/></svg>'},
  {word:'물고기',emoji:'🐟',svg:'<svg viewBox="0 0 300 220"><path d="M45 110 C90 35 205 35 245 110 C205 185 90 185 45 110 Z M45 110 L12 65 V155 Z M205 75 L235 35 L225 90 M205 145 L235 185 L225 130"/></svg>'},
- {word:'해',emoji:'☀️',svg:'<svg viewBox="0 0 300 220"><circle cx="150" cy="110" r="58"/><path d="M150 15 V35 M150 185 V205 M55 110 H30 M270 110 H245 M83 43 L68 28 M217 177 L232 192 M217 43 L232 28 M83 177 L68 192"/></svg>'}
-
+ {word:'해',emoji:'☀️',svg:'<svg viewBox="0 0 300 220"><circle cx="150" cy="110" r="58"/><path d="M150 15 V35 M150 185 V205 M55 110 H30 M270 110 H245 M83 43 L68 28 M217 177 L232 192 M217 43 L232 28 M83 177 L68 192"/></svg>'},
  {word:'구름',emoji:'☁️',svg:'<svg viewBox="0 0 300 220"><path d="M65 160 C25 155 25 105 65 92 C70 45 135 35 160 75 C205 55 250 85 245 130 C280 155 250 190 215 190 H75 C45 190 40 170 65 160 Z"/></svg>'},
  {word:'별',emoji:'⭐',svg:'<svg viewBox="0 0 300 220"><path d="M150 20 L183 88 L258 98 L204 151 L217 220 L150 184 L83 220 L96 151 L42 98 L117 88 Z"/></svg>'},
  {word:'달',emoji:'🌙',svg:'<svg viewBox="0 0 300 220"><path d="M190 25 C105 35 70 145 145 190 C75 195 25 140 35 85 C45 25 120 0 190 25 Z"/></svg>'},
@@ -370,13 +369,18 @@ let lang='ko',idx=0,total=0,session=null,characters=null,busy=false,drawn=false;
 const $=id=>document.getElementById(id),canvas=$('pad'),ctx=canvas.getContext('2d');
 function setPromptPicture(emoji){
  const el=$('picture');
+ el.textContent=emoji;
+ el.style.display='flex';
+ el.style.alignItems='center';
+ el.style.justifyContent='center';
+ el.style.minHeight='100px';
  const code=Array.from(emoji).map(ch=>ch.codePointAt(0).toString(16)).filter(code=>code!=='fe0f').join('-');
  const img=document.createElement('img');
  img.alt=emoji;img.draggable=false;
- img.style.cssText='display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain';
+ img.style.cssText='display:block;width:88px;height:88px;max-width:100%;object-fit:contain';
+ img.onload=()=>{el.replaceChildren(img)};
  img.onerror=()=>{el.textContent=emoji};
- img.src='https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/'+code+'.svg';
- el.replaceChildren(img);
+ img.src='https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/'+code+'.png';
 }
 let canvasCssWidth=0,canvasCssHeight=0;
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.max(1,window.devicePixelRatio||1),pixelW=Math.round(w*d),pixelH=Math.round(h*d);if(!w||!h)return;if(w===canvasCssWidth&&h===canvasCssHeight&&canvas.width===pixelW&&canvas.height===pixelH)return;canvasCssWidth=w;canvasCssHeight=h;const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(old.width&&old.height)old.getContext('2d').drawImage(canvas,0,0);canvas.width=pixelW;canvas.height=pixelH;ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle=selectedDrawColor;if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,w,h);fitGuide()}
