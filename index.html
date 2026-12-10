@@ -953,23 +953,65 @@ const rabbitBgmTracks=[
  'https://wsos.app/media/music/crayon-box-sunshine.m4a'
 ];
 let rabbitBgmIndex=-1;
-const rabbitBgm=new Audio();rabbitBgm.preload='auto';rabbitBgm.volume=0.28;
-rabbitBgm.addEventListener('ended',()=>{if(!rabbitSoundOn)return;rabbitBgmIndex=(rabbitBgmIndex+1)%rabbitBgmTracks.length;rabbitBgm.src=rabbitBgmTracks[rabbitBgmIndex];rabbitBgm.play().catch(()=>{});});
+const rabbitBgm=new Audio();rabbitBgm.preload='auto';rabbitBgm.volume=0.28;rabbitBgm.loop=false;
+function rabbitShowMusicPrompt(){
+ if(document.getElementById('musicStartPrompt'))return;
+ const b=document.createElement('button');b.id='musicStartPrompt';b.type='button';b.textContent='🎵 음악 켜기';
+ b.setAttribute('aria-label','음악 켜기');
+ b.style.cssText='position:fixed;z-index:30000;right:14px;top:14px;padding:12px 18px;border:0;border-radius:24px;background:#ffbd59;color:#54351f;font-weight:900;font-size:15px;box-shadow:0 4px 16px #0002';
+ b.addEventListener('click',rabbitEnableMusic);document.body.appendChild(b);
+}
+function rabbitHideMusicPrompt(){document.getElementById('musicStartPrompt')?.remove()}
+function rabbitGeneratedBgmStart(){
+ const ac=rabbitAudio();if(!ac)return;
+ const start=()=>{
+  if(!rabbitSoundOn||rabbitMusicTimer)return;
+  rabbitBgm.pause();rabbitMusicStep=0;
+  rabbitMusicTimer=setInterval(()=>{
+   if(!rabbitSoundOn){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null;return}
+   const i=rabbitMusicStep++%rabbitMelody.length;
+   rabbitTone(rabbitMelody[i],.22,'triangle',.045);
+   if(i%4===0)rabbitTone([261.63,196,220,174.61][Math.floor(i/4)],.34,'sine',.035);
+  },280);
+  rabbitHideMusicPrompt();
+ };
+ if(ac.state==='running')start();else ac.resume().then(start).catch(rabbitShowMusicPrompt);
+}
+rabbitBgm.addEventListener('ended',()=>{
+ if(!rabbitSoundOn)return;
+ rabbitBgmIndex=(rabbitBgmIndex+1)%rabbitBgmTracks.length;
+ rabbitBgm.src=rabbitBgmTracks[rabbitBgmIndex];rabbitMusicStart();
+});
+rabbitBgm.addEventListener('error',()=>{if(rabbitSoundOn)rabbitGeneratedBgmStart()});
 function rabbitMusicStart(){
  if(!rabbitSoundOn)return;
  if(!rabbitBgm.src){rabbitBgmIndex=0;rabbitBgm.src=rabbitBgmTracks[rabbitBgmIndex];}
- rabbitBgm.play().catch(()=>{});
+ rabbitBgm.play().then(()=>{
+  if(rabbitMusicTimer){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null}
+  rabbitHideMusicPrompt();
+ }).catch(()=>{
+  rabbitGeneratedBgmStart();
+  if(!rabbitAudioCtx||rabbitAudioCtx.state!=='running')rabbitShowMusicPrompt();
+ });
 }
-function rabbitMusicStop(){rabbitBgm.pause()}
+function rabbitEnableMusic(){
+ if(!rabbitSoundOn)return;
+ const ac=rabbitAudio();
+ if(ac&&ac.state==='suspended'){
+  ac.resume().then(()=>{if(rabbitSoundOn)rabbitMusicStart()}).catch(rabbitShowMusicPrompt);
+ }else rabbitMusicStart();
+}
+function rabbitMusicStop(){
+ rabbitBgm.pause();
+ if(rabbitMusicTimer){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null}
+}
 function rabbitSoundToggle(){
  rabbitSoundOn=!rabbitSoundOn;
  const b=document.getElementById('rabbitSoundToggle');
  if(b){b.textContent=rabbitSoundOn?'🔊 소리 켜짐':'🔇 소리 꺼짐';b.setAttribute('aria-pressed',String(rabbitSoundOn))}const p=document.getElementById('practiceSoundToggle');if(p){p.textContent=rabbitSoundOn?'🔊':'🔇';p.title=rabbitSoundOn?'소리 끄기':'소리 켜기'}
- if(rabbitSoundOn){rabbitAudio();rabbitMusicStart()}
- else rabbitMusicStop();
+ if(rabbitSoundOn)rabbitEnableMusic();else rabbitMusicStop();
 }
 rabbitMusicStart();
-document.addEventListener('pointerdown',()=>{if(rabbitSoundOn&&rabbitBgm.paused)rabbitMusicStart()},{once:true});
 let rabbitStage=1,rabbitHits=0,rabbitTarget=5,rabbitSeconds=20,rabbitActive=-1,rabbitTick=null,rabbitSpawner=null,rabbitRunning=false,rabbitPopToken=0;
 function rabbitStop(){rabbitRunning=false;rabbitPopToken++;clearInterval(rabbitTick);clearInterval(rabbitSpawner);rabbitTick=rabbitSpawner=null;rabbitActive=-1;document.querySelectorAll('.rabbit-hole').forEach(h=>h.classList.remove('up','hit'))}
 function rabbitRenderBoard(){
@@ -1089,21 +1131,11 @@ $('numberClose').onclick=()=>{$('numberGame').classList.remove('show');$('number
 $('numberNext').onclick=()=>{numberStage++;numberNew()};
 
 idx=randomIndex();
-// 페이지 진입 즉시 자동재생을 시도한다. 모바일 브라우저가 막으면 첫 터치에서 오디오를 깨운다.
-function rabbitTryAutoplay(){
- if(!rabbitSoundOn)return;
- const ac=rabbitAudio();
- if(ac&&ac.state==='running')rabbitMusicStart();
-}
+// 진입 즉시 자동재생을 시도한다. 모바일 브라우저 정책으로 막히면 음악 켜기 버튼과 첫 터치로 재시도한다.
+function rabbitTryAutoplay(){if(rabbitSoundOn)rabbitMusicStart()}
 if(document.readyState==='complete')rabbitTryAutoplay();
 else window.addEventListener('load',rabbitTryAutoplay,{once:true});
-document.addEventListener('pointerdown',()=>{
- if(!rabbitSoundOn)return;
- const ac=rabbitAudio();
- if(ac&&ac.state==='suspended'){
-  ac.resume().then(()=>{if(rabbitSoundOn){rabbitMusicStop();rabbitMusicStart()}}).catch(()=>{});
- }else if(!rabbitMusicTimer)rabbitMusicStart();
-},{capture:true});
+document.addEventListener('pointerdown',rabbitEnableMusic,{capture:true});
 window.addEventListener('resize',resize);if('ResizeObserver' in window){const canvasResizeObserver=new ResizeObserver(resize);canvasResizeObserver.observe(canvas)}resize();show();
 </script></body>
 <style>
