@@ -1940,7 +1940,9 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
  const allowed=['writing','drawing','rabbit','spot','number','cooking','memory','poop','brush'];
  const selected=allowed.includes(requested)?requested:'writing';
  document.body.dataset.game=selected;
- const home=document.createElement('a');home.id='soeunHomeButton';home.href='./index.html';home.textContent='🏡 소은이놀이터';home.setAttribute('aria-label','소은이놀이터 메인으로 돌아가기');document.body.appendChild(home);
+ const home=document.createElement('a');home.id='soeunHomeButton';home.href='./index.html';home.textContent='🏡 소은이놀이터';home.setAttribute('aria-label','소은이놀이터 메인으로 돌아가기');home.className='soeun-home-button';
+  const homeHeader=selected==='writing'||selected==='drawing'?document.querySelector('main>.top'):document.querySelector(({rabbit:'#rabbitGame .rabbit-head',spot:'#spotGame .spot-header',number:'#numberGame .number-head',cooking:'#cookingGame .cooking-head',memory:'#memoryGame .memory-head',poop:'#poopGame .poop-head',brush:'#brushGame .brush-head'})[selected]);
+  if(homeHeader)homeHeader.insertBefore(home,homeHeader.firstChild);else document.body.appendChild(home);
  const goHome=()=>{location.href='./index.html'};
  ['rabbitClose','spotClose','numberClose','cookingClose','memoryClose','poopClose','brushClose'].forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=goHome});
  const launch={
@@ -1979,56 +1981,50 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
 #brushGame .brush-panel #brushResult.show .brush-action{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:101}
 </style>
 
-<style id="soeun-home-button-layout-v2">
-/* 홈 버튼을 터치하기 쉽게 키우고, 게임 제목과 겹치지 않도록 상단 전용 공간을 확보 */
+<style id="soeun-home-button-layout-v3">
+/* 홈 버튼은 각 게임의 실제 헤더 안에 배치해 회전·비율 계산을 게임 레이아웃과 일치시킨다. */
 #soeunHomeButton{
-  position:fixed!important;
-  z-index:50000!important;
-  top:max(8px,env(safe-area-inset-top))!important;
-  left:max(8px,env(safe-area-inset-left))!important;
-  right:auto!important;
+  position:static!important;
+  inset:auto!important;
+  z-index:10!important;
   display:inline-flex!important;
+  flex:0 0 auto!important;
   align-items:center!important;
   justify-content:center!important;
-  min-width:clamp(148px,19vw,190px)!important;
-  min-height:clamp(46px,6.2vmin,54px)!important;
-  padding:11px 19px!important;
+  width:auto!important;
+  min-width:clamp(132px,17vw,160px)!important;
+  min-height:44px!important;
+  max-width:48%!important;
+  padding:9px 14px!important;
   border:2px solid #ffe0e7!important;
   border-radius:999px!important;
   background:linear-gradient(135deg,#fff 0%,#fff4f6 100%)!important;
   color:#65463b!important;
-  font-size:clamp(14px,1.9vmin,17px)!important;
+  font-size:clamp(13px,1.7vmin,15px)!important;
   line-height:1.15!important;
   font-weight:1000!important;
   white-space:nowrap!important;
-  box-shadow:0 5px 16px #533b3026!important;
+  box-shadow:0 4px 12px #533b3020!important;
   text-decoration:none!important;
+  box-sizing:border-box!important;
 }
-/* 쓰기/그리기 화면의 기존 상단 브랜드·점수 줄을 버튼 아래로 이동 */
-body[data-game="writing"]>main>.top,
-body[data-game="drawing"]>main>.top{
-  margin-top:clamp(54px,7.5vmin,68px)!important;
+.home-brand{display:none!important}
+.rabbit-head,.spot-header,.number-head,.cooking-head,.memory-head,.poop-head,.brush-head{
+  display:flex!important;
+  align-items:center!important;
+  gap:clamp(6px,1.2vmin,12px)!important;
+  min-width:0!important;
 }
-/* 미니게임 제목도 버튼 아래의 독립된 줄에서 시작 */
-.rabbit-head,.spot-header,.number-head,.cooking-head,
-.memory-head,.poop-head,.brush-head{
-  margin-top:clamp(54px,7.5vmin,68px)!important;
-  min-height:clamp(34px,5vmin,48px);
+.rabbit-head>div,.spot-header>div,.number-head>div,.cooking-head>div,
+.memory-head>div,.poop-head>div,.brush-head>div{
+  flex:1 1 auto;
+  min-width:0;
 }
-/* 세로가 짧은 가로 화면에서는 상단 여백을 줄여 게임판 공간 보존 */
+@media(max-width:360px){
+  #soeunHomeButton{min-width:122px!important;min-height:42px!important;padding:8px 10px!important;font-size:12px!important}
+}
 @media(orientation:landscape) and (max-height:500px){
-  #soeunHomeButton{
-    min-width:142px!important;
-    min-height:42px!important;
-    padding:8px 15px!important;
-    font-size:14px!important;
-  }
-  body[data-game="writing"]>main>.top,
-  body[data-game="drawing"]>main>.top,
-  .rabbit-head,.spot-header,.number-head,.cooking-head,
-  .memory-head,.poop-head,.brush-head{
-    margin-top:46px!important;
-  }
+  #soeunHomeButton{min-height:40px!important;padding:7px 11px!important;font-size:13px!important}
 }
 </style>
 </body></html>
