@@ -1342,12 +1342,18 @@ const brushAnimals=[
 function brushCount(){return Math.min(20,6+(brushStage-1)*2)}
 function brushRottenCount(){return Math.min(brushCount()-1,2+Math.floor((brushStage-1)*1.35))}
 function brushUpdate(){
- const cleaned=brushCleaned.size;
- const foamed=Math.max(0,brushFoamed.size-cleaned);
+ // DOM의 실제 이빨 상태를 진행 표시와 판정의 단일 기준으로 사용한다.
+ const teeth=$('brushTeeth');
+ const cleaned=teeth?.querySelectorAll('.brush-tooth.clean').length||0;
+ const foamed=teeth?.querySelectorAll('.brush-tooth.foamy').length||0;
+ if(teeth){
+  brushCleaned=new Set(Array.from(teeth.querySelectorAll('.brush-tooth.clean'),el=>Number(el.dataset.tooth)));
+  brushFoamed=new Set([...Array.from(teeth.querySelectorAll('.brush-tooth.foamy'),el=>Number(el.dataset.tooth)),...brushCleaned]);
+ }
  $('brushStage').textContent='스테이지 '+brushStage;
- $('brushProgress').textContent='헹군 이빨 '+cleaned+' / '+brushTargetCount+' · 거품 '+foamed;
+ $('brushProgress').textContent='헹군 이빨 '+cleaned+' / '+brushTargetCount+' · 남은 거품 '+foamed;
  $('brushAnimalName').textContent=brushAnimal.name;
- $('brushToolHint').textContent=foamed?'물컵으로 거품을 헹궈 줘':brushLoaded?'치약이 묻었어! 충치를 닦아 봐':'칫솔을 치약에 가져가 봐!';
+ $('brushToolHint').textContent=foamed>0?'물컵으로 거품을 헹궈 줘':cleaned>=brushTargetCount?'깨끗해졌어! 정말 잘했어!':brushLoaded?'칫솔로 남은 충치를 닦아 줘':'칫솔을 치약에 가져가 봐!';
 }
 function brushAdvance(){brushStage=brushStage>=brushAnimals.length?1:brushStage+1;brushStart()}
 function brushEnsureResult(){
@@ -1392,7 +1398,7 @@ function brushRinseTooth(el){
  if(!el||brushCompleted)return;
  const id=Number(el.dataset.tooth);
  // DOM 클래스가 잠깐 바뀌더라도 실제로 칫솔질한 이빨 집합을 기준으로 헹굼을 판정한다.
- if(!Number.isInteger(id)||!brushFoamed.has(id)||brushCleaned.has(id))return;
+ if(!Number.isInteger(id)||brushCleaned.has(id)||(!brushFoamed.has(id)&&!el.classList.contains('foamy')))return;
  brushCleaned.add(id);
  el.classList.remove('rotten','foamy');el.classList.add('clean','rinsing');
  setTimeout(()=>el.classList.remove('rinsing'),850);
@@ -1400,10 +1406,10 @@ function brushRinseTooth(el){
  $('brushCup').classList.remove('splash');void $('brushCup').offsetWidth;$('brushCup').classList.add('splash');
  $('brushScene')?.classList.remove('sparkle');void $('brushScene').offsetWidth;$('brushScene').classList.add('sparkle');
  if(typeof rabbitTone==='function'){rabbitTone(880,.09,'triangle',.07);rabbitTone(1175,.12,'sine',.05,.06)}
- brushUpdate();if(brushCleaned.size>=brushTargetCount)brushComplete();
+ brushUpdate();if(($('brushTeeth')?.querySelectorAll('.brush-tooth.clean').length||0)>=brushTargetCount)brushComplete();
 }
 function brushComplete(){
- if(brushCompleted||brushCleaned.size<brushTargetCount)return;
+ if(brushCompleted||(($('brushTeeth')?.querySelectorAll('.brush-tooth.clean').length||0)<brushTargetCount))return;
  brushCompleted=true;brushDragging=false;
  brushRestoreDragSource();
  if(brushActiveEl){brushActiveEl.remove();brushActiveEl=null}
@@ -1466,7 +1472,7 @@ function brushEligibleTooth(tooth,kind){
  if(!Number.isInteger(id))return false;
  return kind==='brush'
   ? tooth.classList.contains('rotten')&&!brushFoamed.has(id)
-  : brushFoamed.has(id)&&!brushCleaned.has(id);
+  : (tooth.classList.contains('foamy')||brushFoamed.has(id))&&!tooth.classList.contains('clean')&&!brushCleaned.has(id);
 }
 function brushFindToothAtPoint(x,y,kind){
  const teethRoot=$('brushTeeth');
@@ -1495,6 +1501,17 @@ function brushApplyAtPoint(x,y){
   }
  }
  const target=brushFindToothAtPoint(x,y,brushDragKind);
+ if(!target&&brushActiveEl){
+  const toolRect=brushActiveEl.getBoundingClientRect();let best=null,bestArea=0;
+  $('brushTeeth')?.querySelectorAll('.brush-tooth').forEach(tooth=>{
+   if(!brushEligibleTooth(tooth,brushDragKind))return;
+   const tr=tooth.getBoundingClientRect();
+   const w=Math.max(0,Math.min(toolRect.right,tr.right)-Math.max(toolRect.left,tr.left));
+   const h=Math.max(0,Math.min(toolRect.bottom,tr.bottom)-Math.max(toolRect.top,tr.top));
+   const area=w*h;if(area>bestArea){bestArea=area;best=tooth}
+  });
+  if(best&&bestArea>0)return brushDragKind==='brush'?brushFoamTooth(best):brushRinseTooth(best);
+ }
  if(!target)return;
  if(brushDragKind==='brush')brushFoamTooth(target);
  else brushRinseTooth(target);
@@ -1526,7 +1543,7 @@ function brushPointerUp(e){
  brushRestoreDragSource();
  brushSourceEl=null;brushSourceVisibility=null;
  brushDragOrigin=null;brushLastPoint=null;brushDidMove=false;brushLastTarget=-1;
- if(!brushCompleted)$('brushMessage').textContent=brushFoamed.size>brushCleaned.size?'물컵으로 남은 거품을 헹궈 줘!':'칫솔을 치약에 묻히고 충치를 닦아 줘!';
+ if(!brushCompleted){const remaining=$('brushTeeth')?.querySelectorAll('.brush-tooth.foamy').length||0;$('brushMessage').textContent=remaining>0?'물컵으로 남은 거품을 헹궈 줘!':'칫솔로 남은 충치를 닦아 줘!';brushUpdate();}
 }
 $('brushTool').addEventListener('pointerdown',brushPointerDown);
 $('brushCup').addEventListener('pointerdown',brushCupPointerDown);
