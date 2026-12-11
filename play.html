@@ -1369,9 +1369,9 @@ let brushStage=1,brushLoaded=false,brushCleaned=new Set(),brushFoamed=new Set(),
 const brushAnimals=[
  {name:'토끼',emoji:'🐰',scale:1},
  {name:'고양이',emoji:'🐱',scale:1.08},
- {name:'양',emoji:'🐑',scale:1.16},
- {name:'드래곤',emoji:'🐉',scale:1.25},
- {name:'동물 지킴이',emoji:'🧑‍🌾',scale:1.12}
+ {name:'양',emoji:'🐑',scale:1.16,faceSvg:'<svg viewBox="0 0 220 220" role="img" aria-label="정면을 보는 아기 양 얼굴"><path d="M45 88C18 86 14 54 34 42c18-11 36 1 39 21M175 88c27-2 31-34 11-46-18-11-36 1-39 21" fill="#fff" stroke="#c9c3b8" stroke-width="5"/><path d="M69 52c-8-23 10-39 25-28 10-20 31-20 41 0 18-11 35 7 25 29 18 2 24 25 10 38 15 15 5 36-13 37 10 19-5 37-24 34-7 20-28 24-42 8-16 14-36 6-37-13-20 0-31-20-19-36-16-13-9-37 9-41-5-13 4-26 25-28Z" fill="#fff" stroke="#d8d0c4" stroke-width="5"/><ellipse cx="88" cy="105" rx="8" ry="11" fill="#493d38"/><ellipse cx="132" cy="105" rx="8" ry="11" fill="#493d38"/><path d="M102 126Q110 118 118 126Q118 138 110 140Q102 138 102 126Z" fill="#e98d91"/><path d="M110 140q-3 9-12 8m12-8q3 9 12 8" fill="none" stroke="#8b6660" stroke-width="3" stroke-linecap="round"/><circle cx="75" cy="127" r="10" fill="#f5a7a7" opacity=".55"/><circle cx="145" cy="127" r="10" fill="#f5a7a7" opacity=".55"/></svg>'},
+ {name:'드래곤',emoji:'🐲',scale:1.25},
+ {name:'동물 지킴이',emoji:'🧑',scale:1.12}
 ];
 function brushCount(){return Math.min(20,6+(brushStage-1)*2)}
 function brushRottenCount(){return Math.min(brushCount()-1,2+Math.floor((brushStage-1)*1.35))}
@@ -1411,7 +1411,7 @@ function brushStart(){
  const next=brushEnsureNext();next.hidden=true;const retry=$('brushRetry');if(retry){retry.hidden=false;retry.textContent='다시 하기';retry.onclick=brushStart}
  brushLoaded=false;brushCleaned=new Set();brushFoamed=new Set();brushDragging=false;brushActiveEl=null;brushCompleted=false;brushLastTarget=-1;
  brushTargetCount=brushRottenCount();brushAnimal=brushAnimals[Math.min(brushAnimals.length-1,brushStage-1)];
- $('brushAnimalEmoji').textContent=brushAnimal.emoji;$('brushAnimal').style.setProperty('--animal-scale',String(brushAnimal.scale));
+ $('brushAnimalEmoji').innerHTML=brushAnimal.faceSvg||brushAnimal.emoji;$('brushAnimal').style.setProperty('--animal-scale',String(brushAnimal.scale));
  const count=brushCount();$('brushTeeth').style.setProperty('--tooth-cols',String(Math.ceil(count/2)));
  const rottenSet=new Set();while(rottenSet.size<brushTargetCount)rottenSet.add(Math.floor(Math.random()*count));
  $('brushTeeth').innerHTML=Array.from({length:count},(_,i)=>'<button type="button" class="brush-tooth '+(rottenSet.has(i)?'rotten':'')+'" data-tooth="'+i+'" aria-label="이빨 '+(i+1)+'"></button>').join('');
@@ -2614,6 +2614,25 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
  #cookingGame .cooking-panel.playing .cooking-guide{padding:3px 7px;gap:2px}
  #cookingGame .cooking-panel.playing .cooking-instruction{font-size:clamp(13px,3.2vh,18px)!important}
  #cookingGame .cooking-panel.playing .cooking-sub{font-size:clamp(10px,2.2vh,13px)!important}
+}
+</style>
+
+<style id="brush-front-face-rendering">
+/* 동물마다 몸통 대신 정면 얼굴이 렌더링되며 입과 치아가 얼굴에 자연스럽게 겹치도록 */
+#brushGame .brush-animal-emoji{
+ display:flex!important;
+ align-items:flex-start!important;
+ justify-content:center!important;
+ width:1em!important;
+ height:1em!important;
+ line-height:1!important;
+}
+#brushGame .brush-animal-emoji svg{
+ display:block!important;
+ width:1em!important;
+ height:1em!important;
+ overflow:visible;
+ filter:drop-shadow(0 7px 4px #493b3525);
 }
 </style>
 </html>
