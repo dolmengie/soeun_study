@@ -1679,7 +1679,7 @@ window.addEventListener('resize',resize);if('ResizeObserver' in window){const ca
 :root{--shadow:0 14px 34px rgba(94,68,47,.13)}
 html,body{width:100%;min-height:100%;margin:0}
 body{background:radial-gradient(circle at 15% 10%,#fff 0,transparent 35%),linear-gradient(135deg,#fff8ed,#f6f1ff 55%,#eaf9f2);overflow:auto!important}
-.mode-switch[hidden]{display:none!important}body[data-game='writing'] #soeunHomeButton,body[data-game='drawing'] #soeunHomeButton{display:none!important}.rabbit-close{display:none!important}.memory-grid{min-height:240px!important;grid-auto-rows:minmax(70px,1fr)!important}.poop-board{min-height:240px!important}.home-brand{display:inline-flex;align-items:center;text-decoration:none;color:#654a43;background:#fff;padding:10px 15px;border-radius:18px;box-shadow:0 5px 0 #eadccf;font-weight:1000}
+.mode-switch[hidden]{display:none!important}.home-brand{visibility:hidden!important}.rabbit-close{display:none!important}.memory-grid{min-height:240px!important;grid-auto-rows:minmax(70px,1fr)!important}.poop-board{min-height:240px!important}.home-brand{display:inline-flex;align-items:center;text-decoration:none;color:#654a43;background:#fff;padding:10px 15px;border-radius:18px;box-shadow:0 5px 0 #eadccf;font-weight:1000}
 body[data-game]:not([data-game="writing"]):not([data-game="drawing"]) main{display:none!important}
 body[data-game="writing"] .mode-switch,body[data-game="drawing"] .mode-switch{display:none!important}
 body[data-game="writing"] .rabbit-game,body[data-game="writing"] .spot-game,body[data-game="writing"] .number-game,body[data-game="writing"] .number-win,body[data-game="writing"] .cooking-game,body[data-game="writing"] .cooking-result,body[data-game="writing"] .memory-game,body[data-game="writing"] .poop-game,body[data-game="writing"] .brush-game,
@@ -1706,7 +1706,7 @@ body[data-game="writing"]>main canvas,body[data-game="drawing"]>main canvas{widt
 .rabbit-game,.spot-game,.number-game,.number-win,.cooking-game,.cooking-result,.memory-game,.poop-game,.brush-game,#result,#drawFail,#drawWin,.draw-win,.draw-fail{transform:none!important}
 .rabbit-game,.spot-game,.number-game,.number-win,.cooking-game,.cooking-result,.memory-game,.poop-game,.brush-game{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;min-height:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;padding:10px!important;overflow:auto!important}
 .rabbit-panel,.spot-panel,.number-panel,.cooking-panel,.memory-panel,.poop-panel,.brush-panel{width:min(100%,1100px)!important;max-width:1100px!important;max-height:calc(100dvh - 20px)!important;height:auto!important;min-height:min(500px,calc(100dvh - 20px));margin:auto!important;overflow:auto!important;border-radius:26px!important;box-shadow:var(--shadow)!important}
-#soeunHomeButton{position:fixed;z-index:50000;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));border:0;border-radius:999px;padding:10px 15px;background:#fff;color:#65463b;font-weight:1000;box-shadow:0 5px 16px #533b3026;text-decoration:none}
+#soeunHomeButton{position:fixed;z-index:50000;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:auto;border:0;border-radius:999px;padding:10px 15px;background:#fff;color:#65463b;font-weight:1000;box-shadow:0 5px 16px #533b3026;text-decoration:none}
 #numberWin,#cookingResult,#result,#drawFail,#drawWin{z-index:35000!important}
 .spot-art svg{width:100%;height:auto;display:block}
 @media(orientation:portrait){
@@ -1731,7 +1731,7 @@ body[data-game="writing"]>main canvas,body[data-game="drawing"]>main canvas{widt
  const allowed=['writing','drawing','rabbit','spot','number','cooking','memory','poop','brush'];
  const selected=allowed.includes(requested)?requested:'writing';
  document.body.dataset.game=selected;
- const home=document.createElement('a');home.id='soeunHomeButton';home.href='./index.html';home.textContent='🏡 메인으로';home.setAttribute('aria-label','메인페이지로 돌아가기');document.body.appendChild(home);
+ const home=document.createElement('a');home.id='soeunHomeButton';home.href='./index.html';home.textContent='🏡 소은이놀이터';home.setAttribute('aria-label','소은이놀이터 메인으로 돌아가기');document.body.appendChild(home);
  const goHome=()=>{location.href='./index.html'};
  ['rabbitClose','spotClose','numberClose','cookingClose','memoryClose','poopClose','brushClose'].forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=goHome});
  const launch={
