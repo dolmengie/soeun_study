@@ -2480,4 +2480,39 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
 #brushGame #brushTool.dragging>small{display:none!important}
 </style>
 
+
+<style id="brush-tool-aligned-final">
+/* 칫솔 도구의 전체 칸과 라벨 기준선을 치약·물컵과 완전히 통일 */
+#brushGame .brush-product,
+#brushGame #brushTool,
+#brushGame .brush-cup{
+ position:relative!important;
+ flex:0 0 clamp(92px,14vw,132px)!important;
+ width:clamp(92px,14vw,132px)!important;
+ height:clamp(104px,17vh,138px)!important;
+ min-height:0!important;
+ box-sizing:border-box!important;
+}
+/* 칫솔 그림은 세로 방향, 세로 길이는 치약·물컵 그림과 균형 */
+#brushGame #brushTool .brush-new-toothbrush{
+ position:absolute!important;left:50%!important;top:45%!important;
+ width:clamp(68px,10vh,84px)!important;height:clamp(27px,4vh,34px)!important;
+ transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:center center!important;
+}
+/* 세 도구의 이름을 같은 하단 기준선·스타일로 정렬 */
+#brushGame .brush-product>small,
+#brushGame #brushTool>small,
+#brushGame .brush-cup>small{
+ position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:1px!important;
+ transform:translateX(-50%)!important;margin:0!important;padding:4px 12px!important;
+ line-height:1.15!important;font-size:clamp(12px,1.8vh,16px)!important;
+}
+/* 드래그 중에도 같은 크기와 방향 유지 */
+#brushGame #brushTool.dragging{width:clamp(92px,14vw,132px)!important;height:clamp(104px,17vh,138px)!important}
+#brushGame #brushTool.dragging .brush-new-toothbrush{
+ width:clamp(68px,10vh,84px)!important;height:clamp(27px,4vh,34px)!important;
+ transform:translate(-50%,-50%) rotate(90deg)!important;
+}
+</style>
+
 </html>
