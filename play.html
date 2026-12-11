@@ -1402,7 +1402,7 @@ function brushRinseTooth(el){
 }
 function brushComplete(){
  if(brushCompleted||brushCleaned.size<brushTargetCount)return;
- brushCompleted=true;brushDragging=false;brushActiveEl=null;
+ brushCompleted=true;brushDragging=false;
  if(brushActiveEl){brushActiveEl.remove();brushActiveEl=null}brushSourceEl=null;
  $('brushTool').classList.remove('foamy');$('brushPaste').disabled=true;
  $('brushMessage').textContent='우와! 모든 이빨이 반짝반짝해! 😁';
@@ -1424,7 +1424,7 @@ function brushStartDrag(e,kind){
  // 원본은 자리에 고정하고 복제된 그림만 손가락을 따라 움직임
  brushActiveEl=brushSourceEl.cloneNode(true);
  brushActiveEl.removeAttribute('id');
- brushActiveEl.classList.add('dragging');
+ brushActiveEl.classList.add('dragging','brush-drag-ghost');
  brushActiveEl.style.position='fixed';
  brushActiveEl.style.left=e.clientX+'px';brushActiveEl.style.top=e.clientY+'px';
  brushActiveEl.style.margin='0';brushActiveEl.style.pointerEvents='none';
@@ -2149,16 +2149,19 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
 <style id="brush-rinse-drag-photo-fix">
 #brushGame .brush-paste,#brushGame .brush-tool{position:relative!important;overflow:visible!important}
 #brushGame .brush-paste{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
-#brushGame .brush-product-photo{display:block;position:absolute;max-width:none;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 4px 4px #0003)}
-#brushGame .toothpaste-photo{width:190%!important;height:150%!important;left:-38%!important;top:-22%!important}
-#brushGame .toothbrush-photo{width:190%!important;height:160%!important;left:-42%!important;top:-30%!important}
+#brushGame .brush-product-photo,.brush-drag-ghost .brush-product-photo{display:block;position:absolute;max-width:none;object-fit:cover;pointer-events:none;user-select:none;filter:drop-shadow(0 4px 4px #0003)}
+#brushGame .toothpaste-photo,.brush-drag-ghost .toothpaste-photo{width:400%!important;height:150%!important;left:-150%!important;top:-20%!important;object-position:50% 0!important}
+#brushGame .toothbrush-photo,.brush-drag-ghost .toothbrush-photo{width:400%!important;height:150%!important;left:-150%!important;top:-20%!important;object-position:50% 100%!important}
+.brush-drag-ghost{overflow:visible!important}
+.brush-drag-ghost .toothpaste-photo{object-position:50% 0!important}
+.brush-drag-ghost .toothbrush-photo{object-position:50% 100%!important}
 #brushGame .brush-tool{background:transparent!important;border:0!important;box-shadow:none!important}
 #brushGame .brush-tool.dragging,#brushGame .brush-cup.dragging{position:fixed!important;z-index:40001!important;pointer-events:none!important;transform:translate(-50%,-50%) rotate(-12deg) scale(1.08)!important}
 #brushGame .brush-cup.dragging{width:clamp(90px,14vw,132px)!important;height:clamp(104px,17vh,138px)!important}
 #brushGame .brush-cup.dragging .brush-glass{width:clamp(52px,7vw,68px)!important;height:clamp(68px,11vh,84px)!important}
 @media(orientation:portrait){
- #brushGame .toothpaste-photo{width:190%!important;height:150%!important;left:-38%!important;top:-22%!important}
- #brushGame .toothbrush-photo{width:200%!important;height:165%!important;left:-48%!important;top:-32%!important}
+ #brushGame .toothpaste-photo{width:400%!important;height:150%!important;left:-150%!important;top:-20%!important}
+ #brushGame .toothbrush-photo{width:400%!important;height:150%!important;left:-150%!important;top:-20%!important}
 }
 </style>
 </body></html>
