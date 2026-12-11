@@ -2026,7 +2026,7 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
 <style id="brush-game-visual-and-rinse-fix">
 /* 양치 도구는 그림과 이름을 분리하고, 세 가지 도구를 충분히 크게 표시 */
 #brushGame .brush-tools{
- display:flex!important;align-items:flex-start!important;justify-content:space-evenly!important;
+ position:relative!important;display:flex!important;align-items:flex-start!important;justify-content:space-evenly!important;
  flex-wrap:nowrap!important;gap:clamp(8px,2vw,22px)!important;
  min-height:clamp(112px,18vh,150px)!important;padding:8px 12px 5px!important;
  overflow:visible!important;
