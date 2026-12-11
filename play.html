@@ -1347,7 +1347,7 @@ function brushUpdate(){
  $('brushStage').textContent='스테이지 '+brushStage;
  $('brushProgress').textContent='헹군 이빨 '+cleaned+' / '+brushTargetCount+' · 거품 '+foamed;
  $('brushAnimalName').textContent=brushAnimal.name;
- $('brushToolHint').textContent=brushLoaded?'치약이 묻었어! 충치를 닦아 봐':foamed?'물컵으로 거품을 헹궈 줘':'칫솔을 치약에 가져가 봐!';
+ $('brushToolHint').textContent=foamed?'물컵으로 거품을 헹궈 줘':brushLoaded?'치약이 묻었어! 충치를 닦아 봐':'칫솔을 치약에 가져가 봐!';
 }
 function brushAdvance(){brushStage=brushStage>=brushAnimals.length?1:brushStage+1;brushStart()}
 function brushEnsureResult(){
@@ -1360,6 +1360,7 @@ function brushEnsureResult(){
 }
 function brushEnsureNext(){let next=$('brushNext');if(!next){next=document.createElement('button');next.id='brushNext';next.type='button';next.className='brush-action';next.textContent='다음 동물 ➜';const bottom=$('brushGame')?.querySelector('.brush-bottom');(bottom||$('brushGame')?.querySelector('.brush-panel'))?.appendChild(next)}next.onclick=brushAdvance;return next}
 function brushStart(){
+ if(brushDragging||brushSourceEl)brushPointerUp();
  const result=brushEnsureResult();result.classList.remove('show');result.style.display='none';result.style.visibility='hidden';result.style.opacity='0';
  const next=brushEnsureNext();next.hidden=true;const retry=$('brushRetry');if(retry){retry.hidden=false;retry.textContent='다시 하기';retry.onclick=brushStart}
  brushLoaded=false;brushCleaned=new Set();brushFoamed=new Set();brushDragging=false;brushActiveEl=null;brushCompleted=false;brushLastTarget=-1;
@@ -2238,5 +2239,22 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
  transform-origin:center center!important;pointer-events:none!important;
 }
 .brush-drag-ghost .brush-product-photo{pointer-events:none!important}
+</style>
+
+<style id="brush-tool-size-refine">
+@media(orientation:portrait){
+ #brushGame .brush-product,#brushGame .brush-tool,#brushGame .brush-cup{
+  flex-basis:clamp(68px,18vw,86px)!important;width:clamp(68px,18vw,86px)!important;
+  height:clamp(82px,13vh,100px)!important;
+ }
+ #brushGame .brush-paste{width:clamp(58px,15vw,72px)!important;height:clamp(58px,10vh,70px)!important}
+}
+@media(orientation:landscape){
+ #brushGame .brush-product,#brushGame .brush-tool,#brushGame .brush-cup{
+  flex-basis:clamp(78px,9vw,100px)!important;width:clamp(78px,9vw,100px)!important;
+  height:clamp(88px,20vh,108px)!important;
+ }
+ #brushGame .brush-paste{width:clamp(64px,6.5vw,78px)!important;height:clamp(62px,14vh,76px)!important}
+}
 </style>
 </body></html>
