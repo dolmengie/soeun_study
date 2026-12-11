@@ -1342,8 +1342,8 @@ const brushAnimals=[
 function brushCount(){return Math.min(20,6+(brushStage-1)*2)}
 function brushRottenCount(){return Math.min(brushCount()-1,2+Math.floor((brushStage-1)*1.35))}
 function brushUpdate(){
- const cleaned=$('brushTeeth')?.querySelectorAll('.brush-tooth.clean').length||0;
- const foamed=$('brushTeeth')?.querySelectorAll('.brush-tooth.foamy').length||0;
+ const cleaned=brushCleaned.size;
+ const foamed=Math.max(0,brushFoamed.size-cleaned);
  $('brushStage').textContent='스테이지 '+brushStage;
  $('brushProgress').textContent='헹군 이빨 '+cleaned+' / '+brushTargetCount+' · 거품 '+foamed;
  $('brushAnimalName').textContent=brushAnimal.name;
@@ -1388,11 +1388,12 @@ function brushFoamTooth(el){
  if(typeof rabbitTone==='function')rabbitTone(880,.09,'triangle',.06);brushUpdate();
 }
 function brushRinseTooth(el){
- if(!el||!el.classList.contains('foamy')||brushCompleted)return;
+ if(!el||brushCompleted)return;
  const id=Number(el.dataset.tooth);
- if(brushCleaned.has(id)||el.classList.contains('clean'))return;
+ // DOM 클래스가 잠깐 바뀌더라도 실제로 칫솔질한 이빨 집합을 기준으로 헹굼을 판정한다.
+ if(!Number.isInteger(id)||!brushFoamed.has(id)||brushCleaned.has(id))return;
  brushCleaned.add(id);
- el.classList.remove('foamy');el.classList.add('clean','rinsing');
+ el.classList.remove('rotten','foamy');el.classList.add('clean','rinsing');
  setTimeout(()=>el.classList.remove('rinsing'),850);
  $('brushMessage').textContent='촤아— 물로 거품을 씻어냈어! 반짝반짝! ✨';
  $('brushCup').classList.remove('splash');void $('brushCup').offsetWidth;$('brushCup').classList.add('splash');
@@ -1403,7 +1404,9 @@ function brushRinseTooth(el){
 function brushComplete(){
  if(brushCompleted||brushCleaned.size<brushTargetCount)return;
  brushCompleted=true;brushDragging=false;
- if(brushActiveEl){brushActiveEl.remove();brushActiveEl=null}brushSourceEl=null;
+ brushRestoreDragSource();
+ if(brushActiveEl){brushActiveEl.remove();brushActiveEl=null}
+ brushSourceEl=null;brushSourceVisibility=null;brushLastPoint=null;
  $('brushTool').classList.remove('foamy');$('brushPaste').disabled=true;
  $('brushMessage').textContent='우와! 모든 이빨이 반짝반짝해! 😁';
  const finalStage=brushStage>=brushAnimals.length,result=brushEnsureResult();
@@ -1415,59 +1418,114 @@ function brushComplete(){
  result.classList.add('show');result.style.display='flex';result.style.visibility='visible';result.style.opacity='1';
  if(typeof rabbitSfx==='function')rabbitSfx('win');
 }
-let brushDragOrigin=null,brushDidMove=false,brushSourceEl=null;
+let brushDragOrigin=null,brushDidMove=false,brushSourceEl=null,brushSourceVisibility=null,brushLastPoint=null;
+function brushRestoreDragSource(){
+ if(brushSourceEl){
+  brushSourceEl.style.visibility=brushSourceVisibility||'';
+ }
+}
+function brushCopyComputedTree(source,clone){
+ const computed=getComputedStyle(source);
+ for(let i=0;i<computed.length;i++){
+  const property=computed[i];
+  clone.style.setProperty(property,computed.getPropertyValue(property));
+ }
+ const sourceChildren=Array.from(source.children),cloneChildren=Array.from(clone.children);
+ sourceChildren.forEach((child,index)=>{if(cloneChildren[index])brushCopyComputedTree(child,cloneChildren[index])});
+}
 function brushStartDrag(e,kind){
- if(brushCompleted)return;
+ if(brushCompleted||brushDragging)return;
  e.preventDefault();
  brushDragging=true;brushDidMove=false;brushDragKind=kind;
  brushSourceEl=kind==='brush'?$('brushTool'):$('brushCup');
- // 원본은 자리에 고정하고 복제된 그림만 손가락을 따라 움직임
+ brushSourceVisibility=brushSourceEl.style.visibility;
+ const sourceRect=brushSourceEl.getBoundingClientRect();
+ // 복제본은 원본의 실제 렌더링 크기와 내부 이미지 스타일을 그대로 가져온다.
  brushActiveEl=brushSourceEl.cloneNode(true);
  brushActiveEl.removeAttribute('id');
+ brushCopyComputedTree(brushSourceEl,brushActiveEl);
  brushActiveEl.classList.add('dragging','brush-drag-ghost');
- brushActiveEl.style.position='fixed';
- brushActiveEl.style.left=e.clientX+'px';brushActiveEl.style.top=e.clientY+'px';
- brushActiveEl.style.margin='0';brushActiveEl.style.pointerEvents='none';
+ Object.assign(brushActiveEl.style,{
+  position:'fixed',left:e.clientX+'px',top:e.clientY+'px',
+  width:sourceRect.width+'px',height:sourceRect.height+'px',
+  minWidth:'0',minHeight:'0',maxWidth:'none',maxHeight:'none',
+  boxSizing:'border-box',margin:'0',transform:'translate(-50%,-50%) rotate(-12deg) scale(1.04)',
+  transformOrigin:'center center',zIndex:'40001',pointerEvents:'none',overflow:'hidden'
+ });
  document.body.appendChild(brushActiveEl);
- brushDragOrigin={x:e.clientX,y:e.clientY};brushLastTarget=-1;
+ // visibility만 숨겨 레이아웃 폭은 유지하고, 드래그 중에는 원본 그림이 보이지 않게 한다.
+ brushSourceEl.style.visibility='hidden';
+ brushDragOrigin={x:e.clientX,y:e.clientY};brushLastPoint={x:e.clientX,y:e.clientY};brushLastTarget=-1;
  try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}
 }
 function brushPointerDown(e){brushStartDrag(e,'brush')}
 function brushCupPointerDown(e){brushStartDrag(e,'cup')}
+function brushEligibleTooth(tooth,kind){
+ const id=Number(tooth.dataset.tooth);
+ if(!Number.isInteger(id))return false;
+ return kind==='brush'
+  ? tooth.classList.contains('rotten')&&!brushFoamed.has(id)
+  : brushFoamed.has(id)&&!brushCleaned.has(id);
+}
+function brushFindToothAtPoint(x,y,kind){
+ const teethRoot=$('brushTeeth');
+ if(!teethRoot)return null;
+ const direct=document.elementFromPoint(x,y)?.closest?.('.brush-tooth');
+ if(direct&&teethRoot.contains(direct)&&brushEligibleTooth(direct,kind))return direct;
+ let best=null,bestDistance=Infinity;
+ const padding=kind==='cup'?46:40;
+ teethRoot.querySelectorAll('.brush-tooth').forEach(tooth=>{
+  if(!brushEligibleTooth(tooth,kind))return;
+  const rect=tooth.getBoundingClientRect();
+  const dx=Math.max(rect.left-x,0,x-rect.right);
+  const dy=Math.max(rect.top-y,0,y-rect.bottom);
+  if(dx>padding||dy>padding)return;
+  const distance=Math.hypot(dx,dy);
+  if(distance<bestDistance){best=tooth;bestDistance=distance}
+ });
+ return best;
+}
+function brushApplyAtPoint(x,y){
+ if(brushDragKind==='brush'){
+  const paste=$('brushPaste').getBoundingClientRect();
+  if(x>=paste.left-18&&x<=paste.right+18&&y>=paste.top-18&&y<=paste.bottom+18){
+   if(!brushLoaded)brushLoadPaste();
+   return;
+  }
+ }
+ const target=brushFindToothAtPoint(x,y,brushDragKind);
+ if(!target)return;
+ if(brushDragKind==='brush')brushFoamTooth(target);
+ else brushRinseTooth(target);
+}
 function brushMove(e){
  if(!brushDragging||!brushActiveEl||brushCompleted)return;
+ e.preventDefault();
  if(!brushDidMove){
   if(!brushDragOrigin||Math.hypot(e.clientX-brushDragOrigin.x,e.clientY-brushDragOrigin.y)<7)return;
   brushDidMove=true;
  }
- const el=brushActiveEl;el.style.left=e.clientX+'px';el.style.top=e.clientY+'px';
- if(brushDragKind==='brush'){
-  const paste=$('brushPaste').getBoundingClientRect(),er=el.getBoundingClientRect();
-  if(er.right>=paste.left-8&&er.left<=paste.right+8&&er.bottom>=paste.top-8&&er.top<=paste.bottom+8){
-   if(!brushLoaded)brushLoadPaste();return;
-  }
+ brushActiveEl.style.left=e.clientX+'px';brushActiveEl.style.top=e.clientY+'px';
+ const from=brushLastPoint||{x:e.clientX,y:e.clientY};
+ const distance=Math.hypot(e.clientX-from.x,e.clientY-from.y);
+ // 빠르게 손가락을 움직여도 지나친 이빨이 빠지지 않도록 이동 경로를 잘게 나누어 검사한다.
+ const steps=Math.max(1,Math.ceil(distance/12));
+ for(let i=1;i<=steps;i++){
+  const t=i/steps;
+  brushApplyAtPoint(from.x+(e.clientX-from.x)*t,from.y+(e.clientY-from.y)*t);
+  if(brushCompleted)break;
  }
- const teeth=$('brushTeeth').querySelectorAll(brushDragKind==='brush'?'.brush-tooth.rotten':'.brush-tooth.foamy');
- const tr=el.getBoundingClientRect(),tx=(tr.left+tr.right)/2,ty=(tr.top+tr.bottom)/2;
- let hit=null,best=Infinity;
- for(const tooth of teeth){
-  const r=tooth.getBoundingClientRect();
-  const dx=Math.max(r.left-tr.right,tr.left-r.right,0),dy=Math.max(r.top-tr.bottom,tr.top-r.bottom,0);
-  if(dx>24||dy>24)continue;
-  const d=Math.hypot((r.left+r.right)/2-tx,(r.top+r.bottom)/2-ty);
-  if(d<best){best=d;hit=tooth}
- }
- if(hit){
-  const id=Number(hit.dataset.tooth);
-  if(id!==brushLastTarget){brushLastTarget=id;if(brushDragKind==='brush')brushFoamTooth(hit);else brushRinseTooth(hit)}
- }else brushLastTarget=-1;
+ brushLastPoint={x:e.clientX,y:e.clientY};
 }
-function brushPointerUp(){
+function brushPointerUp(e){
  if(!brushDragging)return;
+ if(e&&brushDidMove&&!brushCompleted)brushApplyAtPoint(e.clientX,e.clientY);
  brushDragging=false;
  if(brushActiveEl){brushActiveEl.remove();brushActiveEl=null}
- brushSourceEl=null;brushDragOrigin=null;brushDidMove=false;brushLastTarget=-1;
- if(!brushCompleted)$('brushMessage').textContent=brushFoamed.size?'거품을 물컵으로 헹궈 줘!':'칫솔을 치약에 묻히고 충치를 닦아 줘!';
+ brushRestoreDragSource();
+ brushSourceEl=null;brushSourceVisibility=null;
+ brushDragOrigin=null;brushLastPoint=null;brushDidMove=false;brushLastTarget=-1;
+ if(!brushCompleted)$('brushMessage').textContent=brushFoamed.size>brushCleaned.size?'물컵으로 남은 거품을 헹궈 줘!':'칫솔을 치약에 묻히고 충치를 닦아 줘!';
 }
 $('brushTool').addEventListener('pointerdown',brushPointerDown);
 $('brushCup').addEventListener('pointerdown',brushCupPointerDown);
@@ -2163,5 +2221,22 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
  #brushGame .toothpaste-photo{width:400%!important;height:150%!important;left:-150%!important;top:-20%!important}
  #brushGame .toothbrush-photo{width:400%!important;height:150%!important;left:-150%!important;top:-20%!important}
 }
+</style>
+
+<style id="brush-final-layout-and-rinse-fix">
+/* 큰 합성 사진은 각 도구 안에서만 보이게 잘라 서로 겹치지 않도록 한다. */
+#brushGame .brush-paste,#brushGame .brush-tool{
+ position:relative!important;overflow:hidden!important;isolation:isolate!important;
+}
+#brushGame .brush-paste{border-radius:15px!important}
+#brushGame .brush-tool{border-radius:16px!important}
+#brushGame .brush-product-photo{pointer-events:none!important;user-select:none!important}
+/* 드래그 복제본은 원본과 같은 크기로 손가락 아래에 표시한다. */
+.brush-drag-ghost{overflow:hidden!important;box-sizing:border-box!important;pointer-events:none!important;z-index:40001!important}
+.brush-drag-ghost.brush-tool,.brush-drag-ghost.brush-cup{
+ position:fixed!important;transform:translate(-50%,-50%) rotate(-12deg) scale(1.04)!important;
+ transform-origin:center center!important;pointer-events:none!important;
+}
+.brush-drag-ghost .brush-product-photo{pointer-events:none!important}
 </style>
 </body></html>
