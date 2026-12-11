@@ -886,8 +886,32 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
    <div class="brush-sparkles" id="brushSparkles">✨ ✨ ✨</div>
   </div>
   <div class="brush-tools">
-   <div class="brush-product brush-paste-product"><button id="brushPaste" class="brush-paste" aria-label="치약"><img class="brush-product-photo toothpaste-photo" src="https://img.mistjar.com/a/set232/toothbrush-and-paste-1024.webp?v=d7581ca8ad" alt="실제 치약 튜브"></button><small>치약</small></div>
-   <div id="brushTool" class="brush-tool" role="button" aria-label="칫솔을 잡고 드래그"><img class="brush-product-photo toothbrush-photo" src="https://img.mistjar.com/a/set232/toothbrush-and-paste-1024.webp?v=d7581ca8ad" alt="실제 칫솔"></div>
+   <div class="brush-product brush-paste-product"><button id="brushPaste" class="brush-paste" aria-label="치약">
+    <svg class="brush-new-paste" viewBox="0 0 72 84" role="img" aria-label="파란색 치약 튜브">
+     <defs><linearGradient id="pasteBody" x1="0" x2="1"><stop stop-color="#e8fbff"/><stop offset=".48" stop-color="#fff"/><stop offset="1" stop-color="#8bd8ef"/></linearGradient></defs>
+     <path d="M18 12 Q18 7 24 7 H48 Q54 7 54 12 L51 62 Q50 67 45 69 H27 Q22 67 21 62Z" fill="url(#pasteBody)" stroke="#4b9dbb" stroke-width="2"/>
+     <path d="M20 17 H52 L50 28 H21Z" fill="#36acd1"/>
+     <path d="M24 34 Q36 29 48 34 L47 48 Q36 53 25 48Z" fill="#fff" stroke="#9bd9e9"/>
+     <text x="36" y="43" text-anchor="middle" font-size="8" font-weight="900" fill="#2385aa">MINT</text>
+     <path d="M27 61 H45 L43 75 H29Z" fill="#f5fbff" stroke="#4b9dbb" stroke-width="2"/>
+     <path d="M29 75 H43 V80 Q36 83 29 80Z" fill="#49b3d4"/>
+     <path d="M25 10 Q36 5 47 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+   </button><small>치약</small></div>
+   <div id="brushTool" class="brush-tool" role="button" aria-label="칫솔을 잡고 드래그">
+    <svg class="brush-new-toothbrush" viewBox="0 0 110 76" role="img" aria-label="민트색 손잡이 칫솔">
+     <defs><linearGradient id="brushHandle" x1="0" x2="1"><stop stop-color="#a7f0d9"/><stop offset=".55" stop-color="#42c5a4"/><stop offset="1" stop-color="#168c83"/></linearGradient></defs>
+     <g transform="rotate(-24 55 38)">
+      <rect x="44" y="24" width="18" height="48" rx="9" fill="url(#brushHandle)" stroke="#187f78" stroke-width="1.5"/>
+      <path d="M48 31 Q53 35 58 31" fill="none" stroke="#dffff5" stroke-width="3" stroke-linecap="round"/>
+      <rect x="31" y="8" width="44" height="23" rx="9" fill="#f7ffff" stroke="#258d91" stroke-width="2"/>
+      <rect x="35" y="11" width="36" height="15" rx="6" fill="#d9f8ef"/>
+      <path d="M37 12 V5 M43 11 V3 M49 10 V2 M55 10 V2 M61 11 V3 M67 12 V5" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M37 13 V7 M43 12 V5 M49 11 V4 M55 11 V4 M61 12 V5 M67 13 V7" stroke="#44b9c5" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="53" cy="48" r="3" fill="#d6fff2"/>
+     </g>
+    </svg>
+   </div>
    <div id="brushCup" class="brush-cup" role="button" aria-label="물컵을 잡고 드래그"><span class="brush-glass"><i></i></span><small>물컵</small></div>
    <span id="brushToolHint">칫솔을 치약에 가져가 봐!</span>
   </div>
@@ -2017,6 +2041,24 @@ if('ResizeObserver' in window){
 requestAnimationFrame(()=>{resize();numberResize();show()});
 </script>
 
+
+
+<style id="brush-independent-tool-illustrations">
+/* 독립 제작 벡터 도구: 외부 합성 사진 및 이미지 크롭에 의존하지 않는다. */
+#brushGame .brush-paste,#brushGame .brush-tool{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ overflow:visible!important;background:transparent!important;border:0!important;
+ box-shadow:none!important;padding:0!important;isolation:isolate!important;
+}
+#brushGame .brush-new-paste{display:block!important;width:clamp(48px,7vw,66px)!important;height:clamp(58px,10vh,78px)!important;overflow:visible!important;filter:drop-shadow(0 4px 3px #31566a44);pointer-events:none!important}
+#brushGame .brush-new-toothbrush{display:block!important;width:clamp(76px,10vw,100px)!important;height:clamp(56px,9vh,72px)!important;overflow:visible!important;filter:drop-shadow(0 4px 3px #31566a44);pointer-events:none!important}
+#brushGame .brush-paste.loaded .brush-new-paste{filter:drop-shadow(0 0 7px #7de7ef) drop-shadow(0 4px 3px #31566a44);transform:scale(1.06)}
+#brushGame .brush-drag-ghost .brush-new-toothbrush{pointer-events:none!important}
+@media(orientation:portrait){
+ #brushGame .brush-new-paste{width:clamp(44px,12vw,58px)!important;height:clamp(54px,9vh,68px)!important}
+ #brushGame .brush-new-toothbrush{width:clamp(68px,18vw,88px)!important;height:clamp(50px,8vh,64px)!important}
+}
+</style>
 
 </body>
 <style>
