@@ -1432,7 +1432,14 @@ function brushMove(e){
  if(hit){brushLastTooth=Number(hit.dataset.tooth);brushCleanTooth(hit)}
 }
 function brushPointerUp(){
- if(!brushDragging)return;brushDragging=false;$('brushTool').classList.remove('dragging');
+ if(!brushDragging)return;
+ brushDragging=false;
+ const tool=$('brushTool');
+ tool.classList.remove('dragging');
+ // 드래그 중에는 fixed + 화면 좌표를 사용한다. 종료 후 relative 상태로
+ // 돌아갈 때 화면 좌표가 남아 있으면 칫솔이 패널 밖으로 밀려 사라진다.
+ tool.style.left='';
+ tool.style.top='';
  if(!brushCompleted&&$('brushTeeth').querySelector('.brush-tooth.rotten'))$('brushMessage').textContent='좋아! 다른 갈색 이빨도 문질러 줘!';
 }
 $('brushPaste').onclick=brushLoadPaste;
