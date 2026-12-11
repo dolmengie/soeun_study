@@ -297,12 +297,12 @@ body[data-game="writing"]>main .foot,body[data-game="drawing"]>main .foot{
   max-width:none;
 }
 #soeunHomeButton{
-  position:fixed;z-index:50000;top:var(--ui-top);right:var(--ui-right);
+  position:fixed;z-index:50000;top:var(--ui-top);left:var(--ui-left);right:auto;
   border:0;border-radius:999px;padding:clamp(7px,1.4vmin,11px) clamp(10px,1.8vmin,16px);
   background:#fff;color:#65463b;font-weight:1000;font-size:clamp(11px,1.5vmin,14px);
   box-shadow:0 5px 16px #533b3026;text-decoration:none;
 }
-body[data-game="writing"] #soeunHomeButton,body[data-game="drawing"] #soeunHomeButton{display:none!important}
+.home-brand{visibility:hidden!important}
 body[data-game]:not([data-game="writing"]):not([data-game="drawing"]) main{display:none!important}
 .rabbit-close{display:none!important}
 .home-brand{display:inline-flex;align-items:center;text-decoration:none;color:#654a43;background:#fff;padding:10px 15px;border-radius:18px;box-shadow:0 5px 0 #eadccf;font-weight:1000}
