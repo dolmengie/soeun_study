@@ -886,9 +886,9 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
    <div class="brush-sparkles" id="brushSparkles">✨ ✨ ✨</div>
   </div>
   <div class="brush-tools">
-   <div class="brush-product brush-paste-product"><button id="brushPaste" class="brush-paste" aria-label="치약">🪥치약</button><small>치약</small></div>
-   <div id="brushTool" class="brush-tool" role="button" aria-label="칫솔을 잡고 드래그"><span class="brush-tool-art">🪥</span><small>칫솔</small></div>
-   <div id="brushCup" class="brush-cup" role="button" aria-label="물컵을 잡고 드래그"><span>🥛</span><small>물컵</small></div>
+   <div class="brush-product brush-paste-product"><button id="brushPaste" class="brush-paste" aria-label="치약"><span class="brush-tube"><i></i><b>FRESH</b></span></button><small>치약</small></div>
+   <div id="brushTool" class="brush-tool" role="button" aria-label="칫솔을 잡고 드래그"><span class="brush-3d-head"><i></i><i></i><i></i><i></i></span><span class="brush-3d-handle"></span><small>칫솔</small></div>
+   <div id="brushCup" class="brush-cup" role="button" aria-label="물컵을 잡고 드래그"><span class="brush-glass"><i></i></span><small>물컵</small></div>
    <span id="brushToolHint">칫솔을 치약에 가져가 봐!</span>
   </div>
   <div class="brush-bottom"><span>썩은 이빨을 칫솔로 슥슥 문질러 봐!</span><button id="brushRetry" class="brush-action">다시 하기</button><button id="brushNext" class="brush-action" hidden>다음 동물 ➜</button></div>
@@ -1368,14 +1368,14 @@ function brushStart(){
  const count=brushCount();$('brushTeeth').style.setProperty('--tooth-cols',String(Math.ceil(count/2)));
  const rottenSet=new Set();while(rottenSet.size<brushTargetCount)rottenSet.add(Math.floor(Math.random()*count));
  $('brushTeeth').innerHTML=Array.from({length:count},(_,i)=>'<button type="button" class="brush-tooth '+(rottenSet.has(i)?'rotten':'')+'" data-tooth="'+i+'" aria-label="이빨 '+(i+1)+'"></button>').join('');
- $('brushPaste').disabled=false;$('brushPaste').classList.remove('loaded');$('brushPaste').textContent='🪥치약';
+ $('brushPaste').disabled=false;$('brushPaste').classList.remove('loaded');
  ['brushTool','brushCup'].forEach(id=>{const el=$(id);el.classList.remove('foamy','dragging');el.style.left='';el.style.top=''});
  $('brushMessage').textContent='칫솔을 치약에 가져가 치약을 묻혀 줘!';
  $('brushScene')?.classList.remove('sparkle');brushUpdate();
 }
 function brushLoadPaste(){
  if(brushCompleted)return;
- brushLoaded=true;$('brushPaste').classList.add('loaded');$('brushPaste').textContent='치약 묻힘!';
+ brushLoaded=true;$('brushPaste').classList.add('loaded');
  $('brushTool').classList.add('foamy');$('brushMessage').textContent='좋아! 이제 갈색 충치를 칫솔로 슥슥 닦아 줘!';
  if(typeof rabbitTone==='function')rabbitTone(740,.12,'sine',.06);brushUpdate();
 }
