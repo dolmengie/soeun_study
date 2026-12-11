@@ -709,7 +709,7 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
 .fail-card,.memory-complete-card,.spot-celebrate-card,.cooking-result-card{
  width:min(92vw,440px);max-height:88dvh;overflow:auto;padding:clamp(14px,3vmin,26px)
 }
-#soeunHomeButton{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));padding:clamp(7px,1.4vmin,11px) clamp(10px,1.8vmin,16px);font-size:clamp(11px,1.5vmin,14px)}
+#soeunHomeButton{top:max(6px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));right:auto;padding:clamp(7px,1.4vmin,11px) clamp(10px,1.8vmin,16px);font-size:clamp(11px,1.5vmin,14px)}
 /* 세로형 기기: 세로 공간을 우선 사용하고, 긴 콘텐츠는 해당 패널 안에서 스크롤 */
 @media(orientation:portrait){
  body[data-game="writing"]>main,body[data-game="drawing"]>main{min-height:100dvh!important}
@@ -1939,7 +1939,7 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
  const allowed=['writing','drawing','rabbit','spot','number','cooking','memory','poop','brush'];
  const selected=allowed.includes(requested)?requested:'writing';
  document.body.dataset.game=selected;
- const home=document.createElement('a');home.id='soeunHomeButton';home.href='./index.html';home.textContent='🏡 메인으로';home.setAttribute('aria-label','메인페이지로 돌아가기');document.body.appendChild(home);
+ const home=document.createElement('a');home.id='soeunHomeButton';home.href='./index.html';home.textContent='🏡 소은이놀이터';home.setAttribute('aria-label','소은이놀이터 메인으로 돌아가기');document.body.appendChild(home);
  const goHome=()=>{location.href='./index.html'};
  ['rabbitClose','spotClose','numberClose','cookingClose','memoryClose','poopClose','brushClose'].forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=goHome});
  const launch={
