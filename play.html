@@ -511,12 +511,21 @@ body>main .prompt .word{
 .brush-product,.brush-tool,.brush-cup{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:none}
 .brush-product>small,.brush-tool>small,.brush-cup>small{font-size:10px;font-weight:1000;color:#806d5b}
 .brush-paste-product{filter:drop-shadow(0 5px 2px #0002)}
-.brush-paste{width:76px;height:57px;border-radius:17px 17px 12px 12px;background:linear-gradient(145deg,#fff 0%,#c8efff 45%,#65b8db 100%);border:2px solid #9dd9eb;box-shadow:inset 4px 3px 5px #fff, inset -5px -5px 7px #398db2,0 5px 0 #5a9eb7;padding:4px;color:#176080;font-size:21px;text-shadow:0 1px #fff}
+.brush-paste{width:76px;height:57px;border-radius:15px;background:linear-gradient(110deg,#fff 0%,#e5faff 48%,#9bd8ed 100%);border:1px solid #91cfe2;box-shadow:inset 4px 3px 6px #fff,inset -5px -5px 7px #68acc7,0 5px 0 #5a9eb7;padding:4px;display:flex;align-items:center;justify-content:center}
+.brush-tube{position:relative;display:block;width:35px;height:43px;border-radius:8px 8px 4px 4px;background:linear-gradient(100deg,#fff 0%,#e9faff 35%,#8dd2e8 72%,#4f9fbe 100%);box-shadow:inset 3px 1px 3px #fff,2px 3px 4px #27627a55;transform:rotate(-12deg)}
+.brush-tube:before{content:"";position:absolute;left:5px;right:5px;top:-5px;height:7px;border-radius:3px;background:linear-gradient(#fff,#a9d7e6);border:1px solid #8dbccc}
+.brush-tube:after{content:"";position:absolute;left:11px;bottom:-5px;width:13px;height:6px;border-radius:0 0 3px 3px;background:linear-gradient(#d9f5ff,#6baec4)}
+.brush-tube b{position:absolute;left:2px;right:2px;top:17px;padding:2px 0;background:#fff9;border-radius:3px;color:#398aa5;font-size:6px;letter-spacing:.4px}
+.brush-paste.loaded .brush-tube{filter:brightness(1.12);transform:rotate(-12deg) scale(1.08)}
 .brush-tool{width:94px;height:64px;border:0;background:linear-gradient(145deg,#fff,#eaf6ff 65%,#c7e5f4);box-shadow:0 5px 0 #b4cedc,0 8px 12px #0002;border-radius:18px}
-.brush-tool-art{font-size:38px;line-height:1;filter:drop-shadow(0 3px 2px #0003)}
-.brush-tool.foamy .brush-tool-art:after{content:"🫧";position:absolute;font-size:19px;transform:translate(-9px,-25px)}
-.brush-cup{width:68px;height:64px;border:2px solid #b5dce9;border-radius:12px 12px 17px 17px;background:linear-gradient(110deg,#fff9,#bcecff99 45%,#fff9 70%);box-shadow:inset -5px -4px 7px #77b8d655,0 5px 0 #9bc8d8,0 8px 12px #0002;touch-action:none;user-select:none}
-.brush-cup span{font-size:34px;filter:drop-shadow(0 3px 2px #0002)}
+.brush-3d-handle{position:absolute;left:41px;top:22px;width:13px;height:35px;border-radius:7px 7px 10px 10px;background:linear-gradient(90deg,#167cbd,#8be0f0 38%,#287eb4 75%,#145a91);box-shadow:inset 2px 0 2px #fff9,2px 3px 4px #174b6c55;transform:rotate(24deg)}
+.brush-3d-head{position:absolute;left:29px;top:10px;width:34px;height:15px;border-radius:8px 8px 5px 5px;background:linear-gradient(180deg,#fff,#d9f5ff 55%,#83c5dc);box-shadow:0 2px 3px #28617c66;transform:rotate(24deg);z-index:2}
+.brush-3d-head i{display:inline-block;width:4px;height:8px;margin:1px 1px 0;border-radius:3px;background:linear-gradient(#fff,#6abbd5)}
+.brush-tool.foamy .brush-3d-head:after{content:"🫧";position:absolute;right:-13px;top:-18px;font-size:19px}
+.brush-cup{width:68px;height:64px;border:0;border-radius:12px;background:transparent;box-shadow:none;touch-action:none;user-select:none;position:relative}
+.brush-glass{position:relative;display:block;width:39px;height:43px;margin-top:5px;border:2px solid #9acddd;border-top:4px solid #d7f6ff;border-radius:5px 5px 12px 12px;background:linear-gradient(100deg,#fff9,#c4efff88 45%,#fff9 75%);box-shadow:inset -4px -3px 5px #6caecb55,0 4px 0 #8ebdce,0 7px 9px #0002;transform:perspective(50px) rotateX(-5deg)}
+.brush-glass i{position:absolute;left:2px;right:2px;bottom:2px;height:19px;border-radius:2px 2px 8px 8px;background:linear-gradient(90deg,#b8efff99,#4db9e488,#d9faffaa);box-shadow:inset 0 3px 3px #fff9}
+.brush-cup.dragging .brush-glass{transform:translateY(-2px) rotate(-8deg)}
 .brush-tool.dragging,.brush-cup.dragging{position:fixed;z-index:40001;pointer-events:none;transform:translate(-50%,-50%) rotate(-25deg) scale(1.13);box-shadow:0 10px 22px #0004}
 .brush-tooth.foamy{background:radial-gradient(circle at 25% 25%,#fff 0 13%,transparent 15%),linear-gradient(120deg,#fff,#d8f8ff 65%,#b4e6f2);box-shadow:inset 0 -4px 0 #b4e3ec,0 0 10px #b7f3ff;overflow:visible}
 .brush-tooth.foamy:after{content:"🫧";position:absolute;right:-8px;top:-13px;font-size:clamp(13px,2.5vh,22px);animation:brushFoam .65s ease-in-out infinite alternate}
@@ -525,7 +534,7 @@ body>main .prompt .word{
 @keyframes brushFoam{to{transform:translateY(-5px) scale(1.2);opacity:.65}}
 @keyframes brushPolish{0%{filter:brightness(1)}45%{filter:brightness(1.8)}100%{filter:brightness(1.1)}}
 @keyframes brushTwinkle{to{transform:scale(1.35) rotate(25deg)}}
-@media(orientation:portrait){.brush-tools{min-height:62px;gap:7px}.brush-paste{width:61px;height:44px;font-size:16px}.brush-tool{width:70px;height:48px}.brush-tool-art{font-size:30px}.brush-cup{width:54px;height:48px}.brush-cup span{font-size:28px}.brush-product>small,.brush-tool>small,.brush-cup>small{font-size:8px}}
+@media(orientation:portrait){.brush-tools{min-height:62px;gap:7px}.brush-paste{width:61px;height:44px;font-size:16px}.brush-tool{width:70px;height:48px}.brush-3d-handle{left:30px;top:18px;width:10px;height:26px}.brush-3d-head{left:21px;top:9px;width:28px;height:12px}.brush-cup{width:54px;height:48px}.brush-glass{width:32px;height:35px}.brush-glass i{height:15px}.brush-product>small,.brush-tool>small,.brush-cup>small{font-size:8px}}
 
 @keyframes animalBreathe{0%,100%{translate:0 0}50%{translate:0 -5px}}
 @keyframes mouthOpen{from{transform:translateX(-50%) scaleY(.18);opacity:.3}to{transform:translateX(-50%) scaleY(1);opacity:1}}
