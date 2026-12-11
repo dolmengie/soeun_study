@@ -886,8 +886,8 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
    <div class="brush-sparkles" id="brushSparkles">✨ ✨ ✨</div>
   </div>
   <div class="brush-tools">
-   <div class="brush-product brush-paste-product"><button id="brushPaste" class="brush-paste" aria-label="치약"><span class="brush-tube"><i></i><b>FRESH</b></span></button><small>치약</small></div>
-   <div id="brushTool" class="brush-tool" role="button" aria-label="칫솔을 잡고 드래그"><span class="brush-3d-head"><i></i><i></i><i></i><i></i></span><span class="brush-3d-handle"></span><small>칫솔</small></div>
+   <div class="brush-product brush-paste-product"><button id="brushPaste" class="brush-paste" aria-label="치약"><img class="brush-product-photo toothpaste-photo" src="https://img.mistjar.com/a/set232/toothbrush-and-paste-1024.webp?v=d7581ca8ad" alt="실제 치약 튜브"></button><small>치약</small></div>
+   <div id="brushTool" class="brush-tool" role="button" aria-label="칫솔을 잡고 드래그"><img class="brush-product-photo toothbrush-photo" src="https://img.mistjar.com/a/set232/toothbrush-and-paste-1024.webp?v=d7581ca8ad" alt="실제 칫솔"></div>
    <div id="brushCup" class="brush-cup" role="button" aria-label="물컵을 잡고 드래그"><span class="brush-glass"><i></i></span><small>물컵</small></div>
    <span id="brushToolHint">칫솔을 치약에 가져가 봐!</span>
   </div>
@@ -1342,7 +1342,7 @@ const brushAnimals=[
 function brushCount(){return Math.min(20,6+(brushStage-1)*2)}
 function brushRottenCount(){return Math.min(brushCount()-1,2+Math.floor((brushStage-1)*1.35))}
 function brushUpdate(){
- const cleaned=brushCleaned.size;
+ const cleaned=$('brushTeeth')?.querySelectorAll('.brush-tooth.clean').length||0;
  const foamed=$('brushTeeth')?.querySelectorAll('.brush-tooth.foamy').length||0;
  $('brushStage').textContent='스테이지 '+brushStage;
  $('brushProgress').textContent='헹군 이빨 '+cleaned+' / '+brushTargetCount+' · 거품 '+foamed;
@@ -1389,8 +1389,10 @@ function brushFoamTooth(el){
 }
 function brushRinseTooth(el){
  if(!el||!el.classList.contains('foamy')||brushCompleted)return;
- const id=Number(el.dataset.tooth);if(brushCleaned.has(id))return;
- brushCleaned.add(id);el.classList.remove('foamy');el.classList.add('clean','rinsing');
+ const id=Number(el.dataset.tooth);
+ if(brushCleaned.has(id)||el.classList.contains('clean'))return;
+ brushCleaned.add(id);
+ el.classList.remove('foamy');el.classList.add('clean','rinsing');
  setTimeout(()=>el.classList.remove('rinsing'),850);
  $('brushMessage').textContent='촤아— 물로 거품을 씻어냈어! 반짝반짝! ✨';
  $('brushCup').classList.remove('splash');void $('brushCup').offsetWidth;$('brushCup').classList.add('splash');
@@ -1401,7 +1403,7 @@ function brushRinseTooth(el){
 function brushComplete(){
  if(brushCompleted||brushCleaned.size<brushTargetCount)return;
  brushCompleted=true;brushDragging=false;brushActiveEl=null;
- ['brushTool','brushCup'].forEach(id=>{$(id).classList.remove('dragging');$(id).style.left='';$(id).style.top=''});
+ if(brushActiveEl){brushActiveEl.remove();brushActiveEl=null}brushSourceEl=null;
  $('brushTool').classList.remove('foamy');$('brushPaste').disabled=true;
  $('brushMessage').textContent='우와! 모든 이빨이 반짝반짝해! 😁';
  const finalStage=brushStage>=brushAnimals.length,result=brushEnsureResult();
@@ -1413,14 +1415,21 @@ function brushComplete(){
  result.classList.add('show');result.style.display='flex';result.style.visibility='visible';result.style.opacity='1';
  if(typeof rabbitSfx==='function')rabbitSfx('win');
 }
-let brushDragOrigin=null,brushDidMove=false;
+let brushDragOrigin=null,brushDidMove=false,brushSourceEl=null;
 function brushStartDrag(e,kind){
  if(brushCompleted)return;
  e.preventDefault();
  brushDragging=true;brushDidMove=false;brushDragKind=kind;
- brushActiveEl=kind==='brush'?$('brushTool'):$('brushCup');
- brushDragOrigin={x:e.clientX,y:e.clientY};
- brushLastTarget=-1;
+ brushSourceEl=kind==='brush'?$('brushTool'):$('brushCup');
+ // 원본은 자리에 고정하고 복제된 그림만 손가락을 따라 움직임
+ brushActiveEl=brushSourceEl.cloneNode(true);
+ brushActiveEl.removeAttribute('id');
+ brushActiveEl.classList.add('dragging');
+ brushActiveEl.style.position='fixed';
+ brushActiveEl.style.left=e.clientX+'px';brushActiveEl.style.top=e.clientY+'px';
+ brushActiveEl.style.margin='0';brushActiveEl.style.pointerEvents='none';
+ document.body.appendChild(brushActiveEl);
+ brushDragOrigin={x:e.clientX,y:e.clientY};brushLastTarget=-1;
  try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}
 }
 function brushPointerDown(e){brushStartDrag(e,'brush')}
@@ -1428,23 +1437,36 @@ function brushCupPointerDown(e){brushStartDrag(e,'cup')}
 function brushMove(e){
  if(!brushDragging||!brushActiveEl||brushCompleted)return;
  if(!brushDidMove){
-  if(!brushDragOrigin||Math.hypot(e.clientX-brushDragOrigin.x,e.clientY-brushDragOrigin.y)<9)return;
-  brushDidMove=true;brushActiveEl.classList.add('dragging');
+  if(!brushDragOrigin||Math.hypot(e.clientX-brushDragOrigin.x,e.clientY-brushDragOrigin.y)<7)return;
+  brushDidMove=true;
  }
  const el=brushActiveEl;el.style.left=e.clientX+'px';el.style.top=e.clientY+'px';
  if(brushDragKind==='brush'){
-  const paste=$('brushPaste').getBoundingClientRect();
-  if(e.clientX>=paste.left-18&&e.clientX<=paste.right+18&&e.clientY>=paste.top-18&&e.clientY<=paste.bottom+18){if(!brushLoaded)brushLoadPaste();return}
+  const paste=$('brushPaste').getBoundingClientRect(),er=el.getBoundingClientRect();
+  if(er.right>=paste.left-8&&er.left<=paste.right+8&&er.bottom>=paste.top-8&&er.top<=paste.bottom+8){
+   if(!brushLoaded)brushLoadPaste();return;
+  }
  }
  const teeth=$('brushTeeth').querySelectorAll(brushDragKind==='brush'?'.brush-tooth.rotten':'.brush-tooth.foamy');
+ const tr=el.getBoundingClientRect(),tx=(tr.left+tr.right)/2,ty=(tr.top+tr.bottom)/2;
  let hit=null,best=Infinity;
- for(const tooth of teeth){const r=tooth.getBoundingClientRect();const cx=Math.max(r.left,Math.min(e.clientX,r.right));const cy=Math.max(r.top,Math.min(e.clientY,r.bottom));const d=Math.hypot(e.clientX-cx,e.clientY-cy);if(d<Math.max(28,Math.min(62,Math.min(r.width,r.height)*1.15))&&d<best){best=d;hit=tooth}}
- if(hit){const id=Number(hit.dataset.tooth);if(id!==brushLastTarget){brushLastTarget=id;if(brushDragKind==='brush')brushFoamTooth(hit);else brushRinseTooth(hit)}}else brushLastTarget=-1;
+ for(const tooth of teeth){
+  const r=tooth.getBoundingClientRect();
+  const dx=Math.max(r.left-tr.right,tr.left-r.right,0),dy=Math.max(r.top-tr.bottom,tr.top-r.bottom,0);
+  if(dx>24||dy>24)continue;
+  const d=Math.hypot((r.left+r.right)/2-tx,(r.top+r.bottom)/2-ty);
+  if(d<best){best=d;hit=tooth}
+ }
+ if(hit){
+  const id=Number(hit.dataset.tooth);
+  if(id!==brushLastTarget){brushLastTarget=id;if(brushDragKind==='brush')brushFoamTooth(hit);else brushRinseTooth(hit)}
+ }else brushLastTarget=-1;
 }
 function brushPointerUp(){
- if(!brushDragging)return;brushDragging=false;
- if(brushActiveEl){brushActiveEl.classList.remove('dragging','splash');brushActiveEl.style.left='';brushActiveEl.style.top=''}
- brushActiveEl=null;brushDragOrigin=null;brushDidMove=false;brushLastTarget=-1;
+ if(!brushDragging)return;
+ brushDragging=false;
+ if(brushActiveEl){brushActiveEl.remove();brushActiveEl=null}
+ brushSourceEl=null;brushDragOrigin=null;brushDidMove=false;brushLastTarget=-1;
  if(!brushCompleted)$('brushMessage').textContent=brushFoamed.size?'거품을 물컵으로 헹궈 줘!':'칫솔을 치약에 묻히고 충치를 닦아 줘!';
 }
 $('brushTool').addEventListener('pointerdown',brushPointerDown);
@@ -2123,4 +2145,20 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
 }
 </style>
 
+ 
+<style id="brush-rinse-drag-photo-fix">
+#brushGame .brush-paste,#brushGame .brush-tool{position:relative!important;overflow:visible!important}
+#brushGame .brush-paste{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#brushGame .brush-product-photo{display:block;position:absolute;max-width:none;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 4px 4px #0003)}
+#brushGame .toothpaste-photo{width:190%!important;height:150%!important;left:-38%!important;top:-22%!important}
+#brushGame .toothbrush-photo{width:190%!important;height:160%!important;left:-42%!important;top:-30%!important}
+#brushGame .brush-tool{background:transparent!important;border:0!important;box-shadow:none!important}
+#brushGame .brush-tool.dragging,#brushGame .brush-cup.dragging{position:fixed!important;z-index:40001!important;pointer-events:none!important;transform:translate(-50%,-50%) rotate(-12deg) scale(1.08)!important}
+#brushGame .brush-cup.dragging{width:clamp(90px,14vw,132px)!important;height:clamp(104px,17vh,138px)!important}
+#brushGame .brush-cup.dragging .brush-glass{width:clamp(52px,7vw,68px)!important;height:clamp(68px,11vh,84px)!important}
+@media(orientation:portrait){
+ #brushGame .toothpaste-photo{width:190%!important;height:150%!important;left:-38%!important;top:-22%!important}
+ #brushGame .toothbrush-photo{width:200%!important;height:165%!important;left:-48%!important;top:-32%!important}
+}
+</style>
 </body></html>
