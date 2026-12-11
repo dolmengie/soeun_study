@@ -899,19 +899,22 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
     </svg>
    </button><small>치약</small></div>
    <div id="brushTool" class="brush-tool" role="button" aria-label="칫솔을 잡고 드래그">
-    <svg class="brush-new-toothbrush" viewBox="0 0 110 76" role="img" aria-label="민트색 손잡이 칫솔">
-     <defs><linearGradient id="brushHandle" x1="0" x2="1"><stop stop-color="#a7f0d9"/><stop offset=".55" stop-color="#42c5a4"/><stop offset="1" stop-color="#168c83"/></linearGradient></defs>
-     <g transform="rotate(-24 55 38)">
-      <rect x="44" y="24" width="18" height="48" rx="9" fill="url(#brushHandle)" stroke="#187f78" stroke-width="1.5"/>
-      <path d="M48 31 Q53 35 58 31" fill="none" stroke="#dffff5" stroke-width="3" stroke-linecap="round"/>
-      <rect x="31" y="8" width="44" height="23" rx="9" fill="#f7ffff" stroke="#258d91" stroke-width="2"/>
-      <rect x="35" y="11" width="36" height="15" rx="6" fill="#d9f8ef"/>
-      <path d="M37 12 V5 M43 11 V3 M49 10 V2 M55 10 V2 M61 11 V3 M67 12 V5" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M37 13 V7 M43 12 V5 M49 11 V4 M55 11 V4 M61 12 V5 M67 13 V7" stroke="#44b9c5" stroke-width="1.5" stroke-linecap="round"/>
-      <circle cx="53" cy="48" r="3" fill="#d6fff2"/>
-     </g>
+    <svg class="brush-new-toothbrush" viewBox="0 0 150 58" role="img" aria-label="분홍색과 민트색 어린이용 칫솔">
+     <defs>
+      <linearGradient id="brushHandleNew" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#9df0dc"/><stop offset=".52" stop-color="#48c6ad"/><stop offset="1" stop-color="#239b91"/></linearGradient>
+      <linearGradient id="brushHeadNew" x1="0" x2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bdeee9"/></linearGradient>
+     </defs>
+     <path d="M48 28 Q67 27 82 29 L133 31 Q141 32 142 37 Q141 42 133 43 L82 45 Q63 48 48 42Z" fill="url(#brushHandleNew)" stroke="#208e85" stroke-width="1.8"/>
+     <path d="M78 31 Q99 32 130 34" fill="none" stroke="#d9fff5" stroke-width="3" stroke-linecap="round"/>
+     <path d="M42 19 Q48 15 60 17 L72 21 Q78 24 76 31 L73 42 Q71 48 63 48 L43 46 Q34 44 32 37 L32 28 Q34 21 42 19Z" fill="url(#brushHeadNew)" stroke="#238e91" stroke-width="2"/>
+     <path d="M38 22 Q51 17 66 23 L70 29 Q54 34 36 28Z" fill="#f5b7cb" stroke="#d887a7" stroke-width="1"/>
+     <path d="M39 21 Q39 12 44 10 M47 19 Q47 10 52 8 M55 19 Q57 10 62 10 M63 21 Q67 13 71 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+     <path d="M39 21 Q39 14 44 12 M47 19 Q48 12 52 10 M56 19 Q58 12 62 12 M64 21 Q67 15 70 16" fill="none" stroke="#69c6bd" stroke-width="1.6" stroke-linecap="round"/>
+     <path d="M79 36 Q102 38 128 37" fill="none" stroke="#dffff5" stroke-width="1.6" stroke-linecap="round"/>
+     <circle cx="96" cy="39" r="2" fill="#e8fff9"/>
     </svg>
    </div>
+   <small>칫솔</small>
    <div id="brushCup" class="brush-cup" role="button" aria-label="물컵을 잡고 드래그"><span class="brush-glass"><i></i></span><small>물컵</small></div>
    <span id="brushToolHint">칫솔을 치약에 가져가 봐!</span>
   </div>
@@ -2322,4 +2325,63 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
  #brushGame .brush-paste{width:clamp(64px,6.5vw,78px)!important;height:clamp(62px,14vh,76px)!important}
 }
 </style>
-</body></html>
+</body>
+<style id="brush-scene-and-toothbrush-refinement">
+/* 칫솔은 머리·짧은 모·가늘어지는 손잡이가 한눈에 보이는 어린이용 형태 */
+#brushGame .brush-tool{
+ width:clamp(108px,16vw,142px)!important;height:clamp(58px,8vh,68px)!important;
+ min-height:58px!important;padding:3px 5px!important;gap:0!important;
+ background:#fff!important;border:1px solid #d8eee8!important;border-radius:16px!important;
+ box-shadow:0 3px 0 #c8e3dc,0 5px 10px #355b4b18!important;
+}
+#brushGame .brush-new-toothbrush{
+ display:block!important;width:clamp(98px,14vw,130px)!important;
+ height:clamp(42px,6vh,54px)!important;overflow:visible!important;
+ filter:drop-shadow(0 2px 2px #31566a33)!important;pointer-events:none!important;
+}
+#brushGame .brush-tool>small{
+ display:block!important;margin-top:-1px!important;font-size:11px!important;
+ line-height:1.15!important;font-weight:1000!important;color:#5b766d!important;
+}
+#brushGame .brush-tool.dragging{width:clamp(108px,16vw,142px)!important;height:58px!important}
+#brushGame .brush-tool.dragging .brush-new-toothbrush{width:112px!important;height:44px!important}
+#brushGame .brush-tool.dragging>small{display:none!important}
+
+/* 동물 얼굴을 키우고 입을 얼굴 아래쪽에 겹쳐 배치해 실제로 입을 벌린 모습 */
+#brushGame .brush-animal{width:min(98%,760px)!important;overflow:visible!important}
+#brushGame .brush-animal-emoji{
+ top:-3%!important;font-size:clamp(150px,31vmin,285px)!important;
+ line-height:1!important;z-index:1!important;
+}
+#brushGame .brush-cheek{top:34%!important;width:15%!important;height:13%!important;z-index:4!important}
+#brushGame .brush-cheek.left{left:12%!important}
+#brushGame .brush-cheek.right{right:12%!important}
+#brushGame .brush-mouth{
+ top:30%!important;width:min(84%,560px)!important;height:61%!important;
+ min-height:0!important;z-index:6!important;
+ border-width:clamp(5px,1.1vmin,10px)!important;
+ border-radius:46% 46% 43% 43%!important;
+}
+#brushGame .brush-teeth{z-index:9!important}
+@media(orientation:portrait){
+ #brushGame .brush-animal{width:100%!important}
+ #brushGame .brush-animal-emoji{top:0!important;font-size:clamp(145px,38vw,230px)!important}
+ #brushGame .brush-cheek{top:34%!important}
+ #brushGame .brush-mouth{
+  top:31%!important;width:min(88%,440px)!important;height:58%!important;
+  min-height:0!important;border-width:6px!important;
+ }
+ #brushGame .brush-tool{width:92px!important;height:54px!important;min-height:54px!important}
+ #brushGame .brush-new-toothbrush{width:86px!important;height:38px!important}
+ #brushGame .brush-tool>small{font-size:10px!important}
+ #brushGame .brush-tool.dragging{width:92px!important;height:54px!important}
+ #brushGame .brush-tool.dragging .brush-new-toothbrush{width:86px!important;height:38px!important}
+}
+@media(max-height:430px) and (orientation:landscape){
+ #brushGame .brush-animal-emoji{font-size:clamp(120px,30vh,190px)!important}
+ #brushGame .brush-mouth{top:29%!important;height:60%!important}
+ #brushGame .brush-tool{height:52px!important;min-height:52px!important}
+}
+</style>
+
+</html>
