@@ -848,9 +848,10 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
   <header class="cooking-head"><div><div class="spot-kicker">👩‍🍳 소은이 꼬마 요리사</div><h2>오늘의 요리 미션!</h2></div><button id="cookingClose" class="rabbit-close">✕</button></header>
   <div class="cooking-stats"><b id="cookingStage">요리 1</b><span id="cookingRecipe">오늘 만들 요리를 확인해 봐!</span><span id="cookingStep">준비!</span></div>
   <div class="cooking-intro"><div class="cooking-intro-dish" id="cookingIntroDish">🍕</div><div class="cooking-intro-title" id="cookingIntroTitle">피자를 만들어요!</div><div class="cooking-intro-desc">필요한 재료를 확인하고, 재료를 냄비나 접시로 끌어다 놓아 봐!</div><div class="cooking-intro-ingredients" id="cookingIntroIngredients"></div><button id="cookingBegin" class="cooking-begin">👩‍🍳 요리 시작!</button></div>
+  <div class="cooking-guide"><div id="cookingInstruction" class="cooking-instruction">필요한 재료를 냄비에 넣어 줘!</div><div id="cookingSub" class="cooking-sub">재료를 손가락으로 꾹 누르고 끌어와!</div></div>
   <div class="cooking-main">
    <div class="cooking-scene"><div class="cooking-chef">👩‍🍳</div><div id="cookingDish" class="cooking-dish cooking-drop">🍲</div><div id="cookingSceneLabel" class="cooking-scene-label">재료를 이곳에 끌어다 놓아!</div><div id="cookingAdded" class="cooking-added"></div></div>
-   <div class="cooking-work"><div id="cookingInstruction" class="cooking-instruction">필요한 재료를 냄비에 넣어 줘!</div><div id="cookingSub" class="cooking-sub">재료를 손가락으로 꾹 누르고 끌어와!</div><div id="cookingOptions" class="cooking-options"></div><div id="cookingFeedback" class="cooking-feedback">재료를 냄비에 쏙 넣어 보자! 😊</div></div>
+   <div class="cooking-work"><div id="cookingOptions" class="cooking-options"></div><div id="cookingFeedback" class="cooking-feedback">재료를 냄비에 쏙 넣어 보자! 😊</div></div>
   </div>
   <div class="cooking-bottom"><div id="cookingProgress" class="cooking-progress"></div><span>재료를 모두 넣으면 요리 완성! ⭐</span></div>
  </div>
@@ -2546,4 +2547,73 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
 }
 </style>
 
+
+<style id="cooking-layout-guide-and-button-fix">
+/* 조리 중에는 안내를 위쪽에, 기존 조리 화면을 아래쪽에 배치 */
+#cookingGame .cooking-panel.playing{
+ display:grid!important;
+ grid-template-rows:auto auto auto minmax(0,1fr) auto!important;
+}
+#cookingGame .cooking-panel.playing .cooking-guide{
+ display:flex!important;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:clamp(2px,0.7vmin,7px);
+ min-width:0;
+ min-height:0;
+ width:100%;
+ padding:clamp(5px,1vmin,10px) clamp(8px,1.5vmin,16px);
+ box-sizing:border-box;
+ border:2px solid #f2e4d1;
+ border-radius:14px;
+ background:#fff7e9;
+ text-align:center;
+}
+#cookingGame .cooking-panel.playing .cooking-instruction{
+ font-size:clamp(15px,2.5vmin,23px)!important;
+ line-height:1.2;
+ font-weight:1000;
+}
+#cookingGame .cooking-panel.playing .cooking-sub{
+ font-size:clamp(11px,1.7vmin,15px)!important;
+ line-height:1.2;
+}
+#cookingGame .cooking-panel.playing .cooking-main{
+ display:grid!important;
+ grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;
+ min-height:0;
+}
+#cookingGame .cooking-panel.playing .cooking-work{
+ display:flex!important;
+ min-height:0;
+ overflow:auto;
+}
+#cookingGame .cooking-panel.playing #cookingOptions{
+ flex:1 1 auto;
+ min-height:0;
+ align-content:center;
+}
+#cookingGame .cooking-panel.playing #cookingCookBtn{
+ display:block!important;
+ width:auto!important;
+ min-width:min(65%,240px);
+ max-width:100%;
+ min-height:0!important;
+ height:auto!important;
+ padding:clamp(9px,1.5vmin,15px) clamp(18px,3vmin,30px)!important;
+ margin:auto!important;
+ align-self:center;
+ flex:0 0 auto!important;
+ line-height:1.2!important;
+ white-space:normal;
+}
+#cookingGame .cooking-panel.intro .cooking-guide{display:none!important}
+@media(max-height:460px){
+ #cookingGame .cooking-panel.playing .cooking-guide{padding:3px 7px;gap:2px}
+ #cookingGame .cooking-panel.playing .cooking-instruction{font-size:clamp(13px,3.2vh,18px)!important}
+ #cookingGame .cooking-panel.playing .cooking-sub{font-size:clamp(10px,2.2vh,13px)!important}
+}
+</style>
 </html>
