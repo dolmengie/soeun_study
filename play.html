@@ -1978,4 +1978,57 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
 #brushGame .brush-panel #brushResult.show{display:flex!important;visibility:visible!important;opacity:1!important;z-index:100!important;pointer-events:auto!important}
 #brushGame .brush-panel #brushResult.show .brush-action{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:101}
 </style>
+
+<style id="soeun-home-button-layout-v2">
+/* 홈 버튼을 터치하기 쉽게 키우고, 게임 제목과 겹치지 않도록 상단 전용 공간을 확보 */
+#soeunHomeButton{
+  position:fixed!important;
+  z-index:50000!important;
+  top:max(8px,env(safe-area-inset-top))!important;
+  left:max(8px,env(safe-area-inset-left))!important;
+  right:auto!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:clamp(148px,19vw,190px)!important;
+  min-height:clamp(46px,6.2vmin,54px)!important;
+  padding:11px 19px!important;
+  border:2px solid #ffe0e7!important;
+  border-radius:999px!important;
+  background:linear-gradient(135deg,#fff 0%,#fff4f6 100%)!important;
+  color:#65463b!important;
+  font-size:clamp(14px,1.9vmin,17px)!important;
+  line-height:1.15!important;
+  font-weight:1000!important;
+  white-space:nowrap!important;
+  box-shadow:0 5px 16px #533b3026!important;
+  text-decoration:none!important;
+}
+/* 쓰기/그리기 화면의 기존 상단 브랜드·점수 줄을 버튼 아래로 이동 */
+body[data-game="writing"]>main>.top,
+body[data-game="drawing"]>main>.top{
+  margin-top:clamp(54px,7.5vmin,68px)!important;
+}
+/* 미니게임 제목도 버튼 아래의 독립된 줄에서 시작 */
+.rabbit-head,.spot-header,.number-head,.cooking-head,
+.memory-head,.poop-head,.brush-head{
+  margin-top:clamp(54px,7.5vmin,68px)!important;
+  min-height:clamp(34px,5vmin,48px);
+}
+/* 세로가 짧은 가로 화면에서는 상단 여백을 줄여 게임판 공간 보존 */
+@media(orientation:landscape) and (max-height:500px){
+  #soeunHomeButton{
+    min-width:142px!important;
+    min-height:42px!important;
+    padding:8px 15px!important;
+    font-size:14px!important;
+  }
+  body[data-game="writing"]>main>.top,
+  body[data-game="drawing"]>main>.top,
+  .rabbit-head,.spot-header,.number-head,.cooking-head,
+  .memory-head,.poop-head,.brush-head{
+    margin-top:46px!important;
+  }
+}
+</style>
 </body></html>
