@@ -1118,7 +1118,10 @@ const cookingRecipes=[
 ];
 let cookingStage=1,cookingRecipe=null,cookingAdded=[],cookingDrag=null,cookingIntroPending=true;
 function cookingShowIntro(){
- const panel=document.querySelector('.cooking-panel');panel.classList.add('intro');
+ const panel=document.querySelector('#cookingGame .cooking-panel');
+ const intro=document.querySelector('#cookingGame .cooking-intro');
+ if(intro){intro.hidden=false;intro.style.removeProperty('display')}
+ panel.classList.remove('playing');panel.classList.add('intro');
  $('cookingStage').textContent='요리 '+cookingStage;
  $('cookingRecipe').textContent='오늘의 메뉴: '+cookingRecipe.name;
  $('cookingStep').textContent='준비!';
@@ -1135,7 +1138,10 @@ function cookingPickRecipe(){
 function cookingStart(){cookingStage=1;$('cookingGame').classList.add('show');cookingPickRecipe()}
 function cookingNew(){cookingStage++;cookingPickRecipe()}
 function cookingBegin(){
- document.querySelector('.cooking-panel').classList.remove('intro');
+ const panel=document.querySelector('#cookingGame .cooking-panel');
+ const intro=document.querySelector('#cookingGame .cooking-intro');
+ panel.classList.remove('intro');panel.classList.add('playing');
+ if(intro){intro.hidden=true;intro.style.setProperty('display','none','important')}
  cookingAdded=[];$('cookingDish').textContent=cookingRecipe.dish;
  $('cookingAdded').textContent='';$('cookingSceneLabel').textContent='재료를 냄비에 넣어 줘!';
  $('cookingInstruction').textContent='필요한 재료를 냄비에 넣어 줘!';
@@ -2519,6 +2525,17 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
 <style id="poop-toilet-hide-clean-label">
 /* 변기 카드 안의 '깨끗해요' 및 상태 문구를 화면에서 숨김 */
 #poopGame .poop-toilet>small{display:none!important}
+</style>
+
+
+<style id="cooking-intro-state-fix">
+/* 재료 소개 화면과 실제 조리 화면은 절대 동시에 노출하지 않는다 */
+#cookingGame .cooking-panel.playing .cooking-intro{display:none!important}
+#cookingGame .cooking-panel.playing .cooking-main{display:grid!important}
+#cookingGame .cooking-panel.playing .cooking-bottom{display:flex!important}
+#cookingGame .cooking-panel.intro .cooking-intro{display:flex!important}
+#cookingGame .cooking-panel.intro .cooking-main,
+#cookingGame .cooking-panel.intro .cooking-bottom{display:none!important}
 </style>
 
 </html>
