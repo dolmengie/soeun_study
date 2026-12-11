@@ -1341,19 +1341,25 @@ const brushAnimals=[
 ];
 function brushCount(){return Math.min(20,6+(brushStage-1)*2)}
 function brushRottenCount(){return Math.min(brushCount()-1,2+Math.floor((brushStage-1)*1.35))}
-function brushUpdate(){
- // DOM의 실제 이빨 상태를 진행 표시와 판정의 단일 기준으로 사용한다.
+function brushRemainingTargets(){
  const teeth=$('brushTeeth');
- const cleaned=teeth?.querySelectorAll('.brush-tooth.clean').length||0;
- const foamed=teeth?.querySelectorAll('.brush-tooth.foamy').length||0;
+ return {rotten:teeth?.querySelectorAll('.brush-tooth.rotten').length||0,foamed:teeth?.querySelectorAll('.brush-tooth.foamy').length||0,cleaned:teeth?.querySelectorAll('.brush-tooth.clean').length||0};
+}
+function brushAllTargetsFinished(){
+ const remaining=brushRemainingTargets();
+ return remaining.rotten===0&&remaining.foamed===0&&remaining.cleaned>=brushTargetCount;
+}
+function brushUpdate(){
+ // 실제 이빨의 상태를 기준으로 진행률과 다음 행동을 함께 결정한다.
+ const state=brushRemainingTargets(),teeth=$('brushTeeth');
  if(teeth){
   brushCleaned=new Set(Array.from(teeth.querySelectorAll('.brush-tooth.clean'),el=>Number(el.dataset.tooth)));
   brushFoamed=new Set([...Array.from(teeth.querySelectorAll('.brush-tooth.foamy'),el=>Number(el.dataset.tooth)),...brushCleaned]);
  }
  $('brushStage').textContent='스테이지 '+brushStage;
- $('brushProgress').textContent='헹군 이빨 '+cleaned+' / '+brushTargetCount+' · 남은 거품 '+foamed;
+ $('brushProgress').textContent='헹군 이빨 '+state.cleaned+' / '+brushTargetCount+' · 남은 충치 '+state.rotten+' · 남은 거품 '+state.foamed;
  $('brushAnimalName').textContent=brushAnimal.name;
- $('brushToolHint').textContent=foamed>0?'물컵으로 거품을 헹궈 줘':cleaned>=brushTargetCount?'깨끗해졌어! 정말 잘했어!':brushLoaded?'칫솔로 남은 충치를 닦아 줘':'칫솔을 치약에 가져가 봐!';
+ $('brushToolHint').textContent=state.foamed>0?'물컵으로 거품을 헹궈 줘':state.rotten>0?(brushLoaded?'칫솔로 남은 충치를 닦아 줘':'칫솔을 치약에 가져가 봐!'):'깨끗해졌어! 정말 잘했어!';
 }
 function brushAdvance(){brushStage=brushStage>=brushAnimals.length?1:brushStage+1;brushStart()}
 function brushEnsureResult(){
@@ -1406,10 +1412,10 @@ function brushRinseTooth(el){
  $('brushCup').classList.remove('splash');void $('brushCup').offsetWidth;$('brushCup').classList.add('splash');
  $('brushScene')?.classList.remove('sparkle');void $('brushScene').offsetWidth;$('brushScene').classList.add('sparkle');
  if(typeof rabbitTone==='function'){rabbitTone(880,.09,'triangle',.07);rabbitTone(1175,.12,'sine',.05,.06)}
- brushUpdate();if(($('brushTeeth')?.querySelectorAll('.brush-tooth.clean').length||0)>=brushTargetCount)brushComplete();
+ brushUpdate();if(brushAllTargetsFinished())brushComplete();
 }
 function brushComplete(){
- if(brushCompleted||(($('brushTeeth')?.querySelectorAll('.brush-tooth.clean').length||0)<brushTargetCount))return;
+ if(brushCompleted||!brushAllTargetsFinished())return;
  brushCompleted=true;brushDragging=false;
  brushRestoreDragSource();
  if(brushActiveEl){brushActiveEl.remove();brushActiveEl=null}
@@ -1543,7 +1549,7 @@ function brushPointerUp(e){
  brushRestoreDragSource();
  brushSourceEl=null;brushSourceVisibility=null;
  brushDragOrigin=null;brushLastPoint=null;brushDidMove=false;brushLastTarget=-1;
- if(!brushCompleted){const remaining=$('brushTeeth')?.querySelectorAll('.brush-tooth.foamy').length||0;$('brushMessage').textContent=remaining>0?'물컵으로 남은 거품을 헹궈 줘!':'칫솔로 남은 충치를 닦아 줘!';brushUpdate();}
+ if(!brushCompleted){const remaining=brushRemainingTargets();$('brushMessage').textContent=remaining.foamed>0?'물컵으로 남은 거품을 헹궈 줘!':remaining.rotten>0?(brushLoaded?'칫솔로 남은 충치를 닦아 줘!':'먼저 칫솔에 치약을 묻혀 줘!'):'거의 다 됐어!';brushUpdate();if(brushAllTargetsFinished())brushComplete();}
 }
 $('brushTool').addEventListener('pointerdown',brushPointerDown);
 $('brushCup').addEventListener('pointerdown',brushCupPointerDown);
