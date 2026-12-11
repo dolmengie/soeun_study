@@ -2635,4 +2635,31 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
  filter:drop-shadow(0 7px 4px #493b3525);
 }
 </style>
+
+<style id="cooking-cook-button-horizontal-fix">
+/* 재료를 모두 넣은 뒤 표시되는 요리 시작 버튼은 3열 그리드를 가로 전체로 사용 */
+#cookingGame #cookingOptions #cookingCookBtn{
+ display:flex!important;
+ grid-column:1 / -1!important;
+ justify-self:center!important;
+ align-self:center!important;
+ align-items:center!important;
+ justify-content:center!important;
+ flex-direction:row!important;
+ width:max-content!important;
+ min-width:min(100%,260px)!important;
+ max-width:100%!important;
+ height:auto!important;
+ min-height:48px!important;
+ padding:12px 22px!important;
+ box-sizing:border-box!important;
+ white-space:nowrap!important;
+ word-break:keep-all!important;
+ overflow-wrap:normal!important;
+ writing-mode:horizontal-tb!important;
+ text-orientation:mixed!important;
+ line-height:1.2!important;
+ font-size:clamp(15px,2.2vmin,20px)!important;
+}
+</style>
 </html>
