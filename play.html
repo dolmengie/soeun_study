@@ -913,8 +913,8 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
      <path d="M79 36 Q102 38 128 37" fill="none" stroke="#dffff5" stroke-width="1.6" stroke-linecap="round"/>
      <circle cx="96" cy="39" r="2" fill="#e8fff9"/>
     </svg>
+    <small>칫솔</small>
    </div>
-   <small>칫솔</small>
    <div id="brushCup" class="brush-cup" role="button" aria-label="물컵을 잡고 드래그"><span class="brush-glass"><i></i></span><small>물컵</small></div>
    <span id="brushToolHint">칫솔을 치약에 가져가 봐!</span>
   </div>
@@ -2382,6 +2382,102 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
  #brushGame .brush-mouth{top:29%!important;height:60%!important}
  #brushGame .brush-tool{height:52px!important;min-height:52px!important}
 }
+</style>
+
+
+<style id="soeun-game-layout-refinement-20261211">
+/* 숫자 쓰기: 필기 영역을 그림보다 넓게 확보 */
+#numberGame .number-work{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;gap:clamp(7px,1.4vmin,14px)!important}
+#numberGame .number-write-card{min-width:0;width:100%;padding:clamp(7px,1.3vmin,14px)!important}
+#numberGame .number-write-card canvas{width:100%!important;max-width:none!important;min-width:0!important}
+
+/* 요리 시작 후 네 영역을 명시적으로 배분해 제목·재료·버튼 잘림 방지 */
+#cookingGame{overflow:hidden!important}
+#cookingGame .cooking-panel:not(.intro){
+ width:min(100%,1100px)!important;max-width:1100px!important;
+ height:100%!important;max-height:100%!important;min-height:0!important;
+ grid-template-rows:auto auto minmax(0,1fr) auto!important;
+ overflow:hidden!important;gap:clamp(5px,1vmin,10px)!important;
+}
+#cookingGame .cooking-main{min-width:0!important;min-height:0!important;overflow:hidden!important}
+#cookingGame .cooking-scene,#cookingGame .cooking-work{min-width:0!important;min-height:0!important;overflow:auto!important}
+#cookingGame .cooking-options{min-width:0!important;min-height:0!important;overflow:auto!important;align-content:center!important}
+#cookingGame .cooking-bottom{min-height:0!important;flex-wrap:wrap!important}
+#cookingGame .cooking-intro{min-width:0!important;min-height:0!important;overflow:auto!important;gap:clamp(8px,1.8vmin,18px)!important;padding:clamp(10px,2vmin,22px)!important}
+#cookingGame .cooking-intro-dish{font-size:clamp(82px,18vmin,150px)!important;line-height:1.05!important}
+#cookingGame .cooking-intro-title{font-size:clamp(25px,4.5vmin,38px)!important}
+#cookingGame .cooking-intro-desc{font-size:clamp(13px,2vmin,18px)!important}
+#cookingGame .cooking-intro-ingredients{gap:clamp(8px,1.6vmin,16px)!important;max-width:100%!important}
+#cookingGame .cooking-intro-ingredients span{padding:clamp(9px,1.6vmin,15px) clamp(13px,2vmin,20px)!important;font-size:clamp(22px,4vmin,34px)!important;border-radius:18px!important}
+#cookingGame .cooking-begin{min-height:clamp(54px,8vmin,76px)!important;padding:clamp(13px,2.2vmin,20px) clamp(30px,5vmin,54px)!important;font-size:clamp(21px,3.4vmin,30px)!important;border-radius:22px!important;box-shadow:0 6px 0 #e49a43,0 8px 16px #a66c3028!important}
+@media(orientation:portrait){
+ #numberGame .number-work{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,.78fr) minmax(0,1.22fr)!important}
+ #numberGame #numberCanvas{height:clamp(150px,54vw,250px)!important;max-height:64vw!important;min-height:125px!important;aspect-ratio:auto!important}
+ #cookingGame .cooking-panel{width:100%!important;max-width:none!important;height:100%!important;max-height:100%!important}
+ #cookingGame .cooking-panel:not(.intro){grid-template-rows:auto auto minmax(0,1fr) auto!important}
+ #cookingGame .cooking-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+ #cookingGame .cooking-intro-dish{font-size:clamp(76px,17vmin,135px)!important}
+ #cookingGame .cooking-intro-ingredients span{font-size:clamp(20px,3.8vmin,30px)!important}
+}
+@media(orientation:landscape){
+ #numberGame .number-work{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important}
+ #numberGame #numberCanvas{height:clamp(160px,34vh,300px)!important;max-height:38vh!important;min-height:130px!important;aspect-ratio:auto!important}
+ #cookingGame .cooking-panel{width:100%!important;height:100%!important}
+}
+
+/* 짝맞추기 카드: 카드 크기는 일정하게, 개수에 따라 중앙 정렬 */
+#memoryGame .memory-grid{
+ grid-template-columns:repeat(var(--memory-cols,3),clamp(76px,12vmin,116px))!important;
+ grid-template-rows:none!important;grid-auto-rows:clamp(76px,12vmin,116px)!important;
+ justify-content:center!important;align-content:center!important;
+ justify-items:center!important;align-items:center!important;
+ gap:clamp(7px,1.5vmin,14px)!important;overflow:auto!important;padding:8px!important;
+}
+#memoryGame .memory-card{
+ width:clamp(76px,12vmin,116px)!important;height:clamp(76px,12vmin,116px)!important;
+ min-width:clamp(76px,12vmin,116px)!important;min-height:clamp(76px,12vmin,116px)!important;
+ max-width:none!important;max-height:none!important;aspect-ratio:1/1!important;
+}
+
+/* 응아 게임 변기 카드: 카드 크기는 일정하게, 보드 중앙에 배치 */
+#poopGame .poop-board{
+ grid-template-columns:repeat(4,clamp(88px,14vmin,128px))!important;
+ grid-template-rows:none!important;grid-auto-rows:clamp(88px,14vmin,128px)!important;
+ justify-content:center!important;align-content:center!important;
+ justify-items:center!important;align-items:center!important;
+ gap:clamp(7px,1.4vmin,14px)!important;overflow:auto!important;padding:8px!important;
+}
+#poopGame .poop-toilet{
+ width:clamp(88px,14vmin,128px)!important;height:clamp(88px,14vmin,128px)!important;
+ min-width:clamp(88px,14vmin,128px)!important;min-height:clamp(88px,14vmin,128px)!important;
+ max-width:none!important;max-height:none!important;
+}
+
+/* 칫솔은 네모 배경 없이 세로로 세우고, 이름은 다른 도구와 동일한 캡슐 라벨 */
+#brushGame #brushTool{
+ flex:0 0 clamp(66px,10vmin,94px)!important;width:clamp(66px,10vmin,94px)!important;
+ height:clamp(108px,17vmin,142px)!important;min-height:0!important;
+ padding:4px 2px 26px!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:flex-start!important;gap:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;overflow:visible!important;
+}
+#brushGame #brushTool .brush-new-toothbrush{
+ display:block!important;flex:0 0 auto!important;
+ width:clamp(42px,6.5vmin,58px)!important;height:clamp(84px,13vmin,108px)!important;
+ transform:rotate(90deg)!important;transform-origin:center center!important;overflow:visible!important;
+}
+#brushGame #brushTool>small,#brushGame .brush-product>small,#brushGame .brush-cup>small{
+ position:absolute!important;left:50%!important;bottom:1px!important;top:auto!important;
+ transform:translateX(-50%)!important;display:block!important;
+ width:max-content!important;max-width:100%!important;margin:0!important;padding:4px 12px!important;
+ border:1px solid #e8d9c8!important;border-radius:999px!important;
+ background:#fff!important;color:#493a30!important;box-shadow:0 2px 5px #0002!important;
+ font-size:clamp(12px,1.8vh,16px)!important;line-height:1.15!important;font-weight:900!important;white-space:nowrap!important;
+}
+#brushGame #brushTool.dragging{width:clamp(66px,10vmin,94px)!important;height:clamp(108px,17vmin,142px)!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#brushGame #brushTool.dragging .brush-new-toothbrush{width:clamp(42px,6.5vmin,58px)!important;height:clamp(84px,13vmin,108px)!important;transform:rotate(90deg)!important}
+#brushGame #brushTool.dragging>small{display:none!important}
 </style>
 
 </html>
