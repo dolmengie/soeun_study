@@ -360,7 +360,7 @@ body>main .prompt .word{
 .spot-photo-wrap img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
 .spot-photo-hotspot{position:absolute;z-index:2;width:13%;aspect-ratio:1;pointer-events:none;border:2px solid transparent;border-radius:50%;padding:0;margin:0;transform:translate(-50%,-50%);background:transparent;cursor:pointer;touch-action:manipulation}
 .spot-photo-hotspot.found{border:3px solid #ed5872;background:#ed587233;box-shadow:0 0 0 2px #fff9,0 2px 8px #273b3b55}
-.spot-photo-hotspot.hint{border:3px dashed #ff9d28;background:#ffcf4333;animation:spotHintPulse .8s ease-in-out infinite alternate}
+.spot-photo-hotspot.hint{border:4px solid #ff8a00!important;background:rgba(255,205,40,.42)!important;outline:4px solid rgba(255,138,0,.65);outline-offset:3px;box-shadow:0 0 0 5px #fff,0 0 24px 12px rgba(255,150,0,.95)!important;opacity:1!important;animation:spotHintPulse .65s ease-in-out infinite alternate;}
 .spot-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px}
 .spot-footer span{font-size:clamp(11px,2vh,14px);font-weight:800;color:#536965}
 .spot-footer button{min-width:155px}.spot-footer-actions{display:flex;align-items:center;gap:8px}.spot-footer-actions button{white-space:nowrap}.spot-hint-button{border:0;border-radius:13px;padding:9px 13px;background:#fff1c9;color:#80601c;font-weight:900;font-size:13px}.spot-hint-button:disabled{opacity:.45}.spot-hint-ring{fill:rgba(255,205,65,.13);stroke:#ff9d28;stroke-width:7;stroke-dasharray:12 7;pointer-events:none;animation:spotHintPulse .8s ease-in-out infinite alternate;vector-effect:non-scaling-stroke}@keyframes spotHintPulse{from{opacity:.45;stroke-width:4}to{opacity:1;stroke-width:8}}.spot-details{pointer-events:none}.spot-markers{pointer-events:none}
@@ -1615,31 +1615,31 @@ const spotDiffs=[
 let spotStage=1,spotFound=new Set(),spotHints=3,spotHintTarget=null;
 const spotPhotoDiffs=[
  [
-  {id:'bird',x:31,y:23,label:'새 색깔'},
-  {id:'sign',x:15,y:43,label:'표지판 하트'},
-  {id:'cushion',x:63,y:48,label:'벤치 쿠션'},
-  {id:'flowers',x:16,y:76,label:'화분 꽃'},
-  {id:'butterfly',x:57,y:84,label:'나비'}
+  {id:'bird',x:31,y:26,label:'새 색깔'},
+  {id:'sign',x:15,y:49,label:'표지판 하트'},
+  {id:'cushion',x:63,y:51,label:'벤치 쿠션'},
+  {id:'flowers',x:15,y:79,label:'화분 꽃 색깔'},
+  {id:'butterfly',x:58,y:87,label:'나비 색깔'}
  ],
  [
-  {id:'bird',x:32,y:27,label:'새 색깔'},
-  {id:'roofbird',x:13,y:7,label:'지붕 위 작은 새'},
-  {id:'hydrangea',x:16,y:63,label:'수국 색깔'},
+  {id:'bird',x:31,y:29,label:'새 색깔'},
+  {id:'roofbird',x:13,y:9,label:'지붕 위 작은 새'},
+  {id:'hydrangea',x:16,y:65,label:'수국 색깔'},
   {id:'cushion',x:63,y:60,label:'의자 쿠션'},
-  {id:'tulips',x:85,y:49,label:'꽃 색깔'}
+  {id:'tulips',x:85,y:50,label:'꽃 색깔'}
  ],
  [
   {id:'bird',x:30,y:46,label:'새 색깔'},
-  {id:'heart',x:15,y:18,label:'새집 하트'},
-  {id:'basket',x:16,y:74,label:'꽃바구니 색깔'},
-  {id:'cushion',x:75,y:64,label:'벤치 쿠션'}
+  {id:'heart',x:14,y:18,label:'새집 하트'},
+  {id:'basket',x:16,y:76,label:'꽃바구니 색깔'},
+  {id:'cushion',x:76,y:65,label:'벤치 쿠션'}
  ],
  [
-  {id:'bird',x:30,y:25,label:'새 색깔'},
-  {id:'hydrangea',x:17,y:57,label:'수국 색깔'},
-  {id:'cushion',x:62,y:69,label:'벤치 쿠션'},
-  {id:'duck',x:75,y:41,label:'연못의 오리'},
-  {id:'flowers',x:88,y:59,label:'꽃 색깔'}
+  {id:'bird',x:31,y:26,label:'새 색깔'},
+  {id:'hydrangea',x:16,y:59,label:'수국 색깔'},
+  {id:'cushion',x:62,y:70,label:'벤치 쿠션'},
+  {id:'duck',x:75,y:42,label:'연못의 오리'},
+  {id:'flowers',x:88,y:60,label:'꽃 색깔'}
  ]
 ];
 function spotPhotoIndex(){return (spotStage-1)%spotPhotoDiffs.length}
@@ -1657,7 +1657,7 @@ function spotStatus(){
  $('spotStage').textContent='스테이지 '+spotStage;
  $('spotCount').textContent='찾은 그림 '+spotFound.size+' / '+count;
  $('spotNext').disabled=spotFound.size<count;
- $('spotMessage').textContent=spotFound.size===count?'🎉 모두 찾았어!':'서로 다른 곳을 찾아 눌러봐!';
+ $('spotMessage').textContent=spotFound.size===count?'🎉 모두 찾았어!':(spotHintTarget?'💡 깜빡이는 동그라미를 찾아봐!':'서로 다른 곳을 찾아 눌러봐!');
  $('spotHintCount').textContent=spotHints;
  $('spotHintButton').disabled=spotHints<=0||spotFound.size===count;
 }
@@ -1701,6 +1701,8 @@ function spotUseHint(){
  spotHints--;
  spotHintTarget=remaining[Math.floor(Math.random()*remaining.length)].id;
  spotRender();
+ const hintEls=document.querySelectorAll('#spotLeft .spot-photo-hotspot.hint,#spotRight .spot-photo-hotspot.hint');
+ hintEls.forEach(el=>{el.style.setProperty('border','4px solid #ff8a00','important');el.style.setProperty('background','rgba(255,205,40,.42)','important');el.style.setProperty('box-shadow','0 0 0 5px #fff,0 0 24px 12px rgba(255,150,0,.95)','important');el.style.setProperty('outline','4px solid rgba(255,138,0,.65)','important')});
  if(typeof rabbitTone==='function')rabbitTone(659,.16,'sine',.045);
 }
 $('spotHintButton').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();spotUseHint()});
