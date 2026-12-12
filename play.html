@@ -17,6 +17,20 @@ canvas{display:block;width:100%;height:220px;border:2px dashed #eadbc9;border-ra
 .result{display:none;margin-top:14px;background:var(--mint);border-radius:20px;padding:16px;text-align:center}.result.show{display:block}.stars{font-size:28px}.result strong{font-size:25px}.recognized{font-size:14px;color:#52675b;margin:7px 0 12px;min-height:20px}
 .next{width:100%;background:#ffcf68!important;margin-top:8px}.foot{text-align:center;font-size:11px;color:#a99b8e;margin:15px 4px}
 button{cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.6}
+/* 틀린그림찾기 화면도 본 게임과 동일하게 가로형으로 회전 */
+@media (orientation:portrait){
+ .spot-game{width:100dvh;height:100dvw;inset:0 auto auto 0;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:8px;overflow:hidden}
+ .spot-game.show{display:flex}
+ .spot-panel{width:100%;height:100%;min-width:0;min-height:0}
+ .spot-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-width:0;min-height:0}
+ .spot-card{min-width:0;min-height:0}
+ .spot-art{min-width:0;min-height:0}
+ .spot-photo-wrap{height:100%;width:auto;max-width:100%;aspect-ratio:3 / 4;flex:0 1 auto}
+}
+@media (orientation:landscape){
+ .spot-game{width:100vw;height:100dvh;transform:none}
+ .spot-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+}
 @media (orientation:portrait){
  body{overflow:hidden}
  body>main{position:fixed;top:0;left:0;width:100dvh;height:100dvw;min-height:0;margin:0;padding:12px 18px 16px;overflow:hidden;transform-origin:top left;transform:translateX(100vw) rotate(90deg);display:grid;grid-template-columns:minmax(180px,.5fr) minmax(0,2.4fr);grid-template-areas:"top top" "heading paper" "tabs paper" "prompt paper" "result paper" "foot foot";grid-template-rows:auto auto auto minmax(0,1fr) auto auto;column-gap:20px;row-gap:8px;align-content:stretch}
