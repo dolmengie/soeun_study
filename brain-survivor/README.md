@@ -43,3 +43,10 @@ GitHub Pages는 정적 호스팅이므로 여러 기기 간 실시간 방 목록
 
 ## 미완료 / 제한
 현재 UI 미리보기는 실제 다중 기기 실시간 서비스가 아니다. 카메라 미리보기는 참여 기기 로컬에만 표시되며 사회자에게 전송되지 않는다.
+
+
+## Database baseline
+- `supabase/schema.sql` defines rooms, teams, team member roster, game sessions, private answer keys, and one-answer-per-team constraints.
+- Team reservation is performed atomically by the `claim_team` RPC so two devices cannot claim the same team simultaneously.
+- Answer keys are stored separately from participant-readable game session metadata.
+- This SQL has been authored but not applied to a Supabase project or integration-tested yet.
