@@ -174,9 +174,9 @@ function showWin(){
  if($('winOverlay').classList.contains('show'))return;
  $('forestArt').textContent=plots.map(p=>p.tree.tree).join(' ');
  $('winText').textContent='소은이가 '+plots.length+'그루의 나무를 정성껏 키웠어요! 지구가 초록초록해졌어요 💚';
- $('nextBtn').textContent='다음 스테이지 🌱';$('winOverlay').classList.add('show');
+ $('nextBtn').textContent=stage>=TREES.length?'처음부터 다시 🌱':'다음 스테이지 🌱';$('winOverlay').classList.add('show');
 }
-$('nextBtn').addEventListener('click',()=>{stage++;$('winOverlay').classList.remove('show');makeStage()});
+$('nextBtn').addEventListener('click',()=>{stage=stage>=TREES.length?1:stage+1;$('winOverlay').classList.remove('show');makeStage()});
 $('homeBtn').addEventListener('click',()=>location.href='index.html');
 makeStage();
 })();
