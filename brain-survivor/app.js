@@ -22,3 +22,17 @@ async function renderParticipant(teamId){role='team';const r=currentRoom,t=r.tea
 $('#back-home').onclick=renderHome;$('#camera-test').onclick=async()=>{try{localStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('#self-video').srcObject=localStream;$('#camera-placeholder').hidden=true;$('#camera-off').disabled=false}catch(e){notify('카메라 권한을 허용해 주세요. HTTPS 환경이 필요합니다.')}};$('#camera-off').onclick=stopCamera;const sync=()=>{const status=$('#participant-status'),desc=$('#participant-desc'),area=$('#question-area');if(!status)return;const live=rooms.find(x=>x.code===r.code)||r;const state=live.status;if(state==='waiting'){status.textContent='게임 대기중';desc.textContent='사회자가 게임을 시작하면 문제가 나타납니다.';area.innerHTML=''}else if(state==='playing'){status.textContent=live.game||'게임 진행중';desc.textContent='팀원들과 상의해 하나의 답을 제출하세요.';area.innerHTML=`<input class="answer-input" id="team-answer" placeholder="우리 팀 답변 입력"><button class="btn btn-primary" id="submit-answer" style="margin-top:10px">팀 답변 제출</button>`;$('#submit-answer').onclick=()=>{const val=$('#team-answer').value.trim();if(!val){notify('팀 답변을 입력해 주세요.');return}t.answer=val;t.submitted=true;saveRooms();notify('팀 답변을 제출했습니다.');sync()};if(t.submitted)area.innerHTML='<p class="pill selected">답변 제출 완료 · 사회자 정답 공개 대기</p>'}else if(state==='finished'){status.textContent='게임 종료!';desc.textContent='팀원들이 함께 카메라에 나오도록 준비해 주세요.';area.innerHTML='<p class="pill">답변 입력이 마감되었습니다.</p>';if(!localStream)$('#camera-test').click()}else if(state==='revealed'){status.textContent='정답 공개';desc.textContent='우리 팀 결과를 확인하세요.';area.innerHTML=`<div class="result-mark">${t.correct?'O':'X'}</div><p>우리 팀 답변: ${esc(t.answer||'미제출')}</p>`} };sync();window.addEventListener('storage',sync);}
 function stopCamera(){if(localStream){localStream.getTracks().forEach(x=>x.stop());localStream=null}const v=$('#self-video');if(v)v.srcObject=null;if($('#camera-placeholder'))$('#camera-placeholder').hidden=false;if($('#camera-off'))$('#camera-off').disabled=true}
 renderHome();
+// Cross-tab preview sync only. Real cross-device sync is intentionally deferred to the backend integration.
+window.addEventListener('storage', (event) => {
+  if (event.key !== STORAGE) return;
+  rooms = loadRooms();
+  if (role === 'host' && currentRoom) {
+    const fresh = rooms.find(room => room.code === currentRoom.code);
+    if (fresh) { currentRoom = fresh; renderHost(); }
+  } else if (role === 'team' && currentRoom) {
+    const fresh = rooms.find(room => room.code === currentRoom.code);
+    if (fresh) { currentRoom = fresh; }
+  } else if (!role) {
+    renderRoomList();
+  }
+});
