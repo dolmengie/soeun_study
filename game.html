@@ -356,9 +356,11 @@ body>main .prompt .word{
 .spot-card{min-width:0;min-height:0;display:flex;flex-direction:column;background:#fbfcfa;border:1px solid #e2e9e5;border-radius:14px;padding:5px;overflow:hidden}
 .spot-card>b{text-align:center;font-size:12px;color:#647873;padding:1px 0 4px;letter-spacing:.02em}
 .spot-art{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:10px}
-.spot-art svg{width:100%;height:100%;display:block;touch-action:manipulation}
-.spot-hotspot{fill:transparent;stroke:transparent;cursor:pointer;pointer-events:all}
-.spot-found{fill:none;stroke:#ed5872;stroke-width:6;pointer-events:none;filter:drop-shadow(0 1px 2px #fff)}
+.spot-photo-wrap{position:relative;height:100%;max-width:100%;aspect-ratio:759/1024;overflow:hidden;border-radius:8px;background:#eef2ed;touch-action:manipulation}
+.spot-photo-wrap img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.spot-photo-hotspot{position:absolute;z-index:2;width:15%;aspect-ratio:1;border:2px solid transparent;border-radius:50%;padding:0;margin:0;transform:translate(-50%,-50%);background:transparent;cursor:pointer;touch-action:manipulation}
+.spot-photo-hotspot.found{border:3px solid #ed5872;background:#ed587233;box-shadow:0 0 0 2px #fff9,0 2px 8px #273b3b55}
+.spot-photo-hotspot.hint{border:3px dashed #ff9d28;background:#ffcf4333;animation:spotHintPulse .8s ease-in-out infinite alternate}
 .spot-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px}
 .spot-footer span{font-size:clamp(11px,2vh,14px);font-weight:800;color:#536965}
 .spot-footer button{min-width:155px}.spot-footer-actions{display:flex;align-items:center;gap:8px}.spot-footer-actions button{white-space:nowrap}.spot-hint-button{border:0;border-radius:13px;padding:9px 13px;background:#fff1c9;color:#80601c;font-weight:900;font-size:13px}.spot-hint-button:disabled{opacity:.45}.spot-hint-ring{fill:rgba(255,205,65,.13);stroke:#ff9d28;stroke-width:7;stroke-dasharray:12 7;pointer-events:none;animation:spotHintPulse .8s ease-in-out infinite alternate;vector-effect:non-scaling-stroke}@keyframes spotHintPulse{from{opacity:.45;stroke-width:4}to{opacity:1;stroke-width:8}}.spot-details{pointer-events:none}.spot-markers{pointer-events:none}
@@ -1257,29 +1259,47 @@ const spotDiffs=[
  [{id:'sunSafari',x:500,y:75,r:30,l:'<circle r="12" fill="#fff0c3"/>',rgt:'<circle r="12" fill="#f29a7c"/>'},{id:'birdSafari',x:300,y:90,r:20,l:'<path d="M-10 0q10 -12 20 0" fill="none" stroke="#536e6c" stroke-width="4"/>',rgt:'<circle r="6" fill="#536e6c"/>'},{id:'giraffe',x:290,y:230,r:28,l:'<circle r="5" fill="#8f6c4a"/>',rgt:'<circle r="5" fill="#fff0c3"/>'},{id:'treeSafari',x:100,y:170,r:24,l:'<circle r="13" fill="#7e9d70"/>',rgt:'<circle r="9" fill="#7e9d70"/>'},{id:'tent',x:390,y:280,r:25,l:'<path d="M-20 12L0 -15 20 12Z" fill="#e6a477"/>',rgt:'<path d="M-20 12L0 -15 20 12Z" fill="#8fb9ad"/>'},{id:'jeep',x:470,y:310,r:24,l:'<circle r="8" fill="#3e4850"/>',rgt:'<circle r="5" fill="#3e4850"/>'},{id:'rock',x:200,y:320,r:20,l:'<ellipse rx="12" ry="7" fill="#9c8a6c"/>',rgt:'<ellipse rx="7" ry="10" fill="#9c8a6c"/>'},{id:'cloudSafari',x:150,y:65,r:20,l:'<circle r="10" fill="#fff"/>',rgt:'<circle r="6" fill="#fff"/>'},{id:'bush',x:550,y:250,r:22,l:'<circle r="13" fill="#7c9871"/>',rgt:'<circle r="8" fill="#7c9871"/>'},{id:'grass',x:330,y:330,r:18,l:'<path d="M-8 8L0 -8 8 8" fill="none" stroke="#7d9666" stroke-width="4"/>',rgt:'<path d="M-8 8L0 -8 8 8" fill="none" stroke="#d0a96b" stroke-width="4"/>'},{id:'paw',x:80,y:260,r:18,l:'<circle r="7" fill="#8b745d"/>',rgt:'<circle r="4" fill="#8b745d"/>'}]
 ];
 let spotStage=1,spotFound=new Set(),spotHints=3,spotHintTarget=null;
-function spotSceneSvg(side){
- const right=side==='right';
- const sceneIndex=(spotStage-1)%spotScenes.length;
- const stageDiffs=spotDiffs[sceneIndex];
- const count=Math.min(11,spotStage+2);
- const active=stageDiffs.slice(0,count);
- let background=spotScenes[sceneIndex].bg
-  .replace(/id="bg"/g,'id="spot-bg-'+side+'"')
-  .replace(/url\(#bg\)/g,'url(#spot-bg-'+side+')');
- const details=active.map(d=>{
-  const artwork=right?d.rgt:d.l;
-  return '<g transform="translate('+d.x+' '+d.y+')">'+artwork+'</g>';
+const spotPhotoDiffs=[
+ [
+  {id:'bird',x:31,y:23,label:'새 색깔'},
+  {id:'sign',x:15,y:43,label:'표지판 하트'},
+  {id:'cushion',x:63,y:48,label:'벤치 쿠션'},
+  {id:'flowers',x:16,y:76,label:'화분 꽃'},
+  {id:'butterfly',x:57,y:84,label:'나비'}
+ ],
+ [
+  {id:'bird',x:32,y:27,label:'새 색깔'},
+  {id:'roofbird',x:13,y:7,label:'지붕 위 작은 새'},
+  {id:'hydrangea',x:16,y:63,label:'수국 색깔'},
+  {id:'cushion',x:63,y:60,label:'의자 쿠션'},
+  {id:'tulips',x:85,y:49,label:'꽃 색깔'}
+ ],
+ [
+  {id:'bird',x:30,y:46,label:'새 색깔'},
+  {id:'heart',x:15,y:18,label:'새집 하트'},
+  {id:'basket',x:16,y:74,label:'꽃바구니 색깔'},
+  {id:'cushion',x:75,y:64,label:'벤치 쿠션'}
+ ],
+ [
+  {id:'bird',x:30,y:25,label:'새 색깔'},
+  {id:'hydrangea',x:17,y:57,label:'수국 색깔'},
+  {id:'cushion',x:62,y:69,label:'벤치 쿠션'},
+  {id:'duck',x:75,y:41,label:'연못의 오리'},
+  {id:'flowers',x:88,y:59,label:'화분 꽃'}
+ ]
+];
+function spotPhotoIndex(){return (spotStage-1)%spotPhotoDiffs.length}
+function spotCurrentDiffs(){return spotPhotoDiffs[spotPhotoIndex()]}
+function spotPhotoHtml(side){
+ const file='stage'+String(spotPhotoIndex()+1).padStart(2,'0')+'_'+side+'.jpg';
+ const hotspots=spotCurrentDiffs().map(d=>{
+  const found=spotFound.has(d.id),hint=spotHintTarget===d.id&&!found;
+  return '<button type="button" class="spot-photo-hotspot'+(found?' found':'')+(hint?' hint':'')+'" data-spot="'+d.id+'" aria-label="'+d.label+'" style="left:'+d.x+'%;top:'+d.y+'%"></button>';
  }).join('');
- const hotspots=active.map(d=>'<circle class="spot-hotspot" data-spot="'+d.id+'" cx="'+d.x+'" cy="'+d.y+'" r="'+Math.max(26,d.r)+'"/>').join('');
- const markers=active.filter(d=>spotFound.has(d.id)).map(d=>'<circle class="spot-found" cx="'+d.x+'" cy="'+d.y+'" r="'+(d.r*.78)+'"/>').join('');
- const hint=spotHintTarget&&active.find(d=>d.id===spotHintTarget);
- const hintMark=hint?'<circle class="spot-hint-ring" cx="'+hint.x+'" cy="'+hint.y+'" r="'+(hint.r+13)+'"/>':'';
- return '<svg viewBox="0 0 600 360" role="img" aria-label="'+(right?'오른쪽':'왼쪽')+' 그림" xmlns="http://www.w3.org/2000/svg">'+
- background+'<g class="spot-details">'+details+'</g>'+
- '<g class="spot-hotspots">'+hotspots+'</g><g class="spot-markers">'+markers+hintMark+'</g></svg>';
+ return '<div class="spot-photo-wrap"><img src="assets/spot-difference/'+file+'" alt="'+(side==='left'?'왼쪽':'오른쪽')+' 정원 사진" draggable="false">'+hotspots+'</div>';
 }
 function spotStatus(){
- const count=Math.min(11,spotStage+2);
+ const count=spotCurrentDiffs().length;
  $('spotStage').textContent='스테이지 '+spotStage;
  $('spotCount').textContent='찾은 그림 '+spotFound.size+' / '+count;
  $('spotNext').disabled=spotFound.size<count;
@@ -1288,8 +1308,8 @@ function spotStatus(){
  $('spotHintButton').disabled=spotHints<=0||spotFound.size===count;
 }
 function spotRender(){
- $('spotLeft').innerHTML=spotSceneSvg('left');
- $('spotRight').innerHTML=spotSceneSvg('right');
+ $('spotLeft').innerHTML=spotPhotoHtml('left');
+ $('spotRight').innerHTML=spotPhotoHtml('right');
  spotStatus();
 }
 function spotStart(){spotFound=new Set();spotHints=3;spotHintTarget=null;$('spotCelebrate').classList.remove('show');$('spotNext').disabled=true;spotRender()}
@@ -1298,24 +1318,21 @@ function spotComplete(){
  $('spotCelebrate').classList.add('show');
 }
 function spotTap(e){
- e.preventDefault();
  const target=e.target.closest('[data-spot]');
  if(!target)return;
+ e.preventDefault();
  const id=target.getAttribute('data-spot');
  if(spotFound.has(id))return;
- const count=Math.min(11,spotStage+2),diffs=spotDiffs[(spotStage-1)%spotScenes.length],diff=diffs.find(d=>d.id===id);
- if(!diff)return;
+ if(!spotCurrentDiffs().some(d=>d.id===id))return;
  spotFound.add(id);
  if(spotHintTarget===id)spotHintTarget=null;
- // SVG를 부분 수정하지 않고 상태에서 두 그림을 함께 다시 렌더링해 터치 후 깨짐을 방지
  spotRender();
  if(typeof rabbitTone==='function')rabbitTone(880,.12,'triangle',.06);
- if(spotFound.size===count){if(typeof rabbitSfx==='function')rabbitSfx('win');setTimeout(spotComplete,220)}
+ if(spotFound.size===spotCurrentDiffs().length){if(typeof rabbitSfx==='function')rabbitSfx('win');setTimeout(spotComplete,220)}
 }
 function spotUseHint(){
- if(spotHints<=0||spotFound.size>=Math.min(11,spotStage+2))return;
- const diffs=spotDiffs[(spotStage-1)%spotScenes.length];
- const remaining=diffs.slice(0,Math.min(11,spotStage+2)).filter(d=>!spotFound.has(d.id));
+ if(spotHints<=0||spotFound.size>=spotCurrentDiffs().length)return;
+ const remaining=spotCurrentDiffs().filter(d=>!spotFound.has(d.id));
  if(!remaining.length)return;
  spotHints--;
  spotHintTarget=remaining[Math.floor(Math.random()*remaining.length)].id;
@@ -1327,7 +1344,7 @@ $('spotLeft').addEventListener('click',spotTap);
 $('spotRight').addEventListener('click',spotTap);
 $('spotMode').onclick=()=>{$('spotGame').classList.add('show');spotStage=1;spotStart()};
 $('spotClose').onclick=()=>{$('spotGame').classList.remove('show')};
-function spotGoNext(){if(spotFound.size<Math.min(11,spotStage+2))return;spotStage++;spotStart()}
+function spotGoNext(){if(spotFound.size<spotCurrentDiffs().length)return;spotStage=spotStage%spotPhotoDiffs.length+1;spotStart()}
 $('spotNext').onclick=spotGoNext;
 $('spotCelebrateNext').onclick=spotGoNext;
 $('en').onclick=()=>{lang='en';idx=randomIndex();$('en').classList.add('active');$('ko').classList.remove('active');show()};
