@@ -56,6 +56,7 @@ button:focus-visible{outline:4px solid #ffbd54;outline-offset:3px}
 @media(max-width:600px){.app{padding:8px;gap:8px}.home{padding:8px 10px;font-size:12px}.topbar{gap:5px}.stage-pill{padding:8px 9px;font-size:12px}.brand h1{font-size:23px}.mission{padding:8px;gap:6px}.playfield{min-height:245px;border-radius:22px;overflow-y:auto}.plots{flex:0 0 auto;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:6px;padding:8px 8px 18px}.plot{width:min(100%,145px);height:clamp(110px,18vh,150px)}.plant{font-size:clamp(46px,12vw,65px);bottom:58px}.soil{height:28px}.plot-name{font-size:10px}.tray{grid-template-columns:1fr;gap:7px}.tray-card{padding:7px 8px}.tray-title{margin-bottom:5px}.seed,.tool{min-height:56px;flex-basis:58px}.seed .emoji,.tool .emoji{font-size:28px}.tip{min-height:18px}}
 @media(orientation:landscape) and (max-height:560px){.app{height:100dvh;min-height:0;padding:6px 12px;gap:5px}.topbar{min-height:36px}.brand h1{font-size:22px}.brand p{display:none}.mission{padding:5px 10px}.playfield{min-height:120px;flex:1}.garden-label{margin-top:4px}.plots{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));padding:4px 12px 10px;gap:5px}.plot{height:clamp(100px,25vh,140px);width:clamp(92px,12vw,130px)}.plant{font-size:clamp(42px,9vh,60px);bottom:55px}.soil{height:25px}.tray{grid-template-columns:1.15fr 1fr;gap:7px}.tray-card{padding:5px 8px}.tray-title{margin-bottom:3px}.seed,.tool{min-height:48px;flex-basis:48px;padding:2px}.seed .emoji,.tool .emoji{font-size:25px}.seed small,.tool small{font-size:9px}.tip{min-height:15px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.sound-toggle{width:38px;height:38px;flex:0 0 38px;padding:0;border:2px solid #fff;border-radius:13px;background:#fff;box-shadow:0 4px 0 #d7e8d7;font-size:19px;display:grid;place-items:center;touch-action:manipulation}.sound-toggle.muted{opacity:.65;background:#edf0ed}@media(max-width:390px){.sound-toggle{width:33px;height:33px;flex-basis:33px;font-size:17px}}
 </style>
 </head>
 <body>
@@ -81,6 +82,26 @@ button:focus-visible{outline:4px solid #ffbd54;outline-offset:3px}
 <div class="overlay" id="winOverlay" role="dialog" aria-modal="true" aria-labelledby="winTitle">
  <div class="win-card"><div class="forest" id="forestArt">🌳🌲🌳</div><h2 id="winTitle">멋진 숲이 완성됐어요!</h2><p id="winText">소은이가 나무를 모두 키웠어요!</p><button class="primary" id="nextBtn">다음 스테이지 🌱</button><button class="secondary" id="homeBtn">놀이터로</button></div>
 </div>
+<script id="soeun-audio-engine">
+(()=>{'use strict';
+let ctx=null,master=null,muted=false,started=false,timer=null,nextNote=0,noteIndex=0,firstStartAt=0;
+const melody=[659,784,880,784,659,587,659,784,523,659,784,880,1047,880,784,659,587,659,784,659,523,587,659,784];
+const bass=[131,147,165,147,131,110];
+function init(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();master=ctx.createGain();master.gain.value=.58;master.connect(ctx.destination);}
+function tone(freq,when,duration,volume=.12,wave='triangle',endFreq=null){if(!ctx||muted)return;const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=wave;osc.frequency.setValueAtTime(freq,when);if(endFreq)osc.frequency.exponentialRampToValueAtTime(endFreq,when+duration);gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.018);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.025);}
+function schedule(){if(!ctx||muted||document.hidden)return;const now=ctx.currentTime;while(nextNote<now+.55){const i=noteIndex%melody.length; tone(melody[i],nextNote,.23,.075,'triangle');if(i%4===0)tone(bass[Math.floor(i/4)%bass.length],nextNote,.42,.045,'sine');if(i%8===4)tone(melody[i]*2,nextNote+.04,.13,.018,'sine');nextNote+=.26;noteIndex++;}}
+function start(){init();if(!ctx)return;ctx.resume();if(!started){started=true;nextNote=ctx.currentTime+.08;timer=setInterval(schedule,100);}firstStartAt=performance.now();updateButton();}
+function updateButton(){const b=document.getElementById('soeunSoundToggle');if(b){b.textContent=muted?'🔇':'🔊';b.setAttribute('aria-label',muted?'소리 켜기':'소리 끄기');b.title=muted?'소리 켜기':'소리 끄기';b.classList.toggle('muted',muted);}}
+function sfx(name){if(!started)start();if(!ctx||muted)return;const t=ctx.currentTime+.01;
+const seq={pick:[[880,0,.09,.09],[1175,.07,.12,.07]],plant:[[523,0,.12,.12],[659,.1,.13,.12],[784,.2,.18,.1]],water:[[988,0,.08,.07],[1318,.08,.11,.08],[1568,.16,.16,.06]],fertilizer:[[392,0,.12,.1],[494,.1,.12,.1],[659,.2,.18,.09]],sun:[[659,0,.12,.08],[784,.1,.12,.09],[988,.2,.25,.1]],grow:[[523,0,.13,.1],[659,.11,.13,.1],[784,.22,.13,.1],[1047,.33,.28,.11]],eat:[[740,0,.08,.1],[988,.07,.14,.1]],wrong:[[220,0,.18,.1],[196,.12,.2,.08]],drive:[[196,0,.24,.07]],crash:[[180,0,.22,.13],[120,.08,.28,.12]],win:[[523,0,.14,.11],[659,.13,.14,.11],[784,.26,.14,.11],[1047,.39,.3,.12],[784,.72,.14,.09],[1047,.86,.38,.12]],toggle:[[784,0,.1,.08],[988,.1,.13,.08]]};
+(seq[name]||[]).forEach(([f,off,d,v])=>tone(f,t+off,d,v,name==='drive'?'sawtooth':'triangle',name==='drive'?330:null));
+}
+const header=document.querySelector('.topbar,.top');if(header&&!document.getElementById('soeunSoundToggle')){const b=document.createElement('button');b.id='soeunSoundToggle';b.className='sound-toggle';b.type='button';b.textContent='🔊';b.setAttribute('aria-label','소리 끄기');b.title='소리 끄기';header.appendChild(b);b.addEventListener('click',()=>{if(!started){start();return;}muted=!muted;if(ctx)master.gain.setTargetAtTime(muted?0:.58,ctx.currentTime,.04);if(!muted){nextNote=ctx.currentTime+.08;sfx('toggle');}updateButton();});}
+document.addEventListener('pointerdown',()=>{if(!started)start();},{capture:true,once:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&started&&!muted&&ctx){nextNote=ctx.currentTime+.08;schedule();}});
+window.soeunAudio={play:sfx};
+})();
+</script>
 <script>
 (()=>{
 'use strict';
@@ -131,13 +152,13 @@ function plantSeed(index,seedIndex){
  const p=plots[index];if(!p||p.done)return;
  if(p.seeded){say('이미 씨앗을 심었어요!');return}
  if(seedIndex!==index){say('앗! '+plots[seedIndex].tree.name+' 씨앗이에요. '+p.tree.name+' 자리를 찾아 주세요!');return}
- p.seeded=true;selectedSeed=null;render();say(p.tree.name+' 씨앗을 심었어요! 이제 물을 주세요 💧');sparkle($('plots').children[index]);
+ p.seeded=true;window.soeunAudio?.play('plant');selectedSeed=null;render();say(p.tree.name+' 씨앗을 심었어요! 이제 물을 주세요 💧');sparkle($('plots').children[index]);
 }
 function applyTool(index,toolIndex){
  const p=plots[index],tool=TOOLS[toolIndex];if(!p||p.done)return;
  if(!p.seeded){say('먼저 씨앗을 심어 주세요! 🌰');return}
  if(p.step!==toolIndex){say(p.step<toolIndex?'차례대로 해 볼까요? '+TOOLS[p.step].name+'부터 주세요!':'이 도구는 이미 사용했어요!');return}
- p.step++;
+ p.step++;window.soeunAudio?.play(['water','fertilizer','sun'][toolIndex]);
  if(p.step===3){p.done=true;say('와! '+p.tree.name+'가 쑥쑥 자랐어요! 🌳');}
  else say(tool.verb);
  selectedTool=null;render();sparkle($('plots').children[index]);updateProgress();
@@ -169,6 +190,7 @@ window.addEventListener('pointermove',e=>{if(drag)moveGhost(e)});
 window.addEventListener('pointerup',finishDrag);
 window.addEventListener('pointercancel',()=>{drag=null;$('ghost').style.display='none'});
 function showWin(){
+ window.soeunAudio?.play('win');
  if($('winOverlay').classList.contains('show'))return;
  $('forestArt').textContent=plots.map(p=>p.tree.tree).join(' ');
  $('winText').textContent='소은이가 '+plots.length+'그루의 나무를 정성껏 키웠어요! 지구가 초록초록해졌어요 💚';
