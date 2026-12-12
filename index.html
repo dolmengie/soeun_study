@@ -23,7 +23,7 @@ body{margin:0;min-height:100dvh;color:var(--ink);font-family:system-ui,-apple-sy
 .section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 4px 16px}
 .section-title h2{margin:0;font-size:clamp(22px,4vw,30px);font-weight:1000}
 .section-title p{margin:0;color:#907e73;font-size:13px;font-weight:700}
-.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .game-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;text-decoration:none;color:inherit;background:#fff;border:2px solid #fff;border-radius:25px;box-shadow:0 8px 0 #eadfd2,0 14px 25px #8d6c5b13;transition:transform .22s ease,box-shadow .22s ease}
 .game-card:active{transform:translateY(3px) scale(.99);box-shadow:0 4px 0 #eadfd2}
 .banner{position:relative;min-height:145px;display:grid;place-items:center;overflow:hidden}
@@ -41,7 +41,7 @@ body{margin:0;min-height:100dvh;color:var(--ink);font-family:system-ui,-apple-sy
 @keyframes float{to{transform:translate(18px,16px) scale(1.08)}}@keyframes twinkle{from{opacity:.45;transform:scale(.8) rotate(-12deg)}to{opacity:1;transform:scale(1.15) rotate(12deg)}}@keyframes artBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
 @media(max-width:760px){.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.banner{min-height:128px}.card-body{padding:12px}}
 @media(max-width:420px){.games{gap:10px}.banner{min-height:112px}.card-body strong{font-size:15px}.card-body small{font-size:11px}.play{width:31px;height:31px}}
-@media(orientation:landscape) and (max-height:500px){.hero{min-height:155px;padding:20px}.section-title{margin-top:20px}.games{grid-template-columns:repeat(3,minmax(0,1fr))}.banner{min-height:90px}.art{font-size:60px}}
+@media(orientation:landscape) and (max-height:500px){.hero{min-height:155px;padding:20px}.section-title{margin-top:20px}.games{grid-template-columns:repeat(4,minmax(0,1fr))}.banner{min-height:90px}.art{font-size:60px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
