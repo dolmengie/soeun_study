@@ -27,8 +27,8 @@ button:focus-visible{outline:4px solid #ffbd54;outline-offset:3px}
 .plot{position:relative;width:clamp(105px,15vw,166px);height:clamp(112px,21vh,190px);border:2px solid #ffffffb8;border-radius:22px;background:#ffffff55;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 5px 10px;transition:transform .2s,background .2s;overflow:visible}
 .plot:active{transform:scale(.97)}.plot.target{background:#fff9d9;border-color:#f6c85f;transform:scale(1.04);box-shadow:0 0 0 5px #fff6a966}
 .plot.done{background:#f4fff0;border-color:#9cdaa5}
-.plant{position:absolute;left:50%;bottom:38px;transform:translateX(-50%);font-size:clamp(48px,8vw,82px);line-height:1.15;filter:drop-shadow(0 5px 3px #38534424);animation:grow .65s cubic-bezier(.2,1.5,.4,1)}
-.plant.seedling{font-size:clamp(43px,7vw,70px)}.soil{width:76%;height:33px;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#9a633d,#71452e 72%);box-shadow:inset 0 5px 5px #4d2b20,0 5px 0 #8fc779;position:relative;z-index:2}
+.plant{position:absolute;left:50%;bottom:38px;z-index:3;transform:translateX(-50%);font-size:clamp(48px,8vw,82px);line-height:1.15;filter:drop-shadow(0 5px 3px #38534424);animation:grow .65s cubic-bezier(.2,1.5,.4,1)}
+.plant.seedling{font-size:clamp(43px,7vw,70px)}.soil{width:76%;height:33px;border-radius:50%;z-index:2;background:radial-gradient(ellipse at 50% 35%,#9a633d,#71452e 72%);box-shadow:inset 0 5px 5px #4d2b20,0 5px 0 #8fc779;position:relative;z-index:2}
 .soil.empty:after{content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);width:42%;height:13px;border-radius:50%;background:#38251f;box-shadow:inset 0 3px 4px #211710}
 .plot-name{font-size:clamp(10px,1.6vw,13px);font-weight:1000;margin-top:7px;z-index:3;background:#fff;border-radius:99px;padding:3px 9px;white-space:nowrap}
 .plot-state{font-size:clamp(9px,1.3vw,11px);font-weight:900;color:#54735b;margin-top:3px;z-index:3;min-height:14px}
