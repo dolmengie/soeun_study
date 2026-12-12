@@ -1687,10 +1687,13 @@ function spotTap(e){
  const rect=wrap.getBoundingClientRect();
  const x=Math.max(0,Math.min(100,(e.clientX-rect.left)/rect.width*100));
  const y=Math.max(0,Math.min(100,(e.clientY-rect.top)/rect.height*100));
+ const isRight=!!wrap.closest('#spotRight');
  let nearest=null,nearestDistance=Infinity;
  spotCurrentDiffs().forEach(d=>{
   if(spotFound.has(d.id))return;
-  const dx=(x-d.x)/11,dy=(y-d.y)/11,distance=dx*dx+dy*dy;
+  const tx=isRight&&d.rx!=null?d.rx:d.x;
+  const ty=isRight&&d.ry!=null?d.ry:d.y;
+  const dx=(x-tx)/10,dy=(y-ty)/10,distance=dx*dx+dy*dy;
   if(distance<nearestDistance){nearestDistance=distance;nearest=d}
  });
  if(nearest&&nearestDistance<=1)spotAccept(nearest.id);
