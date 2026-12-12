@@ -26,6 +26,8 @@ const seq={pick:[[880,0,.09,.09],[1175,.07,.12,.07]],plant:[[523,0,.12,.12],[659
 (seq[name]||[]).forEach(([f,off,d,v])=>tone(f,t+off,d,v,name==='drive'?'sawtooth':'triangle',name==='drive'?330:null));
 }
 const header=document.querySelector('.topbar,.top');if(header&&!document.getElementById('soeunSoundToggle')){const b=document.createElement('button');b.id='soeunSoundToggle';b.className='sound-toggle';b.type='button';b.textContent='🔊';b.setAttribute('aria-label','소리 끄기');b.title='소리 끄기';header.appendChild(b);b.addEventListener('click',()=>{if(performance.now()-firstStartAt<500)return;if(!started){start();return;}muted=!muted;if(ctx)master.gain.setTargetAtTime(muted?0:.58,ctx.currentTime,.04);if(muted){bgm.pause();if(timer){clearInterval(timer);timer=null;}}else{playTrack();sfx('toggle');}updateButton();});}
+// 다른 게임과 동일하게 페이지 진입 즉시 배경음악 재생을 시도한다.
+start();
 document.addEventListener('pointerdown',()=>{if(!started)start();},{capture:true,once:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm.pause();if(timer){clearInterval(timer);timer=null;}}else if(started&&!muted){if(ctx&&ctx.state==='suspended')ctx.resume();playTrack();}});
 window.addEventListener('pagehide',()=>bgm.pause());
