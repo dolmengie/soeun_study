@@ -356,11 +356,11 @@ body>main .prompt .word{
 .spot-card{min-width:0;min-height:0;display:flex;flex-direction:column;background:#fbfcfa;border:1px solid #e2e9e5;border-radius:14px;padding:5px;overflow:hidden}
 .spot-card>b{text-align:center;font-size:12px;color:#647873;padding:1px 0 4px;letter-spacing:.02em}
 .spot-art{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:10px}
-.spot-photo-wrap{position:relative;height:100%;max-width:100%;aspect-ratio:1.2;overflow:hidden;border-radius:8px;background:#eef2ed;touch-action:manipulation}
+.spot-photo-wrap{position:relative;height:100%;max-width:100%;aspect-ratio:3 / 4;overflow:hidden;border-radius:8px;background:#eef2ed;touch-action:manipulation}
 .spot-photo-wrap img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
-.spot-photo-hotspot{position:absolute;z-index:2;width:13%;aspect-ratio:1;pointer-events:none;border:2px solid transparent;border-radius:50%;padding:0;margin:0;transform:translate(-50%,-50%);background:transparent;cursor:pointer;touch-action:manipulation}
+.spot-photo-hotspot{position:absolute;z-index:4;display:block!important;visibility:visible!important;width:12%;aspect-ratio:1;pointer-events:none;border:3px solid transparent;border-radius:50%;padding:0;margin:0;transform:translate(-50%,-50%);background:transparent;opacity:1;box-sizing:border-box}
 .spot-photo-hotspot.found{border:3px solid #ed5872;background:#ed587233;box-shadow:0 0 0 2px #fff9,0 2px 8px #273b3b55}
-.spot-photo-hotspot.hint{border:4px solid #ff8a00!important;background:rgba(255,205,40,.42)!important;outline:4px solid rgba(255,138,0,.65);outline-offset:3px;box-shadow:0 0 0 5px #fff,0 0 24px 12px rgba(255,150,0,.95)!important;opacity:1!important;animation:spotHintPulse .65s ease-in-out infinite alternate;}
+.spot-photo-hotspot.hint{width:19%!important;border:6px solid #ff6b00!important;background:rgba(255,215,55,.48)!important;outline:5px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 4px #ff6b00,0 0 28px 15px rgba(255,150,0,.95)!important;opacity:1!important;visibility:visible!important;animation:spotHintPulse .55s ease-in-out infinite alternate!important;}
 .spot-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px}
 .spot-footer span{font-size:clamp(11px,2vh,14px);font-weight:800;color:#536965}
 .spot-footer button{min-width:155px}.spot-footer-actions{display:flex;align-items:center;gap:8px}.spot-footer-actions button{white-space:nowrap}.spot-hint-button{border:0;border-radius:13px;padding:9px 13px;background:#fff1c9;color:#80601c;font-weight:900;font-size:13px}.spot-hint-button:disabled{opacity:.45}.spot-hint-ring{fill:rgba(255,205,65,.13);stroke:#ff9d28;stroke-width:7;stroke-dasharray:12 7;pointer-events:none;animation:spotHintPulse .8s ease-in-out infinite alternate;vector-effect:non-scaling-stroke}@keyframes spotHintPulse{from{opacity:.45;stroke-width:4}to{opacity:1;stroke-width:8}}.spot-details{pointer-events:none}.spot-markers{pointer-events:none}
@@ -1615,31 +1615,30 @@ const spotDiffs=[
 let spotStage=1,spotFound=new Set(),spotHints=3,spotHintTarget=null;
 const spotPhotoDiffs=[
  [
-  {id:'bird',x:31,y:26,label:'새 색깔'},
-  {id:'sign',x:15,y:49,label:'표지판 하트'},
-  {id:'cushion',x:63,y:51,label:'벤치 쿠션'},
-  {id:'flowers',x:15,y:79,label:'화분 꽃 색깔'},
-  {id:'butterfly',x:58,y:87,label:'나비 색깔'}
+  {id:'bird',x:30,y:24,label:'새 색깔'},
+  {id:'sign',x:24,y:42,label:'표지판 하트'},
+  {id:'cushion',x:65,y:47,label:'벤치 쿠션'},
+  {id:'flowers',x:14,y:77,label:'화분 꽃 색깔'},
+  {id:'butterfly',x:60,y:87,label:'나비 색깔'}
  ],
  [
-  {id:'bird',x:31,y:29,label:'새 색깔'},
-  {id:'roofbird',x:13,y:9,label:'지붕 위 작은 새'},
-  {id:'hydrangea',x:16,y:65,label:'수국 색깔'},
-  {id:'cushion',x:63,y:60,label:'의자 쿠션'},
-  {id:'tulips',x:85,y:50,label:'꽃 색깔'}
+  {id:'bird',x:30,y:27,label:'새 색깔'},
+  {id:'roofbird',x:22,y:10,label:'지붕 위 작은 장식'},
+  {id:'hydrangea',x:16,y:64,label:'수국 색깔'},
+  {id:'cushion',x:65,y:58,label:'의자 쿠션'},
+  {id:'tulips',x:87,y:47,label:'튤립 색깔'}
  ],
  [
-  {id:'bird',x:30,y:46,label:'새 색깔'},
-  {id:'heart',x:14,y:18,label:'새집 하트'},
-  {id:'basket',x:16,y:76,label:'꽃바구니 색깔'},
-  {id:'cushion',x:76,y:65,label:'벤치 쿠션'}
+  {id:'bird',x:36,y:59,rx:29,ry:46,label:'새 색깔'},
+  {id:'heart',x:17,y:23,rx:16,ry:19,label:'새집 하트'},
+  {id:'cushion',x:75,y:68,rx:74,ry:67,label:'벤치 쿠션'}
  ],
  [
-  {id:'bird',x:31,y:26,label:'새 색깔'},
-  {id:'hydrangea',x:16,y:59,label:'수국 색깔'},
-  {id:'cushion',x:62,y:70,label:'벤치 쿠션'},
-  {id:'duck',x:75,y:42,label:'연못의 오리'},
-  {id:'flowers',x:88,y:60,label:'꽃 색깔'}
+  {id:'bird',x:32,y:24,label:'새 색깔'},
+  {id:'hydrangea',x:16,y:64,label:'수국 색깔'},
+  {id:'cushion',x:63,y:73,label:'벤치 쿠션'},
+  {id:'duck',x:78,y:45,label:'연못의 오리'},
+  {id:'flowers',x:87,y:65,label:'꽃 색깔'}
  ]
 ];
 function spotPhotoIndex(){return (spotStage-1)%spotPhotoDiffs.length}
@@ -1648,7 +1647,9 @@ function spotPhotoHtml(side){
  const file='stage'+String(spotPhotoIndex()+1).padStart(2,'0')+'_'+side+'.jpg';
  const hotspots=spotCurrentDiffs().map(d=>{
   const found=spotFound.has(d.id),hint=spotHintTarget===d.id&&!found;
-  return '<button type="button" class="spot-photo-hotspot'+(found?' found':'')+(hint?' hint':'')+'" data-spot="'+d.id+'" aria-label="'+d.label+'" style="left:'+d.x+'%;top:'+d.y+'%"></button>';
+  const x=side==='right'&&d.rx!=null?d.rx:d.x;
+  const y=side==='right'&&d.ry!=null?d.ry:d.y;
+  return '<span class="spot-photo-hotspot'+(found?' found':'')+(hint?' hint':'')+'" data-spot="'+d.id+'" aria-hidden="true" style="left:'+x+'%;top:'+y+'%"></span>';
  }).join('');
  return '<div class="spot-photo-wrap"><img src="assets/spot-difference/'+file+'" alt="'+(side==='left'?'왼쪽':'오른쪽')+' 사진" draggable="false">'+hotspots+'</div>';
 }
@@ -1684,8 +1685,8 @@ function spotTap(e){
  if(!wrap)return;
  e.preventDefault();
  const rect=wrap.getBoundingClientRect();
- const x=(e.clientX-rect.left)/rect.width*100;
- const y=(e.clientY-rect.top)/rect.height*100;
+ const x=Math.max(0,Math.min(100,(e.clientX-rect.left)/rect.width*100));
+ const y=Math.max(0,Math.min(100,(e.clientY-rect.top)/rect.height*100));
  let nearest=null,nearestDistance=Infinity;
  spotCurrentDiffs().forEach(d=>{
   if(spotFound.has(d.id))return;
@@ -1701,8 +1702,9 @@ function spotUseHint(){
  spotHints--;
  spotHintTarget=remaining[Math.floor(Math.random()*remaining.length)].id;
  spotRender();
- const hintEls=document.querySelectorAll('#spotLeft .spot-photo-hotspot.hint,#spotRight .spot-photo-hotspot.hint');
- hintEls.forEach(el=>{el.style.setProperty('border','4px solid #ff8a00','important');el.style.setProperty('background','rgba(255,205,40,.42)','important');el.style.setProperty('box-shadow','0 0 0 5px #fff,0 0 24px 12px rgba(255,150,0,.95)','important');el.style.setProperty('outline','4px solid rgba(255,138,0,.65)','important')});
+ document.querySelectorAll('#spotLeft .spot-photo-hotspot.hint,#spotRight .spot-photo-hotspot.hint').forEach(el=>{
+  el.style.cssText+=';display:block!important;visibility:visible!important;opacity:1!important;width:19%!important;border:6px solid #ff6b00!important;background:rgba(255,215,55,.48)!important;outline:5px solid #fff!important;box-shadow:0 0 0 4px #ff6b00,0 0 28px 15px rgba(255,150,0,.95)!important;z-index:20!important;';
+ });
  if(typeof rabbitTone==='function')rabbitTone(659,.16,'sine',.045);
 }
 $('spotHintButton').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();spotUseHint()});
