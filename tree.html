@@ -30,7 +30,7 @@ button:focus-visible{outline:4px solid #ffbd54;outline-offset:3px}
 .plant{position:absolute;left:50%;bottom:62px;z-index:3;transform:translateX(-50%);font-size:clamp(48px,8vw,82px);line-height:1.15;filter:drop-shadow(0 5px 3px #38534424);animation:grow .65s cubic-bezier(.2,1.5,.4,1)}
 .plant.seedling{font-size:clamp(43px,7vw,70px)}.soil{width:76%;height:33px;border-radius:50%;z-index:2;background:radial-gradient(ellipse at 50% 35%,#9a633d,#71452e 72%);box-shadow:inset 0 5px 5px #4d2b20,0 5px 0 #8fc779;position:relative;z-index:2}
 .soil.empty:after{content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);width:42%;height:13px;border-radius:50%;background:#38251f;box-shadow:inset 0 3px 4px #211710}
-.plot-name{font-size:clamp(10px,1.6vw,13px);font-weight:1000;margin-top:7px;z-index:3;background:#fff;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.plot-name{font-size:clamp(10px,1.6vw,13px);font-weight:1000;margin-top:7px;z-index:3;background:#fff;border-radius:99px;padding:3px 9px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:4px}.plot-name .tree-icon{font-size:1.35em;line-height:1}
 .plot-state{font-size:clamp(9px,1.3vw,11px);font-weight:900;color:#54735b;margin-top:3px;z-index:3;min-height:14px}
 .badges{position:absolute;top:5px;right:6px;display:flex;gap:2px;font-size:clamp(11px,1.5vw,15px)}
 .badges span{opacity:.2;filter:grayscale(1)}.badges span.on{opacity:1;filter:none}
@@ -85,14 +85,14 @@ button:focus-visible{outline:4px solid #ffbd54;outline-offset:3px}
 (()=>{
 'use strict';
 const TREES=[
- {id:'oak',name:'참나무',seed:'🌰',tree:'🌳',sprout:'🌱'},
- {id:'pine',name:'소나무',seed:'🌲',tree:'🌲',sprout:'🌱'},
- {id:'apple',name:'사과나무',seed:'🍎',tree:'🍎🌳',sprout:'🌱'},
- {id:'cherry',name:'벚나무',seed:'🌸',tree:'🌸🌳',sprout:'🌱'},
- {id:'palm',name:'야자나무',seed:'🥥',tree:'🌴',sprout:'🌱'},
- {id:'orange',name:'귤나무',seed:'🍊',tree:'🍊🌳',sprout:'🌱'},
- {id:'maple',name:'단풍나무',seed:'🍁',tree:'🍁🌳',sprout:'🌱'},
- {id:'flower',name:'꽃나무',seed:'🌼',tree:'🌼🌳',sprout:'🌱'}
+ {id:'oak',name:'참나무',seed:'🌰',icon:'🌳',tree:'🌳',sprout:'🌱'},
+ {id:'pine',name:'소나무',seed:'🌲',icon:'🌲',tree:'🌲',sprout:'🌱'},
+ {id:'apple',name:'사과나무',seed:'🍎',icon:'🍎',tree:'🍎🌳',sprout:'🌱'},
+ {id:'cherry',name:'벚나무',seed:'🍒',icon:'🌸',tree:'🌸🌳',sprout:'🌱'},
+ {id:'palm',name:'야자나무',seed:'🥥',icon:'🌴',tree:'🌴',sprout:'🌱'},
+ {id:'orange',name:'귤나무',seed:'🍊',icon:'🍊',tree:'🍊🌳',sprout:'🌱'},
+ {id:'maple',name:'단풍나무',seed:'🍁',icon:'🍁',tree:'🍁🌳',sprout:'🌱'},
+ {id:'flower',name:'꽃나무',seed:'🌼',icon:'🌼',tree:'🌼🌳',sprout:'🌱'}
 ];
 const TOOLS=[{id:'water',name:'물 주기',emoji:'💧',verb:'물을 줬어요!'}, {id:'fertilizer',name:'거름 주기',emoji:'🪴',verb:'영양분을 줬어요!'}, {id:'sun',name:'햇빛 주기',emoji:'☀️',verb:'햇빛을 듬뿍 받았어요!'}];
 const $=id=>document.getElementById(id);
@@ -111,11 +111,11 @@ function makeStage(){
 function render(){
  $('plots').innerHTML=plots.map((p,i)=>{
   const badges=TOOLS.map((t,j)=>'<span class="'+(p.step>j?'on':'')+'">'+t.emoji+'</span>').join('');
-  const plant=p.done?'<div class="plant">'+p.tree.tree+'</div>':p.seeded?'<div class="plant seedling">'+(p.step===0?'🌰':p.step===1?'🌱':p.step===2?'🌿':'🌳')+'</div>':'';
+  const plant=p.done?'<div class="plant">'+p.tree.tree+'</div>':p.seeded?'<div class="plant seedling">'+(p.step===0?p.tree.seed:p.step===1?'🌱':p.step===2?'🌿':'🌳')+'</div>':'';
   const state=p.done?'다 자랐어요!':!p.seeded?'씨앗을 기다려요':TOOLS[p.step].name+' 차례!';
   return '<button class="plot '+(p.done?'done':'')+'" data-plot="'+i+'" aria-label="'+p.tree.name+' 심기 자리">'+
    '<div class="badges">'+badges+'</div>'+plant+'<div class="soil '+(!p.seeded?'empty':'')+'"></div>'+
-   '<div class="plot-name">'+p.tree.name+'</div><div class="plot-state">'+state+'</div></button>';
+   '<div class="plot-name"><span class="tree-icon" aria-hidden="true">'+p.tree.icon+'</span><span>'+p.tree.name+'</span></div><div class="plot-state">'+state+'</div></button>';
  }).join('');
  $('seeds').innerHTML=plots.map((p,i)=>'<button class="seed '+(p.seeded?'used':'')+' '+(selectedSeed===i?'selected':'')+'" data-seed="'+i+'" '+(p.seeded?'disabled':'')+'><span class="emoji">'+p.tree.seed+'</span><small>'+p.tree.name+'</small></button>').join('');
  $('tools').innerHTML=TOOLS.map((t,i)=>'<button class="tool '+(selectedTool===i?'selected':'')+' '+(plots.every(p=>!p.seeded||p.step>i||p.done)?'locked':'')+'" data-tool="'+i+'"><span class="emoji">'+t.emoji+'</span><small>'+t.name+'</small></button>').join('');
