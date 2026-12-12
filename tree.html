@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9f8e9">
+<title>나무 심기 · 소은이 놀이터</title>
+<style>
+:root{--ink:#385344;--deep:#276345;--green:#65b985;--mint:#e7f7e9;--cream:#fff9eb;--gold:#ffd778;--pink:#ff91a8}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:var(--ink)}
+body{min-height:100dvh;background:linear-gradient(160deg,#e8f8ff 0%,#f3ffeb 48%,#fff4dc 100%);overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #ffbd54;outline-offset:3px}
+.app{width:min(1180px,100%);min-height:100dvh;margin:auto;padding:clamp(9px,2vw,22px);display:flex;flex-direction:column;gap:clamp(8px,1.5vh,15px)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.home{border:0;border-radius:16px;padding:10px 15px;background:#fff;box-shadow:0 4px 0 #d9e8d9;font-weight:950;text-decoration:none;white-space:nowrap}
+.brand{text-align:center;flex:1;min-width:0}.brand h1{font-size:clamp(21px,4vw,34px);line-height:1.1;margin:0;color:#328052;font-weight:1000;letter-spacing:-.05em}.brand p{font-size:clamp(10px,1.7vw,14px);font-weight:800;color:#77927c;margin:4px 0 0}
+.stage-pill{background:#fff;border-radius:16px;padding:9px 13px;font-weight:1000;white-space:nowrap;box-shadow:0 4px 0 #d9e8d9}
+.mission{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;background:#fffdf5;border:2px solid #fff;border-radius:18px;padding:9px 14px;box-shadow:0 4px 0 #e9e2ce;font-weight:900;font-size:clamp(12px,2vw,16px)}
+.mission strong{color:#df8a43}.progress{height:9px;background:#d8ebd8;border-radius:99px;overflow:hidden;flex:1;min-width:75px;max-width:240px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#76ca91,#f5d36b);border-radius:99px;transition:width .35s}
+.playfield{flex:1;min-height:250px;position:relative;overflow:hidden;border:4px solid #fff;border-radius:28px;background:linear-gradient(#aee5f7 0 48%,#d5f1bd 48% 65%,#b9e39b 65% 100%);box-shadow:0 8px 0 #d5e6cc,0 15px 30px #547b5020;display:flex;flex-direction:column}
+.sky{position:absolute;inset:0 0 43% 0;pointer-events:none;overflow:hidden}.sun{position:absolute;right:9%;top:9%;font-size:clamp(35px,7vw,66px);filter:drop-shadow(0 4px 5px #e9a83d55);animation:sunshine 4s ease-in-out infinite}.cloud{position:absolute;font-size:clamp(30px,5vw,54px);opacity:.85;animation:cloud 18s linear infinite}.cloud.one{left:8%;top:18%}.cloud.two{left:57%;top:43%;animation-delay:-9s}
+.hills{position:absolute;left:-8%;right:-8%;bottom:31%;height:24%;background:#9ed88c;border-radius:50% 50% 0 0/75% 75% 0 0;pointer-events:none}
+.garden-label{position:relative;z-index:1;text-align:center;margin:clamp(8px,2vh,18px) 8px 0;font-size:clamp(12px,2vw,16px);font-weight:1000;color:#39734c;text-shadow:0 1px #fff}
+.plots{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(112px,16vw,172px),1fr));align-content:center;justify-items:center;align-items:center;gap:clamp(7px,1.5vw,18px);padding:clamp(8px,2vw,22px) clamp(10px,4vw,48px) clamp(18px,4vh,40px);min-height:0}
+.plot{position:relative;width:clamp(105px,15vw,166px);height:clamp(112px,21vh,190px);border:2px solid #ffffffb8;border-radius:22px;background:#ffffff55;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 5px 10px;transition:transform .2s,background .2s;overflow:visible}
+.plot:active{transform:scale(.97)}.plot.target{background:#fff9d9;border-color:#f6c85f;transform:scale(1.04);box-shadow:0 0 0 5px #fff6a966}
+.plot.done{background:#f4fff0;border-color:#9cdaa5}
+.plant{position:absolute;left:50%;bottom:38px;transform:translateX(-50%);font-size:clamp(48px,8vw,82px);line-height:1.15;filter:drop-shadow(0 5px 3px #38534424);animation:grow .65s cubic-bezier(.2,1.5,.4,1)}
+.plant.seedling{font-size:clamp(43px,7vw,70px)}.soil{width:76%;height:33px;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#9a633d,#71452e 72%);box-shadow:inset 0 5px 5px #4d2b20,0 5px 0 #8fc779;position:relative;z-index:2}
+.soil.empty:after{content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);width:42%;height:13px;border-radius:50%;background:#38251f;box-shadow:inset 0 3px 4px #211710}
+.plot-name{font-size:clamp(10px,1.6vw,13px);font-weight:1000;margin-top:7px;z-index:3;background:#fff;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.plot-state{font-size:clamp(9px,1.3vw,11px);font-weight:900;color:#54735b;margin-top:3px;z-index:3;min-height:14px}
+.badges{position:absolute;top:5px;right:6px;display:flex;gap:2px;font-size:clamp(11px,1.5vw,15px)}
+.badges span{opacity:.2;filter:grayscale(1)}.badges span.on{opacity:1;filter:none}
+.tray{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}
+.tray-card{background:#fff;border:2px solid #fff;border-radius:20px;padding:clamp(8px,1.5vw,13px);box-shadow:0 5px 0 #dce9d8;min-width:0}
+.tray-title{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:clamp(12px,1.8vw,15px);font-weight:1000;margin:0 2px 8px}.tray-title small{font-size:10px;color:#8ca08e;font-weight:800}
+.seeds,.tools{display:flex;gap:clamp(5px,1vw,10px);justify-content:center;align-items:stretch;flex-wrap:wrap}
+.seed,.tool{border:2px solid #e7eee3;background:#f8fcf4;border-radius:14px;min-width:0;flex:1 1 62px;max-width:110px;min-height:66px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:900;position:relative;user-select:none}
+.seed .emoji,.tool .emoji{font-size:clamp(25px,4.2vw,39px);line-height:1.15}.seed small,.tool small{font-size:clamp(9px,1.4vw,11px);white-space:nowrap}
+.seed.selected,.tool.selected{border-color:#f3b94e;background:#fff5d7;box-shadow:0 0 0 3px #f6d77a66;transform:translateY(-2px)}
+.seed.used{opacity:.4;filter:grayscale(.7)}
+.tool.locked{opacity:.38}
+.tip{min-height:20px;text-align:center;font-size:clamp(11px,1.7vw,14px);font-weight:950;color:#477453;padding:0 5px}
+.toast{position:fixed;z-index:30;left:50%;bottom:16%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#345e43;color:white;padding:12px 20px;border-radius:99px;font-weight:950;box-shadow:0 8px 24px #23432b55;transition:.22s;white-space:nowrap;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:#284b36a8;backdrop-filter:blur(7px)}.overlay.show{display:flex}
+.win-card{width:min(92vw,500px);max-height:90dvh;overflow:auto;text-align:center;background:linear-gradient(160deg,#fffef5,#efffeb);border:5px solid #fff;border-radius:30px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 50px #163a2766;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+.forest{font-size:clamp(54px,12vw,86px);line-height:1.25;animation:forestWave 2s ease-in-out infinite}.win-card h2{font-size:clamp(25px,5vw,38px);margin:6px 0;color:#318052}.win-card p{font-weight:850;color:#617c66;margin:8px 0 18px}
+.primary{border:0;border-radius:17px;padding:13px 26px;background:linear-gradient(135deg,#ffcf6c,#ffa86d);color:#65401e;font-size:clamp(16px,2.5vw,20px);font-weight:1000;box-shadow:0 5px 0 #df9251}
+.secondary{border:0;border-radius:15px;padding:10px 16px;background:#e7f4e8;font-weight:900;margin-left:6px}
+.ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%) scale(1.12);font-size:42px;filter:drop-shadow(0 7px 5px #3344);display:none}
+.spark{position:absolute;z-index:4;pointer-events:none;font-size:24px;animation:spark .7s ease-out forwards}
+@keyframes cloud{from{transform:translateX(-15vw)}to{transform:translateX(110vw)}}@keyframes sunshine{50%{transform:scale(1.1) rotate(12deg)}}@keyframes grow{from{opacity:.2;transform:translateX(-50%) scale(.2)}to{opacity:1;transform:translateX(-50%) scale(1)}}@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}@keyframes forestWave{50%{transform:translateY(-7px) rotate(2deg)}}@keyframes spark{to{opacity:0;transform:translateY(-38px) scale(1.5)}}
+@media(max-width:600px){.app{padding:8px;gap:8px}.home{padding:8px 10px;font-size:12px}.topbar{gap:5px}.stage-pill{padding:8px 9px;font-size:12px}.brand h1{font-size:23px}.mission{padding:8px;gap:6px}.playfield{min-height:245px;border-radius:22px}.plots{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 8px 18px}.plot{width:min(100%,145px);height:clamp(110px,18vh,150px)}.plant{font-size:clamp(46px,12vw,65px);bottom:34px}.soil{height:28px}.plot-name{font-size:10px}.tray{grid-template-columns:1fr;gap:7px}.tray-card{padding:7px 8px}.tray-title{margin-bottom:5px}.seed,.tool{min-height:56px;flex-basis:58px}.seed .emoji,.tool .emoji{font-size:28px}.tip{min-height:18px}}
+@media(orientation:landscape) and (max-height:560px){.app{height:100dvh;min-height:0;padding:6px 12px;gap:5px}.topbar{min-height:36px}.brand h1{font-size:22px}.brand p{display:none}.mission{padding:5px 10px}.playfield{min-height:120px;flex:1}.garden-label{margin-top:4px}.plots{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));padding:4px 12px 10px;gap:5px}.plot{height:clamp(100px,25vh,140px);width:clamp(92px,12vw,130px)}.plant{font-size:clamp(42px,9vh,60px);bottom:30px}.soil{height:25px}.tray{grid-template-columns:1.15fr 1fr;gap:7px}.tray-card{padding:5px 8px}.tray-title{margin-bottom:3px}.seed,.tool{min-height:48px;flex-basis:48px;padding:2px}.seed .emoji,.tool .emoji{font-size:25px}.seed small,.tool small{font-size:9px}.tip{min-height:15px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="topbar">
+  <a class="home" href="index.html">🌼 소은이 놀이터</a>
+  <div class="brand"><h1>🌳 나무 심기</h1><p>씨앗을 심고 나만의 숲을 만들어요!</p></div>
+  <div class="stage-pill" id="stageLabel">STAGE 1</div>
+ </header>
+ <div class="mission"><span id="missionText">씨앗을 심어 나무를 키워 봐!</span><div class="progress"><span id="progressBar"></span></div><strong id="progressText">0 / 1</strong></div>
+ <section class="playfield" aria-label="나무를 심는 정원">
+  <div class="sky"><span class="sun">☀️</span><span class="cloud one">☁️</span><span class="cloud two">☁️</span></div><div class="hills"></div>
+  <div class="garden-label">🌱 여기에 씨앗을 심어 주세요 🌱</div>
+  <div class="plots" id="plots"></div>
+ </section>
+ <section class="tray">
+  <div class="tray-card"><div class="tray-title">🌰 나무 씨앗 <small>맞는 구멍에 끌어다 놓아요</small></div><div class="seeds" id="seeds"></div></div>
+  <div class="tray-card"><div class="tray-title">🧺 나무 돌보기 <small>물 → 거름 → 햇빛</small></div><div class="tools" id="tools"></div></div>
+ </section>
+ <div class="tip" id="tip" aria-live="polite">씨앗을 골라 땅의 구멍으로 옮겨 보세요!</div>
+</div>
+<div class="toast" id="toast" role="status"></div><div class="ghost" id="ghost"></div>
+<div class="overlay" id="winOverlay" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+ <div class="win-card"><div class="forest" id="forestArt">🌳🌲🌳</div><h2 id="winTitle">멋진 숲이 완성됐어요!</h2><p id="winText">소은이가 나무를 모두 키웠어요!</p><button class="primary" id="nextBtn">다음 스테이지 🌱</button><button class="secondary" id="homeBtn">놀이터로</button></div>
+</div>
+<script>
+(()=>{
+'use strict';
+const TREES=[
+ {id:'oak',name:'참나무',seed:'🌰',tree:'🌳',sprout:'🌱'},
+ {id:'pine',name:'소나무',seed:'🌲',tree:'🌲',sprout:'🌱'},
+ {id:'apple',name:'사과나무',seed:'🍎',tree:'🍎🌳',sprout:'🌱'},
+ {id:'cherry',name:'벚나무',seed:'🌸',tree:'🌸🌳',sprout:'🌱'},
+ {id:'palm',name:'야자나무',seed:'🥥',tree:'🌴',sprout:'🌱'},
+ {id:'orange',name:'귤나무',seed:'🍊',tree:'🍊🌳',sprout:'🌱'},
+ {id:'maple',name:'단풍나무',seed:'🍁',tree:'🍁🌳',sprout:'🌱'},
+ {id:'flower',name:'꽃나무',seed:'🌼',tree:'🌼🌳',sprout:'🌱'}
+];
+const TOOLS=[{id:'water',name:'물 주기',emoji:'💧',verb:'물을 줬어요!'}, {id:'fertilizer',name:'거름 주기',emoji:'🪴',verb:'영양분을 줬어요!'}, {id:'sun',name:'햇빛 주기',emoji:'☀️',verb:'햇빛을 듬뿍 받았어요!'}];
+const $=id=>document.getElementById(id);
+let stage=1,plots=[],selectedSeed=null,selectedTool=null,drag=null,toastTimer=null;
+const countForStage=n=>Math.min(n,8);
+function makeStage(){
+ const count=countForStage(stage);
+ plots=Array.from({length:count},(_,i)=>({tree:TREES[i],seeded:false,step:0,done:false}));
+ selectedSeed=null;selectedTool=null;
+ $('stageLabel').textContent='STAGE '+stage;
+ $('missionText').textContent=stage===1?'씨앗을 심고 물·거름·햇빛을 주세요!':'나무 '+count+'그루를 모두 키워 숲을 완성해요!';
+ $('progressText').textContent='0 / '+count;$('progressBar').style.width='0%';
+ render();
+ $('tip').textContent='씨앗을 골라 같은 나무 이름의 구멍에 심어 보세요!';
+}
+function render(){
+ $('plots').innerHTML=plots.map((p,i)=>{
+  const badges=TOOLS.map((t,j)=>'<span class="'+(p.step>j?'on':'')+'">'+t.emoji+'</span>').join('');
+  const plant=p.done?'<div class="plant">'+p.tree.tree+'</div>':p.seeded?'<div class="plant seedling">'+(p.step===0?'🌰':p.step===1?'🌱':p.step===2?'🌿':'🌳')+'</div>':'';
+  const state=p.done?'다 자랐어요!':!p.seeded?'씨앗을 기다려요':TOOLS[p.step].name+' 차례!';
+  return '<button class="plot '+(p.done?'done':'')+'" data-plot="'+i+'" aria-label="'+p.tree.name+' 심기 자리">'+
+   '<div class="badges">'+badges+'</div>'+plant+'<div class="soil '+(!p.seeded?'empty':'')+'"></div>'+
+   '<div class="plot-name">'+p.tree.name+'</div><div class="plot-state">'+state+'</div></button>';
+ }).join('');
+ $('seeds').innerHTML=plots.map((p,i)=>'<button class="seed '+(p.seeded?'used':'')+' '+(selectedSeed===i?'selected':'')+'" data-seed="'+i+'" '+(p.seeded?'disabled':'')+'><span class="emoji">'+p.tree.seed+'</span><small>'+p.tree.name+'</small></button>').join('');
+ $('tools').innerHTML=TOOLS.map((t,i)=>'<button class="tool '+(selectedTool===i?'selected':'')+' '+(plots.every(p=>!p.seeded||p.step>i||p.done)?'locked':'')+'" data-tool="'+i+'"><span class="emoji">'+t.emoji+'</span><small>'+t.name+'</small></button>').join('');
+}
+function updateProgress(){
+ const done=plots.filter(p=>p.done).length,total=plots.length;
+ $('progressText').textContent=done+' / '+total;$('progressBar').style.width=(done/total*100)+'%';
+ if(done===total) setTimeout(showWin,550);
+}
+function say(msg){$('tip').textContent=msg;$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1500)}
+function sparkle(el){const r=el.getBoundingClientRect(),s=document.createElement('span');s.className='spark';s.textContent='✨';s.style.left=(r.width/2)+'px';s.style.top='25%';el.appendChild(s);setTimeout(()=>s.remove(),800)}
+function plantSeed(index,seedIndex){
+ const p=plots[index];if(!p||p.done)return;
+ if(p.seeded){say('이미 씨앗을 심었어요!');return}
+ if(seedIndex!==index){say('앗! '+plots[seedIndex].tree.name+' 씨앗이에요. '+p.tree.name+' 자리를 찾아 주세요!');return}
+ p.seeded=true;selectedSeed=null;render();say(p.tree.name+' 씨앗을 심었어요! 이제 물을 주세요 💧');sparkle($('plots').children[index]);
+}
+function applyTool(index,toolIndex){
+ const p=plots[index],tool=TOOLS[toolIndex];if(!p||p.done)return;
+ if(!p.seeded){say('먼저 씨앗을 심어 주세요! 🌰');return}
+ if(p.step!==toolIndex){say(p.step<toolIndex?'차례대로 해 볼까요? '+TOOLS[p.step].name+'부터 주세요!':'이 도구는 이미 사용했어요!');return}
+ p.step++;
+ if(p.step===3){p.done=true;say('와! '+p.tree.name+'가 쑥쑥 자랐어요! 🌳');}
+ else say(tool.verb);
+ selectedTool=null;render();sparkle($('plots').children[index]);updateProgress();
+}
+function onPlot(index){
+ if(selectedSeed!==null){plantSeed(index,selectedSeed);return}
+ if(selectedTool!==null){applyTool(index,selectedTool);return}
+ const p=plots[index];
+ say(!p.seeded?'먼저 아래 씨앗을 선택하거나 끌어다 놓으세요!':p.done?'멋진 나무가 자랐어요!':'아래에서 '+TOOLS[p.step].name+' 도구를 선택해 주세요!');
+}
+$('seeds').addEventListener('click',e=>{const b=e.target.closest('[data-seed]');if(!b||b.disabled)return;selectedSeed=Number(b.dataset.seed);selectedTool=null;render();say(plots[selectedSeed].tree.name+' 씨앗을 선택했어요. 알맞은 구멍에 심어 주세요!')});
+$('tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;selectedTool=Number(b.dataset.tool);selectedSeed=null;render();say(TOOLS[selectedTool].name+' 도구를 선택했어요. 돌볼 나무를 눌러 주세요!')});
+$('plots').addEventListener('click',e=>{const b=e.target.closest('[data-plot]');if(b)onPlot(Number(b.dataset.plot))});
+function point(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-plot]')}
+function startDrag(e,kind,index,source){
+ if(e.button!==undefined&&e.button!==0)return;
+ drag={kind,index,pointerId:e.pointerId};const item=kind==='seed'?plots[index].tree.seed:TOOLS[index].emoji;
+ $('ghost').textContent=item;$('ghost').style.display='block';moveGhost(e);
+ try{source.setPointerCapture(e.pointerId)}catch(_){}
+}
+function moveGhost(e){$('ghost').style.left=e.clientX+'px';$('ghost').style.top=e.clientY+'px'}
+function finishDrag(e){
+ if(!drag)return;const d=drag;drag=null;$('ghost').style.display='none';
+ const target=point(e);if(!target)return;
+ const plotIndex=Number(target.dataset.plot);
+ if(d.kind==='seed')plantSeed(plotIndex,d.index);else applyTool(plotIndex,d.index);
+}
+$('seeds').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-seed]');if(b&&!b.disabled){e.preventDefault();startDrag(e,'seed',Number(b.dataset.seed),b)}});
+$('tools').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-tool]');if(b){e.preventDefault();startDrag(e,'tool',Number(b.dataset.tool),b)}});
+window.addEventListener('pointermove',e=>{if(drag)moveGhost(e)});
+window.addEventListener('pointerup',finishDrag);
+window.addEventListener('pointercancel',()=>{drag=null;$('ghost').style.display='none'});
+function showWin(){
+ if($('winOverlay').classList.contains('show'))return;
+ $('forestArt').textContent=plots.map(p=>p.tree.tree).join(' ');
+ $('winText').textContent='소은이가 '+plots.length+'그루의 나무를 정성껏 키웠어요! 지구가 초록초록해졌어요 💚';
+ $('nextBtn').textContent='다음 스테이지 🌱';$('winOverlay').classList.add('show');
+}
+$('nextBtn').addEventListener('click',()=>{stage++;$('winOverlay').classList.remove('show');makeStage()});
+$('homeBtn').addEventListener('click',()=>location.href='index.html');
+makeStage();
+})();
+</script>
+</body>
+</html>
