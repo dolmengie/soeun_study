@@ -3,15 +3,7 @@
   let ctx = null,
     master = null,
     muted = Garden.read('sound') === 'off',
-    started = false,
-    timer = null,
-    nextNote = 0,
-    noteIndex = 0;
-  const melody = [
-    523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46, 659.25, 783.99, 1046.5, 783.99, 698.46,
-    659.25, 587.33, 523.25,
-  ];
-  const bass = [261.63, 196, 220, 174.61];
+    started = false;
   function init() {
     if (ctx) return;
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -32,36 +24,14 @@
     gain.gain.exponentialRampToValueAtTime(volume, when + 0.018);
     gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
     osc.connect(gain);
-    gain.connect(master);
+    World.connectEffect(ctx, gain, master);
     osc.start(when);
     osc.stop(when + duration + 0.025);
   }
-  function schedule() {
-    if (!ctx || muted || document.hidden) return;
-    const now = ctx.currentTime;
-    while (nextNote < now + 0.55) {
-      const i = noteIndex++ % melody.length;
-      tone(melody[i], nextNote, 0.22, 0.045, 'triangle');
-      if (i % 4 === 0) tone(bass[Math.floor(i / 4) % bass.length], nextNote, 0.34, 0.035, 'sine');
-      nextNote += 0.28;
-    }
-  }
-  function fallbackStart() {
-    if (!ctx || muted || timer) return;
-    nextNote = ctx.currentTime + 0.08;
-    timer = setInterval(schedule, 100);
-  }
-  function playTrack() {
-    if (!document.hidden) fallbackStart();
-  }
   function start() {
     init();
-    if (!ctx) return;
-    ctx.resume();
-    if (!started) {
-      started = true;
-    }
-    playTrack();
+    if (ctx) ctx.resume().catch(() => {});
+    started = true;
     updateButton();
   }
   function updateButton() {
@@ -153,13 +123,8 @@
       Garden.sound(!muted);
       if (!started) start();
       if (ctx) master.gain.setTargetAtTime(muted ? 0 : 0.58, ctx.currentTime, 0.04);
-      if (muted) {
-        if (timer) {
-          clearInterval(timer);
-          timer = null;
-        }
-      } else {
-        playTrack();
+      if (!muted) {
+        if (ctx?.state === 'suspended') ctx.resume().catch(() => {});
         sfx('toggle');
       }
       updateButton();
@@ -174,19 +139,9 @@
     { capture: true },
   );
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-    } else if (started && !muted) {
-      if (ctx && ctx.state === 'suspended') ctx.resume();
-      playTrack();
-    }
-  });
-  window.addEventListener('pagehide', () => {
-    clearInterval(timer);
-    timer = null;
+    if (!ctx) return;
+    if (document.hidden) ctx.suspend().catch(() => {});
+    else if (started && !muted) ctx.resume().catch(() => {});
   });
   window.soeunAudio = { play: sfx };
 })();

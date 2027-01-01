@@ -1,0 +1,1071 @@
+:root {
+  --park:
+    url(assets/world/scene-park.webp) center bottom/100% 100% no-repeat,
+    linear-gradient(#80cef8, #fff6bc 63%, #bbe66d 64%, #87cf65);
+  --sky:
+    url(assets/world/scene-dream.webp) center top/100% 100% no-repeat, linear-gradient(#8a9aee, #e3c3f5);
+  --cafe: url(assets/world/scene-cafe.webp) center/100% 100% no-repeat, linear-gradient(#ffe3bc, #ffeab9);
+  --ink: #383b60;
+}
+i.model {
+  width: 1.2em;
+  aspect-ratio: 1;
+  display: inline-block;
+  vertical-align: middle;
+  background-size: 500% 400%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 0.045em 0.025em #52234128);
+  flex: none;
+}
+.faces {
+  background-image: url(assets/world/faces.webp);
+}
+.food-model {
+  background-image: url(assets/world/food.webp);
+}
+.flight {
+  position: fixed;
+  z-index: 2147483600;
+  pointer-events: none;
+  font-size: 47px;
+  line-height: 1;
+  translate: -50% -50%;
+}
+body[data-game] .world-nav {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: clamp(3px, 1vw, 9px) !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 42px !important;
+  flex: none;
+}
+body[data-game] .world-nav :is(h1, h2) {
+  color: var(--ink) !important;
+  font:
+    clamp(15px, 4.6vmin, 27px)/1.14 Garden,
+    sans-serif !important;
+  text-shadow: none !important;
+  margin: 0 !important;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+body[data-game]
+  .world-nav
+  > :is(
+    a.home,
+    #soeunHomeButton,
+    .garden-help,
+    #soeunSoundToggle,
+    #practiceSoundToggle,
+    #musicToggle,
+    #rabbitSoundToggle
+  ) {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: none !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  min-width: 42px !important;
+  padding: 0 !important;
+  border-radius: 15px !important;
+  border: 1px solid #fff !important;
+  background: #ffffffea !important;
+  box-shadow: 0 3px #45467c24 !important;
+  color: #4a4975 !important;
+  font:
+    22px/1 Garden,
+    sans-serif !important;
+  text-decoration: none !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+body[data-game] .world-nav #musicToggle[aria-pressed='false'] {
+  background: linear-gradient(45deg, #fffc 47%, #c74a57 48% 52%, #fffc 53%) !important;
+  color: #716781 !important;
+}
+body[data-game] .world-nav #musicToggle {
+  margin-left: auto !important;
+}
+body[data-game] .world-nav > div:has(h2),
+body[data-game] .world-nav > .title,
+body[data-game] .world-nav > .brand {
+  flex: 1;
+  text-align: center;
+}
+body .world-nav #rabbitSoundToggle {
+  font-size: 0 !important;
+}
+body[data-game] .world-nav > #rabbitSoundToggle {
+  font-size: 0 !important;
+}
+#rabbitSoundToggle:before {
+  content: '🔊';
+  font-size: 19px;
+}
+#rabbitSoundToggle[aria-pressed='false']:before {
+  content: '🔇';
+}
+body[data-game] .world-nav a span {
+  display: none !important;
+}
+body[data-game] button {
+  cursor: pointer;
+}
+body[data-game] button:active:not(:disabled) {
+  scale: 0.965;
+}
+@media (max-width: 510px) {
+  body[data-game] .world-nav :is(.pill, .stage-pill) {
+    font-size: 13px !important;
+    padding: 5px !important;
+    max-width: 49px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 370px) {
+  body[data-game] .world-nav :is(.pill, .stage-pill) {
+    display: none !important;
+  }
+}
+/* The activity itself is the stage. Keep controls stationary while objects move. */
+body[data-game]
+  :is(.rabbit-panel, .cooking-panel, .spot-panel, .poop-panel, .memory-panel, .brush-panel, .number-panel) {
+  background: linear-gradient(#fffdf5, #fffaf6) !important;
+}
+body[data-game] :is([class$='-stats'], .spot-info, .mission) {
+  padding: 7px 12px !important;
+  color: var(--ink) !important;
+  background: #ebeafe !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+}
+body[data-game]
+  :is(
+    .memory-start,
+    .rabbit-primary,
+    .poop-start,
+    .brush-action,
+    .action.done,
+    #numberCheck,
+    #cookingBegin
+  ) {
+  background: #624bba !important;
+  box-shadow: 0 4px #413586 !important;
+  color: white !important;
+  font-family: Garden, sans-serif !important;
+}
+body[data-game] .world-nav #rabbitSoundToggle {
+  background: #fff !important;
+  box-shadow: 0 3px #45467c24 !important;
+}
+#word .sound-tile {
+  color: #424075;
+  background: #fffbec;
+  border: 2px solid #f6d890;
+  border-radius: 16px;
+  box-shadow: 0 4px #efc778;
+  margin: 0 0.04em 0.11em;
+  line-height: 1.1;
+  padding: 0.08em 0.17em;
+  font-family: Garden, sans-serif;
+  font-size: 0.84em;
+}
+body[data-game] #picture > img {
+  height: 1.4em;
+  max-height: 15vh;
+}
+body[data-game] .prompt {
+  background: var(--sky) !important;
+  border-color: #fff !important;
+}
+body[data-game='drawing'] .prompt {
+  background: var(--park) !important;
+}
+body[data-game] #promptLabel {
+  color: #463862 !important;
+  background: #fff9;
+  border-radius: 16px;
+  padding: 4px 10px;
+}
+body[data-game='drawing'] #word {
+  font:
+    clamp(23px, 6vmin, 42px) Garden,
+    sans-serif !important;
+  background: #ffffffde;
+  border-radius: 18px;
+  padding: 1px 14px;
+}
+body #brushSize,
+body #undoInk {
+  background: #f0eafd;
+  border: none;
+  color: #503fa8;
+  border-radius: 12px;
+  height: 39px;
+  width: 40px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+}
+body #brushSize {
+  font-size: 12px;
+}
+#undoInk:disabled {
+  opacity: 0.5;
+}
+body[data-game='writing'] #brushSize,
+body[data-game] .paperhead .paper-status:has(#paperHint) {
+  display: none !important;
+}
+body:not(.gentle)[data-game='drawing'] .paperhead .paper-status:has(#paperHint) {
+  display: flex !important;
+}
+body[data-game='drawing'] #paperHint {
+  display: none;
+}
+body[data-game] .paper-tools {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+}
+body[data-game] .paper {
+  background: linear-gradient(#fff, #fff7e9) !important;
+}
+body[data-game] .canvas-wrap {
+  border: 2px solid #e0d6c5 !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 3px 12px #8f604611;
+}
+body #memoryGame .memory-panel {
+  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto !important;
+}
+#constellation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+#constellation i {
+  display: block;
+  background: #d6d2eb;
+  width: 17px;
+  height: 17px;
+  clip-path: polygon(50% 0, 65% 32%, 100% 37%, 75% 61%, 81% 99%, 50% 81%, 18% 99%, 25% 61%, 0 37%, 35% 32%);
+}
+#constellation .found {
+  background: #f2a024;
+}
+body[data-game] #memoryGame #memoryGrid {
+  background: var(--sky);
+  border-radius: 24px;
+  box-shadow: inset 0 4px 15px #42278320;
+  perspective: 1000px;
+}
+body #memoryGrid button.memory-card {
+  border: 3px solid #fff8 !important;
+  border-radius: 19% !important;
+  background: linear-gradient(135deg, #fff, #fff3de) !important;
+  box-shadow:
+    0 5px #edd3ac,
+    0 10px 15px #37285531 !important;
+  overflow: hidden;
+}
+body #memoryGrid button.back:not(.peek) {
+  background:
+    radial-gradient(circle, #fff3 14%, transparent 15%) 0 0/18px 18px,
+    linear-gradient(150deg, #9582ea, #604fbd) !important;
+  box-shadow:
+    0 4px #4b3b97,
+    0 8px 14px #39285540 !important;
+}
+body #memoryGrid .memory-card.back:before {
+  font-size: calc(var(--size) * 0.46);
+  color: #ffdf78;
+  text-shadow: 0 3px #41228866;
+}
+body #memoryGrid .memory-card.flipped {
+  animation: flipCard 0.27s ease-out;
+}
+body #memoryGrid button.matched {
+  background: #c5ffda !important;
+  box-shadow: 0 4px #70c394 !important;
+}
+@keyframes flipCard {
+  from {
+    transform: rotateY(85deg);
+  }
+}
+body #rabbitGame #rabbitBoard {
+  background: var(--park) !important;
+  border-radius: 28px;
+  gap: 0 !important;
+  align-items: stretch;
+  padding: 7% 2% 2% !important;
+}
+body #rabbitGame #rabbitBoard .rabbit-hole {
+  position: relative;
+  background: url(assets/world/scene-hole.webp) center 85%/98% 45% no-repeat !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  overflow: hidden;
+  container-type: size;
+}
+body #rabbitGame #rabbitBoard .rabbit-hole:before,
+body #rabbitGame #rabbitBoard .rabbit-hole:after {
+  display: none !important;
+}
+body #rabbitGame #rabbitBoard .rabbit-hole span {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  background: none !important;
+  bottom: 25% !important;
+  left: 50% !important;
+  position: absolute;
+  height: 75% !important;
+  opacity: 0;
+  transform: translate(-50%, 55%) scale(0.2) !important;
+}
+body #rabbitGame #rabbitBoard .rabbit-hole:is(.up, .hit, .decoy) span {
+  opacity: 1;
+  transform: translate(-50%, 0) !important;
+}
+body #rabbitGame #rabbitBoard .rabbit-hole.hit span {
+  transform: translate(-50%, -18%) rotate(12deg) !important;
+}
+body #rabbitBoard .rabbit-hole span .model {
+  width: min(94cqw, 74cqh);
+}
+body #spotGame .spot-card {
+  background: #edeeff !important;
+  padding: 5px !important;
+  border-radius: 22px !important;
+}
+body #spotGame .spot-art:has([src*='world/story']) {
+  display: grid !important;
+  place-items: center !important;
+  background: #dee6fc !important;
+  container-type: size;
+}
+body #spotGame .spot-photo-wrap:has([src*='world/story']) {
+  width: min(100cqw, 160.19cqh) !important;
+  height: auto !important;
+  aspect-ratio: 990/618 !important;
+  border-radius: 16px;
+  background: linear-gradient(#84d8ff, #fffbc4 66%, #88d452 67%);
+}
+body #numberGame .number-picture-card {
+  background: var(--park) !important;
+}
+body #numberGame #numberItems {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  place-content: center !important;
+  place-items: center;
+  container-type: size;
+  gap: 5px !important;
+  grid-auto-rows: minmax(0, 1fr);
+  width: 100% !important;
+}
+body #numberGame #numberItems .number-item {
+  font-size: min(21cqh, 20cqw) !important;
+  width: 1.43em !important;
+  height: 1.43em !important;
+  border-radius: 35% !important;
+  padding: 0 !important;
+  background: linear-gradient(#fffe, #fffada) !important;
+  box-shadow: 0 4px #e9be7a !important;
+  border: 2px solid white !important;
+  display: grid;
+  place-items: center;
+}
+#harvest {
+  font:
+    21px Garden,
+    sans-serif !important;
+  background: #fffe;
+  padding: 4px 12px;
+  border-radius: 18px;
+}
+#harvest .model {
+  width: clamp(17px, 6vmin, 30px);
+}
+body #cookingGame .cooking-intro {
+  background: var(--cafe) !important;
+  border-radius: 24px;
+}
+body #cookingGame .cooking-scene {
+  background: var(--cafe) !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  container-type: size;
+}
+#cookingGame #cookingDish img,
+#cookingGame .cooking-chef img {
+  display: block;
+  width: min(92cqw, 37cqh);
+  height: auto;
+  margin: auto;
+}
+#cookingGame #cookingDish {
+  background: none !important;
+  box-shadow: none !important;
+  width: 100% !important;
+  border: 0 !important;
+  height: auto !important;
+}
+body #cookingGame #cookingSceneLabel {
+  background: #fff9eeed;
+  color: #644041;
+  padding: 6px;
+  border-radius: 12px;
+  word-break: keep-all;
+  font:
+    clamp(13px, 3.4vmin, 19px)/1.2 Garden,
+    sans-serif !important;
+}
+#cookingAdded .model {
+  width: clamp(19px, 6vmin, 36px);
+}
+body #cookingGame button.cooking-option {
+  background: linear-gradient(#fff, #fff6e5) !important;
+  box-shadow: 0 4px #e7cdaa !important;
+  border: 1px solid #f1e0c5 !important;
+}
+body #poopGame #poopBoard {
+  border-radius: 26px;
+  background:
+    linear-gradient(#fff6, transparent),
+    repeating-linear-gradient(90deg, #fff7 0 3px, transparent 3px 55px),
+    repeating-linear-gradient(#fff7 0 3px, #addfea 3px 55px);
+}
+body #poopGame .poop-toilet {
+  background: #fffd !important;
+  box-shadow: 0 6px #569bb769 !important;
+  border: 2px solid #fff !important;
+}
+body #poopGame .poop-toilet.visited {
+  background: #ffe598 !important;
+  outline: 4px solid #f3ab2a !important;
+}
+body #poopGame .poop-toilet.flushed {
+  background: #acffe1 !important;
+}
+body #poopGame .toilet-icon img {
+  width: 1.52em;
+  height: 1.44em;
+  object-fit: contain;
+}
+body #poopGame .poop-kid .faces {
+  position: absolute;
+  z-index: 4;
+  width: 75px;
+  left: -8px;
+  top: -24px;
+}
+body #poopGame .poop-kid .kid-body {
+  background: #ef8065;
+  border: 0;
+  border-radius: 38%;
+  box-shadow: inset -5px -4px 5px #b85436;
+}
+#poopBoard .wash {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font-size: 68px;
+  animation: bob 0.55s ease-in-out infinite alternate;
+}
+body #brushGame #brushScene {
+  background: radial-gradient(ellipse at top, #fffae1, #ffdfce 54%, #f9c2c9) !important;
+  container-type: size;
+}
+body #brushGame #brushScene #brushAnimal {
+  height: 100% !important;
+  width: 100% !important;
+  top: 0 !important;
+}
+body #brushGame #brushScene #brushAnimalEmoji {
+  font-size: min(80cqh, 90cqw) !important;
+  top: -4% !important;
+}
+body #brushGame #brushScene #brushAnimalEmoji .model {
+  width: 1em;
+}
+body #brushGame #brushScene .brush-cheek {
+  display: none !important;
+}
+body #brushGame #brushScene .brush-mouth {
+  top: 49% !important;
+  height: 46% !important;
+  width: min(90%, 530px) !important;
+  border-radius: 28% 28% 42% 42% !important;
+  border: 6px solid #ba5865 !important;
+  box-shadow: 0 5px 0 #b7536470 !important;
+}
+body #brushGame .brush-tooth:not(.rotten, .foamy) {
+  background: linear-gradient(115deg, #fff, #e0f1f6) !important;
+  box-shadow: inset 1px -3px 4px #77aec561 !important;
+}
+body[data-game='animals'] #arena,
+body[data-game='tree'] .playfield {
+  background: var(--park) !important;
+}
+body[data-game='animals'] #arena :is(.sun, .fence),
+body[data-game='tree'] :is(.sky, .hills),
+body[data-game='animals'] #arena::before,
+body[data-game='animals'] #arena::after {
+  display: none !important;
+}
+body #arena .animal.target {
+  filter: drop-shadow(0 2px 4px #82431c4a) !important;
+}
+body #arena .animal .model {
+  width: 1.17em;
+  display: block;
+}
+body #arena .animal .mark {
+  z-index: 2;
+  top: -0.23em;
+  left: 0;
+  transform: none;
+  filter: drop-shadow(1px 2px white);
+}
+body #arena .animal.target .model {
+  animation: bob 1.7s ease-in-out infinite alternate;
+}
+body #plots .plot {
+  background: #ffffffe3;
+  box-shadow: 0 5px #52753933;
+}
+body #plots .soil {
+  background: url(assets/world/scene-hole.webp) center/contain no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#plots .plant img {
+  width: 1.5em;
+  transform-origin: center bottom;
+  animation: growUp 0.8s cubic-bezier(0.25, 1.48, 0.6, 1);
+}
+@keyframes growUp {
+  from {
+    scale: 0.12;
+  }
+}
+@keyframes bob {
+  to {
+    translate: 0 -7%;
+  }
+}
+body #field {
+  background: linear-gradient(90deg, #99d16c, #5caf82, #9add79) !important;
+}
+body #field.sunset {
+  background: linear-gradient(90deg, #ffbf76, #cc8476, #ffc080) !important;
+}
+#field .tree img {
+  width: 1.37em;
+}
+#field #road {
+  background: linear-gradient(90deg, #354861, #5b7091 5%, #526784 50%, #5b7091 95%, #354861) !important;
+  box-shadow:
+    0 0 0 5px #fff8,
+    0 0 0 9px #40535a2b;
+}
+#field .road-star {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: clamp(21px, 7vmin, 46px);
+  pointer-events: none;
+  filter: drop-shadow(0 3px #77422866);
+}
+#stars {
+  color: #83431a;
+  background: #ffdf89;
+  padding: 3px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+@media (orientation: portrait) {
+  body #cookingGame .cooking-panel.playing .cooking-main {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-template-rows: 42% 1fr !important;
+    gap: 8px;
+  }
+  body #cookingGame .cooking-scene {
+    flex-direction: row !important;
+    padding: 5px !important;
+    flex-wrap: wrap;
+  }
+  #cookingGame #cookingDish {
+    width: 48% !important;
+  }
+  #cookingGame #cookingDish img,
+  #cookingGame .cooking-chef img {
+    width: min(40cqw, 49cqh);
+  }
+  body #cookingGame #cookingOptions {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  body #cookingGame #cookingOptions .cooking-option {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 13dvh !important;
+    font-size: min(10vw, 5.6dvh) !important;
+    line-height: 1 !important;
+    padding: 3px !important;
+  }
+}
+@media (max-height: 500px) {
+  body[data-game] :is([class$='-stats'], .spot-info, .mission) {
+    padding: 3px 6px !important;
+  }
+  body #memoryGame #constellation {
+    display: none;
+  }
+  body #memoryGame .memory-panel {
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto !important;
+  }
+  body #brushGame #brushScene .brush-mouth {
+    width: 64% !important;
+    left: 65% !important;
+    top: 7% !important;
+    height: 86% !important;
+  }
+  body #brushGame #brushScene #brushAnimalEmoji {
+    left: 17% !important;
+    top: 0 !important;
+    font-size: min(95cqh, 35cqw) !important;
+  }
+  body #brushSize,
+  body #undoInk {
+    height: 33px;
+    width: 35px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-game] *,
+  body[data-game] *:before,
+  body[data-game] *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+body #arena .animal .mark {
+  right: auto !important;
+  width: 1.18em;
+  height: 1.18em;
+  top: -0.22em;
+  left: 0;
+  font-size: 0.41em;
+  display: grid;
+  place-content: center;
+  line-height: 1;
+}
+body[data-game] .world-nav > div:has(h2),
+body[data-game] .world-nav > .title,
+body[data-game] .world-nav > .brand,
+.world-nav h1 {
+  text-align: center;
+  flex: 1;
+}
+body #rabbitGame #rabbitBoard {
+  padding: 2px !important;
+}
+body #rabbitGame #rabbitBoard .rabbit-hole {
+  background-size: contain !important;
+  background-position: center 82% !important;
+  background-image: none !important;
+}
+body #rabbitGame #rabbitBoard .rabbit-hole::before {
+  content: '';
+  display: block !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 74% !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(99cqw, 160cqh) !important;
+  height: min(45cqw, 64cqh) !important;
+  background: url(assets/world/scene-hole.webp) center/contain no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+body #rabbitGame #rabbitBoard .rabbit-hole span {
+  bottom: 23% !important;
+}
+body #rabbitGame #rabbitBoard .rabbit-hole span :is(picture, img) {
+  width: min(84cqw, 72cqh);
+  height: 73cqh;
+  display: block;
+  object-fit: contain;
+}
+#forestArt img {
+  width: 24%;
+}
+body #plots .soil.empty:after {
+  display: none;
+}
+#cookingInstruction .model {
+  width: 1.42em;
+}
+body #numberGame #numberItems .number-item {
+  font-size: min(calc(60cqh / var(--itemRows)), 20cqw) !important;
+}
+body #numberGame #numberItems .number-item:disabled .model {
+  opacity: 0.17;
+}
+body #numberGame #numberItems .number-item:disabled:after {
+  font:
+    0.72em Garden,
+    sans-serif !important;
+  inset: 0 !important;
+  display: grid;
+  place-items: center !important;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  color: #3f3470 !important;
+}
+body #numberGame #numberItems .number-item:disabled {
+  position: relative;
+  opacity: 1 !important;
+}
+body #numberGame #numberItems .number-item:disabled:after {
+  position: absolute;
+  content: attr(data-order);
+}
+body[data-game] .prompt {
+  background-size: cover, cover !important;
+}
+body[data-game='drawing'] #picture img {
+  width: 1.75em;
+  max-height: none;
+  height: 1.15em;
+  object-fit: contain;
+}
+body[data-game='tree'] .garden-label {
+  font:
+    16px Garden,
+    sans-serif;
+  background: #fff9eaed;
+  border-radius: 17px;
+  padding: 4px 7px;
+  margin: 9px auto 0;
+}
+@media (orientation: portrait) {
+  body #memoryGame #memoryGrid {
+    background:
+      url(assets/world/portrait-dream.webp) center/100% 100% no-repeat,
+      linear-gradient(#9097ee, #dfc7ff) !important;
+  }
+  body #rabbitGame #rabbitBoard,
+  body[data-game='animals'] #arena,
+  body[data-game='tree'] .playfield,
+  body[data-game='pattern'] .valley {
+    background:
+      url(assets/world/portrait-park.webp) center/cover no-repeat,
+      linear-gradient(#a1deff 0 16%, #edffb3 40%, #90d853 65%) !important;
+  }
+  body #cookingGame #cookingOptions {
+    align-content: space-evenly !important;
+    grid-auto-rows: minmax(0, 1fr) !important;
+    height: 100% !important;
+  }
+  body #cookingGame #cookingOptions .cooking-option .model {
+    width: min(9vh, 16vw);
+  }
+  body #cookingGame .cooking-panel.playing .cooking-scene #cookingDish img {
+    width: min(42cqw, 59cqh);
+  }
+}
+@media (orientation: landscape) {
+  body #spotGame .spot-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+  }
+  body #rabbitGame #rabbitBoard .rabbit-hole {
+    height: auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  body #spotGame .spot-card > b,
+  body #rabbitGame .rabbit-bottom > span,
+  body #rabbitGame #rabbitMessage {
+    display: none !important;
+  }
+  body #rabbitGame .rabbit-panel {
+    grid-template-areas: 'head head' 'stats bottom' 'board board' !important;
+    grid-template-rows: auto auto minmax(0, 1fr) !important;
+    grid-template-columns: 1fr auto !important;
+    gap: 3px !important;
+    padding: 4px !important;
+  }
+  body #rabbitGame .rabbit-head {
+    grid-area: head;
+  }
+  body #rabbitGame .rabbit-stats {
+    grid-area: stats;
+  }
+  body #rabbitGame .rabbit-bottom {
+    grid-area: bottom;
+  }
+  body #rabbitGame #rabbitBoard {
+    grid-area: board;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+  body #rabbitGame #rabbitBoard .rabbit-hole span :is(picture, img) {
+    width: min(100cqw, 97cqh);
+    height: 95cqh;
+  }
+  body #rabbitGame #rabbitBoard .rabbit-hole span {
+    bottom: 4% !important;
+  }
+  body #rabbitGame #rabbitBoard .rabbit-hole:before {
+    height: min(45cqw, 49cqh) !important;
+  }
+  body #numberGame #numberItems .number-item {
+    font-size: max(21px, min(calc(54cqh / var(--itemRows)), 18cqw)) !important;
+  }
+  body #numberGame #numberItems {
+    gap: 2px !important;
+  }
+  body #numberGame #harvest {
+    font-size: 14px !important;
+    padding: 1px !important;
+  }
+}
+body[data-game='tree'].forest-mode .app {
+  height: 100dvh;
+  min-height: 0;
+  display: grid;
+  gap: 5px;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  padding: 6px;
+}
+body.forest-mode .playfield {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+body.forest-mode .playfield #plots {
+  padding: 5px;
+  gap: 5px;
+  height: 100%;
+  grid-auto-rows: minmax(0, 1fr);
+  align-content: stretch;
+}
+body.forest-mode #plots .plot {
+  height: 100%;
+  max-height: 168px;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  padding: 2px;
+  container-type: size;
+  border-radius: 12px;
+}
+body.forest-mode #plots .plot-name {
+  margin: 0;
+  font-size: clamp(11px, 2vmin, 16px);
+  padding: 1px 4px;
+}
+body.forest-mode #plots .plant {
+  bottom: 30%;
+  font-size: min(43cqh, 57cqw);
+  line-height: 1;
+}
+body.forest-mode #plots .plant img {
+  width: 1.3em;
+}
+body.forest-mode #plots .soil {
+  height: 34%;
+  margin-bottom: auto;
+  margin-top: auto;
+}
+body.forest-mode #plots .plot-state {
+  background: white;
+  color: #275835;
+  min-height: 0;
+  line-height: 1;
+  font:
+    clamp(10px, 2vmin, 14px) Garden,
+    sans-serif;
+  margin: 1px 0;
+}
+body.forest-mode :is(.garden-label, .badges, .tray-title) {
+  display: none;
+}
+body.forest-mode .tray-card {
+  padding: 3px;
+  border-radius: 14px;
+}
+body.forest-mode :is(.seeds, .tools) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  justify-items: stretch;
+}
+body.forest-mode .tools {
+  grid-template-columns: repeat(3, 1fr);
+  height: 100%;
+}
+body.forest-mode :is(.seed, .tool) {
+  max-width: none;
+  min-height: 42px;
+  padding: 2px;
+}
+body.forest-mode :is(.seed, .tool) .emoji {
+  font-size: 21px;
+}
+@media (orientation: landscape) {
+  body.forest-mode .playfield #plots {
+    grid-template-columns: repeat(var(--wide-cols), 1fr);
+  }
+  body.forest-mode .tray {
+    grid-template-columns: 2fr 1fr;
+  }
+  body.forest-mode .seeds {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  body.forest-mode .tip,
+  body.forest-mode #plots .plot-state,
+  body.forest-mode .seed small {
+    display: none;
+  }
+  body[data-game='tree'].forest-mode .app {
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+}
+@media (orientation: portrait) {
+  body #numberGame .number-work {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  body #numberGame #numberCanvas {
+    height: auto !important;
+    min-height: 62px !important;
+    flex: 1;
+    max-height: 45vw !important;
+  }
+  body #numberGame #numberItems {
+    grid-template-rows: repeat(var(--itemRows), minmax(0, 1fr)) !important;
+  }
+  body #numberGame #numberItems .number-item {
+    font-size: min(calc(55cqh / var(--itemRows)), 20cqw) !important;
+    min-height: 0;
+    min-width: 0;
+  }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  body #numberGame .number-picture-card {
+    padding: 5px !important;
+    gap: 5px !important;
+  }
+  body #numberGame #harvest {
+    font-size: 16px !important;
+    padding: 2px 9px !important;
+  }
+  body #numberGame .number-write-card {
+    gap: 5px !important;
+  }
+  body #brushGame #brushScene #brushAnimalEmoji {
+    font-size: 68cqh !important;
+  }
+}
+body[data-game='writing'] .prompt #word {
+  display: block !important;
+  text-align: center !important;
+  white-space: normal !important;
+  line-height: 1.05;
+}
+body[data-game='writing'] .prompt #word.long-word {
+  font-size: clamp(22px, 5.5vmin, 40px) !important;
+  max-width: 100% !important;
+}
+body[data-game='writing'] #word .sound-tile {
+  display: inline-block;
+  min-width: 30px;
+  min-height: 34px;
+}
+@media (max-height: 450px) and (orientation: landscape) {
+  body[data-game='writing'] main .prompt :is(#hint, #promptLabel) {
+    display: none !important;
+  }
+  body[data-game='writing'] main .prompt #picture {
+    font-size: min(19vh, 58px) !important;
+    height: min(24vh, 72px) !important;
+    min-height: 0 !important;
+    flex: none !important;
+  }
+  body[data-game='writing'] main .prompt #word {
+    max-width: 100% !important;
+    line-height: 1;
+    gap: 3px;
+  }
+  body[data-game='writing'] main .prompt #word.long-word {
+    max-width: 147px !important;
+    font-size: 23px !important;
+  }
+  body[data-game='writing'] #word .sound-tile {
+    margin: 3px 1px;
+    padding: 0 1px;
+    border-radius: 9px;
+  }
+}
+@media (orientation: portrait) and (max-height: 740px) {
+  body[data-game='writing'] main .prompt #word .sound-tile {
+    padding: 1px 2px;
+    border-radius: 10px;
+  }
+}
+@media (orientation: portrait) {
+  body[data-game='writing'] main .prompt #word.long-word {
+    max-width: 100% !important;
+    flex-basis: 100%;
+    gap: 1px;
+    font-size: clamp(20px, 5.5vw, 36px) !important;
+  }
+  body[data-game='writing'] main .prompt #word.long-word .sound-tile {
+    min-width: min(9.6vw, 44px);
+    padding: 1px;
+    margin: 0;
+  }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  body #cookingGame .cooking-panel.intro .cooking-intro #cookingIntroDish,
+  body #cookingGame .cooking-panel.intro .cooking-intro .cooking-intro-desc {
+    display: none !important;
+  }
+  body #cookingGame .cooking-intro #cookingIntroIngredients span {
+    padding: 3px 6px !important;
+    font-size: 16px !important;
+  }
+  body #cookingGame .cooking-intro #cookingIntroIngredients {
+    gap: 4px !important;
+  }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  body #cookingGame .cooking-intro #cookingIntroIngredients span {
+    padding: 5px 8px !important;
+    font-size: 17px !important;
+  }
+  body #cookingGame .cooking-intro #cookingIntroDish {
+    font-size: 55px !important;
+  }
+}

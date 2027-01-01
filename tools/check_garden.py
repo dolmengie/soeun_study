@@ -6,6 +6,13 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 class Quiet(SimpleHTTPRequestHandler):
+    def copyfile(self,src,dst):
+        try:
+            super().copyfile(src,dst)
+        except (BrokenPipeError, ConnectionResetError):
+            # Navigation cancels lazy media responses.
+            pass
+
     def log_message(self,*args):
         pass
 
@@ -120,6 +127,14 @@ def play(p, game):
         b=p.locator('.animal.target').bounding_box()
         p.touchscreen.tap(b['x']+b['width']/2,b['y']+b['height']/2)
         tap('#next')
+    if game=='pattern':
+        tap('#repeat')
+        p.get_by_role('button',name='사과',exact=True).tap()
+        assert not p.locator('#depart').is_visible()
+        p.get_by_role('button',name='포도',exact=True).tap()
+        tap('#depart')
+        p.wait_for_function("document.getElementById('round').textContent==='2번째 역'")
+        assert p.locator('.wagon').count()==6
     if game=='car':
         p.wait_for_timeout(300)
         assert p.locator('#field.ready').count()==1
@@ -138,7 +153,7 @@ def all_games():
         p.goto(addr)
         p.tap('#sound')
         games=p.locator('.toy').evaluate_all('xs=>xs.map(x=>x.dataset.id)')
-        assert len(set(games))==12
+        assert len(set(games))==len(games)>=13
         for game in games:
             p.tap('[data-id="%s"]'%game)
             p.wait_for_selector('.garden-start')
@@ -149,7 +164,7 @@ def all_games():
             p.wait_for_selector('.toy')
             print('PASS',game,flush=True)
         p.tap('#book')
-        assert p.locator('.album .won').count()==12
+        assert p.locator('.album .won').count()==len(games)
         p.tap('#close')
         p.tap('#parent')
         p.tap('[data-level="challenge"]')
