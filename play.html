@@ -818,7 +818,8 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
 </style>
 <link rel="stylesheet" href="./responsive.css">
 <link rel="preload" as="style" href="garden.css">
-<script src="garden.js?v=garden13"></script>
+<script src="garden.js?v=market"></script>
+<script src="orchard-path.js"></script>
 <script src="world.js?v=garden13"></script>
 </head>
 <body>
@@ -854,14 +855,14 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
 <section id="numberGame" class="number-game">
  <div class="number-panel">
   <header class="number-head"><div><div class="spot-kicker">🔢 소은이 숫자 놀이</div><h2>몇 개일까?</h2></div><button id="numberClose" class="rabbit-close">✕</button></header>
-  <div class="number-stats"><b id="numberStage">단계 1</b><span id="numberPrompt">그림은 몇 개일까?</span><span>숫자를 골라도 돼!</span></div>
+  <div class="number-stats"><b id="numberStage">단계 1</b><span id="numberPrompt">그림은 몇 개일까?</span><a id="goMarket" href="orchard.html?round=1">나누기 모험 ▶</a></div>
   <div class="number-work">
    <div class="number-picture-card"><strong id="harvest">하나씩 모아 봐!</strong><div id="numberItems" class="number-items"></div><div id="numberChoices"></div></div>
    <div class="number-write-card"><strong>숫자를 써 주세요!</strong><canvas id="numberCanvas" width="900" height="360"></canvas><div class="number-actions"><button id="numberErase" class="number-clear">지우기</button><button id="numberCheck" class="number-check">정답 확인 ✨</button></div><div id="numberFeedback" class="number-feedback">손가락으로 숫자를 크게 써 봐!</div></div>
   </div>
  </div>
 </section>
-<section id="numberWin" class="number-win"><div class="number-fireworks"></div><div class="number-win-card"><div class="face">🎉🏆🎊</div><h3>정답이야!</h3><p id="numberWinText">정말 잘했어!</p><button id="numberNext">다음 문제 ➜</button></div></section>
+<section id="numberWin" class="number-win"><div class="number-fireworks"></div><div class="number-win-card"><div class="face"><img alt="" loading="lazy" src="assets/orchard/bunny.webp"></div><h3>정답이야!</h3><p id="numberWinText">정말 잘했어!</p><div class="number-routes"><button id="numberNext">더 세어 보기</button><a id="shareFruit" href="orchard.html?round=1">나눠 담기 ▶</a></div></div></section>
 <section id="cookingGame" class="cooking-game">
  <div class="cooking-panel intro">
   <header class="cooking-head"><div><div class="spot-kicker">👩‍🍳 소은이 꼬마 요리사</div><h2>오늘의 요리 미션!</h2></div><button id="cookingClose" class="rabbit-close">✕</button></header>
@@ -2093,6 +2094,7 @@ function numberResize(){
 const numberThings=['🍎','🍌','🍓','🍊','🍇','🍋','🫐','🍅','🥕'];
 function numberClear(){numberResize();numberCtx.clearRect(0,0,numberCanvasCssWidth||numberCanvas.clientWidth,numberCanvasCssHeight||numberCanvas.clientHeight);numberDrawn=false;$('numberFeedback').textContent='손가락으로 숫자를 크게 써 봐!'}
 function numberNew(){
+ $('goMarket').href=OrchardPath.route(OrchardPath.resume()||1);
  $('harvest').textContent='하나씩 모아 봐!';
  const thing=numberThings[Math.floor(Math.random()*numberThings.length)];
  const limit=Garden.easy?Math.min(9,5+Math.floor((numberStage-1)/3)):9;
@@ -2132,7 +2134,10 @@ $('numberChoices').onclick=e=>{
  }
 };
 function numberSuccess(){
+ OrchardPath.complete(0);
  Garden.award();
+ $('shareFruit').href=OrchardPath.route(OrchardPath.resume()||1);
+ $('numberWin').querySelector('.face img').src='assets/orchard/bunny'+(Garden.reduce.matches?'':'-cheer')+'.webp';
  $('numberWinText').textContent='그림 '+numberAnswer+'개를 정확히 세었어!';
  $('numberWin').classList.add('show');rabbitSfx('win');
 }
@@ -2858,6 +2863,6 @@ requestAnimationFrame(()=>{resize();numberResize()});
 }
 </style>
 <link rel="stylesheet" href="garden.css">
-<link rel="stylesheet" href="world.css?v=garden13">
+<link rel="stylesheet" href="world.css?v=market">
 </body>
 </html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>숲속 과일 가게 · 소은이 놀이터</title>
+    <link rel="stylesheet" href="garden.css" />
+    <link rel="stylesheet" href="world.css?v=market" />
+    <link rel="stylesheet" href="orchard.css" />
+    <script src="garden.js?v=market"></script>
+    <script src="world.js?v=market"></script>
+    <script src="orchard-path.js"></script>
+  </head>
+  <body class="market">
+    <main>
+      <header class="top">
+        <a class="home" href="index.html">놀이터</a>
+        <h1>숲속 과일 가게</h1>
+      </header>
+      <nav id="stops" aria-label="숫자 모험 단계"></nav>
+      <section class="stall">
+        <div class="awning"></div>
+        <button id="order" aria-label="주문 듣기">
+          <span id="orderText"></span><span aria-hidden="true"> ◖))</span>
+        </button>
+        <div id="players"></div>
+        <div id="response" role="status" aria-live="polite"></div>
+      </section>
+      <div class="controls">
+        <button id="reset">↺ 다시</button>
+        <button id="clue">도와줘</button>
+        <button id="send">배달하기</button>
+        <button id="nextRound" hidden>다음 주문　▶</button>
+      </div>
+    </main>
+    <script src="game-audio.js?v=market"></script>
+    <script src="orchard.js"></script>
+  </body>
+</html>

@@ -82,7 +82,7 @@ const World = (() => {
     active = true,
     blocked = false;
   function volume() {
-    const target = ducked ? 0.067 : 0.39;
+    const target = ducked ? 0.067 : document.body.classList.contains('market') ? 0.245 : 0.39;
     if (gain) gain.gain.setTargetAtTime(target, bus.currentTime, ducked ? 0.035 : 0.18);
     else if (track) track.volume = target;
   }
@@ -173,7 +173,7 @@ const World = (() => {
   }
   function flight(from, to, html) {
     if (!from || !to || Garden.reduce.matches || !to.getClientRects().length) return;
-    const a = from.getBoundingClientRect(),
+    const a = from.getBoundingClientRect ? from.getBoundingClientRect() : from,
       b = to.getBoundingClientRect(),
       dx = b.left + b.width / 2 - a.left - a.width / 2,
       dy = b.top + b.height / 2 - a.top - a.height / 2;

@@ -1,0 +1,331 @@
+* {
+  box-sizing: border-box;
+}
+body.market {
+  margin: 0;
+  background: linear-gradient(#fff5da, #ffdfbd);
+  font:
+    clamp(18px, 3.7vmin, 26px)/1.22 Garden,
+    sans-serif;
+  color: #393354;
+}
+.market :is(a, button) {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.market button {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.market [hidden] {
+  display: none !important;
+}
+.market main {
+  height: 100dvh;
+  max-width: 930px;
+  margin: auto;
+  display: grid;
+  grid-template-rows: auto auto minmax(305px, 1fr) auto;
+  gap: clamp(6px, 1.5vh, 16px);
+  padding: clamp(8px, 2vmin, 20px);
+  text-align: center;
+}
+.market h1 {
+  margin: auto;
+}
+#stops,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1.4vw, 15px);
+}
+#stops a {
+  display: grid;
+  place-items: center;
+  min-width: clamp(37px, 9vw, 49px);
+  height: clamp(38px, 6vh, 48px);
+  border-radius: 40%;
+  background: #fffc;
+  box-shadow: 0 3px #e7c995;
+  color: #705430;
+}
+#stops a:first-child {
+  font-size: 0.86em;
+  padding: 3px 7px;
+  border-radius: 18px;
+}
+#stops [aria-current] {
+  background: #31705c;
+  color: white;
+  box-shadow: 0 3px #124939;
+}
+.stall {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  container-type: size;
+  grid-template-rows: 15% 12% minmax(0, 1fr) 12%;
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: 0 5px #ae643e40;
+  background:
+    url(assets/orchard/orchard.webp) center 26% / auto 56% no-repeat,
+    linear-gradient(#83d8ff, #d9f9ff 39%, #afdb68 40% 61%, #faac64 61% 62%, #ffe3b4 62% 100%);
+}
+.awning {
+  height: 113%;
+  align-self: start;
+  z-index: -1;
+  background: url(assets/orchard/awning.webp) center bottom/cover no-repeat;
+  filter: drop-shadow(0 5px 2px #82481b2b);
+}
+.market #order {
+  justify-self: center;
+  align-self: center;
+  position: relative;
+  z-index: 2;
+  background: #fffefa;
+  color: #57331d;
+  padding: 0.27em 0.62em;
+  min-height: 40px;
+  box-shadow: 0 4px #69351626;
+  border-radius: 35px;
+  font-size: clamp(18px, min(6.3cqw, 5.7cqh), 34px);
+}
+#order span + span {
+  font: 600 0.57em system-ui;
+  color: #53805d;
+}
+#players {
+  display: flex;
+  justify-content: space-evenly;
+  position: relative;
+}
+.friend {
+  width: 46%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  justify-content: end;
+}
+.stall .animal {
+  height: 55%;
+  width: 95%;
+  object-fit: contain;
+  object-position: center bottom;
+  position: absolute;
+  top: 0;
+  filter: drop-shadow(0 4px 3px #46231533);
+}
+.friend .basket {
+  width: 100%;
+  height: 59%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  color: #56321b;
+  touch-action: manipulation;
+}
+.goods {
+  display: grid;
+  align-content: end;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(92%, 61cqh);
+  height: 50%;
+  transform: translateY(40%);
+  position: relative;
+  flex-shrink: 0;
+  padding-bottom: 3px;
+  margin-bottom: -4px;
+  justify-items: center;
+  gap: 0;
+  background: linear-gradient(transparent 32%, #fff6c2 34%, #eb8e43);
+  border-radius: 30%;
+}
+.goods .model {
+  pointer-events: auto;
+  width: min(10cqw, 8.9cqh);
+  filter: drop-shadow(0 3px 1px #8548274a);
+}
+.goods:not(:has(.model:nth-child(5))) {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+.crate {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 53%;
+  background: url(assets/orchard/crate.webp) center bottom/100% 100% no-repeat;
+  position: relative;
+  filter: drop-shadow(0 4px 2px #73481933);
+}
+.crate span {
+  position: absolute;
+  top: 71%;
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #fff5cf;
+  box-shadow: 0 2px #a75b27;
+  font:
+    clamp(16px, min(5cqw, 4cqh), 26px) Garden,
+    sans-serif;
+}
+.quantity {
+  font-weight: 400;
+  color: #9a3a23;
+}
+.direction {
+  height: 29%;
+  min-height: 32px;
+  display: grid;
+  place-content: center;
+  font-size: clamp(15px, min(4.9cqw, 3.9cqh), 23px);
+  margin: 3px auto;
+}
+#response {
+  align-self: center;
+  padding: 4px 6px;
+  border-radius: 14px;
+  width: 96%;
+  margin: auto;
+  font-size: clamp(15px, min(4.55cqw, 4.7cqh), 23px);
+  word-break: keep-all;
+}
+.hint .direction {
+  background: #fffd89;
+  box-shadow: 0 0 0 3px #eb9522;
+  border-radius: 14px;
+  padding: 0 8px;
+}
+.market .controls button {
+  flex: 1;
+  background: white;
+  min-height: clamp(46px, 7vh, 68px);
+  border-radius: 20px;
+  box-shadow: 0 4px #d3a27a;
+}
+.market #send,
+.market #nextRound {
+  flex: 1.5;
+  background: #2b7061;
+  color: white;
+  box-shadow: 0 4px #115348;
+}
+.market #send:disabled {
+  background: #6b7e7b;
+  box-shadow: 0 4px #415656;
+}
+.market.won .direction {
+  visibility: hidden;
+}
+.market.won #response {
+  color: #175340;
+  background: #fffdf1;
+}
+.market .garden-figure img {
+  object-fit: contain;
+  height: 100%;
+  max-height: 21vh;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .market main {
+    grid-template-columns: 1fr 24%;
+    grid-template-rows: auto auto 1fr;
+    gap: 6px;
+    padding: 5px 9px 8px;
+  }
+  .market header {
+    grid-column: span 2;
+  }
+  .stall {
+    grid-row: 2/4;
+    grid-template-rows: 6% 14% minmax(0, 1fr) 14%;
+    border-radius: 20px;
+  }
+  .awning {
+    height: 100%;
+  }
+  .market #order {
+    font-size: 16px;
+    min-height: 32px;
+  }
+  #stops {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  #stops a {
+    min-width: 0;
+    height: 31px;
+    font-size: 16px;
+  }
+  #stops a:first-child {
+    grid-column: 1/-1;
+    height: 27px;
+  }
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .market .controls button,
+  .market #send {
+    min-height: 33px;
+    flex: 1;
+    border-radius: 13px;
+    font-size: 16px;
+  }
+  .stall .animal {
+    height: 63%;
+    width: 49%;
+    left: 0;
+    top: 3%;
+  }
+  .stall .goods {
+    transform: none;
+    position: absolute;
+    width: 49%;
+    right: 2%;
+    bottom: 69%;
+    height: 68%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    align-content: end;
+  }
+  .stall .goods .model {
+    width: min(7cqw, 10cqh);
+  }
+  .crate {
+    height: 55%;
+  }
+  .crate span {
+    font-size: 15px;
+  }
+  .direction {
+    height: 28%;
+    min-height: 25px;
+    font-size: 15px;
+  }
+  #response {
+    font-size: 15px;
+  }
+}
+
+.market .garden-demo {
+  font-size: clamp(17px, 5.2vmin, 26px);
+  white-space: nowrap;
+}
