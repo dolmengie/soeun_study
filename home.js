@@ -31,7 +31,81 @@
       ids.filter((id) => games[id][1] === '몸놀이'),
     ].map((group, i) => group[(key + i) % group.length]);
   }
+  function lifeMap() {
+    const { ids, games, total, route, resume, done, stages } = LifePath;
+    const last = read('life.last');
+    const active = ids.includes(last) && total(last) < games[last].max;
+    el('life').innerHTML =
+      '<div class="life-title"><h2>생활 모험</h2>' +
+      (active
+        ? '<a id="life-next" href="' +
+          route(last) +
+          '">' +
+          games[last].title +
+          ' ' +
+          resume(last) +
+          '단계 이어 하기 ▶</a>'
+        : '<span>그림을 골라 봐!</span>') +
+      '</div><div class="life-places">' +
+      ids
+        .map(
+          (id) =>
+            '<button data-story="' +
+            id +
+            '"><img src="assets/' +
+            games[id].art +
+            '.webp" alt=""><span>' +
+            games[id].title +
+            '</span><small>' +
+            total(id) +
+            ' / ' +
+            games[id].max +
+            '</small></button>',
+        )
+        .join('') +
+      '</div>';
+    for (const button of el('life').querySelectorAll('[data-story]')) {
+      button.onclick = () => {
+        const id = button.dataset.story,
+          game = games[id],
+          n = resume(id);
+        const message = game.title + '. ' + game.task;
+        open(
+          game.title,
+          '<div class="life-task"><img src="assets/' +
+            game.art +
+            '.webp" alt=""><p>' +
+            game.task +
+            '</p></div>' +
+            '<a class="life-go" href="' +
+            route(id) +
+            '">' +
+            (total(id) === game.max ? '다시 놀기' : n + '단계 시작') +
+            ' ▶</a>' +
+            '<h3>단계 고르기</h3><div class="life-steps">' +
+            stages(id)
+              .map(
+                (i) =>
+                  '<a aria-label="' +
+                  i +
+                  '단계' +
+                  (done(id, i) ? ' 완료' : '') +
+                  '" href="' +
+                  route(id, i) +
+                  '">' +
+                  i +
+                  (done(id, i) ? ' ★' : '') +
+                  '</a>',
+              )
+              .join('') +
+            '</div>',
+        );
+        speak(message);
+      };
+    }
+  }
   function refresh() {
+    lifeMap();
     const path = today(),
       next = path.find((id) => read(id) !== day());
     el('count').textContent = ids.filter(selected).length;
@@ -79,6 +153,7 @@
     el('popup-title').textContent = title;
     el('contents').innerHTML = html;
     el('popup').showModal();
+    el('popup').scrollTop = 0;
   }
   function album() {
     const count = ids.filter(selected).length;
@@ -97,7 +172,9 @@
       <p>천천히에서는 토끼를 시간 제한 없이 잡고, 숫자를 1부터 5까지 세면서 시작해요. 도전에서는 토끼 잡기에 시간 제한이 생기고 더 많은 짝을 찾아요. 글씨 인식과 점선 따라 그리기 점수도 확인할 수 있어요.</p>
       <h3>놀이 소리와 반응</h3><div class="pace"><button data-option="music"></button>${navigator.vibrate && !Garden.reduce.matches ? '<button data-option="touch"></button>' : ''}</div>
       <p>음악은 놀이마다 달라요. 전체 소리를 끄면 음악도 쉬어요.</p>
-      <h3>숲속 숫자 모험 · ${OrchardPath.count()} / 7</h3><p>직접 센 뒤 두 상자에 똑같이 나눠요. 익숙해지면 한쪽을 더 많이 담아요. 하나를 옮기면 양쪽의 개수는 각각 어떻게 달라질까요?</p><h3>오늘 나눌 이야기</h3>${today()
+      <h3>숲속 숫자 모험 · ${OrchardPath.count()} / 7</h3><p>직접 센 뒤 두 상자에 똑같이 나눠요. 익숙해지면 한쪽을 더 많이 담아요. 하나를 옮기면 양쪽의 개수는 각각 어떻게 달라질까요?</p><h3>생활 모험에서 마친 단계</h3>
+      ${LifePath.ids.map((id) => '<p class="talk"><b>' + LifePath.games[id].title + ' · ' + LifePath.total(id) + ' / ' + LifePath.games[id].max + '</b> ' + LifePath.games[id].skills + '</p>').join('')}
+      <h3>오늘 나눌 이야기</h3>${today()
         .map((id) => `<p class="talk"><b>${games[id][0]} · ${games[id][2]}</b>${games[id][7]}</p>`)
         .join('')}
       <p>놀이 순서는 아이가 정해요. 힘들어하면 언제든 쉬어도 좋아요. 스티커와 설정은 이 브라우저에만 저장해요. 소리를 꺼도 듣기 버튼, 낱글자와 단어 그림을 직접 누르면 기기가 한 번 읽어 줘요. 손글씨 판독은 처음에 외부 모델 파일을 내려받아 기기에서 처리해요.</p>`,

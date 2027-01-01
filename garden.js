@@ -55,7 +55,7 @@ const Garden = (() => {
       '요리하기',
       '함께',
       '사회관계',
-      '그림 속 재료를 기억해.',
+      '주문표를 보고 재료를 기억해.',
       '재료를 눌러 냄비에 쏙!',
       '🥕',
       '🍲',
@@ -76,7 +76,7 @@ const Garden = (() => {
       '몸놀이',
       '신체운동·건강',
       '친구가 앉은 곳을 기억해.',
-      '친구가 떠나면 그 자리를 톡!',
+      '차례대로 물을 내리고 손을 씻자!',
       '🧒',
       '🚽',
       '화장실에 다녀온 뒤에는 무엇을 할까?',
@@ -106,7 +106,7 @@ const Garden = (() => {
       '함께',
       '사회관계',
       '좋아하는 먹이를 골라.',
-      '별이 달린 친구를 눌러 줘!',
+      '먹이를 고른 뒤 친구를 눌러 줘!',
       '🥕',
       '🐰',
       '배고픈 친구가 뭐라고 말할까? 목소리를 내 보자.',
@@ -205,13 +205,21 @@ const Garden = (() => {
     current = id;
     document.body.dataset.game = id;
     const [title, , , first, second, start, end] = games[id];
-    const { name, one, two, from, to } = lesson || {
+    const {
+      name,
+      one: line1,
+      two: line2,
+      from,
+      to,
+    } = lesson || {
       name: title,
       one: first,
       two: second,
       from: start,
       to: end,
     };
+    const instructions = () => (typeof LifePath !== 'undefined' && LifePath.tips(id)) || [line1, line2];
+    const [one, two] = instructions();
     const figure = lesson?.image ? '<img src="' + lesson.image + '" alt="">' : art(id);
     const guide = document.createElement('dialog');
     guide.className = 'garden-guide';
@@ -224,7 +232,7 @@ const Garden = (() => {
       <p>${one}<br>${two}</p>
       <button class="garden-start" type="button" autofocus>시작하기　▶</button></div>`;
     document.body.append(guide);
-    const hint = () => speak(one + ' ' + two, 'ko-KR', true);
+    const hint = () => speak(instructions().join(' '), 'ko-KR', true);
     const voice = guide.querySelector('.garden-voice');
     voice.onclick = hint;
     voice.setAttribute('aria-label', '설명 한 번 듣기');
@@ -262,7 +270,7 @@ const Garden = (() => {
             caption.setAttribute('role', 'status');
             document.body.append(caption);
           }
-          caption.textContent = one + ' ' + two;
+          caption.textContent = instructions().join(' ');
           clearTimeout(caption.timeout);
           caption.timeout = setTimeout(() => caption.remove(), 3800);
         };

@@ -1,0 +1,757 @@
+/* Miniatures use the same orthographic camera and ambient light as the garden. */
+.pal {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: url(assets/studio/pals.webp) no-repeat;
+  background-size: 500% 400%;
+  filter: drop-shadow(0 4px 2px #453a3829);
+}
+body[data-game='animals'] main.app {
+  height: 100dvh;
+  gap: 6px;
+}
+body[data-game='animals'] #arena {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  background:
+    url(assets/orchard/orchard.webp) center top/auto 47% no-repeat,
+    linear-gradient(#9be1ff 12%, #a0df68 31%, #c4ee7c 70%, #91cf5a) !important;
+}
+body #animals {
+  display: grid;
+  inset: 13% 3% 3%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  place-items: center;
+  container-type: size;
+}
+body #animals button.animal {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  animation: none;
+  touch-action: manipulation;
+  cursor: pointer;
+  filter: none;
+  pointer-events: auto;
+}
+#animals .animal .pal {
+  width: min(95%, 30cqh);
+  min-height: 0;
+}
+#animals .animal span {
+  background: #fffbea;
+  color: #624223;
+  font:
+    clamp(14px, 3cqh, 23px)/1.2 Garden,
+    sans-serif;
+  padding: 2px 10px;
+  border-radius: 20px;
+  box-shadow: 0 3px #6b532b40;
+  z-index: 1;
+  margin-top: -4%;
+}
+#animals .animal.marked span {
+  background: #ffde5e;
+  outline: 3px solid white;
+}
+#animals .animal.fed span {
+  background: #247257;
+  color: white;
+}
+body[data-game='animals'] #hint,
+body #replayVisit,
+body #cookingGame #cookingSub {
+  font:
+    17px Garden,
+    sans-serif;
+  border: 0;
+  color: white;
+  background: #206858;
+  box-shadow: 0 3px #135145;
+  padding: 7px 14px;
+  border-radius: 14px;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+#hint {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  white-space: nowrap;
+}
+body #foods .food[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 4px #e99222;
+  background: #fff5b5;
+}
+body #foods .food {
+  touch-action: none;
+}
+body #ghost:not([hidden]) {
+  display: block;
+  pointer-events: none;
+}
+body #ghost[hidden],
+body #cookingGame #cookingSub[hidden],
+body #poopGame [hidden] {
+  display: none !important;
+}
+body[data-game='animals'] #mission {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  font:
+    clamp(15px, 4.3vmin, 23px)/1.2 Garden,
+    sans-serif;
+}
+#mission span {
+  display: inline-flex;
+  align-items: center;
+  background: white;
+  border-radius: 20px;
+  padding: 3px 7px;
+}
+#mission span .model {
+  width: 1.6em;
+}
+body[data-game='animals'] #tip {
+  font:
+    clamp(14px, 3.9vmin, 20px)/1.15 Garden,
+    sans-serif;
+  word-break: keep-all;
+}
+#winAnimal {
+  display: flex;
+  justify-content: center;
+}
+#winAnimal .pal {
+  width: min(32%, 28vh);
+}
+@media (orientation: landscape) {
+  body #animals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    inset: 12% 2% 3%;
+  }
+  #animals .animal .pal {
+    width: min(96%, 44cqh);
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  body[data-game='animals'] #arena {
+    overflow: visible;
+  }
+  body #animals {
+    inset: 3% 3% 3% 18%;
+  }
+  body[data-game='animals'] #hint {
+    transform: none;
+    left: 4px;
+    padding: 6px 4px;
+    width: 16%;
+    font-size: 14px;
+    white-space: normal;
+    word-break: keep-all;
+  }
+  #animals .animal span {
+    font-size: 13px;
+    padding: 1px 8px;
+    margin-top: -7px;
+  }
+  body[data-game='animals'] #mission {
+    min-height: 30px;
+  }
+  body[data-game='animals'] #mission span .model {
+    width: 1.2em;
+  }
+}
+/* Washroom */
+body #poopGame #poopBoard {
+  background:
+    url(assets/orchard/orchard.webp) center top/auto 47% no-repeat,
+    linear-gradient(#89d6ff, #bde780 40%, #fbcb85 40%, #ffebc1 68%, #ffe6ac);
+  border: 0;
+  box-shadow: inset 0 -7px #d797554d;
+  gap: 4px !important;
+  overflow: hidden !important;
+  container-type: size;
+}
+body #poopGame #poopBoard .poop-toilet {
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  flex-direction: column;
+  overflow: visible;
+  position: relative;
+}
+#poopBoard .poop-toilet .toilet-icon {
+  display: block;
+  width: 100%;
+  height: 88%;
+  line-height: 1;
+}
+body #poopGame #poopBoard .toilet-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 2px #98492033);
+}
+body #poopGame #poopBoard .poop-toilet small {
+  display: block !important;
+  position: relative;
+  z-index: 2;
+  background: #fffdf1;
+  color: #704534;
+  border-radius: 30px;
+  margin-top: -8%;
+  font:
+    clamp(12px, calc(var(--size) * 0.15), 23px)/1.16 Garden,
+    sans-serif;
+  padding: 2px 8px;
+  box-shadow: 0 2px #c99261;
+}
+body #poopGame #poopBoard button.visited {
+  outline: 0 !important;
+  filter: drop-shadow(0 0 5px #ffca19);
+  background: #fff2a8a6 !important;
+}
+body #poopGame #poopBoard button.flushed small {
+  background: #257d6b;
+  color: #fff;
+}
+body #poopGame #poopBoard button.flushed .toilet-icon {
+  animation: none;
+}
+body #poopGame #poopBoard .poop-kid {
+  width: min(32cqw, 42cqh, calc(var(--size) * 1.07));
+  height: auto;
+  aspect-ratio: 1;
+  animation: none;
+  z-index: 8;
+}
+#poopBoard .poop-kid img {
+  width: 100%;
+  display: block;
+}
+#poopBoard .poop-kid:not(.doing) {
+  opacity: 0.92;
+}
+body #poopGame .poop-bottom {
+  justify-content: center !important;
+  min-height: 38px;
+}
+body #poopGame #poopMessage,
+body #brushGame #brushMessage {
+  font:
+    clamp(15px, 3.9vmin, 23px)/1.2 Garden,
+    sans-serif !important;
+  word-break: keep-all;
+}
+body #poopGame #poopBoard:has(.washing) {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.washing {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.washing .helper {
+  width: min(48cqh, 62cqw);
+}
+.washing .helper img {
+  width: 100%;
+}
+.washSteps {
+  display: flex;
+  width: 96%;
+  gap: 6px;
+  justify-content: center;
+}
+.washSteps button {
+  width: 30%;
+  max-width: 165px;
+  display: grid;
+  justify-items: center;
+  padding: 6px;
+  background: #fffdf3;
+  border: 0;
+  box-shadow: 0 4px #c8915e;
+  border-radius: 18px;
+  font:
+    clamp(16px, 4.6vmin, 24px) Garden,
+    sans-serif;
+  color: #534031;
+}
+.washSteps button:disabled {
+  background: #ccffda;
+  box-shadow: inset 0 0 0 3px #2d8469;
+}
+.washSteps .model {
+  width: min(19cqw, 22cqh, 95px);
+}
+/* Clinic */
+body #brushGame #brushScene {
+  background:
+    radial-gradient(circle at 15% 20%, #fff9 0 4%, transparent 4.4%),
+    radial-gradient(circle at 84% 29%, #fff9 0 6%, transparent 6.5%),
+    linear-gradient(#7cd6dc, #dcfff5 70%, #59b5c1 70%, #3279a1) !important;
+  border-radius: 24px;
+  overflow: hidden !important;
+}
+body #brushGame #brushScene #brushAnimal {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: min(125cqw, 92cqh) !important;
+  height: auto !important;
+  aspect-ratio: 610/664;
+  transform: translate(-50%, -50%) !important;
+  animation: none !important;
+}
+body #brushGame #brushScene #brushAnimal #brushAnimalEmoji {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+  animation: none !important;
+}
+#brushAnimalEmoji img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+body #brushGame #brushScene #brushAnimal .brush-mouth {
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  left: 21% !important;
+  top: 67.3% !important;
+  transform: none !important;
+  width: 58% !important;
+  height: 27.6% !important;
+  overflow: visible !important;
+  animation: none !important;
+  padding: 0 !important;
+}
+#brushAnimal .brush-mouth > :not(#brushTeeth) {
+  display: none !important;
+}
+body #brushGame #brushAnimal #brushTeeth {
+  display: grid !important;
+  grid-template-columns: repeat(var(--tooth-cols), minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  inset: 0 !important;
+  transform: none !important;
+  padding: 0 !important;
+  height: 100% !important;
+  width: 100% !important;
+}
+body #brushGame #brushTeeth .brush-tooth {
+  width: 100% !important;
+  height: 100% !important;
+  background: var(--tooth, url(assets/studio/tooth0.webp)) center/contain no-repeat !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+#brushTeeth .rotten {
+  --tooth: url(assets/studio/tooth1.webp);
+}
+#brushTeeth .foamy {
+  --tooth: url(assets/studio/tooth2.webp);
+}
+body #brushGame #brushTeeth .brush-tooth:before,
+body #brushGame #brushTeeth .brush-tooth:after {
+  content: none !important;
+}
+body #brushGame #brushTeeth .clean {
+  filter: drop-shadow(0 0 5px #ffda5d);
+}
+#brushGame[data-phase='paste'] #brushPaste,
+#brushGame[data-phase='scrub'] #brushTool,
+#brushGame[data-phase='rinse'] #brushCup {
+  filter: drop-shadow(0 2px 4px #348efd);
+}
+body #brushGame #brushCup[aria-pressed='true'] {
+  outline: 3px solid teal;
+  border-radius: 15px;
+}
+body #brushGame .brush-tools {
+  background: #dcf4ef;
+  border-radius: 22px;
+}
+body #brushGame .brush-bottom > span {
+  display: none;
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  body #brushGame #brushScene #brushAnimal {
+    width: min(109cqw, 151cqh) !important;
+    top: 24% !important;
+  }
+}
+body #brushGame #brushScene #brushAnimal {
+  max-height: none !important;
+  max-width: none !important;
+  width: min(125cqw, 113cqh) !important;
+  top: 39% !important;
+}
+body #brushGame #brushScene #brushAnimal .brush-mouth {
+  top: 70% !important;
+  height: 26% !important;
+  left: 20.4% !important;
+  width: 59.2% !important;
+}
+@media (orientation: landscape) {
+  body #brushGame #brushScene #brushAnimal {
+    width: min(110cqw, 135cqh) !important;
+    top: 26% !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  body #brushGame #brushScene #brushAnimal {
+    width: min(111cqw, 162cqh) !important;
+    top: 15% !important;
+  }
+}
+body #poopGame #poopBoard {
+  background:
+    linear-gradient(#cff9f990, transparent 36%),
+    repeating-linear-gradient(90deg, #ffffff40 0 3px, transparent 3px 48px),
+    linear-gradient(#77d3db, #aaeceb 49%, #42a5b0 49% 51%, #ffdfab 51%, #fed092);
+}
+body #poopGame #poopBoard:before {
+  content: '';
+  position: absolute;
+  width: 92%;
+  height: 24%;
+  top: 1%;
+  left: 4%;
+  background: url(assets/studio/bath.webp) center/contain no-repeat;
+  pointer-events: none;
+}
+body #poopGame #poopBoard {
+  padding: 12% 8px 0 !important;
+}
+@media (orientation: landscape) {
+  body #poopGame #poopBoard {
+    padding: 7px !important;
+  }
+  body #poopGame #poopBoard:before {
+    display: none;
+  }
+}
+body #poopGame #poopBoard:has(.washing) {
+  padding: 0 !important;
+}
+body #poopGame #poopBoard:has(.washing):before {
+  display: none;
+}
+/* Kitchen */
+body #cookingGame .cooking-panel.intro .cooking-intro {
+  background:
+    url(assets/orchard/awning.webp) center top/auto 16% no-repeat,
+    linear-gradient(#ffdea7, #fff7dc 52%, #fbd3a0 52%, #f7be89) !important;
+  container-type: size;
+  justify-content: center !important;
+  gap: clamp(4px, 1.1vmin, 14px) !important;
+}
+body #cookingGame .cooking-panel.intro .cooking-intro #cookingIntroDish {
+  display: block !important;
+  width: 100%;
+  height: 34cqh !important;
+  flex: none;
+  margin: 5cqh auto 0;
+}
+#cookingIntroDish img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 3px #983c2138);
+}
+body #cookingGame .cooking-panel.intro .cooking-intro .cooking-intro-title {
+  font:
+    clamp(22px, 6vmin, 36px) Garden,
+    sans-serif !important;
+  color: #7c3623;
+}
+body #cookingGame .cooking-panel.intro .cooking-intro .cooking-intro-desc {
+  display: block !important;
+  font:
+    clamp(14px, 4vmin, 21px) Garden,
+    sans-serif !important;
+  color: #69392d;
+}
+body #cookingGame .cooking-panel.intro .cooking-intro #cookingIntroIngredients {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px !important;
+}
+body #cookingGame .cooking-panel.intro .cooking-intro #cookingIntroIngredients span {
+  font:
+    clamp(14px, 3.9vmin, 23px)/1.1 Garden,
+    sans-serif !important;
+  padding: 7px 9px !important;
+  white-space: nowrap;
+}
+body #cookingGame .cooking-panel.intro #cookingBegin {
+  margin-top: 5px;
+  flex-shrink: 0;
+  min-height: 41px;
+  padding: 7px 22px !important;
+}
+body #cookingGame .cooking-panel.playing .cooking-scene {
+  position: relative;
+  isolation: isolate;
+  background:
+    url(assets/world/scene-cafe.webp) center 40% / cover no-repeat,
+    linear-gradient(#ffdeb0, #fff3c6) !important;
+  overflow: hidden;
+  border-radius: 20px;
+}
+body #cookingGame .cooking-scene:before {
+  content: '';
+  position: absolute;
+  inset: 62% 0 0;
+  background: linear-gradient(#ffe2a6 0 42%, #d88246 42% 46%, #f5ac61 46%);
+  z-index: 0;
+}
+body #cookingGame .cooking-scene .cooking-chef {
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  transform: translateX(-50%);
+  width: min(94cqw, 79cqh);
+  height: auto;
+  font-size: 0;
+  z-index: -1;
+  animation: none !important;
+}
+body #cookingGame .cooking-scene .cooking-chef img {
+  width: 100%;
+  display: block;
+}
+body #cookingGame .cooking-panel.playing .cooking-scene #cookingDish {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100% !important;
+  height: 41% !important;
+  z-index: 2;
+  padding: 0 !important;
+  animation: none !important;
+}
+body #cookingGame .cooking-panel.playing .cooking-scene #cookingDish img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  max-height: none !important;
+}
+body #cookingGame .cooking-panel.playing .cooking-scene #cookingAdded {
+  position: absolute;
+  z-index: 3;
+  top: 47%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  gap: 1px;
+}
+body #cookingGame .cooking-panel.playing .cooking-scene #cookingAdded .model {
+  width: min(12cqw, 17cqh);
+}
+body #cookingGame .cooking-scene #cookingSceneLabel {
+  position: absolute;
+  bottom: 2%;
+  z-index: 3;
+  padding: 2px 7px;
+  font-size: clamp(13px, 4.9cqh, 18px) !important;
+  pointer-events: none;
+}
+body #cookingGame .cooking-panel.playing .cooking-guide {
+  flex-direction: row;
+  gap: 9px;
+}
+body #cookingGame .cooking-panel.playing #cookingSub {
+  font-size: 15px !important;
+  white-space: nowrap;
+}
+body #cookingGame .cooking-panel.playing #cookingOptions {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  align-content: stretch !important;
+  gap: 7px !important;
+  overflow: visible !important;
+}
+body #cookingGame .cooking-panel.playing #cookingOptions .cooking-option {
+  height: 100% !important;
+  max-height: none !important;
+  grid-auto-flow: row;
+  justify-content: center !important;
+  align-items: center !important;
+  min-height: 0 !important;
+  padding: 2px !important;
+  font-size: clamp(24px, 7vmin, 56px) !important;
+  gap: 3px !important;
+}
+body #cookingGame .cooking-panel.playing #cookingOptions .cooking-option span {
+  font:
+    clamp(13px, 3.7vmin, 21px) Garden,
+    sans-serif !important;
+}
+body #cookingGame .cooking-panel.playing #cookingFeedback {
+  font:
+    clamp(14px, 3.7vmin, 19px) Garden,
+    sans-serif !important;
+  color: #356042;
+  word-break: keep-all;
+}
+body #cookingGame .cooking-panel.playing .cooking-bottom span {
+  display: none;
+}
+#cookingResultDish img {
+  width: min(255px, 58vw, 42vh);
+  display: block;
+  margin: auto;
+}
+@media (max-height: 690px) {
+  body #cookingGame .cooking-panel.intro .cooking-intro #cookingIntroDish {
+    height: 23cqh !important;
+  }
+  body #cookingGame .cooking-panel.intro .cooking-intro #cookingIntroIngredients span {
+    padding: 4px 7px !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  body #cookingGame .cooking-panel.intro .cooking-intro {
+    display: grid !important;
+    grid-template-columns: 30% minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    align-content: center !important;
+    background: linear-gradient(130deg, #ffde9b, #fff6d2) !important;
+    place-items: center;
+    gap: 4px !important;
+    padding: 4px !important;
+  }
+  body #cookingGame .cooking-panel.intro .cooking-intro #cookingIntroDish {
+    grid-row: 1/-1;
+    height: 65cqh !important;
+  }
+  body #cookingGame .cooking-panel.intro .cooking-intro #cookingIntroIngredients span {
+    font-size: 14px !important;
+    padding: 4px !important;
+  }
+  body #cookingGame .cooking-panel.playing #cookingOptions .cooking-option {
+    flex-direction: row !important;
+    font-size: 19px !important;
+    display: flex !important;
+  }
+  body #cookingGame .cooking-panel.playing #cookingOptions .cooking-option span {
+    font-size: 12px !important;
+  }
+  body #cookingGame .cooking-panel.playing .cooking-bottom {
+    display: none !important;
+  }
+  body #cookingGame .cooking-panel.playing .cooking-work {
+    padding: 3px !important;
+    gap: 4px !important;
+  }
+  body #cookingGame .cooking-panel.playing .cooking-guide {
+    padding: 3px 7px;
+  }
+}
+body #cookingGame .cooking-panel.playing .cooking-scene .cooking-chef {
+  display: block !important;
+}
+body #cookingGame .cooking-panel.playing #cookingOptions .cooking-option {
+  container-type: size;
+}
+body #cookingGame .cooking-panel.playing #cookingOptions .cooking-option .model {
+  width: min(64cqw, 54cqh, 72px);
+}
+body #cookingGame .cooking-panel.playing #cookingOptions .cooking-option span {
+  line-height: 1.04 !important;
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  body #cookingGame .cooking-panel.playing #cookingOptions .cooking-option .model {
+    width: min(32cqw, 76cqh);
+  }
+}
+body #cookingGame .cooking-panel.intro .cooking-intro {
+  background-size: cover, cover !important;
+}
+@media (orientation: portrait) {
+  body #cookingGame .cooking-panel.intro .cooking-intro {
+    background-size:
+      auto 16%,
+      cover !important;
+  }
+  body
+    #poopGame
+    #poopBoard:has(.poop-toilet:nth-child(3):last-of-type):not(:has(.poop-toilet:nth-child(4)))
+    button:nth-child(3) {
+    grid-column: 1/-1;
+  }
+}
+@media (orientation: landscape) and (min-height: 601px) {
+  body #cookingGame .cooking-panel.intro .cooking-intro {
+    background-size:
+      100% auto,
+      cover !important;
+  }
+}
+body #brushGame .brush-bottom {
+  justify-content: center !important;
+}
+body #brushGame .brush-tools #brushToolHint {
+  font:
+    clamp(13px, 3.5vmin, 17px) Garden,
+    sans-serif !important;
+  color: #326357;
+}
+body #poopGame .poop-toilet.flushed .toilet-icon img {
+  filter: drop-shadow(0 0 7px white);
+}
+i.model.pantry {
+  background-image: url(assets/studio/pantry.webp);
+  background-size: 700% 500%;
+}
+
+#animals .animal.bite .pal {
+  background-image: url(assets/studio/eating.webp);
+}
+body #poopGame #poopBoard .poop-toilet:disabled {
+  opacity: 1;
+}

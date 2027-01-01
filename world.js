@@ -56,7 +56,56 @@ const World = (() => {
     );
   }
   const face = (i) => tile('faces', i);
+  // Cells correspond to the Blender pantry sheet. Use these only in the studios.
+  const pantry = [
+    '🥝',
+    '🍍',
+    '🍞',
+    '🧀',
+    '🫑',
+    '🍄',
+    '🫒',
+    '🌽',
+    '🧅',
+    '🥔',
+    '🥦',
+    '🧄',
+    '🥒',
+    '🥚',
+    '🥓',
+    '🫛',
+    '🌭',
+    '🥩',
+    '🍤',
+    '🍚',
+    '🎋',
+    '🌵',
+    '🦴',
+    '🍯',
+    '🌾',
+    '🪷',
+    '🍪',
+    '🌻',
+    '🍉',
+    '🥖',
+    '김',
+    '🍗',
+    '🥯',
+    '🧻',
+    '🍃',
+  ];
   function pic(s) {
+    if (['poop', 'cooking', 'animals'].includes(document.body.dataset.game)) {
+      const i = pantry.indexOf(s);
+      if (i >= 0)
+        return (
+          '<i class="model pantry" style="background-position:' +
+          ((i % 7) * 100) / 6 +
+          '% ' +
+          Math.floor(i / 7) * 25 +
+          '%" aria-hidden="true"></i>'
+        );
+    }
     s =
       {
         '🐇': '🐰',
@@ -82,7 +131,16 @@ const World = (() => {
     active = true,
     blocked = false;
   function volume() {
-    const target = ducked ? 0.067 : document.body.classList.contains('market') ? 0.245 : 0.39;
+    const studio = ['animals', 'brush', 'poop', 'cooking'].includes(document.body.dataset.game);
+    const target = studio
+      ? ducked
+        ? 0.045
+        : 0.33
+      : ducked
+        ? 0.067
+        : document.body.classList.contains('market')
+          ? 0.245
+          : 0.39;
     if (gain) gain.gain.setTargetAtTime(target, bus.currentTime, ducked ? 0.035 : 0.18);
     else if (track) track.volume = target;
   }
