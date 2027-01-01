@@ -25,7 +25,7 @@ const Garden = (() => {
       '토끼 잡기',
       '몸놀이',
       '신체운동·건강',
-      '토끼가 쏙 올라오면',
+      '긴 귀 토끼가 쏙 올라오면',
       '손가락으로 살짝 톡!',
       '🐇',
       '🥕',
@@ -111,19 +111,30 @@ const Garden = (() => {
       '🐰',
       '배고픈 친구가 뭐라고 말할까? 목소리를 내 보자.',
     ],
+    pattern: [
+      '규칙 기차',
+      '생각',
+      '자연탐구',
+      '같은 순서로 반복돼.',
+      '빈 칸에 올 과일을 골라 봐!',
+      '🍎🍇🍎',
+      '🍇',
+      '우리도 손뼉과 발 구르기로 규칙을 만들어 볼까?',
+    ],
     car: [
       '자동차 운전',
       '몸놀이',
       '신체운동·건강',
       '빈 길을 손가락으로 짚어 봐.',
-      '다른 차를 피해 달려 보자!',
+      '다른 차를 피해 별을 모아 봐!',
       '🚗',
       '🏁',
       '길을 건너기 전에 어디를 살펴봐야 할까?',
     ],
   };
   const ids = Object.keys(games);
-  const url = (id) => (['tree', 'animals', 'car'].includes(id) ? id + '.html' : 'play.html?game=' + id);
+  const url = (id) =>
+    ['tree', 'animals', 'car', 'pattern'].includes(id) ? id + '.html' : 'play.html?game=' + id;
   const cache = new Map();
   let persistent = true;
   function read(key) {
@@ -154,6 +165,7 @@ const Garden = (() => {
   function sound(on) {
     save('sound', on ? 'on' : 'off');
     if (!on) window.speechSynthesis?.cancel();
+    if (typeof World !== 'undefined') World.sync();
   }
   function speak(words, lang = 'ko-KR', manual = false) {
     if (read('sound') === 'off' && !manual) return;
@@ -162,6 +174,7 @@ const Garden = (() => {
     const message = new SpeechSynthesisUtterance(words);
     message.lang = lang;
     message.rate = 0.88;
+    if (typeof World !== 'undefined') World.duck(message);
     speechSynthesis.speak(message);
   }
   window.addEventListener('pagehide', () => window.speechSynthesis?.cancel());
@@ -172,6 +185,7 @@ const Garden = (() => {
   let current, timer;
   function award() {
     if (!current) return;
+    World.pulse();
     const first = !read(current);
     save(current, day());
     let toast = document.getElementById('gardenReward');
@@ -189,6 +203,7 @@ const Garden = (() => {
   }
   function begin(id, launch) {
     current = id;
+    document.body.dataset.game = id;
     const [name, , , one, two, from, to] = games[id];
     const guide = document.createElement('dialog');
     guide.className = 'garden-guide';
@@ -214,6 +229,7 @@ const Garden = (() => {
       guide.remove();
       window.speechSynthesis?.cancel();
       launch();
+      World.mount(id);
       // Result sheets cover the original header on small screens.
       const leave = document.createElement('a');
       leave.href = 'index.html';

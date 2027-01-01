@@ -59,7 +59,9 @@ button:focus-visible{outline:4px solid #ffbd54;outline-offset:3px}
 .sound-toggle{width:38px;height:38px;flex:0 0 38px;padding:0;border:2px solid #fff;border-radius:13px;background:#fff;box-shadow:0 4px 0 #d7e8d7;font-size:19px;display:grid;place-items:center;touch-action:manipulation}.sound-toggle.muted{opacity:.65;background:#edf0ed}@media(max-width:390px){.sound-toggle{width:33px;height:33px;flex-basis:33px;font-size:17px}}
 </style>
 <link rel="stylesheet" href="garden.css">
-<script src="garden.js"></script>
+<link rel="stylesheet" href="world.css?v=garden13">
+<script src="garden.js?v=garden13"></script>
+<script src="world.js?v=garden13"></script>
 </head>
 <body>
 <div class="app">
@@ -84,7 +86,7 @@ button:focus-visible{outline:4px solid #ffbd54;outline-offset:3px}
 <div class="overlay" id="winOverlay" role="dialog" aria-modal="true" aria-labelledby="winTitle">
  <div class="win-card"><div class="forest" id="forestArt">🌳🌲🌳</div><h2 id="winTitle">멋진 숲이 완성됐어요!</h2><p id="winText">소은이가 나무를 모두 키웠어요!</p><button class="primary" id="nextBtn">다음 스테이지 🌱</button><button class="secondary" id="homeBtn">놀이터로</button></div>
 </div>
-<script src="game-audio.js"></script>
+<script src="game-audio.js?v=garden13"></script>
 <script>
 (()=>{
 'use strict';
@@ -100,11 +102,16 @@ const TREES=[
 ];
 const TOOLS=[{id:'water',name:'물 주기',emoji:'💧',verb:'물을 줬어요!'}, {id:'fertilizer',name:'거름 주기',emoji:'🪴',verb:'영양분을 줬어요!'}, {id:'sun',name:'햇빛 주기',emoji:'☀️',verb:'햇빛을 듬뿍 받았어요!'}];
 const $=id=>document.getElementById(id);
-let stage=1,plots=[],selectedSeed=null,selectedTool=null,drag=null,toastTimer=null;
+let seedOrder=[],stage=1,plots=[],selectedSeed=null,selectedTool=null,drag=null,toastTimer=null;
 const countForStage=n=>Math.min(n,8);
 function makeStage(){
  const count=countForStage(stage);
+ seedOrder=Array.from({length:count},(_,i)=>i);
+ for(let i=count-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[seedOrder[i],seedOrder[j]]=[seedOrder[j],seedOrder[i]]}
+
  $('plots').style.setProperty('--cols',Math.min(3,count));
+ $('plots').style.setProperty('--wide-cols',Math.min(4,count));
+ document.body.classList.toggle('forest-mode',count>3);
  plots=Array.from({length:count},(_,i)=>({tree:TREES[i],seeded:false,step:0,done:false}));
  selectedSeed=null;selectedTool=null;
  $('stageLabel').textContent='단계 '+stage;
@@ -116,14 +123,14 @@ function makeStage(){
 function render(){
  $('plots').innerHTML=plots.map((p,i)=>{
   const badges=TOOLS.map((t,j)=>'<span class="'+(p.step>j?'on':'')+'">'+t.emoji+'</span>').join('');
-  const plant=p.done?'<div class="plant">'+p.tree.tree+'</div>':p.seeded?'<div class="plant seedling">'+(p.step===0?p.tree.seed:p.step===1?'🌱':p.step===2?'🌿':'🌳')+'</div>':'';
+  const plant=p.done?'<div class="plant"><img src="assets/world/grove'+i+'.webp" alt=""></div>':p.seeded?'<div class="plant seedling">'+World.pic(p.step===0?p.tree.seed:p.step===1?'🌱':'🌿')+'</div>':'';
   const state=p.done?'다 자랐어요!':!p.seeded?'씨앗을 기다려요':TOOLS[p.step].name+' 차례!';
   return '<button class="plot '+(p.done?'done':'')+'" data-plot="'+i+'" aria-label="'+p.tree.name+' 심기 자리">'+
    '<div class="badges">'+badges+'</div>'+plant+'<div class="soil '+(!p.seeded?'empty':'')+'"></div>'+
-   '<div class="plot-name"><span class="tree-icon" aria-hidden="true">'+(p.seeded?p.tree.icon:p.tree.seed)+'</span><span>'+p.tree.name+'</span></div><div class="plot-state">'+state+'</div></button>';
+   '<div class="plot-name"><span class="tree-icon" aria-hidden="true">'+World.pic(p.seeded?p.tree.icon:p.tree.seed)+'</span><span>'+p.tree.name+'</span></div><div class="plot-state">'+state+'</div></button>';
  }).join('');
- $('seeds').innerHTML=plots.map((p,i)=>'<button class="seed '+(p.seeded?'used':'')+' '+(selectedSeed===i?'selected':'')+'" data-seed="'+i+'" '+(p.seeded?'disabled':'')+'><span class="emoji">'+p.tree.seed+'</span><small>'+p.tree.name+'</small></button>').join('');
- $('tools').innerHTML=TOOLS.map((t,i)=>'<button class="tool '+(selectedTool===i?'selected':'')+' '+(plots.every(p=>!p.seeded||p.step!==i||p.done)?'locked':'')+'" data-tool="'+i+'"><span class="emoji">'+t.emoji+'</span><small>'+t.name+'</small></button>').join('');
+ $('seeds').innerHTML=seedOrder.map(i=>{const p=plots[i];return '<button class="seed '+(p.seeded?'used':'')+' '+(selectedSeed===i?'selected':'')+'" data-seed="'+i+'" '+(p.seeded?'disabled':'')+'><span class="emoji">'+World.pic(p.tree.seed)+'</span><small>'+p.tree.name+'</small></button>'}).join('');
+ $('tools').innerHTML=TOOLS.map((t,i)=>'<button class="tool '+(selectedTool===i?'selected':'')+' '+(plots.every(p=>!p.seeded||p.step!==i||p.done)?'locked':'')+'" data-tool="'+i+'"><span class="emoji">'+World.pic(['💧','🪴','☀️'][i])+'</span><small>'+t.name+'</small></button>').join('');
 }
 function updateProgress(){
  const done=plots.filter(p=>p.done).length,total=plots.length;
@@ -142,6 +149,7 @@ function applyTool(index,toolIndex){
  const p=plots[index],tool=TOOLS[toolIndex];if(!p||p.done)return;
  if(!p.seeded){say('먼저 씨앗을 심어 주세요! 🌰');return}
  if(p.step!==toolIndex){say(p.step<toolIndex?'차례대로 해 볼까요? '+TOOLS[p.step].name+'부터 주세요!':'이 도구는 이미 사용했어요!');return}
+ World.flight($('tools').children[toolIndex],$('plots').children[index],World.pic(['💧','🪴','☀️'][toolIndex]));
  p.step++;window.soeunAudio?.play(['water','fertilizer','sun'][toolIndex]);
  if(p.step===3){p.done=true;say('와! '+p.tree.name+'가 쑥쑥 자랐어요! 🌳');}
  else say(tool.verb);
@@ -169,7 +177,7 @@ function startDrag(e,kind,index,source){
  if(drag)return;
  if(e.button!==undefined&&e.button!==0)return;
  drag={kind,index,pointerId:e.pointerId};const item=kind==='seed'?plots[index].tree.seed:TOOLS[index].emoji;
- $('ghost').textContent=item;$('ghost').style.display='block';moveGhost(e);
+ $('ghost').innerHTML=World.pic(item);$('ghost').style.display='block';moveGhost(e);
  try{source.setPointerCapture(e.pointerId)}catch(_){}
 }
 function moveGhost(e){$('ghost').style.left=e.clientX+'px';$('ghost').style.top=e.clientY+'px'}
@@ -188,7 +196,7 @@ function showWin(){
  Garden.award();
  window.soeunAudio?.play('win');
  if($('winOverlay').classList.contains('show'))return;
- $('forestArt').textContent=plots.map(p=>p.tree.tree).join(' ');
+ $('forestArt').innerHTML=plots.map((p,i)=>'<img src="assets/world/grove'+i+'.webp" alt="'+p.tree.name+'">').join('');
  $('winText').textContent='소은이가 '+plots.length+'그루의 나무를 정성껏 키웠어요! 지구가 초록초록해졌어요 💚';
  $('nextBtn').textContent=stage>=TREES.length?'처음부터 다시 🌱':'다음 스테이지 🌱';$('winOverlay').classList.add('show');
 }

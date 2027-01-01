@@ -2,7 +2,8 @@
   const { games, ids, url, read, save, day, art, speak } = Garden;
   const el = (id) => document.getElementById(id);
   const selected = (id) => !!read(id);
-  const thumb = (id) => `<img src="assets/garden/${id}.webp" alt="" width="320" height="210">`;
+  const thumb = (id) =>
+    `<img src="assets/garden/${id}.webp" alt="" loading="lazy" width="320" height="210">`;
   const colors = [
     '#e0edff',
     '#ffe6ee',
@@ -15,18 +16,20 @@
     '#d7f4fb',
     '#dff4d0',
     '#ffe3da',
+    '#f8e7ff',
     '#dcecff',
   ];
+  const featured = 'pattern';
   let filter = '모두';
   // Mix movement, expression and exploration. Every game remains available.
   function today() {
     const d = new Date();
     const key = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
     return [
-      ['writing', 'cooking', 'drawing', 'animals'],
-      ['number', 'spot', 'tree', 'memory'],
-      ['rabbit', 'poop', 'brush', 'car'],
-    ].map((group, i) => group[(key + i) % 4]);
+      ids.filter((id) => !['생각', '몸놀이'].includes(games[id][1])),
+      ids.filter((id) => games[id][1] === '생각'),
+      ids.filter((id) => games[id][1] === '몸놀이'),
+    ].map((group, i) => group[(key + i) % group.length]);
   }
   function refresh() {
     const path = today(),
@@ -51,8 +54,9 @@
       .map((id, i) => {
         const [name, group] = games[id];
         if (filter !== '모두' && filter !== group) return '';
-        return `<a class="toy" href="${url(id)}" style="--tone:${colors[i]}" data-id="${id}">
-        <div>${thumb(id)}</div><strong>${name}</strong>${selected(id) ? '<i aria-label="스티커 획득">★</i>' : ''}</a>`;
+        const showNew = id === featured && filter === '모두';
+        return `<a class="toy${showNew ? ' featured' : ''}"  href="${url(id)}" style="--tone:${colors[i % colors.length]}" data-id="${id}">
+        <div>${thumb(id)}</div><strong>${showNew ? '<small>새 놀이</small>' : ''}${name}</strong>${showNew ? '<span>다음 칸에 과일을 실어 줘!</span>' : ''}${selected(id) ? '<i aria-label="스티커 획득">★</i>' : ''}</a>`;
       })
       .join('');
     const on = read('sound') !== 'off';
@@ -68,8 +72,8 @@
   function album() {
     const count = ids.filter(selected).length;
     open(
-      '내 스티커　' + count + ' / 12',
-      `<p>${count === 12 ? '모두 모았어! 가장 재미있던 놀이는 뭐였어?' : '놀이를 하나 마칠 때마다 스티커가 생겨!'}</p>
+      '내 스티커　' + count + ' / ' + ids.length,
+      `<p>${count === ids.length ? '모두 모았어! 가장 재미있던 놀이는 뭐였어?' : '놀이를 하나 마칠 때마다 스티커가 생겨!'}</p>
       <div class="album">${ids.map((id) => `<a href="${url(id)}" class="${selected(id) ? 'won' : ''}">${thumb(id)}${games[id][0]}</a>`).join('')}</div>
       <p>${Garden.persistent ? '이 브라우저에만 저장돼요.' : '저장 공간이 잠겨 있어 기록이 사라질 수 있어요.'}</p>`,
     );
@@ -80,11 +84,27 @@
       `<h3>놀이 속도</h3>
       <div class="pace"><button data-level="easy">천천히</button><button data-level="challenge">도전</button></div>
       <p>천천히에서는 토끼를 시간 제한 없이 잡고, 숫자를 1부터 5까지 세면서 시작해요. 도전에서는 토끼 잡기에 시간 제한이 생기고 더 많은 짝을 찾아요. 글씨 인식과 점선 따라 그리기 점수도 확인할 수 있어요.</p>
+      <h3>놀이 소리와 반응</h3><div class="pace"><button data-option="music"></button>${navigator.vibrate && !Garden.reduce.matches ? '<button data-option="touch"></button>' : ''}</div>
+      <p>음악은 놀이마다 달라요. 전체 소리를 끄면 음악도 쉬어요.</p>
       <h3>오늘 나눌 이야기</h3>${today()
         .map((id) => `<p class="talk"><b>${games[id][0]} · ${games[id][2]}</b>${games[id][7]}</p>`)
         .join('')}
-      <p>놀이 순서는 아이가 정해요. 힘들어하면 언제든 쉬어도 좋아요. 스티커와 설정은 이 브라우저에만 저장해요. 소리를 꺼도 듣기 버튼과 글자 그림을 직접 누르면 기기가 한 번 읽어 줘요. 손글씨 판독은 처음에 외부 모델 파일을 내려받아 기기에서 처리해요.</p>`,
+      <p>놀이 순서는 아이가 정해요. 힘들어하면 언제든 쉬어도 좋아요. 스티커와 설정은 이 브라우저에만 저장해요. 소리를 꺼도 듣기 버튼, 낱글자와 단어 그림을 직접 누르면 기기가 한 번 읽어 줘요. 손글씨 판독은 처음에 외부 모델 파일을 내려받아 기기에서 처리해요.</p>`,
     );
+    document.querySelectorAll('[data-option]').forEach((b) => {
+      const key = b.dataset.option;
+      const paint = () => {
+        const on = key === 'music' ? read(key) !== 'off' : read(key) === 'on';
+        b.textContent = (key === 'music' ? '음악 ' : '진동 ') + (on ? '켜짐' : '꺼짐');
+        b.setAttribute('aria-pressed', on);
+        b.onclick = () => {
+          save(key, on ? 'off' : 'on');
+          if (key === 'touch' && !on) navigator.vibrate?.(16);
+          paint();
+        };
+      };
+      paint();
+    });
     const mark = () =>
       document
         .querySelectorAll('[data-level]')

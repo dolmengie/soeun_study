@@ -133,7 +133,9 @@ def render(name,width,height,span):
     s.render.resolution_percentage=100
     s.render.filepath=os.path.join(out,name+'.png')
     b.ops.render.render(write_still=True)
-if mode=='road':
+if __name__!='__main__':
+    pass
+elif mode=='road':
     for name,c in [('driver',red),('traffic',blue),('taxi',yellow)]:
         g=group()
         for d in (-1,1):
