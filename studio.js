@@ -41,6 +41,12 @@ const Studio = (() => {
     const next = cookingRecipe.ingredients[cookingAdded.length];
     if (!next) return;
     const step = cookingAdded.length + 1;
+    if (cookingStage >= 4) {
+      const pair = cookingRecipe.ingredients.slice(step - 1, step + 1);
+      el('cookingInstruction').innerHTML = pair.map(x => World.pic(x[0]) + x[1]).join(' › ');
+      Garden.speak('이번엔 ' + pair.map(x => x[1]).join(', 그다음은 ') + '!');
+      return;
+    }
     el('cookingInstruction').innerHTML = step + '번째 ' + World.pic(next[0]) + ' ' + next[1];
     Garden.speak(step + '번째 재료는 ' + next[1] + '!');
   }
@@ -53,7 +59,7 @@ const Studio = (() => {
       ? cookingAdded.length + 1 + '번째 재료를 기억해 봐!'
       : (cookingStage === 1 ? '필요한 재료　' : '순서대로　') +
         remain.map((x) => World.pic(x[0])).join(cookingStage === 1 ? ' ' : ' › ');
-    el('cookingSub').textContent = '힌트 듣기';
+    el('cookingSub').textContent = cookingStage >= 4 ? '묶어 보기' : '힌트 듣기';
   }
   const showPlate = () => image('plate' + ((cookingStage - 1) % 6), cookingRecipe.name);
   function wash() {

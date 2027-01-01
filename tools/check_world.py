@@ -24,6 +24,9 @@ def sound():
             mute='.world-nav :is(#rabbitSoundToggle,#practiceSoundToggle,#soeunSoundToggle)'
             p.tap(mute)
             assert p.evaluate("musicTrack.paused&&Garden.read('sound')==='off'")
+            if id=='echo':
+                p.wait_for_selector('#pads button:enabled')
+                assert p.evaluate('volumes.includes(0.028)')
             if id=='pattern':
                 p.tap('#repeat')
                 assert p.evaluate('sayCount')==0

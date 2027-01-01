@@ -121,6 +121,11 @@ const Garden = (() => {
       '🍇',
       '우리도 손뼉과 발 구르기로 규칙을 만들어 볼까?',
     ],
+    echo: [
+      '달빛 악단', '표현', '예술경험',
+      '펭귄이 북을 치는 걸 보고 따라 해.', '달이 뜨면 쉼을 눌러 줘!',
+      '쿵', '톡', '한 명은 무릎을 두드리고 한 명은 손뼉으로 대답해 볼까?',
+    ],
     car: [
       '자동차 운전',
       '몸놀이',
@@ -134,7 +139,7 @@ const Garden = (() => {
   };
   const ids = Object.keys(games);
   const url = (id) =>
-    ['tree', 'animals', 'car', 'pattern'].includes(id) ? id + '.html' : 'play.html?game=' + id;
+    ['tree', 'animals', 'car', 'pattern', 'echo'].includes(id) ? id + '.html' : 'play.html?game=' + id;
   const cache = new Map();
   let persistent = true;
   function read(key) {
@@ -201,7 +206,7 @@ const Garden = (() => {
     clearTimeout(timer);
     timer = setTimeout(() => (toast.hidden = true), 2200);
   }
-  function begin(id, launch, lesson) {
+  function begin(id, launch, lesson, tips) {
     current = id;
     document.body.dataset.game = id;
     const [title, , , first, second, start, end] = games[id];
@@ -218,7 +223,7 @@ const Garden = (() => {
       from: start,
       to: end,
     };
-    const instructions = () => (typeof LifePath !== 'undefined' && LifePath.tips(id)) || [line1, line2];
+    const instructions = () => tips?.() || (typeof LifePath !== 'undefined' && LifePath.tips(id)) || [line1, line2];
     const [one, two] = instructions();
     const figure = lesson?.image ? '<img src="' + lesson.image + '" alt="">' : art(id);
     const guide = document.createElement('dialog');

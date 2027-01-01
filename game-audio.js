@@ -53,6 +53,12 @@
       tone(270, t + (Garden.reduce.matches ? 0 : 0.39), 0.18, 0.154, 'sine', 108);
       return;
     }
+    if (name === 'lowDrum' || name === 'highDrum') {
+      const low = name === 'lowDrum';
+      tone(low ? 274 : 682, t, low ? .43 : .25, .32, 'sine', low ? 89 : 320);
+      tone(low ? 532 : 1270, t, .087, .12, 'triangle', low ? 225 : 720);
+      return;
+    }
     const seq = {
       delivered: [
         [523, 0, 0.14, 0.11],

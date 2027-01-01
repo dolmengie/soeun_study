@@ -126,13 +126,14 @@ const World = (() => {
     button,
     bus,
     gain,
+    solo = false,
     ducked = false,
     timer,
     active = true,
     blocked = false;
   function volume() {
     const studio = ['animals', 'brush', 'poop', 'cooking'].includes(document.body.dataset.game);
-    const target = studio
+    const target = solo ? 0.028 : studio
       ? ducked
         ? 0.045
         : 0.33
@@ -291,5 +292,9 @@ const World = (() => {
     active = true;
     sync();
   });
-  return { mount, pic, face, pop, connectEffect, pulse, flight, sync, duck };
+  function soloDrums(active) {
+    solo = active;
+    if (track) volume();
+  }
+  return { soloDrums, mount, pic, face, pop, connectEffect, pulse, flight, sync, duck };
 })();

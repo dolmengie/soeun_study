@@ -128,6 +128,11 @@ def play(p, game):
         b=p.locator('.animal.target').bounding_box()
         p.touchscreen.tap(b['x']+b['width']/2,b['y']+b['height']/2)
         tap('#next')
+    if game=='echo':
+        tap('#pads [data-key=a]')
+        tap('#pads [data-key=b]')
+        tap('#send')
+        p.wait_for_function("Garden.read('echo.done.1')==='yes'")
     if game=='pattern':
         tap('#repeat')
         p.get_by_role('button',name='사과',exact=True).tap()
