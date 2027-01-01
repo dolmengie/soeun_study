@@ -741,3 +741,12 @@
 #concert a {color:white;font-size:clamp(15px,3.7vw,22px);line-height:1.42;text-decoration:none;word-break:keep-all}
 #concert small {color:#ffe4a7}
 #concert a+a {background:#ffe69a;color:#462e60;padding:12px;border-radius:18px;text-align:center}
+
+.life-steps a img {
+  height:34px;
+  width:32px;
+  object-fit:contain;
+  margin-right:3px;
+}
+.life-steps:has(img) {grid-template-columns: repeat(4,1fr)}
+.life-steps a:has(img) {display:flex;justify-content:center;align-items:center;font-size:16px}

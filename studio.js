@@ -16,8 +16,9 @@ const Studio = (() => {
     const ctx = rabbitAudio();
     if (!ctx) return;
     const [duration, hz, end, volume] = {
-      rinse: [0.42, 2100, 490, 0.076],
-      brush: [0.18, 3700, 1600, 0.09],
+      rinse: [0.46, 1850, 440, 0.058],
+      brush: [0.26, 3400, 940, 0.066],
+      brushUp: [0.26, 940, 3400, 0.075],
       pour: [0.21, 920, 155, 0.095],
     }[kind];
     const source = ctx.createBufferSource(),

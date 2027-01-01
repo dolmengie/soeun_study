@@ -17,10 +17,12 @@ const LifePath = (() => {
     },
     brush: {
       title: '반짝 치과',
+      friends: ['토끼','고양이','양','드래곤','곰','판다','하마','사자'],
+      faces: [0,7,18,19,8,3,15,13],
       max: 8,
       art: 'studio/tooth2',
       task: '치약을 묻혀 닦고 물컵으로 헹궈 줘.',
-      skills: '도구 선택 · 위아래 구별',
+      skills: '도구 선택 · 방향과 순서 기억',
     },
     poop: {
       title: '토끼 화장실',
@@ -67,6 +69,10 @@ const LifePath = (() => {
     if (!ids.includes(id)) return null;
     const n = initial(id);
     if (id === 'animals' && n > 1) return ['주문을 보고 기억했어를 눌러.', '먹이와 친구를 차례로 눌러 줘!'];
+    if (id === 'brush' && n >= 6) {
+      if (document.querySelector('#brushGame[data-phase="rinse"]')) return ['물컵을 누르고', '거품을 하나씩 헹궈 줘!'];
+      return [n===8?'치약을 누르고 위아래 줄을 번갈아!':'치약을 누르고 얼룩에서 시작해.', '윗니는 아래로, 아랫니는 위로! 끝나면 물컵!'];
+    }
     if (id === 'brush' && n > 1) return ['치약을 누르고 얼룩을 모두 닦아.', '물컵을 누르고 거품을 톡톡!'];
     if (id === 'cooking' && n > 1) return ['주문을 보고 기억했어를 눌러.', '그림 순서대로 담아 줘!'];
     if (id === 'poop' && document.querySelector('.washing'))

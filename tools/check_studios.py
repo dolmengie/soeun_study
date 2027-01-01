@@ -1,5 +1,6 @@
 """Replay the studios using browser touches from the project root."""
 from check_garden import browser
+from check_clinic import alternate
 
 
 def launch(p, addr, game):
@@ -46,8 +47,7 @@ def clinic(p, addr):
     p.tap('#brushPaste')
     p.locator('.brush-tooth.rotten').last.tap()
     assert not p.locator('.brush-tooth.foamy').count()
-    for _ in range(p.locator('.brush-tooth.rotten').count()):
-        p.locator('.brush-tooth.rotten').first.tap()
+    alternate(p)
     assert p.evaluate("brushRemainingTargets().rotten===0")
     p.set_viewport_size({'width':390,'height':844})
     print('PASS clinic sequence, early rinse, cup, continue',flush=True)

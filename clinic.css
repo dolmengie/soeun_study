@@ -1,0 +1,70 @@
+#brushAnimalEmoji #clinicEyes {position:absolute;inset:0;pointer-events:none;transition:translate .14s ease-out}
+body #brushGame #brushTeeth,body #brushGame #brushTeeth button,
+body #brushGame .brush-tools button {touch-action:none;user-select:none;-webkit-user-select:none}
+body #brushGame .brush-tools {
+  display:flex!important;align-items:center!important;justify-content:space-evenly!important;
+  flex-wrap:nowrap!important;gap:6px!important;padding:6px!important;
+  background:linear-gradient(#daf9f3,#bbe4ee);border-radius:22px;
+}
+body #brushGame .brush-tools :is(#brushPaste,#brushTool,#brushCup) {
+  position:relative!important;display:grid!important;place-items:center;
+  grid-template-rows:1fr 18px;flex:1!important;border:0!important;
+  min-width:0!important;width:30%!important;max-width:128px!important;
+  height:clamp(62px,14dvh,108px)!important;min-height:0!important;
+  font:16px/1 Garden,sans-serif!important;color:#224459!important;
+  background:#ffffff88!important;box-shadow:0 3px #397da324!important;
+  border-radius:18px!important;padding:3px!important;transform:none!important;
+}
+body #brushGame .brush-tools button i {
+  display:block;width:100%;height:100%;background:var(--art) center/contain no-repeat;
+  filter:drop-shadow(0 3px 2px #31497033);pointer-events:none;
+}
+body #brushGame #brushPaste {--art:url(assets/clinic/mint.webp)}
+body #brushGame #brushCup {--art:url(assets/clinic/mug.webp)}
+body #brushGame #brushTool {--art:url(assets/clinic/wand.webp)}
+body #brushGame:not([data-phase=paste]) #brushTool {--art:url(assets/clinic/suds.webp)}
+body #brushGame .brush-tools #brushTool i {transform:rotate(-27deg)}
+#brushGame .example,body #brushGame #brushTeeth .chosen {outline:3px solid #ffd035!important;outline-offset:-2px;border-radius:14px}
+body #brushGame .brush-bottom button {min-height:40px!important;padding:4px 10px!important;font:16px Garden,sans-serif!important}
+body #brushGame #brushDemo {background:#087c88!important;box-shadow:0 3px #04525d!important}
+body #brushGame.choosing #brushRetry {background:#6247b5!important}
+body #brushGame #brushMessage {padding:0!important;margin:0!important}
+.clinic-pointer {
+  position:fixed;z-index:41000;pointer-events:none;width:clamp(93px,23vmin,150px);aspect-ratio:436/204;
+  background:url(assets/clinic/suds.webp) center/contain no-repeat;
+  transform:translate(-18%,-33%) rotate(24deg);transform-origin:18% 33%;
+  filter:drop-shadow(0 4px 3px #11345340)
+}
+.clinic-pointer.wand{background-image:url(assets/clinic/wand.webp)}
+.clinic-pointer.flip{transform:translate(-18%,-33%) scaleX(-1) rotate(24deg)}
+.clinic-pointer.mug{background-image:url(assets/clinic/mug.webp);width:67px;aspect-ratio:1}
+body #brushGame .brush-panel #brushResult.show {
+  background:linear-gradient(145deg,#a2ebe5f7,#fff9da)!important;
+  padding:8px!important;
+}
+.clinic-card {
+  display:grid;justify-items:center;gap:10px;background:#fffdf5;border-radius:30px;
+  padding:clamp(10px,3.7vmin,26px);box-shadow:0 7px #19547119;
+  color:#275473;text-align:center;font:18px Garden,sans-serif;
+}
+body #brushResult .clinic-card :is(h3,p) {margin:0!important;font-family:Garden,sans-serif!important}
+body #brushResult .clinic-card p {font-size:16px!important}
+body #brushResult .clinic-card .brush-action {min-height:42px!important;padding:5px 16px!important;font:18px Garden,sans-serif!important}
+body #brushResult .clinic-card #brushResultFace {font-size:clamp(48px,16vmin,120px);line-height:1}
+.clinic-card a {color:#285769;padding:9px}
+@media(orientation:landscape) and (max-height:600px) {
+  body #brushGame .brush-tools {gap:2px!important;padding:3px!important}
+  body #brushGame .brush-tools :is(#brushPaste,#brushTool,#brushCup) {height:90px!important}
+  body #brushGame .brush-bottom button {padding:3px 6px!important;font-size:15px!important}
+  .clinic-card {grid-template-columns:auto auto;align-items:center;gap:6px 12px}
+  #brushResultFace {grid-row:1/4}
+  .clinic-card a {grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce) {
+  #brushGame * {animation:none!important;transition:none!important}
+}
+body #brushGame .brush-tools #brushTool {grid-template-columns:100%!important;justify-items:center!important}
+body #brushGame #brushResult .clinic-card a {font:17px/1.2 Garden,sans-serif!important}
+@media(orientation:landscape) and (max-height:600px) {
+  body #brushGame #brushScene #brushAnimal {width:min(111cqw,166cqh)!important;top:13%!important}
+}

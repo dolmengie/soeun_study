@@ -1,5 +1,6 @@
 """Stage picker, local progress and deep links for all four life adventures."""
 from check_garden import browser
+from check_clinic import alternate
 from check_studios import hit
 
 
@@ -68,8 +69,7 @@ def guidance():
         p.tap('.garden-help')
         assert '물컵' in p.inner_text('.garden-caption')
         p.tap('#brushPaste')
-        for _ in range(p.locator('.rotten').count()):
-            p.locator('.rotten').first.tap()
+        alternate(p)
         p.tap('#brushCup')
         for _ in range(p.locator('.brush-tooth.foamy').count()):
             p.locator('.brush-tooth.foamy').first.tap()
