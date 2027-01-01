@@ -19,7 +19,7 @@
     '#f8e7ff',
     '#dcecff',
   ];
-  const featured = 'pattern';
+  const featured = 'echo';
   let filter = '모두';
   // Mix movement, expression and exploration. Every game remains available.
   function today() {
@@ -106,6 +106,8 @@
   }
   function refresh() {
     lifeMap();
+    const stage = EchoPath.resume();
+    el('concert').innerHTML = `<a href="echo.html?step=${stage}">${thumb('echo')}<span>달빛 악단 <small>${EchoPath.count()} / 6</small><br>${EchoPath.count()===6?'다시 연주하기':stage+'단계 · '+EchoPath.pieces[stage-1][0]}</span></a><a href="echo.html?step=free">내 곡 만들기</a>`;
     const path = today(),
       next = path.find((id) => read(id) !== day());
     el('count').textContent = ids.filter(selected).length;
@@ -130,7 +132,7 @@
         if (filter !== '모두' && filter !== group) return '';
         const showNew = id === featured && filter === '모두';
         return `<a class="toy${showNew ? ' featured' : ''}"  href="${url(id)}" style="--tone:${colors[i % colors.length]}" data-id="${id}">
-        <div>${thumb(id)}</div><strong>${showNew ? '<small>새 놀이</small>' : ''}${name}</strong>${showNew ? '<span>다음 칸에 과일을 실어 줘!</span>' : ''}${selected(id) ? '<i aria-label="스티커 획득">★</i>' : ''}</a>`;
+        <div>${thumb(id)}</div><strong>${showNew ? '<small>새 놀이</small>' : ''}${name}</strong>${showNew ? '<span>두 북을 치고 내 곡을 만들자!</span>' : ''}${selected(id) ? '<i aria-label="스티커 획득">★</i>' : ''}</a>`;
       })
       .join('');
     const { route, first, steps, count, resume } = OrchardPath;
@@ -174,6 +176,7 @@
       <p>음악은 놀이마다 달라요. 전체 소리를 끄면 음악도 쉬어요.</p>
       <h3>숲속 숫자 모험 · ${OrchardPath.count()} / 7</h3><p>직접 센 뒤 두 상자에 똑같이 나눠요. 익숙해지면 한쪽을 더 많이 담아요. 하나를 옮기면 양쪽의 개수는 각각 어떻게 달라질까요?</p><h3>생활 모험에서 마친 단계</h3>
       ${LifePath.ids.map((id) => '<p class="talk"><b>' + LifePath.games[id].title + ' · ' + LifePath.total(id) + ' / ' + LifePath.games[id].max + '</b> ' + LifePath.games[id].skills + '</p>').join('')}
+      <h3>달빛 악단 · ${EchoPath.count()} / 6</h3><p>두 소리와 쉼을 기억하고, 북을 바꿔 연주해요.</p>
       <h3>오늘 나눌 이야기</h3>${today()
         .map((id) => `<p class="talk"><b>${games[id][0]} · ${games[id][2]}</b>${games[id][7]}</p>`)
         .join('')}

@@ -755,3 +755,7 @@ i.model.pantry {
 body #poopGame #poopBoard .poop-toilet:disabled {
   opacity: 1;
 }
+body #cookingGame .cooking-panel.playing #cookingSub {
+  min-height: 40px;
+  padding: 3px 8px;
+}

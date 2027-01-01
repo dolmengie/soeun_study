@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>달빛 악단 · 소은이 놀이터</title>
+  <link rel="stylesheet" href="garden.css">
+  <link rel="stylesheet" href="world.css">
+  <link rel="stylesheet" href="echo.css">
+  <script src="garden.js?v=echo"></script>
+  <script src="world.js?v=echo"></script>
+  <script src="echo-path.js"></script>
+</head>
+<body>
+<main>
+  <header class="top"><a class="home" href="index.html">놀이터</a><h1>달빛 악단</h1></header>
+  <nav id="pieces" aria-label="단계 고르기"></nav>
+  <section class="stage">
+    <div id="player" role="img" aria-label="산호색 북과 하늘색 북을 치는 펭귄"></div>
+    <p id="rule"></p>
+  </section>
+  <section class="desk">
+    <p id="prompt" role="status"></p>
+    <div id="notes" aria-label="악보"></div>
+    <div id="pads">
+      <button data-key="a">쿵</button>
+      <button data-key="z">쉼</button>
+      <button data-key="b">톡</button>
+    </div>
+    <footer>
+      <button id="listen">다시 듣기</button><button id="undo">한 칸 지우기</button><button id="send">연주하기</button>
+    </footer>
+  </section>
+</main>
+<script src="game-audio.js?v=echo"></script>
+<script src="echo.js"></script>
+</body>
+</html>

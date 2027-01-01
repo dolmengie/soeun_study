@@ -724,3 +724,20 @@
     min-height: 42px;
   }
 }
+
+#concert, #concert a {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+#concert {
+  margin:16px 0;
+  background:linear-gradient(115deg,#3a327a,#7064cd);
+  border-radius:24px;
+  padding:9px;
+  justify-content:space-between;
+}
+#concert img {width:clamp(64px,19vw,124px);height:auto}
+#concert a {color:white;font-size:clamp(15px,3.7vw,22px);line-height:1.42;text-decoration:none;word-break:keep-all}
+#concert small {color:#ffe4a7}
+#concert a+a {background:#ffe69a;color:#462e60;padding:12px;border-radius:18px;text-align:center}
