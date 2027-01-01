@@ -1,0 +1,933 @@
+@font-face {
+  font-family: Garden;
+  src: url(assets/garden/jua.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Garden;
+  src: url(assets/garden/jua-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF;
+  font-display: swap;
+}
+:focus-visible {
+  outline: 4px solid #205fc2 !important;
+  outline-offset: 2px;
+}
+.garden-guide,
+#popup {
+  border: 0;
+  border-radius: 32px;
+  background: #fffbef;
+  color: #293c58;
+  box-shadow: 0 16px 64px #2536473b;
+  box-sizing: border-box;
+  max-height: 94dvh;
+  overflow: auto;
+  font:
+    18px Garden,
+    sans-serif;
+}
+.garden-guide::backdrop,
+#popup::backdrop {
+  background: linear-gradient(150deg, #c2ecff, #e7ffeb 65%, #ffedbe);
+}
+#popup::backdrop {
+  background: #192b4566;
+}
+.garden-guide {
+  margin: auto;
+  padding: 24px 18px 32px;
+  width: min(92vw, 420px);
+  text-align: center;
+}
+.garden-guide[open] {
+  display: block;
+}
+.garden-guide h2 {
+  color: #273853;
+  font:
+    clamp(25px, 4.5vmin, 36px) Garden,
+    sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.garden-guide p {
+  font:
+    clamp(18px, 3vmin, 22px)/1.4 Garden,
+    sans-serif;
+  margin: 12px 0 20px;
+  word-break: keep-all;
+}
+.garden-figure img {
+  display: block;
+  width: min(90%, 37dvh);
+  height: auto;
+  margin: auto;
+}
+.garden-demo {
+  background: #ffefd1;
+  border-radius: 18px;
+  padding: 6px 18px;
+  font: 28px sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: #b6774e;
+  margin-top: 10px;
+}
+.garden-demo span:last-child {
+  animation: showHow 1.8s ease-in-out infinite;
+}
+@keyframes showHow {
+  0%,
+  26%,
+  65%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.23) rotate(6deg);
+  }
+}
+body .garden-guide .garden-start {
+  border: 0;
+  padding: 14px 28px;
+  min-width: 70%;
+  border-radius: 24px;
+  background: #158573;
+  color: white;
+  font:
+    23px Garden,
+    sans-serif;
+  box-shadow: 0 5px #0b695e;
+  cursor: pointer;
+}
+.garden-guide .garden-back,
+.garden-guide .garden-voice,
+body button.garden-help {
+  color: #2d556d !important;
+  border: 0 !important;
+  display: grid !important;
+  place-items: center;
+  text-decoration: none;
+  background: #e4f3fc !important;
+  box-shadow: 0 3px #beddea !important;
+  position: absolute;
+  top: 15px;
+  width: 44px;
+  height: 44px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+}
+.garden-guide .garden-back {
+  left: 15px;
+  font: 36px/1 sans-serif;
+}
+.garden-guide .garden-voice {
+  right: 15px;
+  font-size: 20px;
+}
+body button.garden-help {
+  position: static;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  font:
+    22px Garden,
+    sans-serif;
+}
+#gardenReward:not([hidden]),
+.garden-caption {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  left: 50%;
+  top: max(10px, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  border-radius: 22px;
+  padding: 8px 18px 8px 6px;
+  background: #fff3be;
+  color: #674315;
+  box-shadow: 0 6px 20px #56411833;
+  max-width: 96vw;
+  width: max-content;
+  font:
+    20px Garden,
+    sans-serif;
+  word-break: keep-all;
+  animation: stamp 0.42s ease-out;
+}
+.garden-caption {
+  padding: 12px 20px;
+  font-size: 17px;
+}
+#gardenReward img {
+  display: block;
+  width: 84px;
+}
+@keyframes stamp {
+  from {
+    translate: 0 -120%;
+  }
+  70% {
+    translate: 0 6px;
+  }
+  to {
+    translate: 0;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .garden-guide[open] {
+    width: min(94vw, 720px);
+    display: grid;
+    grid-template-columns: 38% auto;
+    align-items: center;
+    padding: 14px 16px 20px;
+  }
+  .garden-guide p {
+    font-size: 17px;
+    margin: 9px 0;
+  }
+  .garden-guide .garden-demo {
+    font-size: 20px;
+  }
+  .garden-figure img {
+    width: 100%;
+  }
+  body .garden-guide .garden-start {
+    padding: 10px;
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Shared controls, leaving the handwriting guide's letterforms intact. */
+body:not(.home-page)
+  :is(
+    button,
+    h1,
+    h2,
+    h3,
+    .home,
+    .tip,
+    .mission,
+    .stage-pill,
+    .pill,
+    .action,
+    .plot-state,
+    [class$='-stats'],
+    [class$='-message'],
+    [class$='-bottom'],
+    [class$='-feedback']
+  ) {
+  font-family: Garden, sans-serif !important;
+  font-weight: 400 !important;
+}
+body:not(.home-page) :is([class$='-kicker'], .brand p, .title p) {
+  display: none !important;
+}
+body:not(.home-page) :is([class$='-panel'] h2, .top h1, .topbar h1, main > h1) {
+  font-size: clamp(18px, 4.7vmin, 29px) !important;
+  line-height: 1.23 !important;
+  letter-spacing: -0.02em;
+}
+body:not(.home-page) :is([class$='-stats'], [class$='-message'], .tip) {
+  font-size: clamp(13px, 3.45vmin, 19px) !important;
+  line-height: 1.25 !important;
+}
+body:not(.home-page) :is(.top, .topbar, [class$='-head'], .spot-header) {
+  gap: 6px !important;
+}
+body #soeunHomeButton,
+body a.home,
+body #practiceSoundToggle,
+body #soeunSoundToggle {
+  display: inline-flex !important;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  max-width: none !important;
+  width: auto !important;
+  flex: none !important;
+  font:
+    16px Garden,
+    sans-serif !important;
+  letter-spacing: 0 !important;
+  border-radius: 21px !important;
+  background: #fff0c6 !important;
+  color: #71451e !important;
+  box-shadow: 0 3px #efda98 !important;
+  border: none !important;
+  padding: 6px 11px !important;
+  text-decoration: none !important;
+}
+body #practiceSoundToggle,
+body #soeunSoundToggle {
+  padding: 5px !important;
+  margin-left: auto;
+}
+body.gentle :is(.score, #liveScore, .foot),
+body[data-game='drawing'] :is(.score, .foot) {
+  display: none !important;
+}
+body.gentle .top {
+  justify-content: start !important;
+}
+body #picture {
+  cursor: pointer;
+}
+body #myWriting {
+  width: min(65vw, 340px) !important;
+  height: 20dvh !important;
+  object-fit: contain;
+  background: #fff9eb;
+  border-radius: 15px;
+}
+body #result.show {
+  overflow: auto;
+  max-height: 100dvh;
+}
+body #numberChoices {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 3px 0 6px;
+}
+body #numberChoices button {
+  background: #247ab1;
+  box-shadow: 0 4px #13577f;
+  color: white;
+  border: 0;
+  border-radius: 17px;
+  font-size: clamp(24px, 6vmin, 38px);
+  width: 25%;
+  min-height: 48px;
+  max-width: 88px;
+  cursor: pointer;
+}
+body #numberChoices .tried {
+  background: #6f8292;
+}
+body #numberItems button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 2px solid #d3e9ee;
+  border-radius: 22%;
+  font-size: clamp(26px, 8vmin, 57px);
+  padding: 4px;
+  line-height: 1.25;
+  min-width: 46px;
+  min-height: 46px;
+  cursor: pointer;
+}
+body #numberItems button:disabled {
+  opacity: 1;
+  background: #d0ffdd;
+  border-color: #64c6a5;
+}
+body #numberItems button:disabled:after {
+  content: attr(data-order);
+  position: absolute;
+  bottom: -3px;
+  right: -4px;
+  background: #166e62;
+  color: white;
+  border-radius: 50%;
+  font-size: 16px;
+  width: 23px;
+  height: 23px;
+  line-height: 23px;
+}
+body #rabbitBoard .rabbit-hole {
+  background: linear-gradient(#c9f1d7, #93da9e);
+  border-radius: 24px;
+  box-shadow: inset 0 -5px #40895c25;
+}
+body #rabbitBoard .rabbit-hole span:after {
+  content: none;
+}
+body #rabbitBoard .rabbit-hole span {
+  width: 100%;
+  height: 84%;
+  bottom: 16%;
+  background: url(assets/garden/rabbit.webp) center bottom/contain no-repeat;
+  transform: translate(-50%, 135%);
+  transition: transform 0.23s cubic-bezier(0.22, 0.8, 0.4, 1.18);
+}
+body #rabbitBoard .rabbit-hole.up span {
+  transform: translate(-50%, 0);
+}
+body #rabbitBoard .rabbit-hole.hit span {
+  transform: translate(-50%, -10%);
+  filter: brightness(1.1);
+}
+body #rabbitBoard .rabbit-hole:before {
+  height: 21%;
+  bottom: 10%;
+}
+body #memoryGame #memoryGrid,
+body #poopGame #poopBoard {
+  grid-template-columns: repeat(var(--memory-cols), var(--size)) !important;
+  grid-auto-rows: var(--size) !important;
+  gap: 8px !important;
+  justify-content: safe center !important;
+  align-content: safe center !important;
+}
+body #memoryGrid .memory-card,
+body #poopBoard .poop-toilet {
+  width: var(--size) !important;
+  height: var(--size) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+body #memoryGrid .memory-card-face,
+body #poopBoard .toilet-icon {
+  font-size: calc(var(--size) * 0.5) !important;
+}
+body #memoryGrid .flipped,
+body #memoryGrid .matched {
+  animation: revealCard 0.32s ease-out;
+}
+@keyframes revealCard {
+  from {
+    transform: perspective(420px) rotateY(85deg);
+  }
+  to {
+    transform: perspective(420px) rotateY(0);
+  }
+}
+body #memoryGrid .matched:after {
+  content: '✓';
+  position: absolute;
+  top: 3%;
+  right: 7%;
+  font-size: calc(var(--size) * 0.2);
+  color: #157964;
+}
+body .playfield #plots {
+  flex: 1;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  align-content: safe center;
+  max-width: 680px;
+  margin: auto;
+  width: 100%;
+  justify-items: center;
+}
+body #plots .plot {
+  background: #fff9e2bd;
+  font-family: Garden, sans-serif;
+}
+body .arena {
+  background: #d6f5dd url(assets/garden/meadow.svg) center/cover;
+  border-color: white;
+}
+body .arena .fence {
+  display: none;
+}
+body .arena .animals {
+  overflow: visible;
+  inset: 18% 6% 10%;
+}
+body .arena .target {
+  filter: drop-shadow(0 3px 3px #6e551966);
+  z-index: 2;
+}
+body .target .mark {
+  font-size: 0.47em;
+  right: -0.26em;
+  top: -0.34em;
+  background: white;
+  padding: 2px;
+  border-radius: 50%;
+}
+body .food.active,
+body .tool.selected,
+body .seed.selected {
+  background: #fff4b8;
+  border-color: #ed9b32;
+  box-shadow: 0 3px #e7a41e;
+}
+@media (max-width: 370px), (max-height: 460px) {
+  body #soeunHomeButton span,
+  body .home span {
+    display: none;
+  }
+  body #soeunHomeButton,
+  body .home {
+    font-size: 23px !important;
+    padding: 4px !important;
+  }
+  body:not(.home-page) :is([class$='-stats'], [class$='-message'], .tip) {
+    font-size: 12px !important;
+  }
+  body #numberChoices button {
+    min-height: 36px;
+  }
+  body #numberItems button {
+    min-width: 32px;
+    min-height: 32px;
+    font-size: 21px;
+    padding: 2px;
+  }
+}
+@media (max-height: 420px) and (orientation: landscape) {
+  body #numberGame #numberCanvas {
+    min-height: 64px !important;
+    height: 25vh !important;
+  }
+  body #numberGame .number-write-card {
+    gap: 3px !important;
+  }
+  body #numberGame .number-picture-card strong,
+  body #numberGame .number-write-card strong {
+    display: none;
+  }
+}
+#memoryGrid .memory-card-face img {
+  display: block;
+  width: 125%;
+  max-width: none;
+  height: auto;
+  margin-left: -12.5%;
+}
+body #memoryGrid .memory-card-face {
+  width: 100%;
+}
+#field .car,
+#field .obstacle {
+  width: clamp(34px, min(14vw, 8.5vh), 58px);
+  aspect-ratio: 154/212;
+  background: center/contain no-repeat;
+  filter: drop-shadow(0 4px 3px #17243988);
+}
+#field .car {
+  background-image: url(assets/garden/driver.webp);
+}
+#field .traffic {
+  background-image: url(assets/garden/traffic.webp);
+}
+#field .taxi {
+  background-image: url(assets/garden/taxi.webp);
+}
+#field.ready .car:before {
+  content: '↑';
+  position: absolute;
+  bottom: 108%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff872;
+  font: bold 36px sans-serif;
+  animation: driveHint 0.8s ease-in-out infinite alternate;
+}
+@keyframes driveHint {
+  to {
+    translate: 0 -6px;
+  }
+}
+#field .lane {
+  left: 33%;
+  width: 5px;
+}
+#field .lane:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: 24vw;
+  width: 5px;
+  background: inherit;
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  body main.app:has(.arena) {
+    height: 100dvh;
+    display: grid;
+    grid-template-areas: 'nav nav' 'mission mission' 'field food' 'tip tip';
+    grid-template-columns: minmax(0, 1fr) minmax(170px, 29%);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 5px;
+  }
+  main.app:has(.arena) .top {
+    grid-area: nav;
+  }
+  main.app:has(.arena) .mission {
+    grid-area: mission;
+    padding: 3px;
+    font-size: 15px;
+  }
+  main.app:has(.arena) .tip {
+    grid-area: tip;
+    min-height: 15px;
+  }
+  main.app .arena {
+    grid-area: field;
+    min-height: 0;
+  }
+  main.app:has(.arena) .tray {
+    grid-area: food;
+    padding: 4px;
+    display: grid;
+    align-content: center;
+  }
+  main.app:has(.arena) .tray h3,
+  .arena .fence-label {
+    display: none;
+  }
+  main.app .foods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  main.app .food {
+    font-size: 24px;
+  }
+  body .arena .animals {
+    inset: 4%;
+  }
+  body #brushGame .brush-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 36%) !important;
+    grid-template-rows: auto auto minmax(0, 1fr) auto !important;
+    grid-template-areas: 'nav nav' 'info info' 'scene tools' 'msg footer' !important;
+  }
+  #brushGame .brush-head {
+    grid-area: nav;
+  }
+  #brushGame .brush-stats {
+    grid-area: info;
+  }
+  #brushGame #brushScene {
+    grid-area: scene;
+  }
+  #brushGame #brushMessage {
+    grid-area: msg;
+    align-self: center;
+  }
+  #brushGame .brush-bottom {
+    grid-area: footer;
+    justify-content: center;
+  }
+  #brushGame .brush-bottom span,
+  #brushGame #brushToolHint {
+    display: none !important;
+  }
+  body #brushGame .brush-tools {
+    grid-area: tools;
+    align-items: center !important;
+    gap: 0 !important;
+    padding: 0 !important;
+  }
+  body #brushGame .brush-tools :is(#brushTool, #brushCup, .brush-product) {
+    flex: 1 1 30% !important;
+    min-width: 0 !important;
+    max-width: 33% !important;
+  }
+  body #brushGame .brush-tools small {
+    font-size: 12px !important;
+    padding: 4px !important;
+  }
+  body #brushGame .brush-mouth {
+    height: 69% !important;
+    width: 90% !important;
+  }
+}
+@media (orientation: landscape) {
+  body #numberGame .number-work {
+    grid-template-rows: minmax(0, 1fr) !important;
+  }
+  #field .lane:before {
+    left: min(23vw, 225px);
+  }
+}
+@media (max-height: 450px) and (orientation: landscape) {
+  .playfield .garden-label {
+    display: none;
+  }
+}
+/* Keep comparison and action buttons inside the result, even on a short display. */
+body[data-game='writing'] #result.show {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  width: min(93vw, 465px) !important;
+  height: fit-content !important;
+  max-height: 95dvh !important;
+  background: #fff !important;
+  border-radius: 27px !important;
+  box-shadow:
+    0 0 0 150vmax #2c203772,
+    0 8px 26px #0002;
+  padding: 18px !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center !important;
+  gap: 6px;
+  z-index: 50000;
+}
+body #result.show:before,
+body #result.show:after,
+body #result canvas[hidden] {
+  display: none !important;
+}
+body #result #myWriting {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: clamp(64px, 20dvh, 208px) !important;
+  width: 96% !important;
+  flex: none !important;
+}
+#result #recognized {
+  font:
+    17px/1.35 Garden,
+    sans-serif;
+  color: #4a545c;
+  margin: 3px auto;
+  word-break: keep-all;
+}
+#result .action {
+  min-height: 42px;
+  width: min(90%, 260px);
+  padding: 10px;
+}
+@media (max-height: 540px) {
+  body[data-game='writing'] #result.show {
+    padding: 10px !important;
+    gap: 4px;
+  }
+  body #result #stars {
+    display: none;
+  }
+  #result #points {
+    font-size: 24px;
+  }
+  #result #recognized {
+    font-size: 14px;
+  }
+  #result #myWriting {
+    height: 20dvh !important;
+  }
+  body #cookingGame .cooking-panel.intro .cooking-intro {
+    gap: 5px !important;
+    padding: 3px !important;
+    justify-content: safe center !important;
+  }
+  body #cookingGame .cooking-intro #cookingIntroDish {
+    font-size: 13dvh !important;
+  }
+  body #cookingGame .cooking-intro #cookingIntroTitle {
+    font-size: 20px !important;
+  }
+  body #cookingGame .cooking-intro #cookingIntroIngredients span {
+    font-size: 17px !important;
+    padding: 5px 7px !important;
+  }
+  body #cookingGame .cooking-intro #cookingBegin {
+    font-size: 18px !important;
+    padding: 8px 14px !important;
+  }
+}
+@media (orientation: portrait) and (max-height: 740px) {
+  body[data-game] > main .prompt {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    padding: 2px !important;
+    gap: 4px !important;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+  body[data-game] > main .prompt #promptLabel {
+    display: none;
+  }
+  body[data-game] > main .prompt #picture {
+    flex: none !important;
+    font-size: 54px !important;
+    height: 64px !important;
+    min-height: 0 !important;
+  }
+  body[data-game] > main .prompt #word {
+    font-size: 28px !important;
+    max-width: 68%;
+  }
+  body[data-game] > main section.paper .canvas-wrap {
+    flex: 1 1 auto !important;
+    min-height: 126px !important;
+    height: 31dvh !important;
+  }
+  body[data-game] > main section.paper #pad {
+    min-height: 0 !important;
+  }
+  body[data-game] > main #paletteLabel {
+    display: none !important;
+  }
+}
+.garden-demo span:last-child {
+  position: relative;
+}
+.garden-demo span:last-child:after {
+  content: '☝️';
+  font-size: 24px;
+  position: absolute;
+  bottom: -16px;
+  right: -12px;
+  transform: rotate(-28deg);
+  animation: demoTap 1.8s infinite;
+}
+@keyframes demoTap {
+  0%,
+  100% {
+    translate: 8px 4px;
+  }
+  45%,
+  56% {
+    translate: -6px -6px;
+  }
+}
+@media (orientation: portrait) and (max-width: 420px) {
+  main.app .foods {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+  main.app .food {
+    min-width: 0;
+  }
+  main.app:has(.arena) {
+    height: 100dvh;
+    padding: 6px;
+    gap: 6px;
+  }
+  main.app .arena {
+    min-height: 160px;
+  }
+  main.app .tray h3 {
+    font-size: 14px;
+  }
+}
+@media (max-height: 480px) {
+  body #gardenReward:not([hidden]) {
+    font-size: 14px;
+    left: auto;
+    right: 6px;
+    top: 4px;
+    padding: 3px 10px 3px 4px;
+    transform: none;
+  }
+  body #gardenReward img {
+    width: 46px;
+  }
+}
+@media (orientation: portrait) and (max-width: 380px) {
+  body #drawPalette.show {
+    display: grid !important;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 1px;
+  }
+  body #drawPalette button {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+  }
+}
+#gardenLeave {
+  display: none;
+}
+body:has(
+    :is(
+      #result,
+      #drawFail,
+      #drawWin,
+      #spotCelebrate,
+      #rabbitResult,
+      #numberWin,
+      #cookingResult,
+      #brushResult,
+      #poopResult,
+      #win
+    ).show
+  )
+  #gardenLeave {
+  display: block;
+  position: fixed;
+  left: max(8px, env(safe-area-inset-left));
+  top: max(8px, env(safe-area-inset-top));
+  z-index: 2147483646;
+  padding: 11px 14px;
+  font:
+    16px Garden,
+    sans-serif;
+  border-radius: 24px;
+  box-shadow: 0 3px #dfb768;
+  background: #fff1b9;
+  color: #67431b;
+  text-decoration: none;
+}
+body #gardenReward:not([hidden]) {
+  left: auto;
+  right: max(8px, env(safe-area-inset-right));
+  transform: none;
+}
+@media (max-width: 420px) {
+  body #gardenReward:not([hidden]) {
+    font-size: 15px;
+    padding: 5px 10px 5px 3px;
+  }
+  body #gardenReward img {
+    width: 52px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  body #cookingGame .cooking-panel.playing .cooking-main {
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr) !important;
+  }
+  body #cookingGame .cooking-panel.playing #cookingOptions {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-auto-rows: minmax(0, 1fr) !important;
+    gap: 5px !important;
+  }
+  body #cookingGame .cooking-panel.playing #cookingOptions button.cooking-option {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px !important;
+    padding: 1px !important;
+    font-size: clamp(22px, 7.4dvh, 32px) !important;
+    line-height: 1.08 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+  body #cookingGame #cookingOptions button.cooking-option span {
+    font-size: 12px !important;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  body #cookingGame .cooking-scene .cooking-chef,
+  body #cookingGame .cooking-panel.playing .cooking-bottom {
+    display: none !important;
+  }
+  body #cookingGame .cooking-panel.playing .cooking-work {
+    gap: 4px !important;
+  }
+  body #cookingGame .cooking-scene #cookingAdded {
+    font-size: 15px !important;
+  }
+}

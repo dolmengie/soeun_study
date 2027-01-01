@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a1e4ff"/><stop offset=".76" stop-color="#def7fa"/><stop offset="1" stop-color="#fff5db"/></linearGradient>
+  <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#baef99"/><stop offset="1" stop-color="#86da96"/></linearGradient>
+  <g id="cloud" fill="#fff"><rect width="162" height="38" rx="20"/><circle cx="53" r="28"/><circle cx="91" cy="-6" r="38"/><circle cx="131" cy="8" r="19"/></g>
+  <g id="flower"><path d="M0 0V22" stroke="#529f6c" stroke-width="5"/><ellipse cx="-6" cy="15" rx="10" ry="4" fill="#58b579" transform="rotate(26 -6 15)"/><path fill="currentColor" d="M0-7C-14-24-24-5-10-3C-35 0-14 20-6 7C-8 25 13 20 7 6C22 20 26-5 10-3C21-18-1-22 0-7"/><circle r="6" fill="#ffbb2d"/></g>
+  <path id="spark" d="M0-17Q3-2 14 0Q2 2 0 17Q-3 2-14 0Q-2-3 0-17" fill="#fffdf0"/>
+ </defs>
+ <rect width="1200" height="300" fill="url(#sky)"/>
+ <g opacity=".84"><use href="#cloud" transform="translate(-66 156)"/><use href="#cloud" transform="translate(475 66) scale(.82)"/><use href="#cloud" transform="translate(1044 113) scale(1.4)"/></g>
+ <path d="M0 166Q132 200 254 244Q493 134 669 226Q937 269 1200 150V300H0" fill="#8ddcbd"/>
+ <path d="M0 186Q160 160 404 255Q611 192 748 237Q1047 149 1200 222V300H0" fill="#daf39d"/>
+ <path d="M0 239Q180 223 459 262Q815 188 1200 239V300H0" fill="url(#grass)"/>
+ <use href="#flower" x="69" y="259" color="#fff"/><use href="#flower" transform="translate(40 273) scale(.7)" color="#ff8299"/>
+ <use href="#flower" x="1105" y="254" color="#ff7e90"/><use href="#flower" transform="translate(1145 265) scale(.8)" color="#fff"/>
+ <use href="#flower" transform="translate(553 273) scale(.92)" color="#fff"/><use href="#flower" transform="translate(586 260) scale(.7)" color="#ff8699"/>
+ <use href="#spark" x="653" y="113"/><use href="#spark" x="973" y="65"/><use href="#spark" transform="translate(1003 93) scale(.6)"/><use href="#spark" transform="translate(83 55) scale(.66)"/>
+</svg>

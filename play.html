@@ -817,43 +817,45 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
 }
 </style>
 <link rel="stylesheet" href="./responsive.css">
+<link rel="preload" as="style" href="garden.css">
+<script src="garden.js"></script>
 </head>
 <body>
 <main>
 <div class="top"><a class="brand home-brand" href="./index.html" aria-label="메인페이지로">🏡 소은이 놀이터</a><div class="mode-switch" hidden><button id="writingMode" type="button">글씨</button><button id="drawingMode" type="button">그림</button><button id="rabbitMode" type="button">토끼</button><button id="spotMode" type="button">틀린그림</button><button id="numberMode" type="button">숫자</button><button id="cookingMode" type="button">요리</button><button id="memoryMode" type="button">짝맞추기</button><button id="poopMode" type="button">응아</button><button id="brushMode" type="button">양치</button></div><div class="score">⭐ <b id="total">0</b>점</div></div>
  <h1>따라 쓰기 놀이!</h1>
 <div class="tabs"><button id="ko" class="active">가나다 한글</button><button id="en">ABC 영어</button></div>
-<section class="prompt"><small id="promptLabel">그림을 보고 아래 글자를 따라 써 봐요</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
+<section class="prompt"><small id="promptLabel">그림을 눌러 이름을 들어 봐!</small><div class="picture" id="picture">🐱</div><div class="word" id="word">고양이</div><div class="hint" id="hint">천천히 한 글자씩 써도 괜찮아요!</div></section>
 <section class="paper"><div class="paperhead"><b id="paperTitle">✏️ 여기에 써 보세요</b><div class="paper-tools"><button id="guideToggle" class="guide-toggle" type="button" aria-pressed="true" aria-label="점선 글자 가이드 끄기">점선 ON</button><span class="paper-status"><span id="paperHint">손가락으로 쓸 수 있어요</span><strong id="liveScore">🎯 0점</strong></span></div></div><div class="canvas-wrap"><div class="guide" id="guide"></div><canvas id="pad"></canvas></div><div class="palette" id="drawPalette" aria-label="색상 선택"><button type="button" data-color="#ef5350" style="background:#ef5350" aria-label="빨강"></button><button type="button" data-color="#ff9800" style="background:#ff9800" aria-label="주황"></button><button type="button" data-color="#fdd835" style="background:#fdd835" aria-label="노랑"></button><button type="button" data-color="#4caf50" style="background:#4caf50" aria-label="초록"></button><button type="button" data-color="#2196f3" style="background:#2196f3" aria-label="파랑"></button><button type="button" data-color="#9c27b0" style="background:#9c27b0" aria-label="보라"></button><button type="button" data-color="#8d6e63" style="background:#8d6e63" aria-label="갈색"></button><button type="button" data-color="#333333" style="background:#333333" aria-label="검정"></button></div><div class="palette-label" id="paletteLabel">색을 골라 그림을 색칠해 봐요! 🖍️</div><div class="actions"><button class="action clear" id="clear">지우기</button><button class="action done" id="done">다 썼어요! ✨</button></div></section>
 
 <p class="foot">글씨 인식은 기기와 글씨 모양에 따라 달라질 수 있어요. 점수는 재미로 확인해요!</p>
 </main>
-<section id="rabbitGame" class="rabbit-game"><div class="rabbit-panel"><div class="rabbit-head"><div><div class="rabbit-kicker">🐰 소은이 미니게임</div><h2>토끼 잡기!</h2></div><button id="rabbitClose" class="rabbit-close">✕</button></div><div class="rabbit-stats"><span id="rabbitStage">스테이지 1</span><span id="rabbitHits">잡은 토끼 0 / 5</span><span id="rabbitTime">20초</span></div><p id="rabbitMessage" class="rabbit-message">구멍에서 나온 토끼를 톡톡 눌러 잡아봐!</p><div id="rabbitBoard" class="rabbit-board" style="--rabbit-rows:3"></div><div id="rabbitResult" class="rabbit-result"><div id="rabbitResultFace">🎉</div><h3 id="rabbitResultTitle">잘했어!</h3><p id="rabbitResultText"></p><button id="rabbitContinue" class="rabbit-primary">다음 스테이지 ➜</button></div><div class="rabbit-bottom"><span>🐰 토끼가 나오면 눌러줘!</span><button id="rabbitStart" class="rabbit-primary">게임 시작!</button></div></div></section>
+<section id="rabbitGame" class="rabbit-game"><div class="rabbit-panel"><div class="rabbit-head"><div><div class="rabbit-kicker">🐰 소은이 미니게임</div><h2>토끼 잡기!</h2></div><button id="rabbitClose" class="rabbit-close">✕</button></div><div class="rabbit-stats"><span id="rabbitStage">단계 1</span><span id="rabbitHits">잡은 토끼 0 / 5</span><span id="rabbitTime">20초</span></div><p id="rabbitMessage" class="rabbit-message">구멍에서 나온 토끼를 톡톡 눌러 잡아봐!</p><div id="rabbitBoard" class="rabbit-board" style="--rabbit-rows:3"></div><div id="rabbitResult" class="rabbit-result"><div id="rabbitResultFace">🎉</div><h3 id="rabbitResultTitle">잘했어!</h3><p id="rabbitResultText"></p><button id="rabbitContinue" class="rabbit-primary">다음 단계 ➜</button></div><div class="rabbit-bottom"><span>🐰 토끼가 나오면 눌러줘!</span><button id="rabbitStart" class="rabbit-primary">게임 시작!</button></div></div></section>
 <section id="spotGame" class="spot-game">
  <div class="spot-panel">
   <header class="spot-header"><div><div class="spot-kicker">🔎 소은이 관찰력 놀이</div><h2>틀린 그림 찾기!</h2></div><button id="spotClose" class="rabbit-close">✕</button></header>
-  <div class="spot-info"><b id="spotStage">스테이지 1</b><span id="spotCount">찾은 그림 0 / 3</span><span id="spotHint">서로 다른 곳을 찾아 눌러봐!</span></div>
+  <div class="spot-info"><b id="spotStage">단계 1</b><span id="spotCount">찾은 그림 0 / 3</span><span id="spotHint">서로 다른 곳을 찾아 눌러봐!</span></div>
   <div class="spot-pair">
    <div class="spot-card"><b>왼쪽 그림</b><div id="spotLeft" class="spot-art"></div></div>
    <div class="spot-card"><b>오른쪽 그림</b><div id="spotRight" class="spot-art"></div></div>
   </div>
-  <div class="spot-footer"><span id="spotMessage">두 그림을 자세히 비교해 봐!</span><div class="spot-footer-actions"><button id="spotHintButton" class="spot-hint-button">💡 힌트 <b id="spotHintCount">3</b></button><button id="spotNext" class="rabbit-primary" disabled>다음 스테이지 ➜</button></div></div>
+  <div class="spot-footer"><span id="spotMessage">두 그림을 자세히 비교해 봐!</span><div class="spot-footer-actions"><button id="spotHintButton" class="spot-hint-button">💡 힌트 <b id="spotHintCount">3</b></button><button id="spotNext" class="rabbit-primary" disabled>다음 단계 ➜</button></div></div>
  </div>
  <div id="spotCelebrate" class="spot-celebrate">
   <div class="spot-celebrate-card">
    <div class="spot-celebrate-icon">🏆✨</div>
    <h3>와! 정말 잘했어!</h3>
-   <p id="spotCelebrateText">스테이지 1 성공! 다른 그림을 찾아볼까?</p>
-   <button id="spotCelebrateNext">다음 스테이지 ➜</button>
+   <p id="spotCelebrateText">단계 1 성공! 다른 그림을 찾아볼까?</p>
+   <button id="spotCelebrateNext">다음 단계 ➜</button>
   </div>
  </div>
 </section>
 <section id="numberGame" class="number-game">
  <div class="number-panel">
-  <header class="number-head"><div><div class="spot-kicker">🔢 소은이 숫자 놀이</div><h2>그림을 세고 숫자를 써 봐!</h2></div><button id="numberClose" class="rabbit-close">✕</button></header>
-  <div class="number-stats"><b id="numberStage">스테이지 1</b><span id="numberPrompt">그림은 몇 개일까?</span><span>✏️ 숫자를 써 봐!</span></div>
+  <header class="number-head"><div><div class="spot-kicker">🔢 소은이 숫자 놀이</div><h2>몇 개일까?</h2></div><button id="numberClose" class="rabbit-close">✕</button></header>
+  <div class="number-stats"><b id="numberStage">단계 1</b><span id="numberPrompt">그림은 몇 개일까?</span><span>숫자를 골라도 돼!</span></div>
   <div class="number-work">
-   <div class="number-picture-card"><strong>🍎 그림을 세어 보세요</strong><div id="numberItems" class="number-items"></div></div>
+   <div class="number-picture-card"><strong>하나씩 톡톡 눌러 봐</strong><div id="numberItems" class="number-items"></div><div id="numberChoices"></div></div>
    <div class="number-write-card"><strong>숫자를 써 주세요!</strong><canvas id="numberCanvas" width="900" height="360"></canvas><div class="number-actions"><button id="numberErase" class="number-clear">지우기</button><button id="numberCheck" class="number-check">정답 확인 ✨</button></div><div id="numberFeedback" class="number-feedback">손가락으로 숫자를 크게 써 봐!</div></div>
   </div>
  </div>
@@ -863,7 +865,7 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
  <div class="cooking-panel intro">
   <header class="cooking-head"><div><div class="spot-kicker">👩‍🍳 소은이 꼬마 요리사</div><h2>오늘의 요리 미션!</h2></div><button id="cookingClose" class="rabbit-close">✕</button></header>
   <div class="cooking-stats"><b id="cookingStage">요리 1</b><span id="cookingRecipe">오늘 만들 요리를 확인해 봐!</span><span id="cookingStep">준비!</span></div>
-  <div class="cooking-intro"><div class="cooking-intro-dish" id="cookingIntroDish">🍕</div><div class="cooking-intro-title" id="cookingIntroTitle">피자를 만들어요!</div><div class="cooking-intro-desc">필요한 재료를 확인하고, 재료를 냄비나 접시로 끌어다 놓아 봐!</div><div class="cooking-intro-ingredients" id="cookingIntroIngredients"></div><button id="cookingBegin" class="cooking-begin">👩‍🍳 요리 시작!</button></div>
+  <div class="cooking-intro"><div class="cooking-intro-dish" id="cookingIntroDish">🍕</div><div class="cooking-intro-title" id="cookingIntroTitle">피자를 만들어요!</div><div class="cooking-intro-desc">어떤 재료가 들어갈까?</div><div class="cooking-intro-ingredients" id="cookingIntroIngredients"></div><button id="cookingBegin" class="cooking-begin">👩‍🍳 요리 시작!</button></div>
   <div class="cooking-guide"><div id="cookingInstruction" class="cooking-instruction">필요한 재료를 냄비에 넣어 줘!</div><div id="cookingSub" class="cooking-sub">재료를 손가락으로 꾹 누르고 끌어와!</div></div>
   <div class="cooking-main">
    <div class="cooking-scene"><div class="cooking-chef">👩‍🍳</div><div id="cookingDish" class="cooking-dish cooking-drop">🍲</div><div id="cookingSceneLabel" class="cooking-scene-label">재료를 이곳에 끌어다 놓아!</div><div id="cookingAdded" class="cooking-added"></div></div>
@@ -876,29 +878,29 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
 <section id="memoryGame" class="memory-game">
  <div class="memory-panel">
   <header class="memory-head"><div><div class="spot-kicker">🃏 소은이 기억력 놀이</div><h2>그림 짝맞추기</h2></div><button id="memoryClose" class="rabbit-close">✕</button></header>
-  <div class="memory-stats"><b id="memoryStage">스테이지 1</b><span id="memoryCount">짝 0 / 3</span><span id="memoryMoves">시도 0회</span></div>
+  <div class="memory-stats"><b id="memoryStage">단계 1</b><span id="memoryCount">짝 0 / 3</span><span id="memoryMoves">시도 0회</span></div>
   <div class="memory-message" id="memoryMessage">그림카드를 잘 기억해 봐! 시작하면 모두 뒤집혀.</div>
   <div class="memory-grid" id="memoryGrid"></div>
-  <div class="memory-footer"><button id="memoryStart" class="memory-start">▶ 시작하기</button><button id="memoryNext" class="memory-start" hidden>다음 스테이지 ➜</button></div>
+  <div class="memory-footer"><button id="memoryStart" class="memory-start">▶ 시작하기</button><button id="memoryNext" class="memory-start" hidden>다음 단계 ➜</button></div>
  </div>
- <div id="memoryComplete" class="memory-complete"><div class="memory-complete-card"><div>🎉🧠🎉</div><h3>짝을 모두 찾았어!</h3><p id="memoryCompleteText">정말 잘 기억했어!</p><button id="memoryContinue">다음 스테이지 ➜</button></div></div>
+ <div id="memoryComplete" class="memory-complete"><div class="memory-complete-card"><div>🎉🧠🎉</div><h3>짝을 모두 찾았어!</h3><p id="memoryCompleteText">정말 잘 기억했어!</p><button id="memoryContinue">다음 단계 ➜</button></div></div>
 </section>
 <section id="poopGame" class="poop-game">
  <div class="poop-panel">
   <header class="poop-head"><div><div class="spot-kicker">🚽 소은이 깨끗이 청소 놀이</div><h2>응아한 곳 물 내리기!</h2></div><button id="poopClose" class="rabbit-close">✕</button></header>
-  <div class="poop-stats"><b id="poopStage">스테이지 1</b><span id="poopCount">응아 1개 남음</span><span id="poopToilets">변기 3개</span></div>
+  <div class="poop-stats"><b id="poopStage">단계 1</b><span id="poopCount">응아 1개 남음</span><span id="poopToilets">변기 3개</span></div>
   <p id="poopMessage" class="poop-message">응아가 있는 변기를 찾아 눌러 물을 내려줘!</p>
   <div id="poopBoard" class="poop-board"></div>
-  <div class="poop-bottom"><span>💩 있는 변기만 눌러야 해!</span><button id="poopStart" class="poop-start">게임 시작!</button><button id="poopNext" class="poop-start" hidden>다음 스테이지 ➜</button></div>
+  <div class="poop-bottom"><span>💩 있는 변기만 눌러야 해!</span><button id="poopStart" class="poop-start">게임 시작!</button><button id="poopNext" class="poop-start" hidden>다음 단계 ➜</button></div>
   <div id="poopResult" class="poop-result"><div id="poopResultFace">🎉</div><h3 id="poopResultTitle">잘했어!</h3><p id="poopResultText"></p><button id="poopRetry" class="poop-start">다시 도전하기</button></div>
  </div>
 </section>
 <section id="brushGame" class="brush-game">
  <div class="brush-panel">
   <header class="brush-head"><div><div class="spot-kicker">🪥 소은이 동물 치과 놀이</div><h2>반짝반짝 양치하기!</h2></div><button id="brushClose" class="rabbit-close">✕</button></header>
-  <div class="brush-stats"><b id="brushStage">스테이지 1</b><span id="brushProgress">깨끗한 이빨 0 / 6</span><span id="brushAnimalName">아기 사자</span></div>
+  <div class="brush-stats"><b id="brushStage">단계 1</b><span id="brushProgress">깨끗한 이빨 0 / 6</span><span id="brushAnimalName">아기 사자</span></div>
   <p id="brushMessage" class="brush-message">치약을 칫솔에 묻히고 썩은 이를 문질러 줘!</p>
-  <div class="brush-scene">
+  <div class="brush-scene" id="brushScene">
    <div class="brush-animal" id="brushAnimal"><div class="brush-animal-emoji" id="brushAnimalEmoji">🦁</div><div class="brush-cheek left"></div><div class="brush-cheek right"></div><div class="brush-mouth"><div class="brush-gum"></div><div class="brush-teeth" id="brushTeeth"></div><div class="brush-tongue"></div></div></div>
    <div class="brush-sparkles" id="brushSparkles">✨ ✨ ✨</div>
   </div>
@@ -933,18 +935,18 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
     <small>칫솔</small>
    </div>
    <div id="brushCup" class="brush-cup" role="button" aria-label="물컵을 잡고 드래그"><span class="brush-glass"><i></i></span><small>물컵</small></div>
-   <span id="brushToolHint">칫솔을 치약에 가져가 봐!</span>
+   <span id="brushToolHint">치약을 먼저 눌러 줘!</span>
   </div>
-  <div class="brush-bottom"><span>썩은 이빨을 칫솔로 슥슥 문질러 봐!</span><button id="brushRetry" class="brush-action">다시 하기</button><button id="brushNext" class="brush-action" hidden>다음 동물 ➜</button></div>
+  <div class="brush-bottom"><span>갈색 얼룩을 닦아 줘!</span><button id="brushRetry" class="brush-action">다시 하기</button><button id="brushNext" class="brush-action" hidden>다음 동물 ➜</button></div>
   <div id="brushResult" class="brush-result"><div id="brushResultFace">😁✨</div><h3 id="brushResultTitle">이가 반짝반짝!</h3><p id="brushResultText">정말 깨끗하게 닦았어!</p><button id="brushContinue" class="brush-action">다음 동물 만나기 ➜</button></div>
  </div>
 </section>
-<section class="result" id="result" data-mood="okay"><div class="stars" id="stars">⭐️⭐️⭐️</div><div><strong id="points">100점!</strong></div><div class="recognized" id="recognized"></div><button class="action next" id="next">다음 문제 ➜</button></section>
-<section id="drawFail" class="draw-fail"><div class="fail-card"><div class="fail-face">😭</div><h2>다시 그려주세요!</h2><p id="failScore">점선에 맞춰 천천히 그려 봐요.</p><button id="drawRetry" class="action next">다시 그리기</button></div></section>
+<section class="result" id="result" data-mood="okay"><div class="stars" id="stars">⭐️⭐️⭐️</div><div><strong id="points">100점!</strong></div><canvas id="myWriting" aria-label="내가 쓴 글씨" hidden></canvas><div class="recognized" id="recognized"></div><button class="action clear" id="tryAgain">다시 써 볼래</button><button class="action next" id="next">다음 문제 ➜</button></section>
+<section id="drawFail" class="draw-fail"><div class="fail-card"><div class="fail-face">🎨</div><h2>조금 더 이어 볼까?</h2><p id="failScore">점선에 맞춰 천천히 그려 봐요.</p><button id="drawRetry" class="action next">다시 그리기</button></div></section>
 <section id="drawWin" class="draw-win"><div class="rainbow"></div><div class="win-content"><div class="alive-stage"><div class="alive-shadow"></div><div class="alive-scene" id="winArt"></div><div class="alive-spark">✨</div></div><h2>우와! 정말 잘 그렸어! 🎉</h2><p>멋진 그림이 살아났어요!</p><button id="drawNext" class="action next">다음 그림 ➜</button></div></section>
-<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+
 <script>
-const sets={ko:[['고양이','🐱'],['강아지','🐶'],['사과','🍎'],['바나나','🍌'],['나비','🦋'],['토끼','🐰'],['자동차','🚗'],['꽃','🌷'],['하트','❤️'],['해','☀️'],['기차','🚂'],['우산','☂️'],['포도','🍇'],['수박','🍉'],['딸기','🍓'],['오리','🦆'],['곰돌이','🐻'],['코끼리','🐘'],['기린','🦒'],['사자','🦁'],['물고기','🐟'],['별','⭐'],['달','🌙'],['구름','☁️'],['나무','🌳'],['책','📚'],['연필','✏️'],['모자','🧢'],['신발','👟'],['풍선','🎈'],['케이크','🎂'],['자동차','🚙'],['비행기','✈️'],['무지개','🌈'],['로봇','🤖'],['거북이','🐢']],en:[['CAT','🐱'],['DOG','🐶'],['APPLE','🍎'],['BANANA','🍌'],['SUN','☀️'],['STAR','⭐'],['FISH','🐟'],['BOOK','📚'],['BIRD','🐦'],['MILK','🥛'],['CAKE','🎂'],['BALL','⚽'],['DUCK','🦆'],['BEAR','🐻'],['TREE','🌳'],['MOON','🌙'],['RAIN','🌧️'],['PIG','🐷'],['BUS','🚌'],['CAR','🚗'],['SHIP','🚢'],['EGG','🥚'],['CUP','🥤'],['HAT','🧢'],['FROG','🐸'],['LION','🦁'],['BOOK','📖'],['STARFISH','⭐'],['GRAPE','🍇'],['PANDA','🐼']]};
+const sets={ko:[['고양이','🐱'],['강아지','🐶'],['사과','🍎'],['바나나','🍌'],['나비','🦋'],['토끼','🐰'],['자동차','🚗'],['꽃','🌷'],['하트','❤️'],['해','☀️'],['기차','🚂'],['우산','☂️'],['포도','🍇'],['수박','🍉'],['딸기','🍓'],['오리','🦆'],['곰돌이','🐻'],['코끼리','🐘'],['기린','🦒'],['사자','🦁'],['물고기','🐟'],['별','⭐'],['달','🌙'],['구름','☁️'],['나무','🌳'],['책','📚'],['연필','✏️'],['모자','🧢'],['신발','👟'],['풍선','🎈'],['케이크','🎂'],['버스','🚌'],['비행기','✈️'],['무지개','🌈'],['로봇','🤖'],['거북이','🐢']],en:[['CAT','🐱'],['DOG','🐶'],['APPLE','🍎'],['BANANA','🍌'],['SUN','☀️'],['STAR','⭐'],['FISH','🐟'],['BOOK','📚'],['BIRD','🐦'],['MILK','🥛'],['CAKE','🎂'],['BALL','⚽'],['DUCK','🦆'],['BEAR','🐻'],['TREE','🌳'],['MOON','🌙'],['RAIN','🌧️'],['PIG','🐷'],['BUS','🚌'],['CAR','🚗'],['SHIP','🚢'],['EGG','🥚'],['CUP','🥤'],['HAT','🧢'],['FROG','🐸'],['LION','🦁'],['BEE','🐝'],['STARFISH','⭐'],['GRAPE','🍇'],['PANDA','🐼']]};
 const bags={ko:[],en:[]};
 const drawSets=[
  {word:'집',emoji:'🏠',svg:'<svg viewBox="0 0 300 220"><path d="M35 105 L150 20 L265 105 M58 91 V195 H242 V91 M125 195 V125 H175 V195 M85 120 H115 V150 H85 Z M190 120 H220 V150 H190 Z"/></svg>'},
@@ -977,7 +979,8 @@ const drawSets=[
  {word:'키키핑',emoji:'✨',svg:'<svg viewBox="0 0 300 220"><path d="M150 20 L170 85 L240 105 L170 125 L150 195 L130 125 L60 105 L130 85 Z M105 165 L115 185 L135 195 L115 205 L105 225 L95 205 L75 195 L95 185 Z"/></svg>'}
 ];
 let drawIndex=Math.floor(Math.random()*drawSets.length),gameMode='writing',drawReference=null,lastScoreAt=0,currentDrawScore=0,selectedDrawColor='#493b35',writingGuideVisible=true;
-function randomIndex(){const bag=bags[lang];if(!bag.length){bag.push(...sets[lang].map((_,i)=>i));for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}if(bag.length>1&&bag[bag.length-1]===idx) [bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[bag[0]]];}return bag.pop();}
+function randomIndex(){const bag=bags[lang];if(!bag.length){bag.push(...sets[lang].map((_,i)=>i));for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}if(Garden.easy)bag.sort((a,b)=>sets[lang][b][0].length-sets[lang][a][0].length);
+if(bag.length>1&&bag.at(-1)===idx) [bag[bag.length-2],bag[bag.length-1]]=[bag[bag.length-1],bag[bag.length-2]];}return bag.pop();}
 const MODEL_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/rec_korean_hw.onnx';
 const DICT_URL='https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/main/model/ppocrv5_korean_dict.txt';
 let lang='ko',idx=0,total=0,session=null,characters=null,busy=false,drawn=false;
@@ -989,13 +992,6 @@ function setPromptPicture(emoji){
  el.style.alignItems='center';
  el.style.justifyContent='center';
  el.style.minHeight='100px';
- const code=Array.from(emoji).map(ch=>ch.codePointAt(0).toString(16)).filter(code=>code!=='fe0f').join('-');
- const img=document.createElement('img');
- img.alt=emoji;img.draggable=false;
- img.style.cssText='display:block;width:88px;height:88px;max-width:100%;object-fit:contain';
- img.onload=()=>{el.replaceChildren(img)};
- img.onerror=()=>{el.textContent=emoji};
- img.src='https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/'+code+'.png';
 }
 let canvasCssWidth=0,canvasCssHeight=0;
 function resize(){
@@ -1015,11 +1011,16 @@ function resize(){
  }
  fitGuide();
  }
-function clear(){rabbitTone(392,.08,'sine',.055);ctx.clearRect(0,0,canvasCssWidth||canvas.clientWidth,canvasCssHeight||canvas.clientHeight);drawn=false;currentDrawScore=0;$('liveScore').textContent='🎯 0점';$('result').classList.remove('show');$('drawFail').classList.remove('show');}
+function clear(){if(document.body.dataset.game==='writing'||document.body.dataset.game==='drawing')rabbitTone(392,.08,'sine',.055);ctx.clearRect(0,0,canvasCssWidth||canvas.clientWidth,canvasCssHeight||canvas.clientHeight);drawn=false;currentDrawScore=0;$('liveScore').textContent='🎯 0점';$('result').classList.remove('show');$('drawFail').classList.remove('show');}
 function fitGuide(){const el=$('guide'),wrap=el.parentElement;if(gameMode==='drawing'){el.innerHTML=drawSets[drawIndex].svg;const svg=el.querySelector('svg');if(svg){svg.setAttribute('preserveAspectRatio','xMidYMid meet');svg.style.cssText='display:block;width:100%;height:100%;padding:8%;overflow:visible';svg.querySelectorAll('path,circle,ellipse,line,polyline,polygon').forEach(shape=>{shape.setAttribute('fill','none');shape.setAttribute('stroke','#b9aaa0');shape.setAttribute('stroke-width','4');shape.setAttribute('stroke-dasharray','5 9');shape.setAttribute('stroke-linecap','round');shape.setAttribute('stroke-linejoin','round');shape.style.opacity='1'})}prepareDrawingReference();return}if(!el.textContent)return;const w=wrap.clientWidth-28,h=wrap.clientHeight-24,n=Array.from(el.textContent).length,factor=lang==='ko'?1:.66;const size=Math.max(32,Math.floor(Math.min(h*.84,w*.92/(n*factor))));el.style.fontSize=size+'px'}
 function updateGuideToggle(){const button=$('guideToggle');if(!button)return;button.style.display=gameMode==='writing'?'':'none';document.body.classList.toggle('guide-hidden',gameMode==='writing'&&!writingGuideVisible);button.textContent=writingGuideVisible?'점선 ON':'점선 OFF';button.setAttribute('aria-pressed',String(writingGuideVisible));button.setAttribute('aria-label',writingGuideVisible?'점선 글자 가이드 끄기':'점선 글자 가이드 켜기')}
-function setMode(mode){gameMode=mode;const drawing=mode==='drawing';updateGuideToggle();$('writingMode').classList.toggle('active',!drawing);$('drawingMode').classList.toggle('active',drawing);$('ko').style.display=drawing?'none':'';$('en').style.display=drawing?'none':'';$('done').textContent=drawing?'그림 완성! ✨':'다 썼어요! ✨';$('paperTitle').textContent=drawing?'🎨 점선을 따라 그림을 그려 봐요':'✏️ 여기에 써 보세요';$('paperHint').textContent=drawing?'점선을 따라 그리고 색칠해요':'손가락으로 쓸 수 있어요';$('drawPalette').classList.toggle('show',drawing);$('paletteLabel').classList.toggle('show',drawing);$('promptLabel').textContent=drawing?'이 그림을 완성해 봐요!':'그림을 보고 아래 글자를 따라 써 봐요';if(drawing){const d=drawSets[drawIndex];$('word').textContent=d.word;setPromptPicture(d.emoji);$('guide').innerHTML=d.svg}else show();clear();fitGuide()}
+function setMode(mode){gameMode=mode;const drawing=mode==='drawing';updateGuideToggle();$('writingMode').classList.toggle('active',!drawing);$('drawingMode').classList.toggle('active',drawing);$('ko').style.display=drawing?'none':'';$('en').style.display=drawing?'none':'';$('done').textContent=drawing?'그림 완성! ✨':'다 썼어요! ✨';$('paperTitle').textContent=drawing?'🎨 그림을 그려 봐요':'✏️ 여기에 써 보세요';$('paperHint').textContent=drawing?'점선을 따라 그리고 색칠해요':'손가락으로 쓸 수 있어요';$('drawPalette').classList.toggle('show',drawing);$('paletteLabel').classList.toggle('show',drawing);$('promptLabel').textContent=drawing?'이 그림을 완성해 봐요!':'그림을 눌러 이름을 들어 봐!';if(drawing){const d=drawSets[drawIndex];$('word').textContent=d.word;setPromptPicture(d.emoji);$('guide').innerHTML=d.svg}else show();clear();fitGuide()}
 function nextDrawing(){let next=drawIndex;if(drawSets.length>1)while(next===drawIndex)next=Math.floor(Math.random()*drawSets.length);drawIndex=next;const d=drawSets[drawIndex];$('word').textContent=d.word;setPromptPicture(d.emoji);$('guide').innerHTML=d.svg;clear();fitGuide()}
+$('picture').setAttribute('role','button');
+$('picture').setAttribute('tabindex','0');
+$('picture').setAttribute('aria-label','그림 이름 듣기');
+$('picture').onclick=()=>Garden.speak($('word').textContent,gameMode==='writing'&&lang==='en'?'en-US':'ko-KR',true);
+$('picture').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('picture').click()}};
 function show(){const [w,p]=sets[lang][idx];$('word').textContent=w;setPromptPicture(p);$('guide').textContent=w;$('hint').textContent=lang==='ko'?'그림 이름을 보고 써 봐요!':'그림의 영어 이름을 써 봐요!';fitGuide();clear()}
 
 let referenceToken=0;
@@ -1084,12 +1085,12 @@ let drawing=false,activePointerId=null,lastDrawPoint=null;
 let lastStrokeSoundAt=0;
 function startDrawing(e){
  rabbitAudio();rabbitMusicStart();rabbitTone(659.25,.07,'sine',.085);
- drawing=true;drawn=true;lastDrawPoint=point(e);
+ drawing=true;lastDrawPoint=point(e);
  ctx.beginPath();ctx.moveTo(lastDrawPoint.x,lastDrawPoint.y);
 }
 function moveDrawing(e){
  if(!drawing)return;
- const p=point(e);ctx.lineTo(p.x,p.y);lastDrawPoint=p;ctx.stroke();
+ const p=point(e);if(Math.hypot(p.x-lastDrawPoint.x,p.y-lastDrawPoint.y)>0)drawn=true;ctx.lineTo(p.x,p.y);lastDrawPoint=p;ctx.stroke();
  const now=Date.now();if(now-lastStrokeSoundAt>115){lastStrokeSoundAt=now;rabbitTone(520+Math.random()*180,.045,'sine',.065)}
 }
 function finishDrawing(){
@@ -1154,7 +1155,9 @@ function cookingPickRecipe(){
 }
 function cookingStart(){cookingStage=1;$('cookingGame').classList.add('show');cookingPickRecipe()}
 function cookingNew(){cookingStage++;cookingPickRecipe()}
+let recipeChoices;
 function cookingBegin(){
+ recipeChoices=null;
  const panel=document.querySelector('#cookingGame .cooking-panel');
  const intro=document.querySelector('#cookingGame .cooking-intro');
  panel.classList.remove('intro');panel.classList.add('playing');
@@ -1162,7 +1165,7 @@ function cookingBegin(){
  cookingAdded=[];$('cookingDish').textContent=cookingRecipe.dish;
  $('cookingAdded').textContent='';$('cookingSceneLabel').textContent='재료를 냄비에 넣어 줘!';
  $('cookingInstruction').textContent='필요한 재료를 냄비에 넣어 줘!';
- $('cookingSub').textContent='재료를 꾹 누르고 냄비로 끌어와!';
+ $('cookingSub').textContent='재료를 누르거나 냄비로 끌어와!';
  $('cookingFeedback').textContent='재료를 냄비에 쏙 넣어 보자! 😊';
  cookingRenderIngredients();
 }
@@ -1170,7 +1173,8 @@ function cookingRenderIngredients(){
  const extra=[['🥕','당근'],['🍋','레몬'],['🐟','생선'],['🍪','과자'],['🍉','수박']];
  const needed=cookingRecipe.ingredients;
  const decoys=extra.filter(x=>!needed.some(y=>y[0]===x[0])).slice(0,Math.max(0,5-needed.length));
- const choices=[...needed,...decoys].sort(()=>Math.random()-.5);
+ const choices=recipeChoices??=memoryShuffle([...needed,...decoys]);
+ if(Garden.easy)$('cookingInstruction').textContent='남은 재료  '+needed.filter(x=>!cookingAdded.some(y=>x[0]===y[0])).map(x=>x[0]).join(' ');
  $('cookingOptions').innerHTML=choices.map(x=>{
   const used=cookingAdded.some(y=>y[0]===x[0]);
   return '<button type="button" class="cooking-option '+(used?'used':'')+'" data-ingredient="'+x[0]+'" data-name="'+x[1]+'" '+(used?'disabled':'')+'>'+x[0]+'<span>'+x[1]+'</span></button>';
@@ -1204,6 +1208,13 @@ function cookingDragEnd(e){
  const item=cookingDrag; cookingDrag=null;
  $('cookingGhost')?.remove();
  if(!drop)return;
+ addIngredient(item);
+}
+$('cookingOptions').addEventListener('click',e=>{
+ const b=e.target.closest('[data-ingredient]');
+ if(b&&!b.disabled)addIngredient({emoji:b.dataset.ingredient,name:b.dataset.name});
+});
+function addIngredient(item){
  const required=cookingRecipe.ingredients.some(x=>x[0]===item.emoji);
  if(!required){
   $('cookingFeedback').textContent='이 재료는 오늘 메뉴에 없어. 그림을 다시 확인해 봐! 😊';rabbitSfx('lose');return;
@@ -1216,6 +1227,7 @@ function cookingDragEnd(e){
  rabbitSfx('catch');cookingRenderIngredients();
 }
 function cookingFinish(){
+ Garden.award();
  $('cookingDish').textContent=cookingRecipe.dish;
  $('cookingAdded').textContent=cookingRecipe.ingredients.map(x=>x[0]).join(' ');
  $('cookingSceneLabel').textContent='맛있게 완성!';
@@ -1241,20 +1253,48 @@ $('cookingAgain').onclick=cookingNew;
 const memoryPictures=['🐱','🐶','🐰','🐻','🦊','🐼','🐸','🐵','🦁','🐯','🐷','🐮','🐥','🦋','🐢','🐙','🍎','🍓','🍉','🍇','🍌','🍒','🍍','🥕','🌈','⭐','🌙','☀️','🚗','🚀','⚽','🎈','🍰','🍦','🌷','🐳'];
 let memoryStage=1,memoryDeck=[],memoryOpen=[],memoryMatched=0,memoryMoves=0,memoryLocked=false,memoryStarted=false,memoryTimer=null;
 function memoryShuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+let missed=0;
+const memoryPairs=()=>Garden.easy?Math.min(memoryStage+1,6):Math.min(memoryStage+2,12);
+function fitCards(){
+ for(const grid of [$('memoryGrid'),$('poopBoard')]){
+  if(!grid.clientWidth)continue;
+  const count=grid.querySelectorAll('button').length;
+  let cols=Number(getComputedStyle(grid).getPropertyValue('--memory-cols'))||3;
+  if(count){
+   // Fit the same deck after a rotation without hiding the last row.
+   const wide=grid.clientWidth>grid.clientHeight*1.6;
+   if(grid.id==='memoryGrid'){
+    if(wide)cols=count<=6?Math.ceil(count/2):count<=12?Math.ceil(count/2):Math.ceil(count/3);
+    else cols=count===4?2:count<=6?3:count<=20?4:5;
+   }else cols=wide&&count>6?Math.ceil(count/2):count<=6?3:4;
+   grid.style.setProperty('--memory-cols',cols);
+  }
+  const size=Math.min(172,(grid.clientWidth-18)/cols-8,(grid.clientHeight-22)/Math.ceil(count/cols)-8);
+  grid.style.setProperty('--size',Math.max(36,Math.floor(size))+'px');
+ }
+}
+if(window.ResizeObserver){
+ const grids=new ResizeObserver(fitCards);
+ grids.observe($('memoryGrid'));grids.observe($('poopBoard'));
+}
+window.addEventListener('resize',fitCards);
 function memoryMakeDeck(){
- const pairs=Math.min(3+memoryStage-1,12);
- const chosen=memoryShuffle([...memoryPictures]).slice(0,pairs);
+ missed=0;
+ const pairs=memoryPairs();
+ const pool=Garden.easy?Garden.ids.filter(id=>id!=='memory'):memoryPictures;
+ const chosen=memoryShuffle([...pool]).slice(0,pairs);
  memoryDeck=memoryShuffle(chosen.flatMap((emoji,id)=>[{emoji,id},{emoji,id}]));
  memoryOpen=[];memoryMatched=0;memoryMoves=0;memoryLocked=false;memoryStarted=false;
- $('memoryStage').textContent='스테이지 '+memoryStage;
+ $('memoryStage').textContent='단계 '+memoryStage;
  $('memoryCount').textContent='짝 0 / '+pairs;
  $('memoryMoves').textContent='시도 0회';
  $('memoryMessage').textContent='그림카드를 잘 기억해 봐! 시작하면 모두 뒤집혀.';
  $('memoryStart').hidden=false;$('memoryNext').hidden=true;
- const cols=pairs<=3?3:pairs<=5?4:5;
+ const cols=pairs===2?2:pairs===3?3:pairs<=6?4:5;
  $('memoryGrid').style.setProperty('--memory-cols',cols);
  $('memoryGrid').style.gridTemplateRows='repeat('+Math.ceil(memoryDeck.length/cols)+',minmax(0,1fr))';
- $('memoryGrid').innerHTML=memoryDeck.map((card,i)=>'<button type="button" class="memory-card preview" data-card="'+i+'" aria-label="카드 '+(i+1)+'"><span class="memory-card-face">'+card.emoji+'</span></button>').join('');
+ $('memoryGrid').innerHTML=memoryDeck.map((card,i)=>'<button type="button" class="memory-card preview" data-card="'+i+'" aria-label="카드 '+(i+1)+'"><span class="memory-card-face">'+(Garden.easy?'<img alt="'+Garden.games[card.emoji][0]+'" src="assets/garden/'+card.emoji+'.webp">':card.emoji)+'</span></button>').join('');
+ fitCards();
 }
 function memoryStart(){
  memoryStarted=true;memoryOpen=[];memoryLocked=false;
@@ -1266,6 +1306,7 @@ function memoryFlip(e){
  const card=e.target.closest('.memory-card');if(!card||!memoryStarted||memoryLocked)return;
  const index=Number(card.dataset.card),item=memoryDeck[index];
  if(card.classList.contains('matched')||card.classList.contains('flipped'))return;
+ $('memoryGrid').querySelectorAll('.peek').forEach(c=>c.classList.remove('peek','preview'));
  card.classList.remove('back');card.classList.add('flipped');
  memoryOpen.push({index,item,el:card});
  rabbitSfx('pop');
@@ -1274,10 +1315,10 @@ function memoryFlip(e){
   const [a,b]=memoryOpen;
   if(a.item.id===b.item.id){
    a.el.classList.add('matched');b.el.classList.add('matched');
-   memoryMatched++;$('memoryCount').textContent='짝 '+memoryMatched+' / '+Math.min(3+memoryStage-1,12);
+   missed=0;memoryMatched++;$('memoryCount').textContent='짝 '+memoryMatched+' / '+memoryPairs();
    memoryOpen=[];rabbitSfx('catch');
-   if(memoryMatched===Math.min(3+memoryStage-1,12)){
-    $('memoryMessage').textContent='와! 모든 그림의 짝을 찾았어! 🎉';
+   if(memoryMatched===memoryPairs()){
+    Garden.award();$('memoryMessage').textContent='와! 모든 그림의 짝을 찾았어! 🎉';
     $('memoryNext').hidden=false;
    }else $('memoryMessage').textContent='정답! 다른 짝도 찾아 보자! ⭐';
   }else{
@@ -1286,6 +1327,14 @@ function memoryFlip(e){
     a.el.classList.remove('flipped');a.el.classList.add('back');
     b.el.classList.remove('flipped');b.el.classList.add('back');
     memoryOpen=[];memoryLocked=false;
+    if(Garden.easy&&++missed>=2){
+     missed=0;
+     const mate=memoryDeck.findIndex((c,i)=>i!==a.index&&c.id===a.item.id);
+     const hint=$('memoryGrid').children[mate];
+     hint.classList.add('peek','preview');
+     $('memoryMessage').textContent='살짝 보여 줄게. 이 그림의 짝은 어디였지?';
+     setTimeout(()=>hint.classList.remove('peek','preview'),1900);
+    }
    },850);
   }
  }
@@ -1311,13 +1360,14 @@ let poopStage=1,poopDirty=new Set(),poopEnded=true,poopRun=0;
 const poopWait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function poopShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function poopSetup(){
- const toilets=Math.min(16,2+poopStage),dirty=Math.min(toilets-1,poopStage);
+ const toilets=Math.min(Garden.easy?6:16,2+poopStage),dirty=Math.min(toilets-1,poopStage);
  poopDirty=new Set();poopEnded=true;
- $('poopStage').textContent='스테이지 '+poopStage;$('poopCount').textContent='응아 0 / '+dirty+'개';$('poopToilets').textContent='변기 '+toilets+'개';
+ $('poopStage').textContent='단계 '+poopStage;$('poopCount').textContent='응아 0 / '+dirty+'개';$('poopToilets').textContent='변기 '+toilets+'개';
  $('poopMessage').textContent='변기만 잘 보고 있어! 꼬마가 찾아올 거야.';
  $('poopStart').hidden=true;$('poopNext').hidden=true;$('poopResult').classList.remove('show');
- $('poopBoard').style.gridTemplateColumns='repeat('+Math.min(4,Math.ceil(Math.sqrt(toilets*1.25)))+',minmax(0,1fr))';
+ $('poopBoard').style.setProperty('--memory-cols',toilets<=6?3:4);
  $('poopBoard').innerHTML=Array.from({length:toilets},(_,i)=>'<button class="poop-toilet" data-toilet="'+i+'" type="button" aria-label="변기 '+(i+1)+'"><span class="toilet-icon">🚽</span><span class="poop-icon"></span><small>깨끗해요</small></button>').join('');
+ fitCards();
 }
 async function poopShowVisitors(){
  const run=++poopRun,board=$('poopBoard'),buttons=[...board.querySelectorAll('.poop-toilet')];
@@ -1339,11 +1389,24 @@ async function poopShowVisitors(){
   actor.classList.add('running');actor.style.left=Math.max(0,Math.min(board.clientWidth-actor.offsetWidth,x))+'px';
   await poopWait(1120);if(run!==poopRun)return;
   actor.classList.remove('running');actor.classList.add('doing');
+  // The viewport can rotate during the walk or while the child is sitting.
+  const alignActor=()=>{
+   const base=board.getBoundingClientRect(),seat=target.getBoundingClientRect();
+   actor.style.transition='none';
+   actor.style.left=Math.max(0,seat.left-base.left+seat.width/2-actor.offsetWidth/2)+'px';
+   actor.style.top=Math.max(0,seat.top-base.top+seat.height*.22-actor.offsetHeight/2)+'px';
+  };
+  alignActor();
+  const seatObserver=window.ResizeObserver?new ResizeObserver(alignActor):null;
+  seatObserver?.observe(target);seatObserver?.observe(board);
   // 아이가 멈춘 변기만 잠깐 부드럽게 빛나게 해 동선을 알아보기 쉽게 한다.
   // 아이가 떠난 뒤에는 표시를 지워 정답(응아 위치)이 노출되지 않게 한다.
   target.classList.add('visited');
   $('poopMessage').textContent='꼬마가 이 변기에서 응아를 하고 있어! 🤭';
-  await poopWait(850);if(run!==poopRun)return;
+  await poopWait(950);
+  seatObserver?.disconnect();
+  if(run!==poopRun)return;
+  actor.style.transition='left .85s linear';
   target.classList.remove('visited');
   // 응아 위치는 내부 정답으로만 기록하고 화면에는 절대 표시하지 않는다.
   poopDirty.add(targets[n]);
@@ -1369,9 +1432,18 @@ function poopFinish(win){
 $('poopBoard').addEventListener('click',e=>{
  const b=e.target.closest('.poop-toilet');if(!b||poopEnded)return;
  const i=Number(b.dataset.toilet);
- if(!poopDirty.has(i)){b.classList.add('wrong');poopFinish(false);rabbitSfx('lose');return}
+ if(b.classList.contains('flushed'))return;
+ if(!poopDirty.has(i)){
+  b.querySelector('small').textContent='여기는 깨끗해!';
+  $('poopMessage').textContent='다른 곳을 찾아보자. 다녀간 곳은 어디였지?';
+  if(Garden.easy){
+   const hint=$('poopBoard').querySelector('[data-toilet="'+[...poopDirty][0]+'"]');
+   hint.classList.add('visited');setTimeout(()=>hint.classList.remove('visited'),1000);
+  }
+  return;
+ }
  poopDirty.delete(i);b.classList.add('flushed');b.querySelector('.poop-icon').textContent='';b.querySelector('small').textContent='물 내렸어!';$('poopCount').textContent='남은 응아 '+poopDirty.size+'개';rabbitSfx('catch');
- if(!poopDirty.size){$('poopMessage').textContent='와! 꼬마가 다녀간 곳을 전부 찾았어!';$('poopNext').hidden=false;poopEnded=true;poopRun++;rabbitSfx('win')}
+ if(!poopDirty.size){Garden.award();$('poopMessage').textContent='와! 꼬마가 다녀간 곳을 전부 찾았어!';$('poopNext').hidden=false;poopEnded=true;poopRun++;rabbitSfx('win')}
 });
 $('poopMode').onclick=()=>{$('poopGame').classList.add('show');poopStage=1;poopBegin()};
 $('poopClose').onclick=()=>{poopRun++;$('poopGame').classList.remove('show')};
@@ -1389,8 +1461,8 @@ const brushAnimals=[
  {name:'드래곤',emoji:'🐲',scale:1.25},
  {name:'동물 지킴이',emoji:'🧑',scale:1.12}
 ];
-function brushCount(){return Math.min(20,6+(brushStage-1)*2)}
-function brushRottenCount(){return Math.min(brushCount()-1,2+Math.floor((brushStage-1)*1.35))}
+function brushCount(){return Math.min(Garden.easy?10:20,6+(brushStage-1)*2)}
+function brushRottenCount(){return Math.min(Garden.easy?4:brushCount()-1,2+Math.floor((brushStage-1)*1.35))}
 function brushRemainingTargets(){
  const teeth=$('brushTeeth');
  return {rotten:teeth?.querySelectorAll('.brush-tooth.rotten').length||0,foamed:teeth?.querySelectorAll('.brush-tooth.foamy').length||0,cleaned:teeth?.querySelectorAll('.brush-tooth.clean').length||0};
@@ -1406,10 +1478,10 @@ function brushUpdate(){
   brushCleaned=new Set(Array.from(teeth.querySelectorAll('.brush-tooth.clean'),el=>Number(el.dataset.tooth)));
   brushFoamed=new Set([...Array.from(teeth.querySelectorAll('.brush-tooth.foamy'),el=>Number(el.dataset.tooth)),...brushCleaned]);
  }
- $('brushStage').textContent='스테이지 '+brushStage;
- $('brushProgress').textContent='헹군 이빨 '+state.cleaned+' / '+brushTargetCount+' · 남은 충치 '+state.rotten+' · 남은 거품 '+state.foamed;
+ $('brushStage').textContent='단계 '+brushStage;
+ $('brushProgress').textContent='헹군 이빨 '+state.cleaned+' / '+brushTargetCount+' · 남은 얼룩 '+state.rotten+' · 남은 거품 '+state.foamed;
  $('brushAnimalName').textContent=brushAnimal.name;
- $('brushToolHint').textContent=state.foamed>0?'물컵으로 거품을 헹궈 줘':state.rotten>0?(brushLoaded?'칫솔로 남은 충치를 닦아 줘':'칫솔을 치약에 가져가 봐!'):'깨끗해졌어! 정말 잘했어!';
+ $('brushToolHint').textContent=state.foamed>0?'물컵으로 거품을 헹궈 줘':state.rotten>0?(brushLoaded?'칫솔로 남은 얼룩를 닦아 줘':'칫솔을 치약에 가져가 봐!'):'깨끗해졌어! 정말 잘했어!';
 }
 function brushAdvance(){brushStage=brushStage>=brushAnimals.length?1:brushStage+1;brushStart()}
 function brushEnsureResult(){
@@ -1417,7 +1489,7 @@ function brushEnsureResult(){
  if(!result){result=document.createElement('div');result.id='brushResult';result.className='brush-result';$('brushGame')?.querySelector('.brush-panel')?.appendChild(result)}
  const ensureChild=(id,tag,cls,content)=>{let el=$(id);if(!el){el=document.createElement(tag);el.id=id;if(cls)el.className=cls;result.appendChild(el)}if(content&&!el.textContent)el.textContent=content;return el};
  ensureChild('brushResultFace','div','','😁🫧✨');ensureChild('brushResultTitle','h3','','이가 반짝반짝!');
- ensureChild('brushResultText','p','','충치를 모두 닦고 헹궜어!');
+ ensureChild('brushResultText','p','','얼룩을 모두 닦고 헹궜어!');
  const cont=ensureChild('brushContinue','button','brush-action','다음 동물 만나기 ➜');cont.type='button';cont.onclick=brushAdvance;return result;
 }
 function brushEnsureNext(){let next=$('brushNext');if(!next){next=document.createElement('button');next.id='brushNext';next.type='button';next.className='brush-action';next.textContent='다음 동물 ➜';const bottom=$('brushGame')?.querySelector('.brush-bottom');(bottom||$('brushGame')?.querySelector('.brush-panel'))?.appendChild(next)}next.onclick=brushAdvance;return next}
@@ -1433,13 +1505,13 @@ function brushStart(){
  $('brushTeeth').innerHTML=Array.from({length:count},(_,i)=>'<button type="button" class="brush-tooth '+(rottenSet.has(i)?'rotten':'')+'" data-tooth="'+i+'" aria-label="이빨 '+(i+1)+'"></button>').join('');
  $('brushPaste').disabled=false;$('brushPaste').classList.remove('loaded');
  ['brushTool','brushCup'].forEach(id=>{const el=$(id);el.classList.remove('foamy','dragging');el.style.left='';el.style.top=''});
- $('brushMessage').textContent='칫솔을 치약에 가져가 치약을 묻혀 줘!';
+ $('brushMessage').textContent='치약을 누르거나 칫솔을 가져가 봐!';
  $('brushScene')?.classList.remove('sparkle');brushUpdate();
 }
 function brushLoadPaste(){
  if(brushCompleted)return;
  brushLoaded=true;$('brushPaste').classList.add('loaded');
- $('brushTool').classList.add('foamy');$('brushMessage').textContent='좋아! 이제 갈색 충치를 칫솔로 슥슥 닦아 줘!';
+ $('brushTool').classList.add('foamy');$('brushMessage').textContent='좋아! 이제 갈색 얼룩을 칫솔로 슥슥 닦아 줘!';
  if(typeof rabbitTone==='function')rabbitTone(740,.12,'sine',.06);brushUpdate();
 }
 function brushFoamTooth(el){
@@ -1447,7 +1519,7 @@ function brushFoamTooth(el){
  if(!el||!el.classList.contains('rotten')||brushCompleted)return;
  const id=Number(el.dataset.tooth);if(brushFoamed.has(id))return;
  brushFoamed.add(id);el.classList.remove('rotten');el.classList.add('foamy');
- $('brushMessage').textContent='거품이 보글보글! 이제 물컵으로 헹궈 줘! 🫧';
+ $('brushMessage').textContent='거품을 누르거나 물컵으로 헹궈 줘!';
  if(typeof rabbitTone==='function')rabbitTone(880,.09,'triangle',.06);brushUpdate();
 }
 function brushRinseTooth(el){
@@ -1466,7 +1538,7 @@ function brushRinseTooth(el){
 }
 function brushComplete(){
  if(brushCompleted||!brushAllTargetsFinished())return;
- brushCompleted=true;brushDragging=false;
+ Garden.award();brushCompleted=true;brushDragging=false;
  brushRestoreDragSource();
  if(brushActiveEl){brushActiveEl.remove();brushActiveEl=null}
  brushSourceEl=null;brushSourceVisibility=null;brushLastPoint=null;
@@ -1593,14 +1665,21 @@ function brushMove(e){
 }
 function brushPointerUp(e){
  if(!brushDragging)return;
- if(e&&brushDidMove&&!brushCompleted)brushApplyAtPoint(e.clientX,e.clientY);
+ if(e&&e.type!=='pointercancel'&&brushDidMove&&!brushCompleted)brushApplyAtPoint(e.clientX,e.clientY);
  brushDragging=false;
  if(brushActiveEl){brushActiveEl.remove();brushActiveEl=null}
  brushRestoreDragSource();
  brushSourceEl=null;brushSourceVisibility=null;
  brushDragOrigin=null;brushLastPoint=null;brushDidMove=false;brushLastTarget=-1;
- if(!brushCompleted){const remaining=brushRemainingTargets();$('brushMessage').textContent=remaining.foamed>0?'물컵으로 남은 거품을 헹궈 줘!':remaining.rotten>0?(brushLoaded?'칫솔로 남은 충치를 닦아 줘!':'먼저 칫솔에 치약을 묻혀 줘!'):'거의 다 됐어!';brushUpdate();if(brushAllTargetsFinished())brushComplete();}
+ if(!brushCompleted){const remaining=brushRemainingTargets();$('brushMessage').textContent=remaining.foamed>0?'물컵으로 남은 거품을 헹궈 줘!':remaining.rotten>0?(brushLoaded?'칫솔로 남은 얼룩를 닦아 줘!':'먼저 칫솔에 치약을 묻혀 줘!'):'거의 다 됐어!';brushUpdate();if(brushAllTargetsFinished())brushComplete();}
 }
+$('brushPaste').onclick=brushLoadPaste;
+$('brushTeeth').onclick=e=>{
+ const tooth=e.target.closest('.brush-tooth');
+ if(!tooth)return;
+ if(tooth.classList.contains('foamy'))brushRinseTooth(tooth);
+ else if(tooth.classList.contains('rotten'))brushFoamTooth(tooth);
+};
 $('brushTool').addEventListener('pointerdown',brushPointerDown);
 $('brushCup').addEventListener('pointerdown',brushCupPointerDown);
 document.addEventListener('pointermove',brushMove,{passive:false});
@@ -1669,7 +1748,7 @@ function spotPhotoHtml(side){
 }
 function spotStatus(){
  const count=spotCurrentDiffs().length;
- $('spotStage').textContent='스테이지 '+spotStage;
+ $('spotStage').textContent='단계 '+spotStage;
  $('spotCount').textContent='찾은 그림 '+spotFound.size+' / '+count;
  $('spotNext').disabled=spotFound.size<count;
  $('spotMessage').textContent=spotFound.size===count?'🎉 모두 찾았어!':(spotHintTarget?'💡 깜빡이는 동그라미를 찾아봐!':'서로 다른 곳을 찾아 눌러봐!');
@@ -1681,9 +1760,10 @@ function spotRender(){
  $('spotRight').innerHTML=spotPhotoHtml('right');
  spotStatus();
 }
-function spotStart(){spotFound=new Set();spotHints=3;spotHintTarget=null;$('spotCelebrate').classList.remove('show');$('spotNext').disabled=true;spotRender()}
+function spotStart(){spotFound=new Set();spotHints=Garden.easy?spotCurrentDiffs().length:3;spotHintTarget=null;$('spotCelebrate').classList.remove('show');$('spotNext').disabled=true;spotRender()}
 function spotComplete(){
- $('spotCelebrateText').textContent='스테이지 '+spotStage+' 성공! 다음 그림도 찾아볼까?';
+ Garden.award();
+ $('spotCelebrateText').textContent='단계 '+spotStage+' 성공! 다음 그림도 찾아볼까?';
  $('spotCelebrate').classList.add('show');
 }
 function spotAccept(id){
@@ -1692,7 +1772,7 @@ function spotAccept(id){
  if(spotHintTarget===id)spotHintTarget=null;
  spotRender();
  if(typeof rabbitTone==='function')rabbitTone(880,.12,'triangle',.06);
- if(spotFound.size===spotCurrentDiffs().length){if(typeof rabbitSfx==='function')rabbitSfx('win');setTimeout(spotComplete,220)}
+ if(spotFound.size===spotCurrentDiffs().length){if(typeof rabbitSfx==='function')rabbitSfx('win');spotComplete()}
 }
 function spotTap(e){
  const wrap=e.target.closest('.spot-photo-wrap');
@@ -1711,6 +1791,7 @@ function spotTap(e){
   if(distance<nearestDistance){nearestDistance=distance;nearest=d}
  });
  if(nearest&&nearestDistance<=1)spotAccept(nearest.id);
+ else if(Garden.easy)$('spotMessage').textContent='위에서 아래로 천천히 살펴보자. 전구를 눌러도 돼!';
 }
 function spotUseHint(){
  if(spotHints<=0||spotFound.size>=spotCurrentDiffs().length)return;
@@ -1735,8 +1816,20 @@ $('spotCelebrateNext').onclick=spotGoNext;
 $('en').onclick=()=>{lang='en';idx=randomIndex();$('en').classList.add('active');$('ko').classList.remove('active');show()};
 function normalize(s){return(s||'').toUpperCase().replace(/[^가-힣A-Z0-9]/g,'')}
 function similarity(a,b){if(!a||!b)return 0;const d=Array(b.length+1).fill(0).map((_,i)=>i);for(let i=1;i<=a.length;i++){let prev=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return Math.max(0,1-d[b.length]/Math.max(a.length,b.length))}
+function withDeadline(request){
+ let timer;
+ return Promise.race([request,new Promise((_,reject)=>{
+  timer=setTimeout(()=>reject(new Error('timeout')),12000);
+ })]).finally(()=>clearTimeout(timer));
+}
 async function loadModel(){
  if(session&&characters)return;
+ if(!window.ort)await new Promise((resolve,reject)=>{
+  const runtime=document.createElement('script');
+  runtime.src='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js';
+  runtime.onload=resolve;runtime.onerror=reject;
+  document.head.append(runtime);
+ });
  $('recognized').textContent='손글씨 인식 모델을 처음으로 준비하고 있어요. 잠시만 기다려 주세요…';
  ort.env.wasm.numThreads=1;
  ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
@@ -1774,6 +1867,7 @@ async function readHandwriting(sourceCanvas=canvas,sourceCtx=ctx){
  return {text:normalize(text),score:0};
 }
 async function animateDrawingToCenter(sourceCanvas){
+ if(Garden.reduce.matches){$('drawWin').classList.add('message-visible');return}
  const rect=sourceCanvas.getBoundingClientRect(),snapshot=sourceCanvas.toDataURL('image/png');
  const start={left:rect.left,top:rect.top,width:rect.width,height:rect.height};
  const ratio=sourceCanvas.width/Math.max(1,sourceCanvas.height);
@@ -1802,34 +1896,48 @@ async function animateDrawingToCenter(sourceCanvas){
  sourceCanvas.style.visibility='';wrap.remove();$('drawWin').classList.add('message-visible');
 }
 $('done').onclick=async()=>{
- if(busy)return;
- if(gameMode==='drawing'){if(!drawn){$('paperHint').textContent='먼저 점선을 따라 그림을 그려 주세요 😊';return;}const score=updateLiveDrawingScore(true);if(score<50){rabbitSfx('lose');$('failScore').textContent='따라 그리기 점수 '+score+'점 · 점선을 따라 다시 그려 봐요!';$('drawFail').classList.add('show');return;}if(!canvas.toDataURL)return;$('drawWin').classList.remove('show');void $('drawWin').offsetWidth;$('drawWin').classList.add('show');rabbitSfx('win');animateDrawingToCenter(canvas);return;}
- if(!drawn){$('recognized').textContent='먼저 손가락으로 글씨를 써 주세요 😊';$('points').textContent='';$('stars').textContent='✏️';return}
+ if(busy||$('drawWin').classList.contains('show'))return;
+ if(gameMode==='drawing'){if(!drawn){$('paperHint').textContent='먼저 그림을 그려 봐!';return;}const score=updateLiveDrawingScore(true);if(!Garden.easy&&score<50){$('failScore').textContent='따라 그리기 점수 '+score+'점 · 점선을 따라 다시 그려 봐요!';$('drawFail').classList.add('show');return;}if(!canvas.toDataURL)return;Garden.award();$('drawWin').classList.remove('show');void $('drawWin').offsetWidth;$('drawWin').classList.add('show');rabbitSfx('win');animateDrawingToCenter(canvas);return;}
+ if(!drawn){$('paperHint').textContent='손가락으로 선을 그어 봐!';$('recognized').textContent='먼저 손가락으로 글씨를 써 주세요 😊';$('points').textContent='';$('stars').textContent='✏️';return}
+ Garden.award();
+ const preview=$('myWriting');
+ preview.width=canvas.width;preview.height=canvas.height;
+ preview.getContext('2d').drawImage(canvas,0,0);
+ preview.hidden=false;
+ if(Garden.easy){
+  $('points').textContent=sets[lang][idx][0];
+  $('stars').textContent='🌟';
+  $('recognized').textContent='내가 쓴 글자와 나란히 보고 소리 내어 읽어 볼까?';
+  $('result').dataset.mood='happy';
+  $('result').classList.add('show');
+  return;
+ }
  busy=true;$('done').textContent='손글씨를 읽고 있어요…';
  try{
-  const target=normalize(sets[lang][idx][0]),best=await readHandwriting(),got=best.text,sim=similarity(got,target);
+  const target=normalize(sets[lang][idx][0]),best=await withDeadline(readHandwriting()),got=best.text,sim=similarity(got,target);
   if(!got){
    rabbitSfx('lose');
-   $('points').textContent='0점';$('stars').textContent='😭💧';$('result').dataset.mood='sad';
+   $('points').textContent='';$('stars').textContent='✏️';$('result').dataset.mood='okay';
    $('recognized').textContent=got?'읽은 글씨: '+got+' · 조금 더 또박또박 써 볼까요?':'글씨를 읽지 못했어요. 획을 조금 크게 써 보세요!';
   }else{
    const pts=Math.max(0,Math.min(100,Math.round(sim*100)));rabbitSfx(pts>=85?'win':pts<=55?'lose':'catch');
    total+=pts;$('total').textContent=total;$('points').textContent=pts+'점!';
-   $('stars').textContent=pts>=85?'🎉💖🎉':pts<=55?'😭💧':'🌟🌟';
+   $('stars').textContent=pts>=85?'🎉💖🎉':pts<=55?'✏️':'🌟🌟';
    $('recognized').textContent='읽은 글씨: '+got+(pts>=85?' 정말 잘했어요! 💕':pts<=55?' 괜찮아요, 다시 해 봐요!':' 조금만 더 힘내요!');
   $('result').dataset.mood=pts>=85?'happy':pts<=55?'sad':'okay';
   }
   $('result').classList.add('show');
  }catch(e){
-  $('result').dataset.mood='okay';$('recognized').textContent='인식 모델을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.';
-  $('points').textContent='';$('stars').textContent='💛';$('result').classList.add('show');
+  $('result').dataset.mood='okay';$('recognized').textContent='내 글자와 그림 이름을 비교해 봐. 닮은 곳이 있니?';
+  $('points').textContent=sets[lang][idx][0];$('stars').textContent='💛';$('result').classList.add('show');
  }finally{busy=false;$('done').textContent='다 썼어요! ✨'}
 };
+$('tryAgain').onclick=clear;
 $('next').onclick=()=>{rabbitTone(784,.1,'triangle',.025);idx=randomIndex();show()};
 $('writingMode').onclick=()=>setMode('writing');$('drawingMode').onclick=()=>setMode('drawing');$('guideToggle').onclick=()=>{writingGuideVisible=!writingGuideVisible;updateGuideToggle()};$('drawNext').onclick=()=>{rabbitTone(784,.1,'triangle',.025);$('drawWin').classList.remove('show','message-visible');nextDrawing()};$('drawRetry').onclick=()=>{rabbitTone(587,.1,'triangle',.02);$('drawFail').classList.remove('show');clear()};
 
 /* 토끼 게임 효과음과 배경음악: 외부 파일 없이 Web Audio로 생성 */
-let rabbitAudioCtx=null,rabbitMusicTimer=null,rabbitMusicStep=0,rabbitSoundOn=true,rabbitMasterGain=null,rabbitCompressor=null;
+let rabbitAudioCtx=null,rabbitMusicTimer=null,rabbitMusicStep=0,rabbitSoundOn=Garden.read('sound')!=='off',rabbitMasterGain=null,rabbitCompressor=null;
 /* 직접 만든 짧고 따라 부르기 쉬운 C장조 동요풍 멜로디 */
 const rabbitMelody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,659.25,783.99,1046.5,783.99,698.46,659.25,587.33,523.25];
 function rabbitAudio(){
@@ -1852,13 +1960,6 @@ function rabbitSfx(kind){
  if(kind==='win'){[523.25,659.25,783.99,1046.5].forEach((n,i)=>rabbitTone(n,.34,'triangle',.09,i*.12))}
  if(kind==='lose'){rabbitTone(440,.22,'sine',.085);rabbitTone(349.23,.32,'sine',.075,.18)}
 }
-const rabbitBgmTracks=[
- 'https://wsos.app/media/music/bubble-wand-bounce.m4a',
- 'https://wsos.app/media/music/tin-whistle-march.m4a',
- 'https://wsos.app/media/music/crayon-box-sunshine.m4a'
-];
-let rabbitBgmIndex=-1;
-const rabbitBgm=new Audio();rabbitBgm.preload='auto';rabbitBgm.volume=0.28;rabbitBgm.loop=false;
 function rabbitShowMusicPrompt(){
  if(document.getElementById('musicStartPrompt'))return;
  const b=document.createElement('button');b.id='musicStartPrompt';b.type='button';b.textContent='🎵 음악 켜기';
@@ -1872,7 +1973,7 @@ function rabbitGeneratedBgmStart(){
  const ac=rabbitAudio();if(!ac)return;
  const start=()=>{
   if(!rabbitSoundOn||document.hidden||rabbitMusicTimer)return;
-  rabbitBgm.pause();rabbitMusicStep=0;
+  rabbitMusicStep=0;
   rabbitMusicTimer=setInterval(()=>{
    if(!rabbitSoundOn){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null;return}
    const i=rabbitMusicStep++%rabbitMelody.length;
@@ -1883,22 +1984,8 @@ function rabbitGeneratedBgmStart(){
  };
  if(ac.state==='running')start();else ac.resume().then(start).catch(rabbitShowMusicPrompt);
 }
-rabbitBgm.addEventListener('ended',()=>{
- if(!rabbitSoundOn)return;
- rabbitBgmIndex=(rabbitBgmIndex+1)%rabbitBgmTracks.length;
- rabbitBgm.src=rabbitBgmTracks[rabbitBgmIndex];rabbitMusicStart();
-});
-rabbitBgm.addEventListener('error',()=>{if(rabbitSoundOn)rabbitGeneratedBgmStart()});
 function rabbitMusicStart(){
- if(!rabbitSoundOn||document.hidden)return;
- if(!rabbitBgm.src){rabbitBgmIndex=0;rabbitBgm.src=rabbitBgmTracks[rabbitBgmIndex];}
- rabbitBgm.play().then(()=>{
-  if(rabbitMusicTimer){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null}
-  rabbitHideMusicPrompt();
- }).catch(()=>{
-  rabbitGeneratedBgmStart();
-  if(!rabbitAudioCtx||rabbitAudioCtx.state!=='running')rabbitShowMusicPrompt();
- });
+ if(rabbitSoundOn&&!document.hidden)rabbitGeneratedBgmStart();
 }
 function rabbitEnableMusic(){
  if(!rabbitSoundOn)return;
@@ -1908,8 +1995,7 @@ function rabbitEnableMusic(){
  }else rabbitMusicStart();
 }
 function rabbitMusicStop(){
- rabbitBgm.pause();
- rabbitBgm.currentTime=0;
+
  if(rabbitMusicTimer){clearInterval(rabbitMusicTimer);rabbitMusicTimer=null}
 }
 function rabbitSuspendForBackground(){
@@ -1919,41 +2005,48 @@ function rabbitSuspendForBackground(){
 }
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)rabbitSuspendForBackground();
+ else if(Garden.easy&&rabbitRunning&&rabbitActive===-1)rabbitPop();
 });
 window.addEventListener('pagehide',rabbitSuspendForBackground);
 window.addEventListener('blur',rabbitSuspendForBackground);
 function rabbitSoundToggle(){
- rabbitSoundOn=!rabbitSoundOn;
- const b=document.getElementById('rabbitSoundToggle');
- if(b){b.textContent=rabbitSoundOn?'🔊 소리 켜짐':'🔇 소리 꺼짐';b.setAttribute('aria-pressed',String(rabbitSoundOn))}const p=document.getElementById('practiceSoundToggle');if(p){p.textContent=rabbitSoundOn?'🔊':'🔇';p.title=rabbitSoundOn?'소리 끄기':'소리 켜기'}
+ rabbitSoundOn=!rabbitSoundOn;Garden.sound(rabbitSoundOn);
+ updateGameSound();
  if(rabbitSoundOn)rabbitEnableMusic();else rabbitMusicStop();
 }
-rabbitMusicStart();
+function updateGameSound(){
+ const b=document.getElementById('rabbitSoundToggle');
+ if(b){b.textContent=rabbitSoundOn?'🔊 소리 켜짐':'🔇 소리 꺼짐';b.setAttribute('aria-pressed',String(rabbitSoundOn))}const p=document.getElementById('practiceSoundToggle');if(p){p.textContent=rabbitSoundOn?'🔊':'🔇';p.title=rabbitSoundOn?'소리 끄기':'소리 켜기'}
+}
 let rabbitStage=1,rabbitHits=0,rabbitTarget=5,rabbitSeconds=20,rabbitActive=-1,rabbitTick=null,rabbitSpawner=null,rabbitRunning=false,rabbitPopToken=0;
 function rabbitStop(){rabbitRunning=false;rabbitPopToken++;clearInterval(rabbitTick);clearInterval(rabbitSpawner);rabbitTick=rabbitSpawner=null;rabbitActive=-1;document.querySelectorAll('.rabbit-hole').forEach(h=>h.classList.remove('up','hit'))}
 function rabbitRenderBoard(){
- const cols=Math.min(5,3+Math.ceil((rabbitStage-1)/2));
- const rows=Math.min(5,3+Math.floor((rabbitStage-1)/2));
+ const cols=Math.min(Garden.easy?4:5,3+Math.ceil((rabbitStage-1)/2));
+ const rows=Math.min(Garden.easy?4:5,3+Math.floor((rabbitStage-1)/2));
  const board=$('rabbitBoard');
  board.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';
  board.style.setProperty('--rabbit-rows',rows);
  board.innerHTML=Array.from({length:cols*rows},(_,i)=>'<button class="rabbit-hole" data-hole="'+i+'" aria-label="토끼 구멍 '+(i+1)+'"><span></span></button>').join('');
 }
-function rabbitPaint(){$('rabbitStage').textContent='스테이지 '+rabbitStage;$('rabbitHits').textContent='잡은 토끼 '+rabbitHits+' / '+rabbitTarget;$('rabbitTime').textContent=rabbitSeconds+'초'}
-function rabbitPop(){if(!rabbitRunning)return;document.querySelectorAll('.rabbit-hole').forEach(h=>h.classList.remove('up','hit'));const holes=Array.from(document.querySelectorAll('.rabbit-hole'));let next=Math.floor(Math.random()*holes.length);if(holes.length>1&&next===rabbitActive)next=(next+1+Math.floor(Math.random()*(holes.length-1)))%holes.length;rabbitActive=next;holes[next].classList.add('up');rabbitSfx('pop');const token=++rabbitPopToken,visible=Math.max(430,1150-(rabbitStage-1)*85);setTimeout(()=>{if(rabbitRunning&&token===rabbitPopToken&&rabbitActive===next){holes[next].classList.remove('up');rabbitActive=-1}},visible)}
-function rabbitBegin(){rabbitStop();rabbitRenderBoard();rabbitMusicStart();rabbitHits=0;rabbitTarget=5+Math.min(12,(rabbitStage-1)*2);rabbitSeconds=Math.max(12,20-Math.floor((rabbitStage-1)/2));rabbitPaint();$('rabbitResult').classList.remove('show');$('rabbitGame').classList.remove('finished');$('rabbitMessage').textContent='토끼가 나오면 재빨리 눌러 잡아봐!';rabbitRunning=true;rabbitPop();rabbitSpawner=setInterval(rabbitPop,Math.max(600,1450-(rabbitStage-1)*90));rabbitTick=setInterval(()=>{rabbitSeconds--;rabbitPaint();if(rabbitSeconds<=0)rabbitFinish(false)},1000)}
-function rabbitFinish(won){rabbitStop();$('rabbitGame').classList.add('finished');$('rabbitResult').classList.add('show');if(won){rabbitSfx('win');$('rabbitResultFace').textContent='🏆🐰';$('rabbitResultTitle').textContent='스테이지 성공!';$('rabbitResultText').textContent='토끼 '+rabbitHits+'마리를 잡았어! 다음 단계는 더 빨라져!';$('rabbitContinue').textContent='다음 스테이지 ➜'}else{rabbitSfx('lose');$('rabbitResultFace').textContent='🐰💨';$('rabbitResultTitle').textContent='아깝다! 다시 도전!';$('rabbitResultText').textContent='토끼 '+rabbitHits+'마리를 잡았어. 조금만 더 해보자!';$('rabbitContinue').textContent='다시 도전하기'}}
-$('rabbitBoard').addEventListener('click',e=>{const h=e.target.closest('.rabbit-hole');if(!h||!rabbitRunning||!h.classList.contains('up'))return;h.classList.remove('up');h.classList.add('hit');rabbitHits++;rabbitSfx('catch');rabbitActive=-1;rabbitPopToken++;rabbitPaint();if(rabbitHits>=rabbitTarget)rabbitFinish(true)});
+function rabbitPaint(){$('rabbitStage').textContent='단계 '+rabbitStage;$('rabbitHits').textContent='잡은 토끼 '+rabbitHits+' / '+rabbitTarget;$('rabbitTime').textContent=Garden.easy?'천천히':rabbitSeconds+'초'}
+function rabbitPop(){if(!rabbitRunning||document.hidden)return;document.querySelectorAll('.rabbit-hole').forEach(h=>h.classList.remove('up','hit'));const holes=Array.from(document.querySelectorAll('.rabbit-hole'));let next=Math.floor(Math.random()*holes.length);if(holes.length>1&&next===rabbitActive)next=(next+1+Math.floor(Math.random()*(holes.length-1)))%holes.length;rabbitActive=next;holes[next].classList.add('up');rabbitSfx('pop');if(Garden.easy)return;const token=++rabbitPopToken,visible=Math.max(430,1150-(rabbitStage-1)*85);setTimeout(()=>{if(rabbitRunning&&token===rabbitPopToken&&rabbitActive===next){holes[next].classList.remove('up');rabbitActive=-1}},visible)}
+function rabbitBegin(){rabbitStop();rabbitRenderBoard();rabbitMusicStart();rabbitHits=0;rabbitTarget=Garden.easy?Math.min(2+rabbitStage,7):5+Math.min(12,(rabbitStage-1)*2);rabbitSeconds=Math.max(12,20-Math.floor((rabbitStage-1)/2));rabbitPaint();$('rabbitResult').classList.remove('show');$('rabbitGame').classList.remove('finished');$('rabbitStart').textContent='다시 하기';$('rabbitMessage').textContent='토끼가 나오면 재빨리 눌러 잡아봐!';rabbitRunning=true;rabbitPop();
+ if(Garden.easy){$('rabbitMessage').textContent='토끼에게 살짝 인사해 줘!';return}
+ rabbitSpawner=setInterval(rabbitPop,Math.max(600,1450-(rabbitStage-1)*90));rabbitTick=setInterval(()=>{if(document.hidden)return;rabbitSeconds--;rabbitPaint();if(rabbitSeconds<=0)rabbitFinish(false)},1000)}
+function rabbitFinish(won){rabbitStop();$('rabbitGame').classList.add('finished');$('rabbitResult').classList.add('show');if(won){Garden.award();rabbitSfx('win');$('rabbitResultFace').textContent='🏆🐰';$('rabbitResultTitle').textContent='단계 성공!';$('rabbitResultText').textContent='토끼 '+rabbitHits+'마리를 잡았어! 토끼가 기뻐해!';$('rabbitContinue').textContent='다음 단계 ➜'}else{rabbitSfx('lose');$('rabbitResultFace').textContent='🐰💨';$('rabbitResultTitle').textContent='아깝다! 다시 도전!';$('rabbitResultText').textContent='토끼 '+rabbitHits+'마리를 잡았어. 조금만 더 해보자!';$('rabbitContinue').textContent='다시 도전하기'}}
+$('rabbitBoard').addEventListener('click',e=>{const h=e.target.closest('.rabbit-hole');if(!h||!rabbitRunning||!h.classList.contains('up'))return;h.classList.remove('up');h.classList.add('hit');rabbitHits++;rabbitSfx('catch');rabbitActive=-1;rabbitPopToken++;rabbitPaint();if(rabbitHits>=rabbitTarget)rabbitFinish(true);
+ else if(Garden.easy){const token=rabbitPopToken;setTimeout(()=>{if(token===rabbitPopToken)rabbitPop()},360)}});
 $('rabbitMode').onclick=()=>{$('rabbitGame').classList.add('show');rabbitStage=1;$('rabbitResult').classList.remove('show');$('rabbitGame').classList.remove('finished');$('rabbitMessage').textContent='토끼를 잡을 준비가 됐니?'};
 let rabbitWon=false;
 const originalRabbitFinish=rabbitFinish;
 rabbitFinish=function(won){rabbitWon=won;originalRabbitFinish(won)};
 const practiceSoundButton=document.createElement('button');practiceSoundButton.id='practiceSoundToggle';practiceSoundButton.type='button';practiceSoundButton.textContent='🔊';practiceSoundButton.title='소리 켜기/끄기';practiceSoundButton.setAttribute('aria-label','소리 켜기/끄기');practiceSoundButton.style.cssText='border:0;border-radius:12px;padding:8px 10px;background:#fff0c9;font-size:18px';practiceSoundButton.onclick=rabbitSoundToggle;$('rabbitMode').parentElement.appendChild(practiceSoundButton);
 const rabbitSoundButton=document.createElement('button');rabbitSoundButton.id='rabbitSoundToggle';rabbitSoundButton.type='button';rabbitSoundButton.className='rabbit-primary';rabbitSoundButton.style.cssText='background:#fff;color:#66564e;border:1px solid #eadbc9;padding:9px 12px;font-size:12px';rabbitSoundButton.textContent='🔊 소리 켜짐';rabbitSoundButton.setAttribute('aria-pressed','true');rabbitSoundButton.onclick=rabbitSoundToggle;$('rabbitStart').parentElement.insertBefore(rabbitSoundButton,$('rabbitStart'));
+updateGameSound();
 $('rabbitClose').onclick=()=>{rabbitStop();$('rabbitGame').classList.remove('show')};
 $('rabbitStart').onclick=()=>{rabbitWon=false;rabbitBegin()};
 $('rabbitContinue').onclick=()=>{
- if(rabbitWon){rabbitStage++;$('rabbitMessage').textContent='좋아! 스테이지 '+rabbitStage+' 시작!';}
+ if(rabbitWon){rabbitStage++;$('rabbitMessage').textContent='좋아! 단계 '+rabbitStage+' 시작!';}
  rabbitWon=false;
  $('rabbitResult').classList.remove('show');
  $('rabbitGame').classList.remove('finished');
@@ -1984,18 +2077,45 @@ const numberThings=['🍎','🍌','🍓','🍊','🍇','🍉','🐱','🐶','�
 function numberClear(){numberResize();numberCtx.clearRect(0,0,numberCanvasCssWidth||numberCanvas.clientWidth,numberCanvasCssHeight||numberCanvas.clientHeight);numberDrawn=false;$('numberFeedback').textContent='손가락으로 숫자를 크게 써 봐!'}
 function numberNew(){
  const thing=numberThings[Math.floor(Math.random()*numberThings.length)];
- numberAnswer=1+Math.floor(Math.random()*9);
- $('numberStage').textContent='스테이지 '+numberStage;
+ const limit=Garden.easy?Math.min(9,5+Math.floor((numberStage-1)/3)):9;
+ numberAnswer=1+Math.floor(Math.random()*limit);
+ $('numberStage').textContent='단계 '+numberStage;
  $('numberPrompt').textContent='몇 개일까?';
- $('numberItems').innerHTML=Array.from({length:numberAnswer},()=>'<span class="number-item">'+thing+'</span>').join('');
+ $('numberItems').innerHTML=Array.from({length:numberAnswer},(_,i)=>'<button class="number-item" aria-label="그림 '+(i+1)+'">'+thing+'</button>').join('');
+ const options=new Set([numberAnswer]);
+ while(options.size<3)options.add(1+Math.floor(Math.random()*limit));
+ $('numberChoices').innerHTML=[...options].sort((a,b)=>a-b).map(n=>'<button>'+n+'</button>').join('');
  $('numberWin').classList.remove('show');numberClear();requestAnimationFrame(numberResize);
+}
+$('numberItems').onclick=e=>{
+ const item=e.target.closest('.number-item');
+ if(!item||item.disabled)return;
+ item.disabled=true;
+ const n=$('numberItems').querySelectorAll(':disabled').length;
+ item.dataset.order=n;
+ $('numberPrompt').textContent=n+'개';
+ Garden.speak(['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉'][n]);
+};
+$('numberChoices').onclick=e=>{
+ const b=e.target.closest('button');
+ if(!b||numberBusy)return;
+ if(Number(b.textContent)===numberAnswer)numberSuccess();
+ else{
+  $('numberFeedback').textContent='그림을 하나씩 누르면서 다시 세어 볼까?';
+  b.classList.add('tried');
+ }
+};
+function numberSuccess(){
+ Garden.award();
+ $('numberWinText').textContent='그림 '+numberAnswer+'개를 정확히 세었어!';
+ $('numberWin').classList.add('show');rabbitSfx('win');
 }
 function numberPoint(e){
  const r=numberCanvas.getBoundingClientRect(),w=numberCanvasCssWidth||numberCanvas.clientWidth,h=numberCanvasCssHeight||numberCanvas.clientHeight;
  return {x:Math.max(0,Math.min(w,(e.clientX-r.left)*w/(r.width||1))),y:Math.max(0,Math.min(h,(e.clientY-r.top)*h/(r.height||1)))};
 }
-numberCanvas.addEventListener('pointerdown',e=>{e.preventDefault();numberCanvas.setPointerCapture(e.pointerId);const p=numberPoint(e);numberCtx.beginPath();numberCtx.moveTo(p.x,p.y);numberCtx.lineWidth=9;numberCtx.lineCap='round';numberCtx.lineJoin='round';numberCtx.strokeStyle='#3f3a36';numberDrawn=true});
-numberCanvas.addEventListener('pointermove',e=>{if(!numberCanvas.hasPointerCapture(e.pointerId))return;e.preventDefault();const p=numberPoint(e);numberCtx.lineTo(p.x,p.y);numberCtx.stroke()});
+numberCanvas.addEventListener('pointerdown',e=>{e.preventDefault();numberCanvas.setPointerCapture(e.pointerId);const p=numberPoint(e);numberCtx.beginPath();numberCtx.moveTo(p.x,p.y);numberCtx.lineWidth=9;numberCtx.lineCap='round';numberCtx.lineJoin='round';numberCtx.strokeStyle='#3f3a36'});
+numberCanvas.addEventListener('pointermove',e=>{if(!numberCanvas.hasPointerCapture(e.pointerId))return;e.preventDefault();const p=numberPoint(e);numberDrawn=true;numberCtx.lineTo(p.x,p.y);numberCtx.stroke()});
 numberCanvas.addEventListener('pointerup',e=>{if(numberCanvas.hasPointerCapture(e.pointerId))numberCanvas.releasePointerCapture(e.pointerId)});
 numberCanvas.addEventListener('pointercancel',()=>{});
 $('numberErase').onclick=numberClear;
@@ -2061,22 +2181,21 @@ $('numberCheck').onclick=async()=>{
  if(!numberDrawn){$('numberFeedback').textContent='먼저 숫자를 써 주세요 😊';return}
  numberBusy=true;$('numberCheck').textContent='숫자를 읽고 있어요…';$('numberFeedback').textContent='잠깐만 기다려 줘!';
  try{
-  const result=await readHandwriting(numberCanvas,numberCtx),digits=(result.text||'').replace(/[^0-9]/g,'');
+  const result=await withDeadline(readHandwriting(numberCanvas,numberCtx)),digits=(result.text||'').replace(/[^0-9]/g,'');
   const shape=numberShapeGuess(numberCanvas);
   // 손글씨 OCR은 3을 4로 혼동할 수 있어, 모양 비교가 충분히 확실하면 OCR보다 모양 판독을 우선한다.
   const shapeAccepted=shape.score>=.40&&shape.digit===String(numberAnswer);
   const threeFourConflict=['3','4'].includes(shape.digit)&&['3','4'].includes(digits)&&shape.digit!==digits&&shape.score>=.40;
   const ocrAccepted=digits===String(numberAnswer)&&!threeFourConflict;
   if(ocrAccepted||shapeAccepted){
-   $('numberWinText').textContent='그림 '+numberAnswer+'개를 정확히 세었어! 정말 멋져!';
-   $('numberWin').classList.add('show');rabbitSfx('win');
+   numberSuccess();
    if(typeof rabbitTone==='function'){[784,988,1175,1568].forEach((n,i)=>rabbitTone(n,.55,'sine',.12,i*.12))}
   }else{
    const guessed=shape.score>=.43?shape.digit:digits;
    $('numberFeedback').textContent=guessed?'숫자를 '+guessed+'로 읽었어. 조금 더 크게 또박또박 써 볼까?':'숫자를 잘 읽지 못했어. 칸 가운데 크게 써 봐!';
    rabbitSfx('lose');
   }
- }catch(err){$('numberFeedback').textContent='숫자 인식에 실패했어. 인터넷을 확인하고 다시 해 봐!'}
+ }catch(err){$('numberFeedback').textContent='그림 아래에서 알맞은 숫자를 골라 봐!'}
  finally{numberBusy=false;$('numberCheck').textContent='정답 확인 ✨'}
 };
 $('numberMode').onclick=()=>{$('numberGame').classList.add('show');numberStage=1;numberNew()};
@@ -2084,11 +2203,9 @@ $('numberClose').onclick=()=>{$('numberGame').classList.remove('show');$('number
 $('numberNext').onclick=()=>{numberStage++;numberNew()};
 
 idx=randomIndex();
-// 진입 즉시 자동재생을 시도한다. 모바일 브라우저 정책으로 막히면 음악 켜기 버튼과 첫 터치로 재시도한다.
-function rabbitTryAutoplay(){if(rabbitSoundOn)rabbitMusicStart()}
-if(document.readyState==='complete')rabbitTryAutoplay();
-else window.addEventListener('load',rabbitTryAutoplay,{once:true});
-document.addEventListener('pointerdown',rabbitEnableMusic,{capture:true});
+document.addEventListener('pointerdown',e=>{
+ if(e.target.closest('.garden-start')||!document.querySelector('.garden-guide'))rabbitEnableMusic();
+},{capture:true});
 window.addEventListener('resize',()=>{resize();numberResize()},{passive:true});
 window.addEventListener('orientationchange',()=>requestAnimationFrame(()=>{resize();numberResize()}),{passive:true});
 if(window.visualViewport)window.visualViewport.addEventListener('resize',()=>{resize();numberResize()},{passive:true});
@@ -2096,7 +2213,7 @@ if('ResizeObserver' in window){
  const canvasResizeObserver=new ResizeObserver(()=>{resize();numberResize()});
  canvasResizeObserver.observe(canvas);canvasResizeObserver.observe(numberCanvas);
 }
-requestAnimationFrame(()=>{resize();numberResize();show()});
+requestAnimationFrame(()=>{resize();numberResize()});
 </script>
 
 
@@ -2118,7 +2235,7 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
 }
 </style>
 
-</body>
+
 <style>
 /* 성공 그림은 점선이 있던 실제 좌표에서 그려진 뒤 화면 중앙으로 이동 */
 .canvas-wrap .guide svg.alive-in-place{visibility:hidden}
@@ -2138,10 +2255,15 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
  const requested=new URLSearchParams(location.search).get('game')||'writing';
  const allowed=['writing','drawing','rabbit','spot','number','cooking','memory','poop','brush'];
  const selected=allowed.includes(requested)?requested:'writing';
+ document.body.classList.toggle('gentle',Garden.easy);
  document.body.dataset.game=selected;
+ document.title=Garden.games[selected][0]+' · 소은이 놀이터';
  const home=document.createElement('a');home.id='soeunHomeButton';home.href='./index.html';home.textContent='🏡 소은이놀이터';home.setAttribute('aria-label','소은이놀이터 메인으로 돌아가기');home.className='soeun-home-button';
   const homeHeader=selected==='writing'||selected==='drawing'?document.querySelector('main>.top'):document.querySelector(({rabbit:'#rabbitGame .rabbit-head',spot:'#spotGame .spot-header',number:'#numberGame .number-head',cooking:'#cookingGame .cooking-head',memory:'#memoryGame .memory-head',poop:'#poopGame .poop-head',brush:'#brushGame .brush-head'})[selected]);
-  if(homeHeader)homeHeader.insertBefore(home,homeHeader.firstChild);else document.body.appendChild(home);
+  if(homeHeader){
+   homeHeader.insertBefore(home,homeHeader.firstChild);
+   if(selected!=='rabbit')homeHeader.append(practiceSoundButton);
+ }else document.body.appendChild(home);
  const goHome=()=>{location.href='./index.html'};
  ['rabbitClose','spotClose','numberClose','cookingClose','memoryClose','poopClose','brushClose'].forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=goHome});
  const launch={
@@ -2155,7 +2277,7 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
   poop:()=>{document.getElementById('poopGame').classList.add('show');poopStage=1;poopBegin()},
   brush:()=>{document.getElementById('brushGame').classList.add('show');brushStage=1;brushStart()}
  };
- requestAnimationFrame(()=>{launch[selected]();if(selected==='writing'||selected==='drawing'){const h=document.querySelector('main h1');if(h)h.textContent=selected==='writing'?'따라 쓰기 놀이!':'그림 그리기 놀이!'}});
+ requestAnimationFrame(()=>Garden.begin(selected,()=>{launch[selected]();if(selected==='writing'||selected==='drawing'){const h=document.querySelector('main h1');if(h)h.textContent=selected==='writing'?'따라 쓰기 놀이!':'그림 그리기 놀이!'}}));
 })();
 </script>
 <style id="soeun-qa-fixes">
@@ -2380,7 +2502,7 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
  #brushGame .brush-paste{width:clamp(64px,6.5vw,78px)!important;height:clamp(62px,14vh,76px)!important}
 }
 </style>
-</body>
+
 <style id="brush-scene-and-toothbrush-refinement">
 /* 칫솔은 머리·짧은 모·가늘어지는 손잡이가 한눈에 보이는 어린이용 형태 */
 #brushGame .brush-tool{
@@ -2710,4 +2832,6 @@ requestAnimationFrame(()=>{resize();numberResize();show()});
  font-size:clamp(15px,2.2vmin,20px)!important;
 }
 </style>
+<link rel="stylesheet" href="garden.css">
+</body>
 </html>

@@ -1,69 +1,64 @@
 <!doctype html>
 <html lang="ko">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff8ed"><meta name="description" content="소은이를 위한 귀엽고 신나는 열 가지 놀이">
-<title>소은이 놀이터</title>
-<style>
-:root{--ink:#493b35;--pink:#ff83a0;--cream:#fff8ed;--mint:#dff6eb;--yellow:#ffe7a0;--lav:#eee7ff}
-*{box-sizing:border-box}
-html{min-height:100%;background:var(--cream)}
-body{margin:0;min-height:100dvh;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;background:radial-gradient(circle at 10% 5%,#fff 0 9%,transparent 28%),radial-gradient(circle at 95% 35%,#fff0f4 0 8%,transparent 26%),linear-gradient(135deg,#fff8ed,#f7f0ff 55%,#e9fbf3)}
-.home{width:min(1180px,100%);margin:auto;padding:clamp(16px,4vw,42px) clamp(14px,4vw,32px) 40px}
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:240px;border-radius:34px;padding:clamp(25px,6vw,58px);display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(125deg,#ffb8c7,#ffdca1 48%,#bdebd9);box-shadow:0 18px 40px #8d6c5b22}
-.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(1px);opacity:.55;animation:float 5s ease-in-out infinite alternate}
-.hero:before{width:220px;height:220px;left:-35px;top:-80px;background:#fff8}
-.hero:after{width:270px;height:270px;right:-55px;bottom:-140px;background:#fff9;animation-delay:-2s}
-.hero-inner{position:relative}
-.hero h1{margin:0;font-size:clamp(38px,8vw,76px);font-weight:1000;letter-spacing:-.07em;color:#fff;text-shadow:0 3px 0 #ed7895,0 7px 0 #d76c8a,0 12px 22px #8c506755;transform-style:preserve-3d;animation:titleFloat 3.4s ease-in-out infinite}
-.hero p{margin:14px 0 0;font-size:clamp(14px,2.4vw,20px);font-weight:900;color:#78534a}
-.hero-stars{position:absolute;inset:0;pointer-events:none;font-size:clamp(22px,4vw,42px)}
-.hero-stars span{position:absolute;animation:twinkle 2.4s ease-in-out infinite alternate}
-.hero-stars span:nth-child(1){left:9%;top:20%}.hero-stars span:nth-child(2){right:12%;top:18%;animation-delay:-.7s}.hero-stars span:nth-child(3){left:18%;bottom:14%;animation-delay:-1.2s}.hero-stars span:nth-child(4){right:20%;bottom:13%;animation-delay:-.4s}
-.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 4px 16px}
-.section-title h2{margin:0;font-size:clamp(22px,4vw,30px);font-weight:1000}
-.section-title p{margin:0;color:#907e73;font-size:13px;font-weight:700}
-.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.game-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;text-decoration:none;color:inherit;background:#fff;border:2px solid #fff;border-radius:25px;box-shadow:0 8px 0 #eadfd2,0 14px 25px #8d6c5b13;transition:transform .22s ease,box-shadow .22s ease}
-.game-card:active{transform:translateY(3px) scale(.99);box-shadow:0 4px 0 #eadfd2}
-.banner{position:relative;min-height:145px;display:grid;place-items:center;overflow:hidden}
-.banner:before,.banner:after{content:"";position:absolute;border-radius:50%;background:#ffffff66}
-.banner:before{width:150px;height:150px;left:-35px;top:-65px}.banner:after{width:115px;height:115px;right:-25px;bottom:-50px}
-.art{position:relative;z-index:1;font-size:clamp(62px,8vw,92px);line-height:1;filter:drop-shadow(0 8px 5px #59483b22);animation:artBob 3s ease-in-out infinite}
-.art:after{content:"✨";position:absolute;right:-26px;top:-12px;font-size:25px;animation:twinkle 1.8s infinite alternate}
-.card-body{padding:15px 17px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.card-body strong{font-size:clamp(16px,2vw,20px);font-weight:1000}
-.card-body small{display:block;margin-top:4px;color:#96867b;font-weight:700;font-size:12px}
-.play{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#fff0c8;font-size:18px}
-.c1 .banner{background:linear-gradient(135deg,#ffe1a9,#ffb6b9)}.c2 .banner{background:linear-gradient(135deg,#c9f1dd,#9edee8)}.c3 .banner{background:linear-gradient(135deg,#d9d0ff,#f6c8e5)}.c4 .banner{background:linear-gradient(135deg,#bce8fa,#c5d8ff)}.c5 .banner{background:linear-gradient(135deg,#ffe8a6,#ffc8a8)}.c6 .banner{background:linear-gradient(135deg,#ffd6a8,#ffb7c7)}.c7 .banner{background:linear-gradient(135deg,#d8ccff,#bde6f7)}.c8 .banner{background:linear-gradient(135deg,#c7f0df,#d5e7ff)}.c9 .banner{background:linear-gradient(135deg,#fff0a9,#ffc5d5)}.c10 .banner{background:linear-gradient(135deg,#c9f3b9,#8ed8a6)}
-.c11 .banner{background:linear-gradient(135deg,#c8f0dc,#ffe2a6)}.c12 .banner{background:linear-gradient(135deg,#bce8fa,#c5d8ff)}\n.footer{text-align:center;color:#a18e82;font-size:12px;font-weight:700;margin:30px 0 0}
-@keyframes titleFloat{0%,100%{transform:perspective(600px) rotateX(0) translateY(0)}50%{transform:perspective(600px) rotateX(7deg) translateY(-6px)}}
-@keyframes float{to{transform:translate(18px,16px) scale(1.08)}}@keyframes twinkle{from{opacity:.45;transform:scale(.8) rotate(-12deg)}to{opacity:1;transform:scale(1.15) rotate(12deg)}}@keyframes artBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
-@media(max-width:760px){.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.banner{min-height:128px}.card-body{padding:12px}}
-@media(max-width:420px){.games{gap:10px}.banner{min-height:112px}.card-body strong{font-size:15px}.card-body small{font-size:11px}.play{width:31px;height:31px}}
-@media(orientation:landscape) and (max-height:500px){.hero{min-height:155px;padding:20px}.section-title{margin-top:20px}.games{grid-template-columns:repeat(4,minmax(0,1fr))}.banner{min-height:90px}.art{font-size:60px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<main class="home">
- <header class="hero"><div class="hero-stars"><span>⭐</span><span>💖</span><span>🌈</span><span>✨</span></div><div class="hero-inner"><h1>소은이 놀이터</h1><p>오늘은 어떤 놀이를 해 볼까? 🌼</p></div></header>
- <div class="section-title"><div><h2>🎮 신나는 놀이 모음</h2><p>하고 싶은 놀이를 톡 눌러 봐!</p></div><p>모두 12가지 놀이</p></div>
- <section class="games" aria-label="게임 목록">
-  <a class="game-card c1" href="play.html?game=writing"><div class="banner"><span class="art">✏️📖</span></div><div class="card-body"><div><strong>한글·영어 쓰기</strong><small>그림을 보고 글씨 쓰기</small></div><span class="play">▶</span></div></a>
-  <a class="game-card c2" href="play.html?game=drawing"><div class="banner"><span class="art">🎨🖍️</span></div><div class="card-body"><div><strong>그림 그리기</strong><small>점선을 따라 예쁘게 그리기</small></div><span class="play">▶</span></div></a>
-  <a class="game-card c3" href="play.html?game=rabbit"><div class="banner"><span class="art">🐰🥕</span></div><div class="card-body"><div><strong>토끼 잡기</strong><small>깡충깡충 토끼를 잡아 봐!</small></div><span class="play">▶</span></div></a>
-  <a class="game-card c4" href="play.html?game=spot"><div class="banner"><span class="art">🔎🖼️</span></div><div class="card-body"><div><strong>틀린 그림 찾기</strong><small>두 그림의 다른 곳 찾기</small></div><span class="play">▶</span></div></a>
-  <a class="game-card c5" href="play.html?game=number"><div class="banner"><span class="art">🔢🍎</span></div><div class="card-body"><div><strong>숫자 세기</strong><small>그림을 세고 숫자 쓰기</small></div><span class="play">▶</span></div></a>
-  <a class="game-card c6" href="play.html?game=cooking"><div class="banner"><span class="art">👩‍🍳🍓</span></div><div class="card-body"><div><strong>요리하기</strong><small>재료를 모아 맛있는 요리</small></div><span class="play">▶</span></div></a>
-  <a class="game-card c7" href="play.html?game=memory"><div class="banner"><span class="art">🃏🧸</span></div><div class="card-body"><div><strong>그림 짝맞추기</strong><small>같은 그림 카드 찾기</small></div><span class="play">▶</span></div></a>
-  <a class="game-card c8" href="play.html?game=poop"><div class="banner"><span class="art">🚽💩</span></div><div class="card-body"><div><strong>응아 치우기</strong><small>꼬마가 다녀간 변기 기억하기</small></div><span class="play">▶</span></div></a>
-  <a class="game-card c9" href="play.html?game=brush"><div class="banner"><span class="art">🪥🐰</span></div><div class="card-body"><div><strong>동물 양치하기</strong><small>동물 친구들의 충치 닦기</small></div><span class="play">▶</span></div></a>
-  <a class="game-card c10" href="tree.html"><div class="banner"><span class="art">🌱🌳</span></div><div class="card-body"><div><strong>나무 심기</strong><small>씨앗을 심고 나만의 숲 만들기</small></div><span class="play">▶</span></div></a>
-  <a class="game-card c11" href="animals.html"><div class="banner"><span class="art">🐰🥕🐼</span></div><div class="card-body"><div><strong>동물 먹이 주기</strong><small>동물들이 좋아하는 음식 찾기</small></div><span class="play">▶</span></div></a>
-  <a class="game-card c12" href="car.html"><div class="banner"><span class="art">🚙🏁</span></div><div class="card-body"><div><strong>자동차 운전</strong><small>자동차를 피해 목적지 도착하기</small></div><span class="play">▶</span></div></a>
- </section>
- <p class="footer">소은이를 위한 작은 놀이터 💗</p>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fffaf0" />
+    <title>소은이 놀이터</title>
+    <link rel="preload" as="font" type="font/woff2" href="assets/garden/jua.woff2" crossorigin />
+    <link rel="stylesheet" href="garden.css" />
+    <link rel="stylesheet" href="home.css" />
+    <script defer src="garden.js"></script>
+    <script defer src="home.js"></script>
+  </head>
+  <body class="home-page">
+    <header class="shell home-nav">
+      <h1>
+        <svg viewBox="0 0 50 50" aria-hidden="true">
+          <path
+            fill="#ff886b"
+            d="M17 13a9 9 0 1 1 17 0 9 9 0 1 1 5 17 9 9 0 1 1-14 10 9 9 0 1 1-14-10 9 9 0 1 1 6-17"
+          />
+          <circle fill="#ffe67d" cx="25" cy="25" r="12" />
+          <path
+            d="M21 22v2m8-2v2m-7 4q3 4 6 0"
+            fill="none"
+            stroke="#603c33"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          /></svg
+        >소은이 놀이터
+      </h1>
+      <button id="book" aria-label="내 스티커 열기">
+        <span aria-hidden="true">★</span> <span class="nav-label">스티커</span> <b id="count"></b>
+      </button>
+      <button id="sound" aria-label="소리 끄기"></button>
+      <button id="parent" aria-label="보호자 설정">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="7" r="4" />
+          <path d="M4 21v-2a8 6 0 0 1 16 0v2" /></svg
+        ><span class="nav-label">보호자</span>
+      </button>
+    </header>
+    <main class="shell">
+      <section class="meadow">
+        <div class="welcome">
+          <div class="trail">
+            오늘의 놀이
+            <div id="dots"></div>
+          </div>
+          <h2 id="greeting">소은아, 같이 놀자!</h2>
+          <a id="today"></a>
+        </div>
+        <button id="friends" aria-label="토끼와 병아리 인사 듣기"></button>
+      </section>
+      <nav aria-label="놀이 종류" id="filters"></nav>
+      <section id="cards" aria-label="놀이 고르기"></section>
+    </main>
+    <dialog id="popup" aria-labelledby="popup-title">
+      <button id="close" aria-label="닫기">×</button>
+      <h2 id="popup-title"></h2>
+      <div id="contents"></div>
+    </dialog>
+  </body>
 </html>

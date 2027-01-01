@@ -1,0 +1,130 @@
+(() => {
+  const { games, ids, url, read, save, day, art, speak } = Garden;
+  const el = (id) => document.getElementById(id);
+  const selected = (id) => !!read(id);
+  const thumb = (id) => `<img src="assets/garden/${id}.webp" alt="" width="320" height="210">`;
+  const colors = [
+    '#e0edff',
+    '#ffe6ee',
+    '#d6f5e5',
+    '#ede6ff',
+    '#fff1ca',
+    '#ffe4d7',
+    '#e6e4ff',
+    '#ffedce',
+    '#d7f4fb',
+    '#dff4d0',
+    '#ffe3da',
+    '#dcecff',
+  ];
+  let filter = '모두';
+  // Mix movement, expression and exploration. Every game remains available.
+  function today() {
+    const d = new Date();
+    const key = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    return [
+      ['writing', 'cooking', 'drawing', 'animals'],
+      ['number', 'spot', 'tree', 'memory'],
+      ['rabbit', 'poop', 'brush', 'car'],
+    ].map((group, i) => group[(key + i) % 4]);
+  }
+  function refresh() {
+    const path = today(),
+      next = path.find((id) => read(id) !== day());
+    el('count').textContent = ids.filter(selected).length;
+    el('dots').innerHTML = path
+      .map(
+        (id) =>
+          `<a href="${url(id)}" aria-label="${games[id][0]}${read(id) === day() ? ' 완료' : ''}" class="${read(id) === day() ? 'done' : ''}">★</a>`,
+      )
+      .join('');
+    el('greeting').textContent = next ? '소은아, 같이 놀자!' : '오늘도 해냈어!';
+    el('today').innerHTML = (next ? games[next][0] : '쉬었다 또 만나') + ' <span>▶</span>';
+    el('today').href = next ? url(next) : '#stickers';
+    el('today').onclick = next
+      ? null
+      : (e) => {
+          e.preventDefault();
+          album();
+        };
+    el('cards').innerHTML = ids
+      .map((id, i) => {
+        const [name, group] = games[id];
+        if (filter !== '모두' && filter !== group) return '';
+        return `<a class="toy" href="${url(id)}" style="--tone:${colors[i]}" data-id="${id}">
+        <div>${thumb(id)}</div><strong>${name}</strong>${selected(id) ? '<i aria-label="스티커 획득">★</i>' : ''}</a>`;
+      })
+      .join('');
+    const on = read('sound') !== 'off';
+    el('sound').setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기');
+    el('sound').innerHTML =
+      `<svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM${on ? '16 9q3 3 0 6m3-9q5 6 0 12' : '17 10l5 5m0-5l-5 5'}"/></svg>`;
+  }
+  function open(title, html) {
+    el('popup-title').textContent = title;
+    el('contents').innerHTML = html;
+    el('popup').showModal();
+  }
+  function album() {
+    const count = ids.filter(selected).length;
+    open(
+      '내 스티커　' + count + ' / 12',
+      `<p>${count === 12 ? '모두 모았어! 가장 재미있던 놀이는 뭐였어?' : '놀이를 하나 마칠 때마다 스티커가 생겨!'}</p>
+      <div class="album">${ids.map((id) => `<a href="${url(id)}" class="${selected(id) ? 'won' : ''}">${thumb(id)}${games[id][0]}</a>`).join('')}</div>
+      <p>${Garden.persistent ? '이 브라우저에만 저장돼요.' : '저장 공간이 잠겨 있어 기록이 사라질 수 있어요.'}</p>`,
+    );
+  }
+  function family() {
+    open(
+      '함께 놀아요',
+      `<h3>놀이 속도</h3>
+      <div class="pace"><button data-level="easy">천천히</button><button data-level="challenge">도전</button></div>
+      <p>천천히에서는 토끼를 시간 제한 없이 잡고, 숫자를 1부터 5까지 세면서 시작해요. 도전에서는 토끼 잡기에 시간 제한이 생기고 더 많은 짝을 찾아요. 글씨 인식과 점선 따라 그리기 점수도 확인할 수 있어요.</p>
+      <h3>오늘 나눌 이야기</h3>${today()
+        .map((id) => `<p class="talk"><b>${games[id][0]} · ${games[id][2]}</b>${games[id][7]}</p>`)
+        .join('')}
+      <p>놀이 순서는 아이가 정해요. 힘들어하면 언제든 쉬어도 좋아요. 스티커와 설정은 이 브라우저에만 저장해요. 소리를 꺼도 듣기 버튼과 글자 그림을 직접 누르면 기기가 한 번 읽어 줘요. 손글씨 판독은 처음에 외부 모델 파일을 내려받아 기기에서 처리해요.</p>`,
+    );
+    const mark = () =>
+      document
+        .querySelectorAll('[data-level]')
+        .forEach((b) => b.setAttribute('aria-pressed', b.dataset.level === (read('level') || 'easy')));
+    mark();
+    document.querySelectorAll('[data-level]').forEach(
+      (b) =>
+        (b.onclick = () => {
+          save('level', b.dataset.level);
+          mark();
+        }),
+    );
+  }
+  for (const name of ['모두', ...new Set(ids.map((id) => games[id][1]))]) {
+    const btn = document.createElement('button');
+    btn.textContent = name;
+    btn.setAttribute('aria-pressed', name === filter);
+    btn.onclick = () => {
+      filter = name;
+      for (const b of el('filters').children) b.setAttribute('aria-pressed', b === btn);
+      refresh();
+    };
+    el('filters').append(btn);
+  }
+  el('friends').innerHTML = art('friends');
+  el('friends').onclick = () => {
+    speak('안녕 소은아! 오늘은 어떤 놀이를 해 볼까?');
+    if (!Garden.reduce.matches)
+      el('friends').animate([{ translate: '0 0' }, { translate: '0 -8%' }, { translate: '0 0' }], {
+        duration: 420,
+      });
+  };
+  el('sound').onclick = () => {
+    Garden.sound(read('sound') === 'off');
+    refresh();
+    speak('같이 놀자!');
+  };
+  el('book').onclick = album;
+  el('parent').onclick = family;
+  el('close').onclick = () => el('popup').close();
+  window.addEventListener('pageshow', refresh);
+  refresh();
+})();

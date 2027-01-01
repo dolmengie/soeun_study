@@ -58,6 +58,8 @@ button:focus-visible{outline:4px solid #ffbd54;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 .sound-toggle{width:38px;height:38px;flex:0 0 38px;padding:0;border:2px solid #fff;border-radius:13px;background:#fff;box-shadow:0 4px 0 #d7e8d7;font-size:19px;display:grid;place-items:center;touch-action:manipulation}.sound-toggle.muted{opacity:.65;background:#edf0ed}@media(max-width:390px){.sound-toggle{width:33px;height:33px;flex-basis:33px;font-size:17px}}
 </style>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js"></script>
 </head>
 <body>
 <div class="app">
@@ -73,7 +75,7 @@ button:focus-visible{outline:4px solid #ffbd54;outline-offset:3px}
   <div class="plots" id="plots"></div>
  </section>
  <section class="tray">
-  <div class="tray-card"><div class="tray-title">🌰 나무 씨앗 <small>맞는 구멍에 끌어다 놓아요</small></div><div class="seeds" id="seeds"></div></div>
+  <div class="tray-card"><div class="tray-title">🌰 나무 씨앗 <small>그림이 같은 곳을 찾아요</small></div><div class="seeds" id="seeds"></div></div>
   <div class="tray-card"><div class="tray-title">🧺 나무 돌보기 <small>물 → 거름 → 햇빛</small></div><div class="tools" id="tools"></div></div>
  </section>
  <div class="tip" id="tip" aria-live="polite">씨앗을 손가락으로 꾹 눌러 구멍까지 끌어다 놓으세요!</div>
@@ -82,35 +84,7 @@ button:focus-visible{outline:4px solid #ffbd54;outline-offset:3px}
 <div class="overlay" id="winOverlay" role="dialog" aria-modal="true" aria-labelledby="winTitle">
  <div class="win-card"><div class="forest" id="forestArt">🌳🌲🌳</div><h2 id="winTitle">멋진 숲이 완성됐어요!</h2><p id="winText">소은이가 나무를 모두 키웠어요!</p><button class="primary" id="nextBtn">다음 스테이지 🌱</button><button class="secondary" id="homeBtn">놀이터로</button></div>
 </div>
-<script id="soeun-audio-engine">
-(()=>{'use strict';
-let ctx=null,master=null,muted=false,started=false,timer=null,nextNote=0,noteIndex=0,firstStartAt=0;
-const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,659.25,783.99,1046.5,783.99,698.46,659.25,587.33,523.25];
-const bass=[261.63,196,220,174.61];
-const tracks=['https://wsos.app/media/music/bubble-wand-bounce.m4a','https://wsos.app/media/music/tin-whistle-march.m4a','https://wsos.app/media/music/crayon-box-sunshine.m4a'];
-let trackIndex=0,bgm=new Audio();bgm.preload='auto';bgm.volume=.28;
-function init(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();master=ctx.createGain();master.gain.value=.58;master.connect(ctx.destination);}
-function tone(freq,when,duration,volume=.12,wave='triangle',endFreq=null){if(!ctx||muted)return;const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=wave;osc.frequency.setValueAtTime(freq,when);if(endFreq)osc.frequency.exponentialRampToValueAtTime(endFreq,when+duration);gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.018);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.025);}
-function schedule(){if(!ctx||muted||document.hidden)return;const now=ctx.currentTime;while(nextNote<now+.55){const i=noteIndex++%melody.length;tone(melody[i],nextNote,.22,.045,'triangle');if(i%4===0)tone(bass[Math.floor(i/4)%bass.length],nextNote,.34,.035,'sine');nextNote+=.28;}}
-function fallbackStart(){if(!ctx||muted||timer)return;nextNote=ctx.currentTime+.08;timer=setInterval(schedule,100);}
-function playTrack(){if(muted||document.hidden)return;if(!bgm.src)bgm.src=tracks[trackIndex];bgm.play().then(()=>{if(timer){clearInterval(timer);timer=null;}}).catch(()=>fallbackStart());}
-bgm.addEventListener('ended',()=>{if(muted)return;trackIndex=(trackIndex+1)%tracks.length;bgm.src=tracks[trackIndex];playTrack();});
-bgm.addEventListener('error',()=>{if(!muted)fallbackStart();});
-function start(){init();if(!ctx)return;ctx.resume();if(!started){started=true;}playTrack();firstStartAt=performance.now();updateButton();}
-function updateButton(){const b=document.getElementById('soeunSoundToggle');if(b){b.textContent=muted?'🔇':'🔊';b.setAttribute('aria-label',muted?'소리 켜기':'소리 끄기');b.title=muted?'소리 켜기':'소리 끄기';b.classList.toggle('muted',muted);}}
-function sfx(name){if(!started)start();if(!ctx||muted)return;const t=ctx.currentTime+.01;
-const seq={pick:[[880,0,.09,.09],[1175,.07,.12,.07]],plant:[[523,0,.12,.12],[659,.1,.13,.12],[784,.2,.18,.1]],water:[[988,0,.08,.07],[1318,.08,.11,.08],[1568,.16,.16,.06]],fertilizer:[[392,0,.12,.1],[494,.1,.12,.1],[659,.2,.18,.09]],sun:[[659,0,.12,.08],[784,.1,.12,.09],[988,.2,.25,.1]],grow:[[523,0,.13,.1],[659,.11,.13,.1],[784,.22,.13,.1],[1047,.33,.28,.11]],eat:[[740,0,.08,.1],[988,.07,.14,.1]],wrong:[[220,0,.18,.1],[196,.12,.2,.08]],drive:[[196,0,.24,.07]],crash:[[180,0,.22,.13],[120,.08,.28,.12]],win:[[523,0,.14,.11],[659,.13,.14,.11],[784,.26,.14,.11],[1047,.39,.3,.12],[784,.72,.14,.09],[1047,.86,.38,.12]],toggle:[[784,0,.1,.08],[988,.1,.13,.08]]};
-(seq[name]||[]).forEach(([f,off,d,v])=>tone(f,t+off,d,v,name==='drive'?'sawtooth':'triangle',name==='drive'?330:null));
-}
-const header=document.querySelector('.topbar,.top');if(header&&!document.getElementById('soeunSoundToggle')){const b=document.createElement('button');b.id='soeunSoundToggle';b.className='sound-toggle';b.type='button';b.textContent='🔊';b.setAttribute('aria-label','소리 끄기');b.title='소리 끄기';header.appendChild(b);b.addEventListener('click',()=>{if(performance.now()-firstStartAt<500)return;if(!started){start();return;}muted=!muted;if(ctx)master.gain.setTargetAtTime(muted?0:.58,ctx.currentTime,.04);if(muted){bgm.pause();if(timer){clearInterval(timer);timer=null;}}else{playTrack();sfx('toggle');}updateButton();});}
-// 다른 게임과 동일하게 페이지 진입 즉시 배경음악 재생을 시도한다.
-start();
-document.addEventListener('pointerdown',()=>{if(!started)start();},{capture:true,once:true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm.pause();if(timer){clearInterval(timer);timer=null;}}else if(started&&!muted){if(ctx&&ctx.state==='suspended')ctx.resume();playTrack();}});
-window.addEventListener('pagehide',()=>bgm.pause());
-window.soeunAudio={play:sfx};
-})();
-</script>
+<script src="game-audio.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -130,13 +104,14 @@ let stage=1,plots=[],selectedSeed=null,selectedTool=null,drag=null,toastTimer=nu
 const countForStage=n=>Math.min(n,8);
 function makeStage(){
  const count=countForStage(stage);
+ $('plots').style.setProperty('--cols',Math.min(3,count));
  plots=Array.from({length:count},(_,i)=>({tree:TREES[i],seeded:false,step:0,done:false}));
  selectedSeed=null;selectedTool=null;
- $('stageLabel').textContent='STAGE '+stage;
+ $('stageLabel').textContent='단계 '+stage;
  $('missionText').textContent=stage===1?'씨앗을 심고 물·거름·햇빛을 주세요!':'나무 '+count+'그루를 모두 키워 숲을 완성해요!';
  $('progressText').textContent='0 / '+count;$('progressBar').style.width='0%';
  render();
- $('tip').textContent='씨앗을 꾹 눌러 같은 나무 이름의 구멍에 끌어다 놓으세요!';
+ $('tip').textContent='씨앗을 누르고 같은 그림의 땅을 눌러 봐!';
 }
 function render(){
  $('plots').innerHTML=plots.map((p,i)=>{
@@ -145,10 +120,10 @@ function render(){
   const state=p.done?'다 자랐어요!':!p.seeded?'씨앗을 기다려요':TOOLS[p.step].name+' 차례!';
   return '<button class="plot '+(p.done?'done':'')+'" data-plot="'+i+'" aria-label="'+p.tree.name+' 심기 자리">'+
    '<div class="badges">'+badges+'</div>'+plant+'<div class="soil '+(!p.seeded?'empty':'')+'"></div>'+
-   '<div class="plot-name"><span class="tree-icon" aria-hidden="true">'+p.tree.icon+'</span><span>'+p.tree.name+'</span></div><div class="plot-state">'+state+'</div></button>';
+   '<div class="plot-name"><span class="tree-icon" aria-hidden="true">'+(p.seeded?p.tree.icon:p.tree.seed)+'</span><span>'+p.tree.name+'</span></div><div class="plot-state">'+state+'</div></button>';
  }).join('');
  $('seeds').innerHTML=plots.map((p,i)=>'<button class="seed '+(p.seeded?'used':'')+' '+(selectedSeed===i?'selected':'')+'" data-seed="'+i+'" '+(p.seeded?'disabled':'')+'><span class="emoji">'+p.tree.seed+'</span><small>'+p.tree.name+'</small></button>').join('');
- $('tools').innerHTML=TOOLS.map((t,i)=>'<button class="tool '+(selectedTool===i?'selected':'')+' '+(plots.every(p=>!p.seeded||p.step>i||p.done)?'locked':'')+'" data-tool="'+i+'"><span class="emoji">'+t.emoji+'</span><small>'+t.name+'</small></button>').join('');
+ $('tools').innerHTML=TOOLS.map((t,i)=>'<button class="tool '+(selectedTool===i?'selected':'')+' '+(plots.every(p=>!p.seeded||p.step!==i||p.done)?'locked':'')+'" data-tool="'+i+'"><span class="emoji">'+t.emoji+'</span><small>'+t.name+'</small></button>').join('');
 }
 function updateProgress(){
  const done=plots.filter(p=>p.done).length,total=plots.length;
@@ -176,11 +151,22 @@ function onPlot(index){
  if(selectedSeed!==null){plantSeed(index,selectedSeed);return}
  if(selectedTool!==null){applyTool(index,selectedTool);return}
  const p=plots[index];
- say(!p.seeded?'아래 씨앗을 꾹 눌러 이 구멍에 끌어다 놓으세요!':p.done?'멋진 나무가 자랐어요!':'아래에서 '+TOOLS[p.step].name+' 도구를 선택해 주세요!');
+ say(!p.seeded?'씨앗을 누른 뒤 이곳을 눌러 봐!':p.done?'멋진 나무가 자랐어요!':'아래에서 '+TOOLS[p.step].name+' 도구를 선택해 주세요!');
 }
 $('plots').addEventListener('click',e=>{const b=e.target.closest('[data-plot]');if(b)onPlot(Number(b.dataset.plot))});
 function point(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-plot]')}
+for(const kind of ['seed','tool']){
+ $(kind+'s').addEventListener('click',e=>{
+  const b=e.target.closest('[data-'+kind+']');
+  if(!b||b.disabled)return;
+  selectedSeed=kind==='seed'?Number(b.dataset.seed):null;
+  selectedTool=kind==='tool'?Number(b.dataset.tool):null;
+  render();
+  $('tip').textContent=kind==='seed'?'같은 그림의 땅을 톡!':'나무를 키울 자리를 눌러 봐!';
+ });
+}
 function startDrag(e,kind,index,source){
+ if(drag)return;
  if(e.button!==undefined&&e.button!==0)return;
  drag={kind,index,pointerId:e.pointerId};const item=kind==='seed'?plots[index].tree.seed:TOOLS[index].emoji;
  $('ghost').textContent=item;$('ghost').style.display='block';moveGhost(e);
@@ -188,7 +174,7 @@ function startDrag(e,kind,index,source){
 }
 function moveGhost(e){$('ghost').style.left=e.clientX+'px';$('ghost').style.top=e.clientY+'px'}
 function finishDrag(e){
- if(!drag)return;const d=drag;drag=null;$('ghost').style.display='none';
+ if(!drag||e.pointerId!==drag.pointerId)return;const d=drag;drag=null;$('ghost').style.display='none';
  const target=point(e);if(!target)return;
  const plotIndex=Number(target.dataset.plot);
  if(d.kind==='seed')plantSeed(plotIndex,d.index);else applyTool(plotIndex,d.index);
@@ -199,6 +185,7 @@ window.addEventListener('pointermove',e=>{if(drag)moveGhost(e)});
 window.addEventListener('pointerup',finishDrag);
 window.addEventListener('pointercancel',()=>{drag=null;$('ghost').style.display='none'});
 function showWin(){
+ Garden.award();
  window.soeunAudio?.play('win');
  if($('winOverlay').classList.contains('show'))return;
  $('forestArt').textContent=plots.map(p=>p.tree.tree).join(' ');
@@ -207,8 +194,9 @@ function showWin(){
 }
 $('nextBtn').addEventListener('click',()=>{stage=stage>=TREES.length?1:stage+1;$('winOverlay').classList.remove('show');makeStage()});
 $('homeBtn').addEventListener('click',()=>location.href='index.html');
-makeStage();
+Garden.begin('tree',makeStage);
 })();
 </script>
 </body>
+
 </html>
