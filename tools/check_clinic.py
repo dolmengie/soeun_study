@@ -54,6 +54,13 @@ def exercise(w,h):
         rinse(p)
         assert p.evaluate("LifePath.total('brush')===1")
         p.wait_for_function("document.activeElement.id==='brushContinue'")
+        # A delayed compatibility mouse event has no corresponding press on the sheet.
+        assert p.evaluate('''()=>{
+          const again=document.getElementById("brushAgain")
+          const prevented=!again.dispatchEvent(new MouseEvent("mousedown",{bubbles:true,cancelable:true,detail:1}))
+          again.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,detail:1}))
+          return prevented && document.activeElement.id==="brushContinue" && document.querySelector("#brushResult.show")!==null
+        }''')
         p.keyboard.press('Shift+Tab')
         assert not p.evaluate("document.activeElement.closest('.brush-bottom,.brush-tools')!==null")
         p.tap('#brushAgain')

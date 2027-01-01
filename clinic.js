@@ -152,6 +152,10 @@ const brushStart = (() => {
   // Only a fresh press on this sheet or keyboard activation may follow a link.
   let sheetPressed=false;
   $('brushResult').onpointerdown=()=>{sheetPressed=true};
+  // A synthesized mousedown can move focus before the click guard runs.
+  $('brushResult').addEventListener('mousedown',e=>{
+    if (!sheetPressed) e.preventDefault();
+  },true);
   $('brushResult').addEventListener('click',e=>{
     if(e.detail && !sheetPressed){e.preventDefault();e.stopPropagation()}
     sheetPressed=false;
