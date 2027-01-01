@@ -967,12 +967,15 @@ body.forest-mode :is(.seed, .tool) .emoji {
     grid-template-rows: repeat(var(--itemRows), minmax(0, 1fr)) !important;
   }
   body #numberGame #numberItems .number-item {
-    font-size: min(calc(55cqh / var(--itemRows)), 20cqw) !important;
+    font-size: max(22px, min(calc(55cqh / var(--itemRows)), 20cqw)) !important;
     min-height: 0;
     min-width: 0;
   }
 }
 @media (max-height: 650px) and (orientation: portrait) {
+  body #numberGame .number-work {
+    grid-template-rows: minmax(0, 1.1fr) minmax(0, 0.9fr) !important;
+  }
   body #numberGame .number-picture-card {
     padding: 5px !important;
     gap: 5px !important;
@@ -1067,5 +1070,53 @@ body[data-game='writing'] #word .sound-tile {
   }
   body #cookingGame .cooking-intro #cookingIntroDish {
     font-size: 55px !important;
+  }
+}
+body #numberGame .number-picture-card {
+  background:
+    url(assets/orchard/orchard.webp) center bottom/auto 100% no-repeat,
+    linear-gradient(#83dcff, #fff6ce 65%, #97da56 65%) !important;
+}
+body #numberGame #goMarket,
+body #numberWin #shareFruit {
+  background: #2e7367;
+  color: white;
+  display: inline-block;
+  border-radius: 14px;
+  text-decoration: none;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+body #numberWin .face img {
+  height: min(22vh, 175px);
+  display: block;
+  margin: auto;
+}
+body #numberWin .number-win-card {
+  max-height: 95dvh;
+  overflow: auto;
+}
+body #numberWin .number-routes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+body #numberWin :is(#numberNext, #shareFruit) {
+  font:
+    clamp(16px, 4vmin, 20px) Garden,
+    sans-serif;
+  padding: 11px;
+  white-space: nowrap;
+}
+@media (max-height: 465px) {
+  body #numberWin .number-win-card {
+    padding: 8px;
+  }
+  body #numberWin .number-win-card :is(h3, p) {
+    margin: 4px;
+  }
+  body #numberGame #goMarket {
+    padding: 4px;
   }
 }

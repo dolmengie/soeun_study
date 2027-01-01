@@ -201,16 +201,24 @@ const Garden = (() => {
     clearTimeout(timer);
     timer = setTimeout(() => (toast.hidden = true), 2200);
   }
-  function begin(id, launch) {
+  function begin(id, launch, lesson) {
     current = id;
     document.body.dataset.game = id;
-    const [name, , , one, two, from, to] = games[id];
+    const [title, , , first, second, start, end] = games[id];
+    const { name, one, two, from, to } = lesson || {
+      name: title,
+      one: first,
+      two: second,
+      from: start,
+      to: end,
+    };
+    const figure = lesson?.image ? '<img src="' + lesson.image + '" alt="">' : art(id);
     const guide = document.createElement('dialog');
     guide.className = 'garden-guide';
     guide.setAttribute('aria-labelledby', 'gardenTitle');
     guide.innerHTML = `<a class="garden-back" href="index.html" aria-label="놀이터로 돌아가기">‹</a>
       <button type="button" class="garden-voice" aria-label="설명 다시 듣기">🔊</button>
-      <div class="garden-figure">${art(id)}</div>
+      <div class="garden-figure">${figure}</div>
       <div><h2 id="gardenTitle">${name}</h2>
       <div class="garden-demo" aria-hidden="true"><span>${from}</span> → <span>${to}</span></div>
       <p>${one}<br>${two}</p>

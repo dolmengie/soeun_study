@@ -47,7 +47,18 @@
     if (!started) start();
     if (!ctx || muted) return;
     const t = ctx.currentTime + 0.01;
+    if (name === 'passFruit') {
+      // Light lift, then a soft impact at the end of the arc.
+      if (!Garden.reduce.matches) tone(380, t, 0.13, 0.118, 'sine', 730);
+      tone(270, t + (Garden.reduce.matches ? 0 : 0.39), 0.18, 0.154, 'sine', 108);
+      return;
+    }
     const seq = {
+      delivered: [
+        [523, 0, 0.14, 0.11],
+        [784, 0.1, 0.16, 0.11],
+        [1047, 0.21, 0.24, 0.097],
+      ],
       pick: [
         [880, 0, 0.09, 0.09],
         [1175, 0.07, 0.12, 0.07],
