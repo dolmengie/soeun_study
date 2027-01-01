@@ -818,9 +818,11 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
 </style>
 <link rel="stylesheet" href="./responsive.css">
 <link rel="preload" as="style" href="garden.css">
-<script src="garden.js?v=market"></script>
+<script src="garden.js?v=studio1"></script>
 <script src="orchard-path.js"></script>
-<script src="world.js?v=garden13"></script>
+<script src="life-path.js"></script>
+<script src="studio.js"></script>
+<script src="world.js?v=studio2"></script>
 </head>
 <body>
 <main>
@@ -865,12 +867,12 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
 <section id="numberWin" class="number-win"><div class="number-fireworks"></div><div class="number-win-card"><div class="face"><img alt="" loading="lazy" src="assets/orchard/bunny.webp"></div><h3>정답이야!</h3><p id="numberWinText">정말 잘했어!</p><div class="number-routes"><button id="numberNext">더 세어 보기</button><a id="shareFruit" href="orchard.html?round=1">나눠 담기 ▶</a></div></div></section>
 <section id="cookingGame" class="cooking-game">
  <div class="cooking-panel intro">
-  <header class="cooking-head"><div><div class="spot-kicker">👩‍🍳 소은이 꼬마 요리사</div><h2>오늘의 요리 미션!</h2></div><button id="cookingClose" class="rabbit-close">✕</button></header>
+  <header class="cooking-head"><div><div class="spot-kicker">숲속 주방</div><h2>곰돌이 식당</h2></div><button id="cookingClose" class="rabbit-close">✕</button></header>
   <div class="cooking-stats"><b id="cookingStage">요리 1</b><span id="cookingRecipe">오늘 만들 요리를 확인해 봐!</span><span id="cookingStep">준비!</span></div>
-  <div class="cooking-intro"><div class="cooking-intro-dish" id="cookingIntroDish">🍕</div><div class="cooking-intro-title" id="cookingIntroTitle">피자를 만들어요!</div><div class="cooking-intro-desc">어떤 재료가 들어갈까?</div><div class="cooking-intro-ingredients" id="cookingIntroIngredients"></div><button id="cookingBegin" class="cooking-begin">👩‍🍳 요리 시작!</button></div>
-  <div class="cooking-guide"><div id="cookingInstruction" class="cooking-instruction">필요한 재료를 냄비에 넣어 줘!</div><div id="cookingSub" class="cooking-sub">재료를 손가락으로 꾹 누르고 끌어와!</div></div>
+  <div class="cooking-intro"><div class="cooking-intro-dish" id="cookingIntroDish">🍕</div><div class="cooking-intro-title" id="cookingIntroTitle">피자를 만들어요!</div><div class="cooking-intro-desc">어떤 재료가 들어갈까?</div><div class="cooking-intro-ingredients" id="cookingIntroIngredients"></div><button id="cookingBegin" class="cooking-begin">요리 시작 ▶</button></div>
+  <div class="cooking-guide"><div id="cookingInstruction" class="cooking-instruction">필요한 재료를 냄비에 넣어 줘!</div><button id="cookingSub" type="button" class="cooking-sub">힌트 듣기</button></div>
   <div class="cooking-main">
-   <div class="cooking-scene"><div class="cooking-chef"><img loading="lazy" src="assets/garden/cooking.webp" alt=""></div><div id="cookingDish" class="cooking-dish cooking-drop">🍲</div><div id="cookingSceneLabel" class="cooking-scene-label">재료를 이곳에 끌어다 놓아!</div><div id="cookingAdded" class="cooking-added"></div></div>
+   <div class="cooking-scene"><div class="cooking-chef"></div><div id="cookingDish" class="cooking-dish cooking-drop">🍲</div><div id="cookingSceneLabel" class="cooking-scene-label">재료를 이곳에 끌어다 놓아!</div><div id="cookingAdded" class="cooking-added"></div></div>
    <div class="cooking-work"><div id="cookingOptions" class="cooking-options"></div><div id="cookingFeedback" class="cooking-feedback">재료를 냄비에 쏙 넣어 보자! 😊</div></div>
   </div>
   <div class="cooking-bottom"><div id="cookingProgress" class="cooking-progress"></div><span>재료를 모두 넣으면 요리 완성! ⭐</span></div>
@@ -889,17 +891,17 @@ body>#result.show,body>#drawFail.show,body>#drawWin.show,.draw-fail.show,.draw-w
 </section>
 <section id="poopGame" class="poop-game">
  <div class="poop-panel">
-  <header class="poop-head"><div><div class="spot-kicker">🚽 소은이 깨끗이 청소 놀이</div><h2>응아한 곳 물 내리기!</h2></div><button id="poopClose" class="rabbit-close">✕</button></header>
+  <header class="poop-head"><div><div class="spot-kicker">🚽 소은이 깨끗이 청소 놀이</div><h2>토끼의 화장실</h2></div><button id="poopClose" class="rabbit-close">✕</button></header>
   <div class="poop-stats"><b id="poopStage">단계 1</b><span id="poopCount">응아 1개 남음</span><span id="poopToilets">변기 3개</span></div>
   <p id="poopMessage" class="poop-message">응아가 있는 변기를 찾아 눌러 물을 내려줘!</p>
   <div id="poopBoard" class="poop-board"></div>
-  <div class="poop-bottom"><span>💩 있는 변기만 눌러야 해!</span><button id="poopStart" class="poop-start">게임 시작!</button><button id="poopNext" class="poop-start" hidden>다음 단계 ➜</button></div>
+  <div class="poop-bottom"><button type="button" id="replayVisit" hidden>↺ 다시 보기</button><button id="poopStart" class="poop-start">게임 시작!</button><button id="poopNext" class="poop-start" hidden>다음 단계 ➜</button></div>
   <div id="poopResult" class="poop-result"><div id="poopResultFace">🎉</div><h3 id="poopResultTitle">잘했어!</h3><p id="poopResultText"></p><button id="poopRetry" class="poop-start">다시 도전하기</button></div>
  </div>
 </section>
 <section id="brushGame" class="brush-game">
  <div class="brush-panel">
-  <header class="brush-head"><div><div class="spot-kicker">🪥 소은이 동물 치과 놀이</div><h2>반짝반짝 양치하기!</h2></div><button id="brushClose" class="rabbit-close">✕</button></header>
+  <header class="brush-head"><div><div class="spot-kicker">🪥 소은이 동물 치과 놀이</div><h2>반짝 치과</h2></div><button id="brushClose" class="rabbit-close">✕</button></header>
   <div class="brush-stats"><b id="brushStage">단계 1</b><span id="brushProgress">깨끗한 이빨 0 / 6</span><span id="brushAnimalName">아기 사자</span></div>
   <p id="brushMessage" class="brush-message">치약을 칫솔에 묻히고 썩은 이를 문질러 줘!</p>
   <div class="brush-scene" id="brushScene">
@@ -1163,7 +1165,7 @@ const cookingRecipes=[
  {name:'맛있는 피자',dish:'🍕',finish:'🍕🧀',ingredients:[['🍞','도우'],['🍅','토마토'],['🧀','치즈'],['🫑','피망'],['🍄','버섯'],['🫒','올리브'],['🌽','옥수수']]},
  {name:'토마토 수프',dish:'🍲',finish:'🍲🍅',ingredients:[['🍅','토마토'],['🥕','당근'],['🧅','양파'],['🥔','감자'],['🥦','브로콜리'],['🌽','옥수수'],['🧄','마늘']]},
  {name:'달콤한 샌드위치',dish:'🥪',finish:'🥪🍅',ingredients:[['🍞','빵'],['🥬','상추'],['🧀','치즈'],['🍅','토마토'],['🥒','오이'],['🥚','달걀'],['🥓','베이컨']]},
- {name:'김밥 만들기',dish:'🍙',finish:'🍙🥕',ingredients:[['🍚','밥'],['🌿','김'],['🥕','당근'],['🥒','오이'],['🥚','달걀'],['🥬','시금치'],['🌭','햄']]},
+ {name:'꼬마 김밥',dish:'🍙',finish:'🍙🥕',ingredients:[['🍚','밥'],['김','김'],['🥕','당근'],['🥒','오이'],['🥚','달걀'],['🥬','시금치'],['🌭','햄']]},
  {name:'맛있는 볶음밥',dish:'🍛',finish:'🍛🥕',ingredients:[['🍚','밥'],['🥕','당근'],['🧅','양파'],['🥚','달걀'],['🌽','옥수수'],['🫛','완두콩'],['🍤','새우']]}
 ];
 let cookingStage=1,cookingRecipe=null,cookingAdded=[],cookingDrag=null,cookingIntroPending=true;
@@ -1175,19 +1177,24 @@ function cookingShowIntro(){
  $('cookingStage').textContent='요리 '+cookingStage;
  $('cookingRecipe').textContent='오늘의 메뉴: '+cookingRecipe.name;
  $('cookingStep').textContent='준비!';
- $('cookingIntroDish').textContent=cookingRecipe.dish;
+ $('cookingIntroDish').innerHTML=Studio.showPlate();
+ document.querySelector('.cooking-intro-desc').textContent=cookingStage===1?'재료를 찾아서 담아 줘!':'왼쪽부터 차례대로 기억해 봐!';
+ $('cookingBegin').textContent=cookingStage===1?'요리 시작 ▶':'기억했어 ▶';
+ document.querySelector('.cooking-chef').innerHTML=Studio.actor(18,'cook');
  $('cookingIntroTitle').textContent=cookingRecipe.name+' 만들기!';
- $('cookingIntroIngredients').innerHTML=cookingRecipe.ingredients.map(x=>'<span>'+World.pic(x[0])+' '+x[1]+'</span>').join('');
+ $('cookingIntroIngredients').innerHTML=cookingRecipe.ingredients.map((x,i)=>'<span>'+(i+1)+' '+World.pic(x[0])+' '+x[1]+'</span>').join('');
  $('cookingResult').classList.remove('show');
 }
 function cookingPickRecipe(){
+ LifePath.enter('cooking',cookingStage);
  cookingRecipe=cookingRecipes[(cookingStage-1)%cookingRecipes.length];
  cookingRecipe={...cookingRecipe,ingredients:cookingRecipe.ingredients.slice(0,Math.min(2+cookingStage,7))};
  cookingAdded=[];cookingShowIntro()
 }
-function cookingStart(){cookingStage=1;$('cookingGame').classList.add('show');cookingPickRecipe()}
-function cookingNew(){cookingStage++;cookingPickRecipe()}
+function cookingStart(){cookingStage=LifePath.initial('cooking');$('cookingGame').classList.add('show');cookingPickRecipe()}
+function cookingNew(){cookingStage=cookingStage%cookingRecipes.length+1;cookingPickRecipe()}
 let recipeChoices;
+$('cookingSub').onclick=Studio.recipe;
 function cookingBegin(){
  recipeChoices=null;
  const panel=document.querySelector('#cookingGame .cooking-panel');
@@ -1195,10 +1202,11 @@ function cookingBegin(){
  panel.classList.remove('intro');panel.classList.add('playing');
  if(intro){intro.hidden=true;intro.style.setProperty('display','none','important')}
  cookingAdded=[];$('cookingDish').innerHTML='<img alt="그릇" src="assets/world/scene-bowl.webp">';
- $('cookingAdded').textContent='';$('cookingSceneLabel').textContent='재료를 냄비에 넣어 줘!';
+ $('cookingAdded').textContent='';$('cookingSceneLabel').textContent='그릇에 쏙 담아 줘!';
  $('cookingInstruction').textContent='필요한 재료를 냄비에 넣어 줘!';
  $('cookingSub').textContent='재료를 누르거나 냄비로 끌어와!';
- $('cookingFeedback').textContent='재료를 냄비에 쏙 넣어 보자! 😊';
+ $('cookingFeedback').textContent=cookingStage===1?'재료를 누르거나 그릇에 끌어와!':'기억한 차례대로 담아 줘!';
+ if(cookingStage>1)Garden.speak('첫 번째 재료부터 차례대로 넣어 줘!');
  cookingRenderIngredients();
 }
 function cookingRenderIngredients(){
@@ -1206,7 +1214,7 @@ function cookingRenderIngredients(){
  const needed=cookingRecipe.ingredients;
  const decoys=extra.filter(x=>!needed.some(y=>y[0]===x[0])).slice(0,Math.max(0,5-needed.length));
  const choices=recipeChoices??=memoryShuffle([...needed,...decoys]);
- if(Garden.easy)$('cookingInstruction').innerHTML='남은 재료  '+needed.filter(x=>!cookingAdded.some(y=>x[0]===y[0])).map(x=>'<span role="img" aria-label="'+x[1]+'">'+World.pic(x[0])+'</span>').join(' ');
+ Studio.changes();
  $('cookingOptions').innerHTML=choices.map(x=>{
   const used=cookingAdded.some(y=>y[0]===x[0]);
   return '<button type="button" class="cooking-option '+(used?'used':'')+'" data-ingredient="'+x[0]+'" data-name="'+x[1]+'" '+(used?'disabled':'')+'>'+World.pic(x[0])+'<span>'+x[1]+'</span></button>';
@@ -1215,8 +1223,8 @@ function cookingRenderIngredients(){
  $('cookingProgress').innerHTML=needed.map((x,i)=>'<i class="cooking-dot '+(i<cookingAdded.length?'done':'')+'"></i>').join('');
  if(cookingAdded.length===needed.length){
   $('cookingInstruction').textContent='재료 준비 완료! 이제 요리해 볼까?';
-  $('cookingSub').textContent='요리하기 버튼을 눌러 맛있게 완성해!';
-  $('cookingOptions').innerHTML='<button type="button" id="cookingCookBtn" class="cooking-cook">🍳 보글보글 요리하기!</button>';
+  $('cookingFeedback').textContent='완성하기를 눌러 줘!';
+  $('cookingOptions').innerHTML='<button type="button" id="cookingCookBtn" class="cooking-cook">요리 완성하기 ▶</button>';
   $('cookingCookBtn').onclick=cookingFinish;
  }
 }
@@ -1248,28 +1256,34 @@ $('cookingOptions').addEventListener('click',e=>{
 });
 function addIngredient(item){
  const required=cookingRecipe.ingredients.some(x=>x[0]===item.emoji);
+ if(cookingAdded.some(x=>x[0]===item.emoji))return;
+ if(cookingStage>1&&cookingRecipe.ingredients[cookingAdded.length]?.[0]!==item.emoji){
+  $('cookingFeedback').textContent='지금은 다른 재료 차례야. 다시 찾아볼까?';
+  rabbitSfx('lose');Studio.recipe();return;
+ }
  if(!required){
   $('cookingFeedback').textContent='이 재료는 오늘 메뉴에 없어. 그림을 다시 확인해 봐! 😊';rabbitSfx('lose');return;
  }
- if(cookingAdded.some(x=>x[0]===item.emoji))return;
  cookingAdded.push([item.emoji,item.name]);
  const source=Array.from($('cookingOptions').children).find(b=>b.dataset.ingredient===item.emoji);
  World.flight(source,$('cookingDish'),World.pic(item.emoji));
  $('cookingAdded').innerHTML=cookingAdded.map(x=>World.pic(x[0])).join(' ');
  $('cookingSceneLabel').textContent='좋아! '+item.name+' 쏙!';
  $('cookingFeedback').textContent='참 잘했어! 다음 재료도 넣어 보자! ✨';
- rabbitSfx('catch');cookingRenderIngredients();
+ Studio.sound('pour');rabbitSfx('pop');cookingRenderIngredients();
 }
 function cookingFinish(){
+ LifePath.complete('cooking',cookingStage);
  Garden.award();
- $('cookingDish').textContent=cookingRecipe.dish;
- $('cookingAdded').textContent=cookingRecipe.ingredients.map(x=>x[0]).join(' ');
+ $('cookingDish').innerHTML=Studio.showPlate();
+ $('cookingAdded').textContent='';
  $('cookingSceneLabel').textContent='맛있게 완성!';
  $('cookingFeedback').textContent='우와! 정말 맛있는 요리가 됐어!';
  $('cookingStep').textContent='완성!';
  $('cookingProgress').innerHTML=cookingRecipe.ingredients.map(()=>'<i class="cooking-dot done"></i>').join('');
  rabbitSfx('win');
- $('cookingResultDish').textContent=cookingRecipe.finish;
+ $('cookingResultDish').innerHTML=Studio.showPlate();
+ $('cookingAgain').textContent=cookingStage===cookingRecipes.length?'첫 요리부터 다시 ▶':'다음 요리 만들기 ▶';
  $('cookingResultText').textContent=cookingRecipe.name+' 완성! 소은이는 정말 멋진 요리사야!';
  setTimeout(()=>$('cookingResult').classList.add('show'),350);
 }
@@ -1299,10 +1313,10 @@ function fitCards(){
    if(grid.id==='memoryGrid'){
     if(wide)cols=count<=6?Math.ceil(count/2):count<=12?Math.ceil(count/2):Math.ceil(count/3);
     else cols=count===4?2:count<=6?3:count<=20?4:5;
-   }else cols=wide&&count>6?Math.ceil(count/2):count<=6?3:4;
+   }else cols=wide?Math.ceil(count/(count<=4?1:2)):count<=4&&grid.clientHeight>grid.clientWidth?2:3;
    grid.style.setProperty('--memory-cols',cols);
   }
-  const size=Math.min(172,(grid.clientWidth-18)/cols-8,(grid.clientHeight-22)/Math.ceil(count/cols)-8);
+  const size=Math.min(grid.id==="poopBoard"?270:172,(grid.clientWidth-18)/cols-8,(grid.clientHeight-22-(grid.id==="poopBoard"&&innerHeight>innerWidth?grid.clientHeight*.28:0))/Math.ceil(count/cols)-8);
   grid.style.setProperty('--size',Math.max(36,Math.floor(size))+'px');
  }
 }
@@ -1394,23 +1408,31 @@ $('memoryContinue').onclick=()=>{$('memoryComplete').classList.remove('show');me
 let poopStage=1,poopDirty=new Set(),poopEnded=true,poopRun=0;
 const poopWait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function poopShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let visitPlan=[];
+function visitCount(){
+ return poopStage===5?(Garden.easy?3:4):Math.min(Garden.easy?4:5,poopStage);
+}
 function poopSetup(){
- const toilets=Math.min(Garden.easy?6:16,2+poopStage),dirty=Math.min(toilets-1,poopStage);
+ const toilets=Math.min(Garden.easy?6:9,2+poopStage),dirty=visitCount();
+ $('poopNext').onclick=Studio.wash;
+ $('replayVisit').hidden=true;
  poopDirty=new Set();poopEnded=true;
  $('poopStage').textContent='단계 '+poopStage;$('poopCount').textContent='응아 0 / '+dirty+'개';$('poopToilets').textContent='변기 '+toilets+'개';
  $('poopMessage').textContent='변기만 잘 보고 있어! 꼬마가 찾아올 거야.';
  $('poopStart').hidden=true;$('poopNext').hidden=true;$('poopResult').classList.remove('show');
  $('poopBoard').style.setProperty('--memory-cols',toilets<=6?3:4);
- $('poopBoard').innerHTML=Array.from({length:toilets},(_,i)=>'<button class="poop-toilet" data-toilet="'+i+'" type="button" aria-label="변기 '+(i+1)+'"><span class="toilet-icon"><img src="assets/world/scene-seat.webp" alt=""></span><span class="poop-icon"></span><small>깨끗해요</small></button>').join('');
+ $('poopBoard').innerHTML=Array.from({length:toilets},(_,i)=>'<button class="poop-toilet" data-toilet="'+i+'" type="button" aria-label="변기 '+(i+1)+'"><span class="toilet-icon"><img src="assets/studio/room'+i%3+'.webp" alt=""></span><span class="poop-icon"></span><small>'+(i+1)+'번</small></button>').join('');
  fitCards();
 }
-async function poopShowVisitors(){
+async function poopShowVisitors(replay=false){
  const run=++poopRun,board=$('poopBoard'),buttons=[...board.querySelectorAll('.poop-toilet')];
- const total=Math.min(board.querySelectorAll('.poop-toilet').length-1,poopStage);
- const targets=poopShuffle(buttons.map((_,i)=>i)).slice(0,total);
- const actor=document.createElement('div');actor.className='poop-kid';actor.innerHTML=World.face([0,7,3,8][(poopStage-1)%4])+'<span class="kid-body"></span><span class="kid-arm left"></span><span class="kid-arm right"></span><span class="kid-leg left"></span><span class="kid-leg right"></span>';
+ if(!replay)visitPlan=poopShuffle(buttons.map((_,i)=>i)).slice(0,visitCount());
+ const targets=visitPlan,total=targets.length;
+ const actor=document.createElement('div');actor.className='poop-kid';
+ actor.innerHTML=Studio.actor(19,'hop');
  board.appendChild(actor);
- $('poopMessage').textContent='어? 꼬마가 걸어오고 있어! 👀';
+ if(poopStage===5)Studio.explain('poopMessage','마지막 자리부터 거꾸로 기억해 줘!');
+ else $('poopMessage').textContent='토끼가 앉는 자리를 기억해 줘!';
  for(let n=0;n<targets.length;n++){
   if(run!==poopRun||!$('poopGame').classList.contains('show'))return;
   const target=buttons[targets[n]],br=board.getBoundingClientRect(),tr=target.getBoundingClientRect();
@@ -1437,7 +1459,8 @@ async function poopShowVisitors(){
   // 아이가 멈춘 변기만 잠깐 부드럽게 빛나게 해 동선을 알아보기 쉽게 한다.
   // 아이가 떠난 뒤에는 표시를 지워 정답(응아 위치)이 노출되지 않게 한다.
   target.classList.add('visited');
-  $('poopMessage').textContent='꼬마가 이 변기에서 응아를 하고 있어! 🤭';
+  $('poopMessage').textContent=(n+1)+'번째 자리야. 잘 기억해 줘!';
+  rabbitSfx('catch');
   await poopWait(950);
   seatObserver?.disconnect();
   if(run!==poopRun)return;
@@ -1447,16 +1470,19 @@ async function poopShowVisitors(){
   poopDirty.add(targets[n]);
   actor.classList.remove('doing');actor.classList.add('running');
   actor.style.left=(board.clientWidth+30)+'px';
-  $('poopCount').textContent='응아 '+poopDirty.size+' / '+total+'개';
-  $('poopMessage').textContent='앗! 꼬마가 도망간다! 🏃';
+  $('poopCount').textContent='기억한 자리 '+poopDirty.size+' / '+total;
+  $('poopMessage').textContent='토끼가 다녀갔어!';
   await poopWait(900);if(run!==poopRun)return;
  }
  actor.remove();
  if(run!==poopRun)return;
+ if(poopStage===5)poopDirty=new Set([...visitPlan].reverse());
  poopEnded=false;
- $('poopMessage').textContent='꼬마가 다녀간 변기를 기억해서 눌러 봐!';
+ $('replayVisit').hidden=false;
+ Studio.explain('poopMessage',poopStage===5?'마지막부터 거꾸로 물을 내려 줘!':total>1?'다녀간 순서대로 물을 내려 줘!':'토끼가 앉았던 곳을 눌러 줘!');
 }
-function poopBegin(){poopSetup();poopShowVisitors()}
+function poopBegin(){LifePath.enter('poop',poopStage);poopSetup();poopShowVisitors()}
+$('replayVisit').onclick=()=>{if(!poopEnded){poopSetup();poopShowVisitors(true)}};
 function poopFinish(win){
  poopEnded=true;poopRun++;$('poopResult').classList.add('show');
  $('poopResultFace').textContent=win?'🚽✨🎉':'😭🚽';
@@ -1468,29 +1494,22 @@ $('poopBoard').addEventListener('click',e=>{
  const b=e.target.closest('.poop-toilet');if(!b||poopEnded)return;
  const i=Number(b.dataset.toilet);
  if(b.classList.contains('flushed'))return;
- if(!poopDirty.has(i)){
-  b.querySelector('small').textContent='여기는 깨끗해!';
-  $('poopMessage').textContent='다른 곳을 찾아보자. 다녀간 곳은 어디였지?';
+ if(i!==poopDirty.values().next().value){
+  rabbitSfx('lose');
+  Studio.explain('poopMessage',poopStage===5?'끝에서부터 거꾸로 짚어 보자!':'차례를 생각해 봐. 다시 볼 수도 있어!');
   if(Garden.easy){
    const hint=$('poopBoard').querySelector('[data-toilet="'+[...poopDirty][0]+'"]');
    hint.classList.add('visited');setTimeout(()=>hint.classList.remove('visited'),1000);
   }
   return;
  }
- poopDirty.delete(i);b.classList.add('flushed');b.querySelector('.poop-icon').textContent='';b.querySelector('small').textContent='물 내렸어!';$('poopCount').textContent='남은 응아 '+poopDirty.size+'개';rabbitSfx('catch');
- if(!poopDirty.size){Garden.award();$('poopMessage').textContent='이제 비누로 손을 씻자!';
- $('poopNext').innerHTML=World.pic('🧼')+' 손 씻기';$('poopNext').hidden=false;poopEnded=true;poopRun++;rabbitSfx('win')}
+ poopDirty.delete(i);b.classList.add('flushed');b.querySelector('.poop-icon').textContent='';b.querySelector('small').textContent='완료';b.disabled=true;$('poopCount').textContent='남은 응아 '+poopDirty.size+'개';Studio.sound('rinse');World.pop(b);
+ if(!poopDirty.size){$('replayVisit').hidden=true;$('poopMessage').textContent='이제 비누로 손을 씻자!';
+ $('poopNext').innerHTML=World.pic('🧼')+' 손 씻기';$('poopNext').hidden=false;poopEnded=true;poopRun++;rabbitSfx('pop')}
 });
 $('poopMode').onclick=()=>{$('poopGame').classList.add('show');poopStage=1;poopBegin()};
 $('poopClose').onclick=()=>{poopRun++;$('poopGame').classList.remove('show')};
 $('poopStart').onclick=poopBegin;
-$('poopNext').onclick=()=>{
- $('poopNext').hidden=true;
- $('poopMessage').textContent='손바닥과 손등, 손가락 사이도 뽀득뽀득!';
- $('poopBoard').innerHTML='<div class="wash">'+World.pic('🧼')+World.pic('💧')+'</div>';
- Garden.speak('손바닥과 손등, 손가락 사이도 뽀득뽀득!');
- setTimeout(()=>{poopStage++;poopBegin()},2400);
-};
 $('poopRetry').onclick=()=>{poopResultReset();poopBegin()};
 function poopResultReset(){$('poopResult').classList.remove('show')}
 
@@ -1498,8 +1517,22 @@ function poopResultReset(){$('poopResult').classList.remove('show')}
 let brushStage=1,brushLoaded=false,brushCleaned=new Set(),brushFoamed=new Set(),brushDragging=false,brushDragKind='brush',brushActiveEl=null,brushAnimal=null,brushTargetCount=0,brushCompleted=false,brushLastTarget=-1;
 const brushAnimals=['토끼','고양이','양','드래곤','곰','판다','하마','사자'].map((name,i)=>({name,face:[0,7,18,19,8,3,15,13][i],scale:1}));
 function brushCount(){
- const cap=Garden.easy?10:Math.min(innerWidth,innerHeight)<=480?10:16;
- return Math.min(cap,6+(brushStage-1)*2);
+ // Five columns stay touchable even if a tablet rotates mid-round.
+ return Math.min(10,6+(brushStage-1)*2);
+}
+function brushRow(){
+ if(brushStage<4||!brushLoaded)return null;
+ const topFirst=brushStage%2===0;
+ const marked=[...$('brushTeeth').querySelectorAll('.rotten')];
+ if(!marked.length)return null;
+ return marked.some(t=>(Number(t.dataset.tooth)<brushCount()/2)===topFirst)?topFirst:!topFirst;
+}
+function brushRowCue(){
+ const row=brushRow();
+ if(row===null)return;
+ const text=row?'위쪽 얼룩부터 닦아 줘!':'아래쪽 얼룩부터 닦아 줘!';
+ $('brushMessage').textContent=text;
+ $('brushToolHint').textContent=row?'위쪽 ↑':'아래쪽 ↓';
 }
 function brushRottenCount(){return Math.min(Garden.easy?4:brushCount()-1,2+Math.floor((brushStage-1)*1.35))}
 function brushRemainingTargets(){
@@ -1520,6 +1553,13 @@ function brushUpdate(){
  $('brushStage').textContent='단계 '+brushStage;
  $('brushProgress').textContent='반짝 '+state.cleaned+' / '+brushTargetCount+' · 얼룩 '+state.rotten+' · 거품 '+state.foamed;
  $('brushAnimalName').textContent=brushAnimal.name;
+ const phase=!brushLoaded?'paste':state.rotten?'scrub':state.foamed?'rinse':'done';
+ $('brushGame').dataset.phase=phase;
+ teeth.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-label',(i+1)+'번 이, '+(b.classList.contains('foamy')?'거품':b.classList.contains('rotten')?'얼룩':'깨끗함')));
+ if(brushStage>1){
+  $('brushToolHint').textContent=phase==='paste'?'치약을 눌러 시작해 줘':phase==='scrub'?'얼룩을 모두 먼저 닦아 줘!':phase==='rinse'?'물컵을 골라서 헹궈 줘!':'반짝반짝!';
+  brushRowCue();return;
+ }
  $('brushToolHint').textContent=state.foamed>0?'물컵으로 거품을 헹궈 줘':state.rotten>0?(brushLoaded?'칫솔로 남은 얼룩을 닦아 줘':'칫솔을 치약에 가져가 봐!'):'깨끗해졌어! 정말 잘했어!';
 }
 function brushAdvance(){brushStage=brushStage>=brushAnimals.length?1:brushStage+1;brushStart()}
@@ -1533,14 +1573,22 @@ function brushEnsureResult(){
 }
 function brushEnsureNext(){let next=$('brushNext');if(!next){next=document.createElement('button');next.id='brushNext';next.type='button';next.className='brush-action';next.textContent='다음 동물 ➜';const bottom=$('brushGame')?.querySelector('.brush-bottom');(bottom||$('brushGame')?.querySelector('.brush-panel'))?.appendChild(next)}next.onclick=brushAdvance;return next}
 function brushStart(){
+ LifePath.enter('brush',brushStage);
  if(brushDragging||brushSourceEl)brushPointerUp();
  const result=brushEnsureResult();result.classList.remove('show');result.style.display='none';result.style.visibility='hidden';result.style.opacity='0';
  const next=brushEnsureNext();next.hidden=true;const retry=$('brushRetry');if(retry){retry.hidden=false;retry.textContent='다시 하기';retry.onclick=brushStart}
+ $('brushCup').setAttribute('aria-pressed','false');
  brushLoaded=false;brushCleaned=new Set();brushFoamed=new Set();brushDragging=false;brushActiveEl=null;brushCompleted=false;brushLastTarget=-1;
  brushTargetCount=brushRottenCount();brushAnimal=brushAnimals[Math.min(brushAnimals.length-1,brushStage-1)];
- $('brushAnimalEmoji').innerHTML=World.face(brushAnimal.face);$('brushAnimal').style.setProperty('--animal-scale',String(brushAnimal.scale));
+ $('brushAnimalEmoji').innerHTML=Studio.image('smile'+brushAnimal.face,brushAnimal.name);
+ $('brushGame').dataset.phase='paste';$('brushAnimal').style.setProperty('--animal-scale',String(brushAnimal.scale));
  const count=brushCount();$('brushTeeth').style.setProperty('--tooth-cols',String(Math.ceil(count/2)));
- const rottenSet=new Set();while(rottenSet.size<brushTargetCount)rottenSet.add(Math.floor(Math.random()*count));
+ const rottenSet=new Set();
+ if(brushStage>=4){
+  rottenSet.add(Math.floor(Math.random()*count/2));
+  rottenSet.add(count/2+Math.floor(Math.random()*count/2));
+ }
+ while(rottenSet.size<brushTargetCount)rottenSet.add(Math.floor(Math.random()*count));
  $('brushTeeth').innerHTML=Array.from({length:count},(_,i)=>'<button type="button" class="brush-tooth '+(rottenSet.has(i)?'rotten':'')+'" data-tooth="'+i+'" aria-label="이빨 '+(i+1)+'"></button>').join('');
  $('brushPaste').disabled=false;$('brushPaste').classList.remove('loaded');
  ['brushTool','brushCup'].forEach(id=>{const el=$(id);el.classList.remove('foamy','dragging');el.style.left='';el.style.top=''});
@@ -1552,21 +1600,32 @@ function brushLoadPaste(){
  brushLoaded=true;$('brushPaste').classList.add('loaded');
  $('brushTool').classList.add('foamy');$('brushMessage').textContent='좋아! 이제 갈색 얼룩을 칫솔로 슥슥 닦아 줘!';
  if(typeof rabbitTone==='function')rabbitTone(740,.12,'sine',.06);brushUpdate();
+ if(brushStage>=4)Garden.speak($('brushMessage').textContent);
 }
 function brushFoamTooth(el){
  if(!brushLoaded){$('brushMessage').textContent='먼저 칫솔에 치약을 묻혀야 해! 🪥';return}
  if(!el||!el.classList.contains('rotten')||brushCompleted)return;
  const id=Number(el.dataset.tooth);if(brushFoamed.has(id))return;
+ const row=brushRow();
+ if(row!==null&&(id<brushCount()/2)!==row){
+  brushRowCue();if(!brushDragging)Garden.speak($('brushMessage').textContent);return
+ }
  World.flight($('brushTool'),el,World.pic('🧼'));brushFoamed.add(id);el.classList.remove('rotten');el.classList.add('foamy');
- $('brushMessage').textContent='거품을 누르거나 물컵으로 헹궈 줘!';
- if(typeof rabbitTone==='function')rabbitTone(880,.09,'triangle',.06);brushUpdate();
+ $('brushMessage').textContent=brushStage===1?'거품을 누르거나 물컵으로 헹궈 줘!':brushRemainingTargets().rotten?'남은 얼룩을 먼저 닦아 줘!':'물컵을 누르고 거품을 씻어 줘!';
+ World.pop(el);
+ Studio.sound('brush');brushUpdate();
+ if(row!==null&&row!==brushRow())Garden.speak($('brushMessage').textContent);
 }
 function brushRinseTooth(el){
  if(!el||brushCompleted)return;
+ if(brushStage>1&&brushRemainingTargets().rotten){Studio.explain('brushMessage','얼룩을 먼저 모두 닦아 줘!');return}
+ if(brushStage>1&&$('brushCup').getAttribute('aria-pressed')!=='true'&&!brushDragging){
+  Studio.explain('brushMessage','물컵을 먼저 눌러 줘!');World.pop($('brushCup'));return
+ }
  const id=Number(el.dataset.tooth);
  // DOM 클래스가 잠깐 바뀌더라도 실제로 칫솔질한 이빨 집합을 기준으로 헹굼을 판정한다.
  if(!Number.isInteger(id)||brushCleaned.has(id)||(!brushFoamed.has(id)&&!el.classList.contains('foamy')))return;
- World.flight($('brushCup'),el,World.pic('💧'));brushCleaned.add(id);
+ Studio.sound('rinse');World.flight($('brushCup'),el,World.pic('💧'));brushCleaned.add(id);
  el.classList.remove('rotten','foamy');el.classList.add('clean','rinsing');
  setTimeout(()=>el.classList.remove('rinsing'),850);
  $('brushMessage').textContent='촤아— 물로 거품을 씻어냈어! 반짝반짝! ✨';
@@ -1577,15 +1636,15 @@ function brushRinseTooth(el){
 }
 function brushComplete(){
  if(brushCompleted||!brushAllTargetsFinished())return;
- Garden.award();brushCompleted=true;brushDragging=false;
+ LifePath.complete('brush',brushStage);Garden.award();brushCompleted=true;brushDragging=false;
  brushRestoreDragSource();
  if(brushActiveEl){brushActiveEl.remove();brushActiveEl=null}
  brushSourceEl=null;brushSourceVisibility=null;brushLastPoint=null;
  $('brushTool').classList.remove('foamy');$('brushPaste').disabled=true;
  $('brushMessage').textContent='우와! 모든 이빨이 반짝반짝해! 😁';
- const finalStage=brushStage>=brushAnimals.length,result=brushEnsureResult();
- $('brushResultFace').textContent='😁🫧✨';$('brushResultTitle').textContent=finalStage?'모든 동물을 도와줬어!':'이가 반짝반짝!';
- $('brushResultText').textContent=finalStage?'모든 동물의 이를 깨끗하게 헹궈 줬어! 정말 최고야!':brushAnimal.name+'의 이빨을 모두 닦고 헹궜어!';
+ const finalStage=brushStage>=brushAnimals.length,allClean=LifePath.total('brush')===brushAnimals.length,result=brushEnsureResult();
+ $('brushResultFace').innerHTML=World.face(brushAnimal.face);$('brushResultTitle').textContent=allClean?'모든 동물을 도와줬어!':'이가 반짝반짝!';
+ $('brushResultText').textContent=allClean?'모든 동물의 이를 깨끗하게 헹궈 줬어! 정말 최고야!':brushAnimal.name+' 친구의 이를 모두 닦고 헹궜어!';
  $('brushContinue').textContent=finalStage?'처음부터 다시 ➜':'다음 동물 만나기 ➜';
  const next=brushEnsureNext();next.hidden=false;next.textContent=finalStage?'처음부터 다시 ➜':'다음 동물 ➜';
  if($('brushRetry'))$('brushRetry').hidden=true;
@@ -1633,7 +1692,15 @@ function brushStartDrag(e,kind){
  try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}
 }
 function brushPointerDown(e){brushStartDrag(e,'brush')}
-function brushCupPointerDown(e){brushStartDrag(e,'cup')}
+function chooseCup(){
+ if(brushCompleted||brushStage===1)return;
+ if(!brushLoaded||brushRemainingTargets().rotten){$('brushMessage').textContent='얼룩을 모두 닦고 물컵을 쓰자!';return}
+ $('brushCup').setAttribute('aria-pressed','true');
+ $('brushMessage').textContent='파란 거품을 하나씩 헹궈 줘!';
+}
+$('brushCup').tabIndex=0;
+$('brushCup').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseCup()}};
+function brushCupPointerDown(e){chooseCup();brushStartDrag(e,'cup')}
 function brushEligibleTooth(tooth,kind){
  const id=Number(tooth.dataset.tooth);
  if(!Number.isInteger(id))return false;
@@ -1710,7 +1777,7 @@ function brushPointerUp(e){
  brushRestoreDragSource();
  brushSourceEl=null;brushSourceVisibility=null;
  brushDragOrigin=null;brushLastPoint=null;brushDidMove=false;brushLastTarget=-1;
- if(!brushCompleted){const remaining=brushRemainingTargets();$('brushMessage').textContent=remaining.foamed>0?'물컵으로 남은 거품을 헹궈 줘!':remaining.rotten>0?(brushLoaded?'칫솔로 남은 얼룩을 닦아 줘!':'먼저 칫솔에 치약을 묻혀 줘!'):'거의 다 됐어!';brushUpdate();if(brushAllTargetsFinished())brushComplete();}
+ if(!brushCompleted){const remaining=brushRemainingTargets();$('brushMessage').textContent=brushStage>1&&remaining.rotten&&brushLoaded?'먼저 남은 얼룩을 모두 닦아 줘!':remaining.foamed>0?'물컵으로 남은 거품을 헹궈 줘!':remaining.rotten>0?(brushLoaded?'칫솔로 남은 얼룩을 닦아 줘!':'먼저 칫솔에 치약을 묻혀 줘!'):'거의 다 됐어!';brushUpdate();if(brushAllTargetsFinished())brushComplete();}
 }
 $('brushPaste').onclick=brushLoadPaste;
 $('brushTeeth').onclick=e=>{
@@ -2304,8 +2371,8 @@ requestAnimationFrame(()=>{resize();numberResize()});
   number:()=>{document.getElementById('numberGame').classList.add('show');numberStage=1;numberNew()},
   cooking:()=>cookingStart(),
   memory:()=>memoryOpenGame(),
-  poop:()=>{document.getElementById('poopGame').classList.add('show');poopStage=1;poopBegin()},
-  brush:()=>{document.getElementById('brushGame').classList.add('show');brushStage=1;brushStart()}
+  poop:()=>{document.getElementById('poopGame').classList.add('show');poopStage=LifePath.initial('poop');poopBegin()},
+  brush:()=>{document.getElementById('brushGame').classList.add('show');brushStage=LifePath.initial('brush');brushStart()}
  };
  requestAnimationFrame(()=>Garden.begin(selected,()=>{launch[selected]();if(selected==='writing'||selected==='drawing'){const h=document.querySelector('main h1');if(h)h.textContent=selected==='writing'?'따라 쓰기 놀이!':'그림 그리기 놀이!'}}));
 })();
@@ -2864,5 +2931,6 @@ requestAnimationFrame(()=>{resize();numberResize()});
 </style>
 <link rel="stylesheet" href="garden.css">
 <link rel="stylesheet" href="world.css?v=market">
+<link rel="stylesheet" href="studio.css">
 </body>
 </html>

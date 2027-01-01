@@ -576,3 +576,151 @@
     font-size: clamp(13px, 3.3vw, 16px);
   }
 }
+#life {
+  margin: 16px 0;
+  border-radius: 26px;
+  background: linear-gradient(110deg, #d6f3ee, #c9edfb);
+  padding: 13px 16px 16px;
+  box-shadow: inset 0 -4px #80b8bb40;
+}
+.life-title,
+.life-task {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.life-title {
+  color: #205458;
+  margin-bottom: 9px;
+  flex-wrap: wrap;
+}
+.life-title h2 {
+  font-size: clamp(20px, 3vw, 28px);
+}
+.life-title span {
+  font-size: 16px;
+}
+#life-next,
+.life-go {
+  display: block;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #226959;
+  color: white;
+  box-shadow: 0 3px #154740;
+}
+.life-places {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.life-places button {
+  background: #ffffffca;
+  border-radius: 19px;
+  box-shadow: 0 3px #82b1bb77;
+  padding: 6px;
+  gap: 5px;
+  line-height: 1.15;
+}
+.life-places img {
+  width: clamp(48px, 7vw, 72px);
+  height: 60px;
+  object-fit: contain;
+}
+.life-places small {
+  color: #2a6465;
+  font-size: 14px;
+}
+.life-task img {
+  width: 26%;
+  max-height: 94px;
+  object-fit: contain;
+}
+.life-task {
+  justify-content: start;
+  margin: 12px 0;
+}
+#popup .life-go {
+  background: #226959;
+  color: white;
+  font-size: 21px;
+  padding: 13px;
+}
+.life-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+.life-steps a {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  background: #ffe8b6;
+  border-radius: 16px;
+  color: #653e2e;
+  box-shadow: 0 3px #efca86;
+}
+@media (max-width: 900px) {
+  .life-places button {
+    flex-direction: column;
+    gap: 2px;
+    font-size: clamp(13px, 3.55vw, 18px);
+    padding: 5px 1px;
+    border-radius: 14px;
+  }
+  .life-places img {
+    height: 48px;
+    width: 94%;
+  }
+  #life {
+    padding: 9px 7px 13px;
+  }
+  .life-places {
+    gap: 5px;
+  }
+  #life-next {
+    padding: 9px 8px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  #popup:has(.life-steps) {
+    padding: 10px 14px;
+  }
+  #popup:has(.life-steps) h2 {
+    font-size: 21px;
+  }
+  #popup:has(.life-steps) #close {
+    top: 5px;
+    right: 8px;
+    min-height: 38px;
+    width: 40px;
+  }
+  #popup .life-task {
+    margin: 4px 0 8px;
+  }
+  #popup .life-task img {
+    display: none;
+  }
+  #popup .life-task p {
+    font-size: 16px;
+    margin: 0;
+  }
+  #popup .life-go {
+    padding: 8px;
+    font-size: 18px;
+  }
+  #popup .life-go + h3 {
+    margin: 9px 0 5px;
+    font-size: 16px;
+  }
+  #popup .life-steps {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+  #popup .life-steps a {
+    min-height: 42px;
+  }
+}

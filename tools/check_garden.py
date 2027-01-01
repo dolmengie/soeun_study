@@ -103,6 +103,7 @@ def play(p, game):
         assert not p.locator('#poopResult').is_visible()
         tap('[data-toilet="%s"]'%n)
         tap('#poopNext')
+        for step in range(3):tap(f'[data-wash="{step}"]')
     if game=='brush':
         tap('#brushPaste')
         for _ in range(2):
