@@ -41,6 +41,7 @@ python tools/check_garden.py
 python tools/check_world.py
 python tools/check_orchard.py
 python tools/check_studios.py
+python tools/check_clinic.py
 python tools/check_life.py
 python tools/check_echo.py
 ```

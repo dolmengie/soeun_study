@@ -88,11 +88,12 @@
                 (i) =>
                   '<a aria-label="' +
                   i +
-                  '단계' +
+                  '단계' + (game.friends ? ' ' + game.friends[i-1] : '') +
                   (done(id, i) ? ' 완료' : '') +
                   '" href="' +
                   route(id, i) +
                   '">' +
+                  (game.faces ? '<img alt="" loading="lazy" src="assets/studio/smile'+game.faces[i-1]+'.webp">' : '') +
                   i +
                   (done(id, i) ? ' ★' : '') +
                   '</a>',
