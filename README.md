@@ -2,7 +2,9 @@
 
 [놀이터 열기](https://dolmengie.github.io/soeun_study/)
 
-취학 전 아이가 직접 고르는 14가지 놀이입니다. 토끼와 병아리 옆의 추천 버튼으로 시작하거나 원하는 그림을 누르면 됩니다. 놀이 설명에서 스피커를 누르면 기기가 읽어 줍니다. 놀이 중에는 물음표로 다시 확인합니다.
+취학 전 아이가 직접 고르는 15가지 놀이입니다. 토끼와 병아리 옆의 추천 버튼으로 시작하거나 원하는 그림을 누르면 됩니다. 놀이 설명에서 스피커를 누르면 기기가 읽어 줍니다. 놀이 중에는 물음표로 다시 확인합니다.
+
+[이야기 우체국](https://dolmengie.github.io/soeun_study/story.html)에서 선물을 주고받는 친구를 찾아요. 5·6단계는 첫 그림을 고르면 그림 단서가 접혀요. 다시 보기를 눌러 언제든 펼칠 수 있어요. 자유 놀이에서는 두 친구와 선물을 골라 내 문장을 들어 봐요. [검증 기록](docs/story-review.md)
 
 ## 집에서 함께 놀기
 
@@ -13,7 +15,7 @@
 | 누리과정 영역 | 놀이 예시 | 함께 해 볼 활동 |
 | --- | --- | --- |
 | 신체운동·건강 | 토끼 잡기, 양치, 응아 치우기, 운전 | 양치 동작을 함께 흉내 내요. |
-| 의사소통 | 한글·영어 쓰기 | 그림 이름을 듣고 짧은 이야기를 지어요. |
+| 의사소통 | 한글·영어 쓰기, 이야기 우체국 | 그림 이름을 듣고 짧은 이야기를 지어요. |
 | 사회관계 | 요리하기, 동물 먹이 주기 | 재료를 번갈아 담고 친구의 입장에서 말해 봐요. |
 | 예술경험 | 그림 그리기, 달빛 악단 | 좋아하는 색으로 꾸미고 그림에 이름을 붙여요. |
 | 자연탐구 | 숫자 세기, 틀린 그림 찾기, 짝맞추기, 나무 심기, 규칙 기차 | 과일이 반복되는 순서를 손뼉과 발 구르기로 표현해요. |
@@ -44,6 +46,7 @@ python tools/check_studios.py
 python tools/check_clinic.py
 python tools/check_life.py
 python tools/check_echo.py
+python tools/check_story.py
 ```
 
 [첫 개편 검증 기록](docs/garden-review.md) · [놀이 장면과 음악 검증 기록](docs/world-review.md)
@@ -54,6 +57,8 @@ Blender로 모델링한 캐릭터와 미니어처를 투명 WebP로 미리 렌�
 
 ```sh
 sh tools/render-garden.sh
+sh tools/render-story.sh
+python tools/story_music.py
 sh tools/render-world.sh faces food scene story house grove hello portrait pattern
 ```
 
@@ -62,6 +67,6 @@ sh tools/render-world.sh faces food scene story house grove hello portrait patte
 
 ## 놀이 장면과 음악
 
-시작하기를 누르면 고른 놀이의 MP3 한 곡만 재생합니다. 14개 트랙은 이 프로젝트를 위해 제작한 연주곡으로 각각 약 28~36초입니다. 안내 음성이 나올 때는 반주를 낮춥니다. 상단 음표는 음악만, 스피커는 전체 소리를 조절합니다. 진동은 지원하는 기기의 보호자 설정에서 켤 수 있습니다. 동작 줄이기에서는 진동도 쉬어 갑니다.
+시작하기를 누르면 고른 놀이의 MP3 한 곡만 재생합니다. 15개 트랙은 이 프로젝트를 위해 제작한 연주곡으로 각각 약 27~36초입니다. 안내 음성이 나올 때는 반주를 낮춥니다. 상단 음표는 음악만, 스피커는 전체 소리를 조절합니다. 진동은 지원하는 기기의 보호자 설정에서 켤 수 있습니다. 동작 줄이기에서는 진동도 쉬어 갑니다.
 
 새 놀이는 `garden.js` 목록과 주소 함수에 등록합니다. 홈 카드와 추천, 듣기 안내, 스티커는 이 목록을 사용합니다. 독립 페이지의 예는 `pattern.html`과 `pattern.js`입니다. 놀이 이름과 같은 파일명으로 `assets/garden`에 정지 그림과 동작 그림, `assets/music`에 연주곡을 둡니다. 예전 `game.html?game=…` 북마크도 같은 놀이로 연결됩니다. 추가한 놀이의 첫 단계 완료 경로를 `tools/check_garden.py`에 작성합니다.

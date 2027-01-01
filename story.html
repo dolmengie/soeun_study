@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>이야기 우체국 · 소은이 놀이터</title>
+    <link rel="stylesheet" href="garden.css" />
+    <link rel="stylesheet" href="world.css" />
+    <link rel="stylesheet" href="story.css" />
+    <script src="garden.js?v=post"></script>
+    <script src="world.js?v=echo"></script>
+    <script src="story-path.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <a href="index.html" class="home">놀이터</a>
+        <h1>이야기 우체국</h1>
+      </header>
+      <nav id="letters" aria-label="편지 고르기"></nav>
+      <section class="park">
+        <div class="yard"><div id="puppy" role="img" aria-label="편지를 든 강아지 집배원"></div></div>
+        <div class="bubble">
+          <p id="clue"></p>
+          <div id="route"></div>
+        </div>
+      </section>
+      <section class="desk">
+        <div id="slots"></div>
+        <p id="prompt" role="status"></p>
+        <div id="choices"></div>
+        <footer>
+          <button id="listen">다시 듣기</button>
+          <button id="hint">도와줘</button>
+          <button id="send">보내기 ▶</button>
+        </footer>
+      </section>
+    </main>
+    <script src="game-audio.js?v=echo"></script>
+    <script src="story.js"></script>
+  </body>
+</html>

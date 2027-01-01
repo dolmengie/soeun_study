@@ -126,6 +126,11 @@ const Garden = (() => {
       '펭귄이 북을 치는 걸 보고 따라 해.', '달이 뜨면 쉼을 눌러 줘!',
       '쿵', '톡', '한 명은 무릎을 두드리고 한 명은 손뼉으로 대답해 볼까?',
     ],
+    story: [
+      '이야기 우체국', '말놀이', '의사소통',
+      '편지를 보고 빈칸에 그림을 넣어 봐.', '다 채우면 보내기를 눌러 줘!',
+      '누가', '누구에게', '곰이 토끼에게 사과를 줬어. 토끼가 주인공이면 어떻게 말할까?',
+    ],
     car: [
       '자동차 운전',
       '몸놀이',
@@ -139,7 +144,7 @@ const Garden = (() => {
   };
   const ids = Object.keys(games);
   const url = (id) =>
-    ['tree', 'animals', 'car', 'pattern', 'echo'].includes(id) ? id + '.html' : 'play.html?game=' + id;
+    ['tree', 'animals', 'car', 'pattern', 'echo', 'story'].includes(id) ? id + '.html' : 'play.html?game=' + id;
   const cache = new Map();
   let persistent = true;
   function read(key) {

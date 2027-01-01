@@ -1421,13 +1421,22 @@ async function poopShowVisitors(replay=false){
   const target=buttons[targets[n]],br=board.getBoundingClientRect(),tr=target.getBoundingClientRect();
   const x=tr.left-br.left+tr.width/2-actor.offsetWidth/2;
   const y=tr.top-br.top+tr.height*.22-actor.offsetHeight/2;
-  actor.classList.remove('running','doing');actor.style.transition='none';actor.style.left='0px';actor.style.top=Math.max(0,Math.min(board.clientHeight-actor.offsetHeight,y))+'px';
-  // 모바일 브라우저에서도 시작 위치를 먼저 그린 뒤 이동 애니메이션을 적용
+  const still=Garden.reduce.matches;
+  actor.classList.remove('doing');
+  actor.style.transition='none';
+  if(n===0){
+   actor.style.left='0px';
+   actor.style.top=Math.max(0,y)+'px';
+  }
   actor.offsetHeight;
-  actor.style.transition='left 1.05s linear,top .2s ease';
-  await poopWait(60);if(run!==poopRun)return;
-  actor.classList.add('running');actor.style.left=Math.max(0,Math.min(board.clientWidth-actor.offsetWidth,x))+'px';
-  await poopWait(1120);if(run!==poopRun)return;
+  actor.classList.add('running');
+  if(!still){
+   actor.style.transition='left .92s ease-in-out,top .92s ease-in-out';
+   actor.animate([{translate:'0 0'},{translate:'0 -12%',offset:.46},{translate:'0 0'}],{duration:920});
+  }
+  actor.style.left=Math.max(0,x)+'px';
+  actor.style.top=Math.max(0,y)+'px';
+  await poopWait(still?280:940);if(run!==poopRun)return;
   actor.classList.remove('running');actor.classList.add('doing');
   // The viewport can rotate during the walk or while the child is sitting.
   const alignActor=()=>{
@@ -1443,19 +1452,22 @@ async function poopShowVisitors(replay=false){
   // 아이가 떠난 뒤에는 표시를 지워 정답(응아 위치)이 노출되지 않게 한다.
   target.classList.add('visited');
   $('poopMessage').textContent=(n+1)+'번째 자리야. 잘 기억해 줘!';
-  rabbitSfx('catch');
+  rabbitTone(524,.14,'sine',.046);
+  rabbitTone(784,.23,'sine',.036,.09);
   await poopWait(950);
   seatObserver?.disconnect();
   if(run!==poopRun)return;
-  actor.style.transition='left .85s linear';
   target.classList.remove('visited');
   // 응아 위치는 내부 정답으로만 기록하고 화면에는 절대 표시하지 않는다.
   poopDirty.add(targets[n]);
-  actor.classList.remove('doing');actor.classList.add('running');
-  actor.style.left=(board.clientWidth+30)+'px';
   $('poopCount').textContent='기억한 자리 '+poopDirty.size+' / '+total;
   $('poopMessage').textContent='토끼가 다녀갔어!';
-  await poopWait(900);if(run!==poopRun)return;
+  if(n===total-1 && !still){
+   actor.classList.remove('doing');
+   actor.style.transition='left .68s ease-in';
+   actor.style.left=(board.clientWidth+30)+'px';
+   await poopWait(700);if(run!==poopRun)return;
+  }
  }
  actor.remove();
  if(run!==poopRun)return;
@@ -2045,7 +2057,7 @@ requestAnimationFrame(()=>{resize();numberResize()});
 .draw-win.message-visible .win-content{opacity:1!important;visibility:visible!important;pointer-events:auto!important;animation:winToast .4s ease-out both!important}
 </style>
 
-<script src="clinic.js"></script>
+<script src="clinic.js?v=post"></script>
 <script>
 (()=>{
  const requested=new URLSearchParams(location.search).get('game')||'writing';

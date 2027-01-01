@@ -81,6 +81,34 @@ def guidance():
         print('PASS dynamic help and last stage in isolation',flush=True)
 
 
+def visitor_path():
+    with browser(320,568) as (p,a):
+        p.goto(a+'play.html?game=poop&step=2')
+        p.tap('.garden-start')
+        p.wait_for_selector('.poop-kid.doing')
+        # Sample at the start of the next hop, before CSS easing moves the actor.
+        delta=p.evaluate('''()=>new Promise(resolve=>{
+          const actor=document.querySelector('.poop-kid')
+          const start=actor.getBoundingClientRect()
+          const observer=new MutationObserver(()=>{
+            if(!actor.classList.contains('running')) return
+            observer.disconnect()
+            const end=actor.getBoundingClientRect()
+            resolve(Math.hypot(end.x-start.x,end.y-start.y))
+          })
+          observer.observe(actor,{attributes:true,attributeFilter:['class']})
+          setTimeout(()=>resolve(Infinity),3500)
+        })''')
+        assert delta<6,delta
+        assert not p.locator('.visited').count()
+        p.wait_for_function('!poopEnded')
+        p.emulate_media(reduced_motion='reduce')
+        p.tap('#replayVisit')
+        p.wait_for_selector('.poop-kid.doing')
+        assert not p.locator('.poop-kid img').count()
+        assert p.locator('.poop-kid').evaluate('x=>x.getAnimations().length===0')
+        print('PASS next hop starts at previous seat, no markers in flight, static replay',flush=True)
+
 def reverse_visits():
     with browser(320,568) as (p,a):
         p.goto(a+'play.html?game=poop&step=5')
@@ -105,6 +133,7 @@ def reverse_visits():
 
 
 if __name__=='__main__':
+    visitor_path()
     reverse_visits()
     guidance()
     map_links()

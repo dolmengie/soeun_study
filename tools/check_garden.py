@@ -128,6 +128,9 @@ def play(p, game):
         b=p.locator('.animal.target').bounding_box()
         p.touchscreen.tap(b['x']+b['width']/2,b['y']+b['height']/2)
         tap('#next')
+    if game=='story':
+        tap('[data-pick="사과"]')
+        tap('#send')
     if game=='echo':
         tap('#pads [data-key=a]')
         tap('#pads [data-key=b]')

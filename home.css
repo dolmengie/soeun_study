@@ -750,3 +750,8 @@
 }
 .life-steps:has(img) {grid-template-columns: repeat(4,1fr)}
 .life-steps a:has(img) {display:flex;justify-content:center;align-items:center;font-size:16px}
+#mail,#mail a {display:flex;align-items:center}
+#mail {margin:14px 0 10px;padding:6px 14px 6px 0;border-radius:26px;background:linear-gradient(115deg,#ffe5a2,#ffefcf 65%,#ffd0aa);box-shadow:0 4px #df97622b}
+#mail a {flex:1;text-decoration:none;color:#553352;font-size:clamp(16px,4vw,23px);line-height:1.45}
+#mail img {width:clamp(74px,22vw,136px);height:auto}
+#mail button {background:white;color:#096665;border-radius:50%;width:46px;height:46px;font-size:26px}
