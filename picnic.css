@@ -1,0 +1,259 @@
+body[data-game='animals'] {
+  background: linear-gradient(#e2f6ff, #fff6d9);
+}
+body[data-game='animals'] #arena {
+  background: #c6dc72 url(assets/studio/picnic-tall.webp) center/100% 100% no-repeat !important;
+  isolation: isolate;
+  overflow: hidden;
+}
+body #arena #animals {
+  inset: max(47px, 12%) 7% 7%;
+}
+body #arena .animal .pal {
+  width: min(98%, 29cqh);
+  flex: none;
+  filter: drop-shadow(0 4px 2px #6831244a);
+}
+body #arena .animal:before {
+  content: '';
+  position: absolute;
+  bottom: 5%;
+  width: min(80%, 30cqh);
+  height: 14%;
+  background: radial-gradient(ellipse, #86512288, transparent 69%);
+}
+body #arena .animal span {
+  font-size: clamp(14px, 3.8cqh, 20px);
+  margin-top: -6px;
+  box-shadow: 0 2px #9b644a4a;
+}
+body #arena .animal.near span {
+  background: #c2edff;
+}
+body #arena .animal.marked span {
+  background: #ffe163;
+  outline: 3px solid #127357;
+}
+#guideBar {
+  display: flex;
+  position: absolute;
+  inset: 4px 0 auto;
+  justify-content: center;
+  gap: 6px;
+  z-index: 6;
+  pointer-events: none;
+}
+body[data-game='animals'] #guideBar button {
+  position: static;
+  transform: none;
+  min-height: 40px;
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 15px;
+  font:
+    17px Garden,
+    sans-serif;
+  pointer-events: auto;
+  width: auto;
+}
+#demo {
+  background: #fff6ce;
+  color: #6a3d16;
+  box-shadow: 0 3px #a46c3e;
+}
+body[data-game='animals'] #mission {
+  padding: 4px !important;
+  background: #ffedd0 !important;
+  min-height: 48px;
+  gap: 4px;
+}
+#mission [data-order] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 14px;
+  padding: 2px 6px;
+  place-items: center;
+}
+body[data-game='animals'] #mission span .model {
+  width: clamp(29px, 7.8vmin, 44px);
+}
+#mission em {
+  font:
+    bold 16px/1.1 Garden,
+    sans-serif;
+  grid-column: span 2;
+  color: #b3500c;
+  letter-spacing: 2px;
+}
+#mission .pair,
+body #foods .pair {
+  box-shadow: inset 0 0 0 3px #127357;
+  background: #fff2a6;
+}
+body #foods .food {
+  border-radius: 17px;
+  background: linear-gradient(white, #ffedc7);
+  box-shadow: 0 3px #cc9763;
+  border: 0;
+  min-width: 0;
+  flex: 1;
+  padding: 4px;
+}
+body #foods .food small {
+  font:
+    15px Garden,
+    sans-serif;
+  color: #573732;
+}
+body #foods .food[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 4px #167657;
+  background: #cdffe7;
+}
+body #tip {
+  color: #18594b;
+}
+#win .card {
+  padding: 16px 10px;
+  color: #235a4b;
+  font:
+    18px Garden,
+    sans-serif;
+}
+#win h2,
+#win p {
+  margin: 8px 0;
+}
+#win button {
+  min-height: 45px;
+  border: 0;
+  border-radius: 14px;
+  font:
+    18px Garden,
+    sans-serif;
+  color: #513918;
+  padding: 8px 12px;
+  margin: 3px;
+}
+#win #again {
+  background: #ebe5ff;
+  color: #56387d;
+}
+#win #next {
+  background: #ffce73;
+}
+@media (orientation: landscape) {
+  body[data-game='animals'] #arena {
+    background-image: url(assets/studio/picnic-wide.webp) !important;
+  }
+  body #arena .animal .pal {
+    width: min(92%, 41cqh);
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  #guideBar {
+    inset: 0 auto 0 1%;
+    flex-direction: column;
+    width: 19%;
+  }
+  body[data-game='animals'] #guideBar button {
+    font-size: 15px;
+    padding: 4px 2px;
+    word-break: keep-all;
+  }
+  body #arena #animals {
+    inset: 6% 4% 7% 20%;
+  }
+  body #arena .animal span {
+    margin-top: -8px;
+    font-size: 13px;
+  }
+  body[data-game='animals'] #mission {
+    padding: 2px !important;
+    min-height: 36px;
+  }
+  #mission [data-order] {
+    display: flex;
+    gap: 3px;
+  }
+  body[data-game='animals'] #mission span .model {
+    width: 29px;
+  }
+  #win .card {
+    padding: 6px 8px;
+  }
+  #winAnimal .pal {
+    width: min(24%, 22vh);
+  }
+  #win h2 {
+    font-size: 21px;
+  }
+  #win h2,
+  #win p {
+    margin: 4px 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #animals .pal[data-look='left'] {
+    background-image: url(assets/studio/left.webp);
+  }
+  #animals .pal[data-look='right'] {
+    background-image: url(assets/studio/right.webp);
+  }
+  #animals .animal.near .pal {
+    scale: 1.07;
+  }
+  #animals .animal .pal {
+    transition: scale 0.15s ease-out;
+  }
+  #animals .animal.bite .pal {
+    animation: nibble 0.85s ease-in-out;
+    transform-origin: center 90%;
+  }
+  @keyframes nibble {
+    0%,
+    100% {
+      transform: none;
+    }
+    38%,
+    72% {
+      transform: translateY(-6%) rotate(5deg);
+    }
+    55%,
+    90% {
+      transform: scale(1.06, 0.94);
+    }
+  }
+}
+body #foods .food.pair {
+  box-shadow: inset 0 0 0 3px #127357;
+  background: #fff2a6;
+}
+#tip[data-rule]:not([data-rule='']):before {
+  content: attr(data-rule);
+  color: #96400e;
+  background: #fff3cb;
+  border-radius: 10px;
+  padding: 1px 5px;
+  margin-right: 5px;
+  white-space: nowrap;
+}
+body #mission > .model {
+  font-size: 24px;
+}
+@media (max-width: 370px) {
+  body #mission > b {
+    font-size: 14px;
+  }
+  body #tip {
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  body[data-game='animals'] .world-nav #stage {
+    display: block !important;
+    min-width: 0;
+  }
+  body[data-game='animals'] .world-nav .title h1 {
+    font-size: 14px !important;
+  }
+}

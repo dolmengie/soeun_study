@@ -1,32 +1,5 @@
 (() => {
   'use strict';
-  const levels = [
-    { animal: '🐰', name: '토끼', food: '🥕', foodName: '당근', others: ['🥬', '🍎', '🌽'], count: 7 },
-    { animal: '🐵', name: '원숭이', food: '🍌', foodName: '바나나', others: ['🥕', '🍇', '🍉'], count: 10 },
-    { animal: '🐘', name: '코끼리', food: '🍃', foodName: '나뭇잎', others: ['🍌', '🥕', '🍎'], count: 13 },
-    { animal: '🐼', name: '판다', food: '🎋', foodName: '대나무', others: ['🍎', '🍌', '🥕'], count: 16 },
-    { animal: '🦒', name: '기린', food: '🍃', foodName: '나뭇잎', others: ['🍉', '🥕', '🍌'], count: 19 },
-    { animal: '🐧', name: '펭귄', food: '🐟', foodName: '물고기', others: ['🥕', '🍎', '🍌'], count: 22 },
-    { animal: '🐶', name: '강아지', food: '🦴', foodName: '뼈다귀', others: ['🍌', '🥕', '🍇'], count: 10 },
-    { animal: '🐱', name: '고양이', food: '🐟', foodName: '물고기', others: ['🌽', '🍎', '🥬'], count: 12 },
-    { animal: '🐻', name: '곰', food: '🍯', foodName: '꿀', others: ['🥕', '🍉', '🍇'], count: 14 },
-    { animal: '🐮', name: '소', food: '🌾', foodName: '건초', others: ['🐟', '🍌', '🍎'], count: 16 },
-    { animal: '🐔', name: '닭', food: '🌽', foodName: '옥수수', others: ['🍯', '🥕', '🍇'], count: 18 },
-    { animal: '🐢', name: '거북이', food: '🥬', foodName: '상추', others: ['🦴', '🍌', '🍉'], count: 20 },
-    { animal: '🐿️', name: '다람쥐', food: '🌰', foodName: '도토리', others: ['🐟', '🌽', '🍎'], count: 22 },
-    { animal: '🦁', name: '사자', food: '🥩', foodName: '고기', others: ['🍃', '🍯', '🥕'], count: 14 },
-    { animal: '🦓', name: '얼룩말', food: '🍃', foodName: '나뭇잎', others: ['🥩', '🍌', '🌰'], count: 16 },
-    { animal: '🦛', name: '하마', food: '🪷', foodName: '연꽃', others: ['🌰', '🍯', '🐟'], count: 18 },
-    {
-      animal: '🦜',
-      name: '앵무새',
-      food: '🌻',
-      foodName: '해바라기씨',
-      others: ['🥩', '🥬', '🍉'],
-      count: 20,
-    },
-    { animal: '🐪', name: '낙타', food: '🌵', foodName: '선인장', others: ['🐟', '🍯', '🌽'], count: 22 },
-  ];
   const $ = (id) => document.getElementById(id);
   const foodNames = {
     '🥕': '당근',
@@ -48,6 +21,31 @@
     '🌻': '해바라기씨',
     '🌵': '선인장',
   };
+  const levels = [
+    ['🥕', ['🥬', '🍎', '🌽']],
+    ['🍌', ['🥕', '🍇', '🍉']],
+    ['🍃', ['🍌', '🥕', '🍎']],
+    ['🎋', ['🍎', '🍌', '🥕']],
+    ['🍃', ['🍉', '🥕', '🍌']],
+    ['🐟', ['🥕', '🍎', '🍌']],
+    ['🦴', ['🍌', '🥕', '🍇']],
+    ['🐟', ['🌽', '🍎', '🥬']],
+    ['🍯', ['🥕', '🍉', '🍇']],
+    ['🌾', ['🐟', '🍌', '🍎']],
+    ['🌽', ['🍯', '🥕', '🍇']],
+    ['🥬', ['🦴', '🍌', '🍉']],
+    ['🌰', ['🐟', '🌽', '🍎']],
+    ['🥩', ['🍃', '🍯', '🥕']],
+    ['🍃', ['🥩', '🍌', '🌰']],
+    ['🪷', ['🌰', '🍯', '🐟']],
+    ['🌻', ['🥩', '🥬', '🍉']],
+    ['🌵', ['🐟', '🍯', '🌽']],
+  ].map(([food, others], i) => ({
+    food,
+    others,
+    name: LifePath.games.animals.friends[i],
+    foodName: foodNames[food],
+  }));
   const shuffled = (list) => {
     for (let i = list.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -65,21 +63,75 @@
     $('tip').textContent = message;
     Garden.speak(message);
   };
-  let stage = LifePath.initial('animals')-1,
+  let stage = LifePath.initial('animals') - 1,
     orders,
     index,
     drag,
     picked,
     ready,
-    misses;
+    misses,
+    rule,
+    cards,
+    group,
+    foods,
+    goal,
+    demoIndex,
+    assisted,
+    ended,
+    streak = 0;
+  const stars = () => rule.mode === 'up' || rule.mode === 'down';
+  const buttonFor = (i) => document.querySelector('.animal[data-i="' + i + '"]');
+  const trayFor = (i) => document.querySelector('.food[data-food="' + levels[i].food + '"]');
+  function clearDemo() {
+    // Stop the sample before the cards fold, including the landing bounce.
+    document.querySelectorAll('.flight').forEach((node) => {
+      node.getAnimations().forEach((a) => a.cancel());
+      node.remove();
+    });
+    document
+      .querySelectorAll('.animal.marked .pal')
+      .forEach((pal) => pal.getAnimations().forEach((a) => a.cancel()));
+    document.querySelectorAll('.marked,.pair').forEach((e) => e.classList.remove('marked', 'pair'));
+  }
+  function demonstrate(pos) {
+    assisted = true;
+    save();
+    clearDemo();
+    const i = orders[pos],
+      L = levels[i],
+      animal = buttonFor(i),
+      food = trayFor(i);
+    animal.classList.add('marked');
+    food.classList.add('pair');
+    const card = document.querySelector('[data-order="' + i + '"]');
+    card?.classList.add('pair');
+    if (!Garden.reduce.matches) World.flight(food, animal.querySelector('.pal'), World.pic(L.food));
+    soeunAudio.play('chime' + pos);
+    say(pos + 1 + '번째, ' + L.name + '에게 ' + L.foodName + '!');
+  }
+  function look(x, y) {
+    const hit = document.elementFromPoint(x, y);
+    document.querySelectorAll('.animal:not(:disabled) .pal').forEach((el) => {
+      const r = el.getBoundingClientRect(),
+        dx = x - r.left - r.width / 2;
+      el.dataset.look =
+        Garden.reduce.matches || Math.abs(dx) < r.width * 0.16 ? '' : dx < 0 ? 'left' : 'right';
+      el.parentElement.classList.toggle('near', !!picked && el.parentElement.contains(hit));
+    });
+  }
+  function relax() {
+    document.querySelectorAll('.animal .pal').forEach((el) => delete el.dataset.look);
+    document.querySelectorAll('.near').forEach((el) => el.classList.remove('near'));
+  }
   const current = () => levels[orders[index]];
   function reset() {
+    relax();
     drag = null;
     picked = null;
     $('ghost').hidden = true;
     document.querySelectorAll('.food').forEach((el) => el.setAttribute('aria-pressed', 'false'));
   }
-  function prompt() {
+  function prompt(voice = true) {
     const i = orders[index],
       L = current();
     $('mission').innerHTML =
@@ -87,7 +139,10 @@
       (index + 1) +
       ' / ' +
       orders.length +
-      '</span><b>' +
+      '</span>' +
+      World.face(i) +
+      World.pic(L.food) +
+      '<b>' +
       L.name +
       '에게 ' +
       L.foodName +
@@ -96,52 +151,106 @@
     document
       .querySelectorAll('.animal')
       .forEach((el) => el.classList.toggle('target', Number(el.dataset.i) === i));
-    say(L.name + '에게 ' + L.foodName + ' 선물하기!');
+    if (voice) say(L.name + '에게 ' + L.foodName + ' 선물하기!');
   }
   function hint() {
     if (!ready) return;
-    prompt();
-    document.querySelector('.animal.target').classList.add('marked');
+    prompt(false);
+    demonstrate(index);
   }
-  function start() {
-    LifePath.enter('animals',stage+1);
-    reset();
-    index = 0;
-    misses = 0;
-    $('win').classList.remove('show');
-    $('stage').textContent = stage + 1 + '단계';
-    const first = stage % levels.length;
-    const others = shuffled(levels.map((_, i) => i).filter((i) => i !== first));
-    const n = stage === 0 ? 1 : stage < 4 && Garden.easy ? 2 : 3;
-    orders = [first];
-    for (const i of others) {
-      if (orders.length >= n) break;
-      if (
-        !orders.some((j) => levels[j].foodName === levels[i].foodName || levels[j].food === levels[i].food)
-      )
-        orders.push(i);
+  const draftKey = () => 'picnic.v1.' + (stage + 1) + (Garden.easy ? '.easy' : '.challenge');
+  function save() {
+    Garden.save(draftKey(), JSON.stringify({ cards, group, foods, index, assisted }));
+  }
+  function sequence(menu) {
+    if (stars()) {
+      const direction = rule.mode === 'up' ? 1 : -1;
+      return [...menu].sort((a, b) => direction * (a.rank - b.rank)).map((c) => c.i);
     }
-    const group = shuffled([...orders, ...others.filter((i) => !orders.includes(i)).slice(0, 6 - n)]);
-    $('animals').innerHTML = group
-      .map(
-        (i) =>
-          '<button class="animal" data-i="' +
-          i +
-          '" aria-label="' +
-          levels[i].name +
-          '">' +
-          pal(i) +
-          '<span>' +
-          levels[i].name +
-          '</span></button>',
+    return (rule.mode === 'reverse' ? [...menu].reverse() : menu).map((c) => c.i);
+  }
+  function restore(n) {
+    try {
+      const d = JSON.parse(Garden.read(draftKey()));
+      const unique = (items, size, ok) =>
+        Array.isArray(items) && items.length === size && new Set(items).size === size && items.every(ok);
+      if (
+        !d ||
+        !Number.isInteger(d.index) ||
+        d.index < 0 ||
+        d.index >= n ||
+        !unique(d.group, 6, (i) => Number.isInteger(i) && !!levels[i]) ||
+        !unique(d.foods, 4, (f) => Object.hasOwn(foodNames, f) && typeof f === 'string') ||
+        !unique(
+          d.cards.map((c) => c.rank),
+          n,
+          (k) => [1, 2, 3].includes(k),
+        ) ||
+        !unique(
+          d.cards.map((c) => c.i),
+          n,
+          (i) => d.group.includes(i) && d.foods.includes(levels[i].food),
+        ) ||
+        !d.cards.some((c) => c.i === stage)
       )
-      .join('');
+        return false;
+      orders = sequence(d.cards);
+      ({ cards, group, foods, index } = d);
+      assisted = !!d.assisted;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function prepare() {
+    rule = LifePath.picnicRule(stage + 1);
+    const first = stage;
+    const n = stage === 0 ? 1 : Garden.easy && (stage < 4 || stage === 9) ? 2 : 3;
+    if (restore(n)) return;
+    const others = shuffled(levels.map((_, i) => i).filter((i) => i !== first));
+    const list = [first];
+    for (const i of others) {
+      if (list.length === n) break;
+      if (!list.some((j) => levels[j].food === levels[i].food)) list.push(i);
+    }
+    // Star counts label the original cards, never their screen positions.
+    const ranks = shuffled([1, 2, 3]);
+    cards = list.map((i, k) => ({ i, rank: ranks[k] }));
+    if (stars()) {
+      const direction = rule.mode === 'up' ? 1 : -1;
+      if (cards.every((card, i) => !i || direction * (card.rank - cards[i - 1].rank) > 0))
+        cards.push(cards.shift());
+    }
+    orders = sequence(cards);
+    group = shuffled([...list, ...others.filter((i) => !list.includes(i)).slice(0, 6 - n)]);
     const food = orders.map((i) => levels[i].food);
     for (const f of [...levels[first].others, '🍎', '🍌', '🍇', '🥕']) {
       if (food.length === 4) break;
       if (!food.includes(f)) food.push(f);
     }
-    $('foods').innerHTML = shuffled(food)
+    foods = shuffled(food);
+  }
+  function start(repeat = false) {
+    index = misses = 0;
+    ended = false;
+    assisted = repeat;
+    if (!repeat) prepare();
+    LifePath.enter('animals', stage + 1);
+    save();
+    reset();
+    $('win').classList.remove('show');
+    if ($('gardenReward')) $('gardenReward').hidden = true;
+    document.querySelector('main').inert = false;
+    $('stage').textContent = stage + 1 + '단계';
+    $('tip').dataset.rule =
+      stage === 0 ? '' : stars() ? (rule.mode === 'up' ? '★ → ★★ → ★★★' : '★★★ → ★★ → ★') : rule.symbol;
+    $('animals').innerHTML = group
+      .map(
+        (i) =>
+          `<button class="animal" data-i="${i}" aria-label="${levels[i].name}">${pal(i)}<span>${levels[i].name}</span></button>`,
+      )
+      .join('');
+    $('foods').innerHTML = foods
       .map(
         (f) =>
           '<button class="food" data-food="' +
@@ -153,52 +262,69 @@
           '</small></button>',
       )
       .join('');
-    ready = n === 1;
+    orders.slice(0, index).forEach((i) => markFed(buttonFor(i)));
+    ready = orders.length === 1;
+    $('demo').hidden = ready;
     $('hint').hidden = false;
     if (ready) {
-      hint();
+      prompt();
+      buttonFor(orders[0]).classList.add('marked');
       $('tip').textContent = '먹이를 고르고 친구를 눌러 줘!';
     } else showMenu();
   }
   function showMenu() {
-    document.querySelectorAll('.animal').forEach((e) => e.classList.remove('marked'));
+    clearDemo();
+    document.querySelectorAll('.animal.target').forEach((el) => el.classList.remove('target'));
     ready = false;
     reset();
-    const list = orders.slice(index);
+    demoIndex = index;
+    $('demo').hidden = false;
+    $('demo').textContent = '한 짝씩';
+    const list = cards.filter((c) => orders.indexOf(c.i) >= index);
+    const arrow = stars() ? '' : rule.mode === 'reverse' ? '←' : '→';
     $('mission').innerHTML = list
-      .map(
-        (i) =>
-          '<span role="img" aria-label="' +
-          levels[i].name +
-          ' ' +
-          levels[i].foodName +
-          '">' +
-          World.face(i) +
-          World.pic(levels[i].food) +
-          '</span>',
-      )
-      .join(' → ');
+      .map(({ i, rank }) => {
+        const L = levels[i];
+        return `<span role="img" data-order="${i}" aria-label="${L.name} ${L.foodName}${stars() ? ' 별 ' + rank + '개' : ''}">
+      ${World.face(i)}${World.pic(L.food)}${stars() ? '<em>' + '★'.repeat(rank) + '</em>' : ''}</span>`;
+      })
+      .join(arrow);
     $('hint').textContent = '기억했어 ▶';
-    say(
-      list.map((i) => levels[i].name + '에게 ' + levels[i].foodName).join(', ') + '. 순서대로 나눠 주자!',
+    const words = list.map(
+      ({ i, rank }) => levels[i].name + '에게 ' + levels[i].foodName + (stars() ? ', 별 ' + rank + '개' : ''),
     );
+    $('tip').textContent = rule.cue;
+    Garden.speak(words.join('. ') + '. ' + rule.cue);
   }
   function question() {
+    reset();
+    if (!ready) clearDemo();
     ready = true;
+    $('demo').hidden = true;
     if (stage < 3 && Garden.easy) prompt();
     else {
-      document.querySelectorAll('.animal').forEach((e) => e.classList.remove('marked'));
-      $('mission').innerHTML = '<b>' + (index + 1) + '번째 친구와 먹이는?</b>';
+      $('mission').innerHTML = '<b>' + rule.title + ' · ' + (index + 1) + '번째 친구와 먹이는?</b>';
       $('hint').textContent = '주문 보기';
-      say(index + 1 + '번째 친구와 먹이를 기억해 봐!');
+      say(index ? '다음 친구는 누구일까?' : rule.cue);
     }
   }
+  $('demo').onclick = () => {
+    if (ready || ended) return;
+    demonstrate(demoIndex);
+    demoIndex = demoIndex + 1 === orders.length ? index : demoIndex + 1;
+    $('demo').textContent = demoIndex === index ? '또 보기' : '다음 짝';
+  };
   $('hint').onclick = () => {
+    if (ended) return;
     if (!ready) question();
-    else if (stage >= 3 || (!Garden.easy && stage)) showMenu();
-    else hint();
+    else if (stage >= 3 || (!Garden.easy && stage)) {
+      assisted = true;
+      save();
+      showMenu();
+    } else hint();
   };
   function select(f) {
+    if (ended) return;
     if (!ready) {
       say('순서를 보고 기억했어 버튼을 눌러 줘!');
       return;
@@ -210,7 +336,14 @@
       .forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.food === picked)));
     $('tip').textContent = foodNames[f] + '! 어떤 친구에게 줄까?';
   }
-  function feed(el) {
+  function markFed(el) {
+    el.classList.remove('target', 'marked');
+    el.disabled = true;
+    el.classList.add('fed');
+    el.querySelector('span').textContent = '고마워!';
+  }
+  function feed(el, drop) {
+    if (ended) return;
     if (!ready || !picked) {
       say(ready ? '먹이를 먼저 골라 줘!' : '주문을 보고 기억했어 버튼을 눌러 줘!');
       return;
@@ -218,18 +351,20 @@
     const L = current(),
       i = Number(el.dataset.i);
     if (orders[index] !== i || L.food !== picked) {
+      assisted = true;
+      save();
       window.soeunAudio.play('wrong');
       reset();
       if (++misses >= 2) hint();
       else say(orders[index] !== i ? '다음 차례인 친구를 찾아보자!' : '먹이가 달라. 다시 골라 줘!');
       return;
     }
-    World.flight(document.querySelector('.food[aria-pressed=true]'), el, World.pic(picked));
+    clearDemo();
+    if (!drop) World.flight(trayFor(i), el.querySelector('.pal'), World.pic(picked));
+    else World.pop(el);
+    World.pulse();
     reset();
-    el.classList.remove('target', 'marked');
-    el.disabled = true;
-    el.classList.add('fed');
-    el.querySelector('span').textContent = '고마워!';
+    markFed(el);
     if (!Garden.reduce.matches) {
       el.classList.add('bite');
       setTimeout(() => el.classList.remove('bite'), 950);
@@ -237,19 +372,39 @@
     World.pop(el.querySelector('.pal'));
     misses = 0;
     if (++index < orders.length) {
+      save();
       window.soeunAudio.play('eat');
       question();
       return;
     }
     ready = false;
-    window.soeunAudio.play('win');
-    LifePath.complete('animals',stage+1);
+    ended = true;
+    Garden.save(draftKey(), '');
+    streak = assisted ? 0 : streak + 1;
+    window.soeunAudio.play('delivered');
+    LifePath.complete('animals', stage + 1);
     Garden.award();
     $('winAnimal').innerHTML = orders.map(pal).join('');
+    const done = LifePath.total('animals') === levels.length;
+    goal = done ? (stage + 1) % levels.length : LifePath.resume('animals') - 1;
+    $('next').textContent = goal + 1 + '단계 ' + levels[goal].name + ' ▶';
+    $('finishTitle').textContent = done ? '소풍 18곳을 모두 마쳤어!' : '도시락을 다 나눴어!';
     $('winText').textContent =
-      orders.length > 1 ? '친구들 차례를 모두 기억했어!' : L.name + ' 친구가 맛있게 먹었어!';
+      streak >= 2
+        ? '혼자 연속 성공! 다음 도전도 해 볼까?'
+        : assisted
+          ? '함께 해냈어! 같은 소풍을 또 해 볼까?'
+          : '친구들이 맛있게 먹었어!';
     $('hint').hidden = true;
-    setTimeout(() => $('win').classList.add('show'), Garden.reduce.matches ? 0 : 940);
+    setTimeout(
+      () => {
+        $('win').classList.add('show');
+        document.querySelector('main').inert = true;
+        $('next').focus({ preventScroll: true });
+        Garden.speak($('winText').textContent);
+      },
+      Garden.reduce.matches ? 0 : 940,
+    );
   }
   $('foods').onclick = (e) => {
     const el = e.target.closest('.food');
@@ -257,33 +412,50 @@
   };
   $('foods').onpointerdown = (e) => {
     const b = e.target.closest('.food');
-    if (!b || drag) return;
+    if (!b || drag !== null || !e.isPrimary || e.button !== 0) return;
     select(b.dataset.food);
     if (!ready) return;
+    look(e.clientX, e.clientY);
     drag = e.pointerId;
     b.setPointerCapture(drag);
     $('ghost').innerHTML = World.pic(picked);
   };
   $('foods').onpointermove = (e) => {
     if (e.pointerId !== drag) return;
+    look(e.clientX, e.clientY);
     $('ghost').hidden = false;
     Object.assign($('ghost').style, { left: e.clientX + 'px', top: e.clientY + 'px' });
   };
+  function cancelChoice() {
+    reset();
+    if (ready) $('tip').textContent = '먹이를 다시 골라 줘!';
+  }
   $('foods').onpointerup = (e) => {
     if (e.pointerId !== drag) return;
     drag = null;
     $('ghost').hidden = true;
     const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.animal:not(:disabled)');
-    if (el) feed(el);
+    if (el) feed(el, true);
+    else if (!document.elementFromPoint(e.clientX, e.clientY)?.closest('.food')) cancelChoice();
   };
-  $('foods').onpointercancel = reset;
+  $('foods').onpointercancel = $('foods').onlostpointercapture = (e) => {
+    if (drag === e.pointerId) cancelChoice();
+  };
+  $('animals').onpointermove = (e) => {
+    if (picked) look(e.clientX, e.clientY);
+  };
+  $('animals').onpointerleave = relax;
   $('animals').onclick = (e) => {
     const el = e.target.closest('.animal:not(:disabled)');
     if (el) feed(el);
   };
   $('next').onclick = () => {
-    stage=(stage+1)%levels.length;
+    stage = goal;
     start();
+  };
+  $('again').onclick = () => {
+    streak = 0;
+    start(true);
   };
   Garden.begin('animals', start);
 })();

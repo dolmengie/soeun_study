@@ -6,6 +6,8 @@
 
 [이야기 우체국](https://dolmengie.github.io/soeun_study/story.html)에서 선물을 주고받는 친구를 찾아요. 5·6단계는 첫 그림을 고르면 그림 단서가 접혀요. 다시 보기를 눌러 언제든 펼칠 수 있어요. 자유 놀이에서는 두 친구와 선물을 골라 내 문장을 들어 봐요. [검증 기록](docs/story-review.md)
 
+[숲속 소풍](https://dolmengie.github.io/soeun_study/animals.html)에서는 먹이와 동물을 차례로 누르거나 먹이를 끌어다 줘요. 주문이 여럿이면 **한 짝씩**으로 직접 시범을 넘겨 보세요. 10단계부터는 오른쪽부터 거꾸로, 14단계부터는 별이 적은 친구부터, 17단계부터는 별이 많은 친구부터 나눠 줍니다. [화면과 점검 기록](docs/picnic-review.md)
+
 ## 집에서 함께 놀기
 
 - 처음에는 **천천히**로 시작합니다. 토끼에게 시간 제한 없이 인사하고, 숫자 놀이에서는 물건을 하나씩 눌러 세고 숫자를 고르거나 써 봅니다. 글씨는 예시와 나란히 비교하고 그림은 자유롭게 꾸밀 수 있습니다.
@@ -47,6 +49,7 @@ python tools/check_clinic.py
 python tools/check_life.py
 python tools/check_echo.py
 python tools/check_story.py
+python tools/check_picnic.py
 ```
 
 [첫 개편 검증 기록](docs/garden-review.md) · [놀이 장면과 음악 검증 기록](docs/world-review.md)
@@ -58,6 +61,7 @@ Blender로 모델링한 캐릭터와 미니어처를 투명 WebP로 미리 렌�
 ```sh
 sh tools/render-garden.sh
 sh tools/render-story.sh
+sh tools/render-picnic.sh
 python tools/story_music.py
 sh tools/render-world.sh faces food scene story house grove hello portrait pattern
 ```

@@ -69,13 +69,14 @@
         const id = button.dataset.story,
           game = games[id],
           n = resume(id);
-        const message = game.title + '. ' + game.task;
+        const task = id==='animals' ? game.friends[n-1]+' 소풍 · '+LifePath.picnicRule(n).cue : game.task;
+        const message = game.title + '. ' + task;
         open(
           game.title,
           '<div class="life-task"><img src="assets/' +
             game.art +
             '.webp" alt=""><p>' +
-            game.task +
+            task +
             '</p></div>' +
             '<a class="life-go" href="' +
             route(id) +
@@ -89,10 +90,12 @@
                   '<a aria-label="' +
                   i +
                   '단계' + (game.friends ? ' ' + game.friends[i-1] : '') +
+                  (id==='animals' ? ' '+LifePath.picnicRule(i).title : '') +
                   (done(id, i) ? ' 완료' : '') +
                   '" href="' +
                   route(id, i) +
                   '">' +
+                  (id==='animals' ? '<i aria-hidden="true" class="picnic-face" style="background-position:'+((i-1)%5)*25+'% '+Math.floor((i-1)/5)*100/3+'%"></i>' : '') +
                   (game.faces ? '<img alt="" loading="lazy" src="assets/studio/smile'+game.faces[i-1]+'.webp">' : '') +
                   i +
                   (done(id, i) ? ' ★' : '') +
