@@ -47,6 +47,12 @@
     if (!started) start();
     if (!ctx || muted) return;
     const t = ctx.currentTime + 0.01;
+    if (['chime0','chime1','chime2'].includes(name)) {
+      const pitch=[392,494,587][Number(name.at(-1))];
+      tone(pitch,t,.51,.144,'sine');
+      tone(pitch*2.01,t,.2,.055,'sine');
+      return;
+    }
     if (name === 'passFruit') {
       // Light lift, then a soft impact at the end of the arc.
       if (!Garden.reduce.matches) tone(380, t, 0.13, 0.118, 'sine', 730);

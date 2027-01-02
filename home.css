@@ -755,3 +755,16 @@
 #mail a {flex:1;text-decoration:none;color:#553352;font-size:clamp(16px,4vw,23px);line-height:1.45}
 #mail img {width:clamp(74px,22vw,136px);height:auto}
 #mail button {background:white;color:#096665;border-radius:50%;width:46px;height:46px;font-size:26px}
+.life-steps:has(.picnic-face) {grid-template-columns:repeat(6,1fr);gap:5px}
+#popup .life-steps a:has(.picnic-face) {display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:14px;line-height:1.05;min-height:49px}
+.picnic-face {display:block;width:36px;aspect-ratio:1;background:url(assets/studio/pals.webp) no-repeat;background-size:500% 400%}
+@media (max-height:500px) {
+  #popup .life-steps a:has(.picnic-face) {flex-direction:row;min-height:42px}
+  .picnic-face {width:30px}
+}
+@media (max-width:380px) and (min-height:540px){
+  #popup:has(.picnic-face) {padding:14px}
+  #popup .life-steps:has(.picnic-face) {grid-template-columns:repeat(5,1fr)}
+  #popup:has(.picnic-face) .life-task {margin:5px auto}
+  #popup:has(.picnic-face) h3 {margin:10px auto 6px}
+}

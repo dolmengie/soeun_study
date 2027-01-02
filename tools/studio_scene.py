@@ -5,8 +5,8 @@ from world_scene import *
 s.cycles.samples=15
 fur=['fff7ed','ae6138','89b3e3','fffefa','ffba31','303951','ffaf57','ffad5b','c98849','fffefa','fff4d4','7ece61','b65b37','ffc64a','f6f6fe','bb8de1','62c9a1','d29455','fff4db','80d682']
 colors=['ff6940','23bcad','ffb528','9374fb','fa7589']
-if mode=='guests':
-    for i in range(20):
+if mode in ('guests','look'):
+    for i in range(18 if mode=='look' else 20):
         chef=i==18
         visitor=i==19
         kind=8 if chef else 0 if visitor else i
@@ -43,6 +43,20 @@ if mode=='guests':
             g.location.z=-.228
             g.location.x=-.113
         eyes=[e for e in h.children if e.type=='EMPTY' and abs(e.location.y+.776)<.005]
+        if mode=='look':
+            # The near paw reaches forward as the eyes follow the food.
+            for side in [-1,1]:
+                joint.rotation_euler.z=.48*side
+                joint.rotation_euler.y=.11*side
+                joint.rotation_euler.x=.16
+                body.location.x=.065*side
+                body.location.z=.073
+                for k,arm in enumerate(arms):
+                    arm.rotation_euler.x=.98 if k==(side+1)//2 else .28
+                    arm.rotation_euler.y=-.67*side if k==(side+1)//2 else 0
+                render(('left' if side<0 else 'right')+'%02d'%i,216,216,3.76)
+            clean(g)
+            continue
         for f in range(17 if chef or visitor else 2):
             wave=sin(pi*f/16)**2 if i>=18 else float(f)
             joint.rotation_euler.y=(.34 if chef else -.232)*wave
